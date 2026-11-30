@@ -285,3 +285,5 @@ canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
 .onRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
 .onRow input{font:700 20px/1 'Pixelify Sans',monospace;letter-spacing:.2em;text-transform:uppercase;width:150px;text-align:center;padding:10px;background:var(--p3);color:inherit;border:2px solid var(--line)}
 .onBody .btn:disabled{filter:grayscale(1);opacity:.5}
+
+input,textarea{-webkit-user-select:text;user-select:text;touch-action:manipulation;-webkit-touch-callout:default}

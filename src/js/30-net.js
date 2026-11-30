@@ -17,9 +17,10 @@ function myNetCard(){const meC=S.me?{me:S.me}:{id:(S.last&&S.last[0])||'kossi'};
 function cardChar(c,tag){if(c.me){const ch=buildMe(c.me);ch.id=tag+ch.id;return[ch,ch.skins[0]]}const ch=CHM[c.id]||CH[0];return[ch,ch.skins.find(k=>k.id===c.sk)||ch.skins[0]]}
 /* --- avvio: host (crea) o guest (entra) --- */
 async function netHost(room,label){netReset();NET={st:'wait',room,host:true,label};onlineMsg(label||'In attesa di un avversario…');await netOpen(room);NET.lastRx=performance.now()}
-async function netJoin(room){netReset();NET={st:'join',room,host:false};onlineMsg('Mi collego alla stanza…');await netOpen(room);
+async function netJoin(room){netReset();NET={st:'join',room,host:false,t0:performance.now()};onlineMsg('Mi collego alla stanza…');await netOpen(room);
+ onlineMsg('Stanza trovata, aspetto l\'altro giocatore… (deve avere il gioco aperto: se è uscito per mandarti il codice, digli di rientrare)');
  const hi=()=>netSend({k:'hi',card:myNetCard()});hi();NET.hiT=setInterval(()=>{if(NET.st==='join')hi();else clearInterval(NET.hiT)},1000);
- setTimeout(()=>{if(NET.st==='join'&&NET.room===room){netReset();onlineMsg('Nessuna risposta dalla stanza. Controlla il codice o riprova.',true)}},12000)}
+ setTimeout(()=>{if(NET.st==='join'&&NET.room===room){netReset();onlineMsg('Nessuna risposta dalla stanza. Controlla il codice e che l\'altro abbia il gioco aperto, poi riprova.',true)}},90000)}
 function netRx(m){if(typeof m==='string')m=JSON.parse(m);NET.lastRx=performance.now();
  if(m.k==='hi'&&NET.host){if(m.card.v!==NETV){netSend({k:'old'});return}if(NET.st==='wait'){NET.st='ping';NET.guest=m.card}if(NET.st==='ping')netSend({k:'pg',t:performance.now()});else if(NET.st==='play')netSend(NET.go);return}
  if(m.k==='pg'&&!NET.host){netSend({k:'po',t:m.t});return}
@@ -73,3 +74,17 @@ $('#onCreate').onclick=async()=>{SFX.click();let code='';for(let i=0;i<4;i++)cod
 $('#onJoin').onclick=async()=>{SFX.click();const code=$('#onCode').value.trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code)){onlineMsg('Il codice è di 4 caratteri.',true);return}
  try{await netJoin('p-'+code)}catch(e){netReset();onlineMsg('Errore: '+(e.message||e),true)}};
 $('#onCancel').onclick=()=>{SFX.click();if(NET.mm&&ON.sb)ON.sb.rpc('mm_cancel').then(()=>{},()=>{});netReset();openOnline()};
+
+/* l'host spesso esce dal gioco per mandare il codice: al rientro mi ricollego alla stanza */
+document.addEventListener('visibilitychange',()=>{if(document.hidden||!(NET.st==='wait'||NET.st==='join'||NET.st==='ping'))return;
+ const ch=NET.ch;if(!ch||window.__netMock)return;const ok=ch.state==='joined';if(ok)return;
+ const room=NET.room,host=NET.host,label=NET.label;(host?netHost(room,label):netJoin(room)).catch(e=>onlineMsg('Errore: '+(e.message||e),true))});
+/* invito con link: chi lo apre entra direttamente nella stanza */
+function inviteLink(code){return location.origin+location.pathname+'#'+code}
+$('#onShare').onclick=async()=>{SFX.click();const code=($('#onCode').value||'').trim().toUpperCase();if(!/^[A-Z0-9]{4}$/.test(code)){onlineMsg('Prima crea la stanza.',true);return}
+ const url=inviteLink(code),txt='Sfidami a Smash Duo! Codice stanza: '+code;
+ try{if(navigator.share){await navigator.share({title:'Smash Duo',text:txt,url});return}}catch(e){if(e&&e.name==='AbortError')return}
+ try{await navigator.clipboard.writeText(txt+' '+url);toast('Link copiato: incollalo al tuo amico')}catch(e){toast(url)}};
+function autoJoinFromLink(){const m=/^#([A-Z0-9]{4})$/.exec((location.hash||'').toUpperCase());if(!m)return;const code=m[1];history.replaceState(null,'',location.pathname);
+ const go=()=>{show('online');$('#onCode').value=code;netJoin('p-'+code).catch(e=>onlineMsg('Errore: '+(e.message||e),true))};
+ if(ON.state==='on')go();else{let n=0;const iv=setInterval(()=>{if(ON.state==='on'){clearInterval(iv);go()}else if(++n>40){clearInterval(iv);toast('Online non disponibile: riprova tra poco')}},250)}}
