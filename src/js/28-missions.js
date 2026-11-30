@@ -51,6 +51,6 @@ function renderMis(){const {M,daily,weekly}=misState();const allD=daily.every(m=
  $('#misBody').innerHTML=`<div class="mcol"><h3>Giornaliere <small>· nuove tra ${untilTxt(0)}</small></h3>${daily.map(m=>misCard(m,M.dp,M.dc,0)).join('')}<div class="mis bonus${M.db?' claimed':allD?' ready':''}"><div class="mt"><b>Completale tutte</b><small>${GEM}${DAILY_BONUS_G} gemme</small></div><button class="btn sm${allD&&!M.db?'':' dis'}" id="misBonus"${allD&&!M.db?'':' disabled'}>${M.db?'Fatto':allD?'Riscatta':daily.filter(m=>M.dc[m.id]).length+'/3'}</button></div></div>
  <div class="mcol"><h3>Settimanali <small>· nuove tra ${untilTxt(1)}</small></h3>${weekly.map(m=>misCard(m,M.wp,M.wc,1)).join('')}</div>`;
  $$('#misBody [data-mis]').forEach(b=>b.onclick=()=>claimMis(b.dataset.mis,b.dataset.wk==='1'));const bb=$('#misBonus');if(bb)bb.onclick=claimDailyBonus;misBadge()}
-function misBadge(){const n=misClaimable(),t=$('#misTag');if(t){t.textContent=n?n+' da riscattare':'3 + 3 attive';t.classList.toggle('y',n>0)}}
+function misBadge(){const n=misClaimable(),t=$('#misTag');if(t)t.textContent=n?String(n):''}
 function openMis(){renderMis();show('missions')}
 dragScroll($('#misBody'),'y');

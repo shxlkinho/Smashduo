@@ -23,7 +23,7 @@ async def menus(b, vp, name):
     print(f'[menu {name}]')
     pg, errs = await page(b, vp)
     await pg.click('#startBtn', force=True)
-    for go, scr in [('play', 'chars'), ('chars', 'chars'), ('shop', 'shop'), ('pass', 'pass'), ('me', 'create'), ('profile', 'profile'), ('missions', 'missions'), ('opts', 'opts')]:
+    for go, scr in [('play', 'chars'), ('online', 'online'), ('board', 'board'), ('shop', 'shop'), ('pass', 'pass'), ('me', 'create'), ('profile', 'profile'), ('missions', 'missions'), ('opts', 'opts')]:
         await pg.evaluate("()=>document.querySelector('#menu').classList.contains('on')||document.querySelector('.screen.on [data-back]').click()")
         await pg.evaluate("()=>{const b=[...document.querySelectorAll('.screen.on [data-back]')];if(b[0])b[0].click()}")
         await pg.evaluate("()=>{document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.querySelector('#menu').classList.add('on')}")

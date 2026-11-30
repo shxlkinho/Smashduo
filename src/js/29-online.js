@@ -11,7 +11,8 @@ async function onlineInit(){
   ON.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});onSet('conn');
   let {data:{session}}=await ON.sb.auth.getSession();
   if(!session){const r=await ON.sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
-  ON.user=session.user;await pullSave();await refreshProfile();onSet('on')
+  ON.user=session.user;await pullSave();await refreshProfile();onSet('on');if(typeof acctChip==='function')acctChip();
+  if(sessionStorage.getItem('sd_login')){sessionStorage.removeItem('sd_login');if(!ON.user.is_anonymous)toast('Accesso fatto: i progressi sono salvati')}
  }catch(e){ON.user=null;onSet('off',(e&&e.message)||'offline')}}
 async function refreshProfile(){if(!ON.user)return;const {data,error}=await ON.sb.from('profiles').select('*').eq('id',ON.user.id).single();if(error)throw error;ON.prof=data;
  if(data.matches>0){S.prof.rating=data.rating;save(true)}if(screen==='menu')menuInfo()}
@@ -43,3 +44,12 @@ async function openBoard(){const el=$('#boardBody');el.innerHTML='<p class="bmsg
 (function(){const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';sc.async=true;sc.onload=()=>onlineInit();sc.onerror=()=>onSet('off','libreria non raggiungibile');document.head.appendChild(sc)})();
 dragScroll($('#boardBody'),'y');
 dragScroll($('#pKpis'),'y');
+
+/* accesso con Google / Apple. Da ospite provo a "collegare" l'account: stesso utente, non si perde niente.
+   Se quell'account Google è già usato (es. su un altro telefono) entro direttamente in quello e tengo il salvataggio più recente. */
+async function loginWith(provider){if(!ON.sb){toast('Online non disponibile adesso');return}
+ const redirectTo=location.origin+location.pathname;try{sessionStorage.setItem('sd_login','1')}catch(e){}
+ let r=null;if(ON.user&&ON.user.is_anonymous&&ON.sb.auth.linkIdentity){r=await ON.sb.auth.linkIdentity({provider,options:{redirectTo}});if(!r.error)return}
+ r=await ON.sb.auth.signInWithOAuth({provider,options:{redirectTo}});
+ if(r.error){const m=String(r.error.message||'');toast(/not enabled|unsupported provider|provider is not/i.test(m)?(provider==='apple'?'Accesso con Apple in arrivo':'Accesso con Google non ancora attivo'):'Accesso non riuscito: '+m)}}
+async function logout(){if(!ON.sb)return;await ON.sb.auth.signOut();ON.user=null;ON.prof=null;$('#acctOv').classList.remove('on');toast('Sei uscito: ora giochi come ospite');await onlineInit();acctChip()}

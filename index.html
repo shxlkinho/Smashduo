@@ -305,6 +305,41 @@ canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
 .onBody .btn:disabled{filter:grayscale(1);opacity:.5}
 
 input,textarea{-webkit-user-select:text;user-select:text;touch-action:manipulation;-webkit-touch-callout:default}
+/* ===== nuovo menu principale ===== */
+.mbar{gap:8px}
+.acct{display:flex;align-items:center;gap:8px;background:var(--p1);border:2px solid var(--line);padding:5px 12px 5px 8px;text-align:left;min-height:44px}
+.acct i{width:10px;height:10px;background:#ff8a1f;box-shadow:0 0 0 2px #000;flex:none}
+.acct.on i{background:#3ddc84}
+.acct b{display:block;font:700 14px/1 'Pixelify Sans';text-transform:uppercase;max-width:30vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.acct small{display:block;color:var(--acc);font-size:11px;margin-top:2px}
+.acct.on small{color:var(--mut)}
+.hub{flex:1;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);gap:calc(var(--vw)*1.6);padding:0 calc(var(--vw)*2.2) calc(var(--vh)*2);min-height:0}
+.hero{position:relative;background:var(--p1);border:2px solid var(--line);overflow:hidden;display:flex;flex-direction:column;min-height:0}
+.hero canvas{flex:1;width:100%;min-height:0;display:block}
+.heroInfo{padding:8px 10px 10px;border-top:2px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"lg btn" "n btn" "r btn";align-items:center;column-gap:8px}
+.heroInfo .lg{grid-area:lg;justify-self:start;font:700 11px/1 'Pixelify Sans';text-transform:uppercase;padding:3px 6px;background:#e0bf80;color:#111}
+.heroInfo b{grid-area:n;font:700 calc(var(--vh)*5.6)/1.05 'Pixelify Sans';text-transform:uppercase;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:4px}
+.heroInfo small{grid-area:r;color:var(--mut);font-size:12px}
+.heroInfo .btn{grid-area:btn}
+.playcol{display:flex;flex-direction:column;gap:calc(var(--vh)*2.2);min-height:0}
+.playcol .mode{flex:1 1 0;min-width:0;min-height:0}
+.playcol .mode.main{flex:1.25 1 0}
+.playcol .mode .mi{padding:calc(var(--vh)*1.6) 12px calc(var(--vh)*1.8)}
+.prow{flex:1 1 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:calc(var(--vw)*1.4);min-height:0}
+.prow .mode b{font-size:calc(var(--vh)*5.4)}
+.tabbar{flex:none;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;padding:0 calc(var(--vw)*2.2) calc(var(--vh)*2.4)}
+.tabbar button{position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-height:44px;background:var(--p1);border:2px solid var(--line);font:700 13px/1 'Pixelify Sans';text-transform:uppercase}
+.tabbar svg{width:18px;height:18px;flex:none}
+.tabbar em{position:absolute;top:-8px;right:-4px;font:700 10px/1 'Pixelify Sans';font-style:normal;background:var(--acc2);color:#fff;padding:3px 5px;box-shadow:0 0 0 2px #000}
+.tabbar em:empty{display:none}
+.acctBox{max-width:420px;text-align:center}
+.acctBox p{color:var(--txt);font-size:14px;line-height:1.4;margin:6px 0 14px}
+.sso{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:48px;margin-bottom:8px;font:700 15px/1 system-ui,sans-serif;border:2px solid #000}
+.sso svg{width:20px;height:20px}
+.sso.g{background:#fff;color:#1f1f1f}
+.sso.a{background:#000;color:#fff;border-color:#444}
+.acctNote{display:block;color:var(--mut);font-size:11px;margin:6px 0 10px}.acctNote a{color:var(--acc)}
+@media (max-height:340px){.heroInfo small{display:none}.tabbar button span{display:none}}
 
 </style>
 </head>
@@ -320,18 +355,48 @@ input,textarea{-webkit-user-select:text;user-select:text;touch-action:manipulati
 </section>
 
 <section id="menu" class="screen">
-  <header class="bar"><div class="prof" data-go="profile" style="cursor:pointer"><span class="lv" id="lvl">1000</span><span><b id="pname">Giocatore</b><small id="rec">0 V · 0 S</small></span></div><div class="wallet"></div><button class="icbtn" id="fsBtn" aria-label="Schermo intero"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg></button><button class="icbtn" data-go="opts" aria-label="Opzioni"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M7 1h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2V5h2V3h2zM6 6v4h4V6z"/></svg></button></header>
-  <nav class="hs modes" id="modes">
-    <button class="mode main" data-go="play"><span class="tagl y">2v2 · 3v3</span><canvas class="px" data-art="play"></canvas><span class="mi"><b>Open Match</b><small>Partita libera contro la CPU</small></span><span class="btn go">Gioca</span></button>
-    <button class="mode" data-go="online"><span class="tagl y">1 vs 1</span><canvas class="px" data-art="online"></canvas><span class="mi"><b>Online</b><small>Sfida giocatori veri</small></span></button>
-    <button class="mode" data-go="ranked"><span class="tagl" id="rkTag">Bronzo</span><canvas class="px" data-art="ranked"></canvas><span class="mi"><b>Ranked</b><small id="rkSub">Col tuo giocatore</small></span></button>
-    <button class="mode" data-go="missions"><span class="tagl" id="misTag">3 + 3 attive</span><canvas class="px" data-art="missions"></canvas><span class="mi"><b>Missioni</b><small>Giornaliere e settimanali</small></span></button>
-    <button class="mode" data-go="pass"><span class="tagl" id="psTag">Livello 1</span><canvas class="px" data-art="pass"></canvas><span class="mi"><b>Pass</b><small>Stagione 1 · premi</small></span></button>
-    <button class="mode" data-go="me"><canvas class="px" data-art="me"></canvas><span class="mi"><b>Il mio giocatore</b><small id="meSub">Crealo e personalizzalo</small></span></button>
-    <button class="mode" data-go="chars"><canvas class="px" data-art="chars"></canvas><span class="mi"><b>Campioni</b><small>8 personaggi · 4 classi</small></span></button>
-    <button class="mode" data-go="shop"><canvas class="px" data-art="shop"></canvas><span class="mi"><b>Negozio</b><small>Skin · campi · bonus</small></span></button>
+  <header class="bar mbar">
+    <button class="acct" id="acctChip" data-go="acct"><i id="acctDot"></i><span><b id="acctName">Ospite</b><small id="acctSub">Salva i progressi</small></span></button>
+    <div class="wallet"></div>
+    <button class="icbtn" id="fsBtn" aria-label="Schermo intero"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg></button>
+    <button class="icbtn" data-go="opts" aria-label="Opzioni"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M7 1h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2V5h2V3h2zM6 6v4h4V6z"/></svg></button>
+  </header>
+  <div class="hub" id="modes">
+    <div class="hero">
+      <canvas class="px" data-art="hero"></canvas>
+      <div class="heroInfo">
+        <span class="lg" id="lgBadge">Sabbia</span>
+        <b id="pname">Giocatore</b>
+        <small id="rec">1000 · 0 V / 0 S</small>
+        <button class="btn sm dark" data-go="me" id="meBtn">Personalizza</button>
+      </div>
+    </div>
+    <div class="playcol">
+      <button class="mode main" data-go="online"><span class="tagl y">1 vs 1</span><canvas class="px" data-art="online"></canvas><span class="mi"><b>Gioca online</b><small>Contro giocatori veri · classifica</small></span><span class="btn go">Gioca</span></button>
+      <div class="prow">
+        <button class="mode" data-go="ranked"><span class="tagl" id="rkTag">Sabbia</span><canvas class="px" data-art="ranked"></canvas><span class="mi"><b>Ranked</b><small id="rkSub">Contro la CPU</small></span></button>
+        <button class="mode" data-go="play"><span class="tagl">2v2 · 3v3</span><canvas class="px" data-art="play"></canvas><span class="mi"><b>Partita libera</b><small>Scegli squadra e campo</small></span></button>
+      </div>
+    </div>
+  </div>
+  <nav class="tabbar">
+    <button data-go="missions"><svg viewBox="0 0 16 16"><path d="M3 1h10v14H3z" fill="#e8dcc0"/><path d="M5 4h2v2H5zM5 8h2v2H5zM8 4h4v1H8zM8 8h4v1H8zM5 12h7v1H5z" fill="#3ddc84"/></svg><span>Missioni</span><em id="misTag"></em></button>
+    <button data-go="pass"><svg viewBox="0 0 16 16"><path d="M2 12h3v3H2zM6 9h3v6H6zM10 5h3v10h-3z" fill="#ffd400"/><path d="M11 1h2v2h-2z" fill="#fff"/></svg><span>Pass</span><em id="psTag"></em></button>
+    <button data-go="shop"><svg viewBox="0 0 16 16"><path d="M2 5h12l-1 10H3z" fill="#ff8a1f"/><path d="M5 5V3h6v2h-2V4H7v1z" fill="#fff"/></svg><span>Negozio</span></button>
+    <button data-go="board"><svg viewBox="0 0 16 16"><path d="M1 9h4v6H1zM6 5h4v10H6zM11 11h4v4h-4z" fill="#4fd8ff"/><path d="M7 1h2v2H7z" fill="#ffd400"/></svg><span>Classifica</span></button>
+    <button data-go="profile"><svg viewBox="0 0 16 16"><path d="M5 1h6v6H5zM2 9h12v6H2z" fill="#b25cff"/></svg><span>Profilo</span></button>
   </nav>
 </section>
+<div class="ov" id="acctOv"><div class="box acctBox">
+  <h2 id="acctTitle">Salva i progressi</h2>
+  <p id="acctText">Accedi per non perdere monete, skin, pass e classifica, e per giocare con gli stessi progressi su qualsiasi telefono.</p>
+  <div id="acctBtns">
+    <button class="sso g" id="ssoGoogle"><svg viewBox="0 0 16 16"><path d="M15 8.2c0-.6 0-1.1-.1-1.6H8v3h4a3.4 3.4 0 0 1-1.5 2.2v1.9h2.4c1.4-1.3 2.1-3.2 2.1-5.5z" fill="#4285f4"/><path d="M8 15c2 0 3.7-.7 4.9-1.8l-2.4-1.9c-.7.5-1.5.7-2.5.7-1.9 0-3.6-1.3-4.2-3.1H1.3v2A7 7 0 0 0 8 15z" fill="#34a853"/><path d="M3.8 8.9a4.2 4.2 0 0 1 0-2.7v-2H1.3a7 7 0 0 0 0 6.3z" fill="#fbbc05"/><path d="M8 3.9c1.1 0 2.1.4 2.9 1.1l2.1-2.1A7 7 0 0 0 1.3 4.2l2.5 2c.6-1.9 2.3-3.3 4.2-3.3z" fill="#ea4335"/></svg>Continua con Google</button>
+    <button class="sso a" id="ssoApple"><svg viewBox="0 0 16 16"><path d="M11.2 8.5c0-1.6 1.3-2.4 1.4-2.4-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6A3.2 3.2 0 0 0 2.8 6.5c-1.2 2-.3 5 .8 6.6.6.8 1.2 1.7 2 1.6.8 0 1.1-.5 2.1-.5s1.2.5 2.1.5c.9 0 1.4-.8 2-1.6.6-.9.9-1.8.9-1.8s-1.5-.6-1.5-2.8zM9.6 3.6c.4-.5.7-1.2.6-1.9-.6 0-1.4.4-1.8.9-.4.4-.8 1.1-.7 1.8.7.1 1.4-.3 1.9-.8z" fill="#fff"/></svg>Continua con Apple</button>
+  </div>
+  <small class="acctNote">Serve avere almeno 14 anni. Il gioco resta giocabile anche come ospite. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></small>
+  <div class="row"><button class="btn dark" id="acctOut" style="display:none">Esci</button><button class="btn" id="acctClose">Chiudi</button></div>
+</div></div>
 
 <section id="chars" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2 id="charsTitle">Squadra</h2><div class="seg" id="segMode"></div><div class="wallet"></div></header>
@@ -377,7 +442,7 @@ input,textarea{-webkit-user-select:text;user-select:text;touch-action:manipulati
   <div class="misBody" id="misBody"></div>
 </section>
 <section id="board" class="screen">
-  <header class="bar"><button class="back" data-back="profile" aria-label="Indietro">‹</button><h2>Classifica Ranked</h2><div class="wallet"></div></header>
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Classifica Ranked</h2><div class="wallet"></div></header>
   <div class="boardBody" id="boardBody"></div>
 </section>
 <section id="pass" class="screen">
@@ -990,14 +1055,27 @@ function dragScroll(el,axis='x'){let st=null,vel=0,raf=0;
  addEventListener('pointerup',end);addEventListener('pointercancel',end);
  el.addEventListener('click',e=>{if(dragMoved){e.stopPropagation();e.preventDefault();dragMoved=false}},true);
  el.addEventListener('wheel',e=>{if(axis==='x')el.scrollLeft+=e.deltaY+e.deltaX;else el.scrollTop+=e.deltaY},{passive:true})}
-['#modes','#courtRow','#shopRow','#passRow'].forEach(s=>dragScroll($(s),'x'));
+['#courtRow','#shopRow','#passRow'].forEach(s=>dragScroll($(s),'x'));
 /* testo lungo nel dettaglio personaggio: scorre trascinando */
 {const box=$('#dinfo');let st=null;box.addEventListener('pointerdown',e=>{const [,y]=toApp(e.clientX,e.clientY);st={y,o:+(box.dataset.o||0)}});addEventListener('pointermove',e=>{if(!st)return;const [,y]=toApp(e.clientX,e.clientY);const inner=box.firstElementChild;const max=Math.max(0,inner.offsetHeight-box.clientHeight);const o=clamp(st.o+(y-st.y),-max,0);box.dataset.o=o;inner.style.transform=`translateY(${o}px)`});addEventListener('pointerup',()=>st=null)}
 
 /* ===== 19-ui-screens.js ===== */
 /* ============ SCHERMATE ============ */
 let screen='title';function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));screen=id;const inGame=id==='game';hud.hidden=!inGame;ctr.hidden=!inGame;if(id==='menu'){menuInfo();misBadge()}refreshWallets();requestAnimationFrame(refreshCanvases)}
-function menuInfo(){const P=S.prof,lg=league(P.rating);$('#lvl').textContent=P.rating;$('#lvl').style.background=lg[2];$('#pname').textContent=S.me&&S.me.name?S.me.name:'Giocatore';$('#rec').textContent=`${lg[1]} · ${P.w} V / ${P.m-P.w} S`;$('#rkTag').textContent=lg[1]+' · '+P.rating;$('#rkSub').textContent=S.me?'Col tuo giocatore':'Crea prima il tuo giocatore';$('#psTag').textContent='Livello '+passLv()+(S.pass.prem?' · Premium':'');$('#meSub').textContent=S.me?'Modifica aspetto e posa':'Crealo e personalizzalo'}
+function menuInfo(){const P=S.prof,lg=league(P.rating),me=myChar();$('#pname').textContent=me&&me.n?me.n:'Giocatore';$('#rec').textContent=`${P.rating} · ${P.w} V / ${P.m-P.w} S`;
+ const b=$('#lgBadge');b.textContent=lg[1];b.style.background=lg[2];$('#rkTag').textContent=lg[1]+' · '+P.rating;$('#rkSub').textContent=S.me?'Contro la CPU':'Crea prima il tuo giocatore';
+ $('#psTag').textContent=S.pass.prem?'':('Lv '+passLv());$('#meBtn').textContent=S.me?'Personalizza':'Crea';acctChip()}
+/* account: ospite o collegato con Google/Apple */
+function acctChip(){const c=$('#acctChip');if(!c)return;const u=typeof ON!=='undefined'&&ON.user,real=u&&!u.is_anonymous;c.classList.toggle('on',!!real);
+ $('#acctName').textContent=real?((u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email||'Account'):((typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname)||'Ospite');
+ $('#acctSub').textContent=real?'Progressi salvati':(u?'Ospite · salva i progressi':'Offline')}
+function openAcct(){const u=ON.user,real=u&&!u.is_anonymous;$('#acctTitle').textContent=real?'Il tuo account':'Salva i progressi';
+ $('#acctText').textContent=real?('Sei collegato come '+(u.email||'utente')+'. Monete, skin, pass e classifica sono salvati sul cloud: entra con lo stesso account su un altro telefono e li ritrovi.'):'Accedi per non perdere monete, skin, pass e classifica, e per giocare con gli stessi progressi su qualsiasi telefono.';
+ $('#acctBtns').style.display=real?'none':'';$('#acctOut').style.display=real?'':'none';$('#acctOv').classList.add('on')}
+$('#acctClose').onclick=()=>{SFX.click();$('#acctOv').classList.remove('on')};
+$('#acctOv').addEventListener('click',e=>{if(e.target.id==='acctOv')$('#acctOv').classList.remove('on')});
+$('#ssoGoogle').onclick=()=>{SFX.click();loginWith('google')};$('#ssoApple').onclick=()=>{SFX.click();loginWith('apple')};
+$('#acctOut').onclick=()=>{SFX.click();logout()};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
 function refreshWallets(){$$('.wallet').forEach(w=>w.innerHTML=`<span class="pill">${COIN}<span>${S.coins}</span></span><span class="pill">${GEM}<span>${S.gems}</span></span>`)}
 function startDemo(){const n=Math.random()<.3?3:2;const ids=[...CH].sort(()=>Math.random()-.5).slice(0,n*2);const ct=COURTS[Math.floor(Math.random()*COURTS.length)];newMatch('demo',ids,ids.map(c=>c.skins[Math.floor(Math.random()*2)]),ct,99,1,n)}
@@ -1010,15 +1088,18 @@ $('#fsBtn').onclick=()=>{SFX.click();if(IOS&&!STANDALONE){toast('Su iPhone: tocc
 $('#startBtn').onclick=()=>{initAudio();goFull();SFX.click();show('menu');playMusic('menu');autoJoinFromLink()};
 $('#title').addEventListener('click',e=>{if(e.target.id!=='startBtn')$('#startBtn').click()});
 $$('[data-back]').forEach(b=>b.onclick=()=>{SFX.click();show(b.dataset.back)});
-$$('[data-go]').forEach(t=>t.onclick=()=>{SFX.click();const g=t.dataset.go;if(g==='play')openChars('select');else if(g==='ranked')startRanked();else if(g==='chars')openChars('roster');else if(g==='shop')openShop('skin');else if(g==='opts')openOpts();else if(g==='pass')openPass();else if(g==='me')openCreate();else if(g==='profile')openProfile();else if(g==='missions')openMis();else if(g==='online')openOnline()});
+$$('[data-go]').forEach(t=>t.onclick=()=>{SFX.click();const g=t.dataset.go;if(g==='play')openChars('select');else if(g==='ranked')startRanked();else if(g==='chars')openChars('roster');else if(g==='shop')openShop('skin');else if(g==='opts')openOpts();else if(g==='pass')openPass();else if(g==='me')openCreate();else if(g==='profile')openProfile();else if(g==='missions')openMis();else if(g==='online')openOnline();else if(g==='acct')openAcct();else if(g==='board')openBoard()});
 /* arte delle carte modalità */
-function modeArt(cvs){const kind=cvs.dataset.art,r=cvs.getBoundingClientRect();const h=72,w=Math.max(60,Math.round(h*(r.width/Math.max(1,r.height))));cvs.width=w;cvs.height=h;const c=cvs.getContext('2d');c.imageSmoothingEnabled=false;const R=mulberry(kind.length*7);
+function modeArt(cvs){const kind=cvs.dataset.art,r={width:cvs.offsetWidth,height:cvs.offsetHeight};const h=72,w=Math.max(60,Math.round(h*(r.width/Math.max(1,r.height))));cvs.width=w;cvs.height=h;const c=cvs.getContext('2d');c.imageSmoothingEnabled=false;const R=mulberry(kind.length*7);
  if(kind==='play'){c.fillStyle='#e0bf80';c.fillRect(0,0,w,h);for(let x=0;x<w;x+=12){c.fillStyle='#d6b574';c.fillRect(x,0,6,h)}c.fillStyle='#fff';c.fillRect(0,h-14,w,1);c.fillStyle='#1a1d26';c.fillRect(Math.round(w/2),10,1,h-20);c.fillStyle='#fff';c.fillRect(Math.round(w/2)-1,10,3,1);
   const a=CHM.kossi,b=CHM.zuri,d=CHM.rocco;c.drawImage(sprite(a,a.skins[0],'spike',1),Math.round(w/2)-34,h-SH-16);c.drawImage(sprite(b,b.skins[0],'run',0),Math.round(w/2)-58,h-SH-8);c.drawImage(sprite(d,d.skins[0],'jump',0,true),Math.round(w/2)+10,h-SH-18);
   c.fillStyle='#14141c';c.fillRect(Math.round(w/2)-6,13,5,5);c.fillStyle='#fff';c.fillRect(Math.round(w/2)-5,14,3,3)}
  else if(kind==='ranked'){c.fillStyle='#1a1530';c.fillRect(0,0,w,h);for(let i=0;i<30;i++){c.fillStyle='rgba(255,212,0,.5)';c.fillRect(R()*w,R()*h,1,1)}const x=Math.round(w/2)-9,y=16;c.fillStyle='#14141c';c.fillRect(x-1,y-1,20,22);c.fillStyle='#ffd400';c.fillRect(x,y,18,10);c.fillRect(x+4,y+10,10,4);c.fillRect(x+7,y+14,4,3);c.fillRect(x+3,y+17,12,3);c.fillStyle='#fff3a0';c.fillRect(x+2,y+2,3,5);pixText(c,'S1',x+4,y+30,'#ffd400')}
  else if(kind==='chars'){c.fillStyle='#16213a';c.fillRect(0,0,w,h);const ids=['ingrid','kenji','bea','dash'];ids.forEach((id,i)=>{const ch=CHM[id];c.drawImage(sprite(ch,ch.skins[0],i%2?'idle':'cheer',0),Math.round(w/2-46+i*22),h-SH-6)})}
- else if(kind==='pass'){c.fillStyle='#1d1608';c.fillRect(0,0,w,h);for(let i=0;i<6;i++){const x=Math.round(w/2-36+i*12),y=40-i*4;c.fillStyle=i<passLv()/2?'#ffd400':'#3a3220';c.fillRect(x,y,9,h-y-8)}pixText(c,'S1',Math.round(w/2)-3,8,'#ffd400')}else if(kind==='me'){c.fillStyle='#10244f';c.fillRect(0,0,w,h);const me=myChar();if(me){const [ps,pf]=sigOf(me);c.drawImage(sprite(me,me.skins[0],ps,pf),Math.round(w/2)-10,h-SH-6)}else{pixText(c,'CREA',Math.round(w/2)-8,24,'#ffd400');pixText(c,'+',Math.round(w/2)-1,36,'#fff',2)}}else if(kind==='online'){c.fillStyle='#101a3a';c.fillRect(0,0,w,h);for(let i=0;i<24;i++){c.fillStyle='rgba(79,216,255,.35)';c.fillRect(Math.round(R()*w),Math.round(R()*h),1,1)}const a=CHM.dash,b2=CHM.ingrid;c.drawImage(sprite(a,a.skins[0],'spike',1),Math.round(w/2)-34,h-SH-12);c.drawImage(sprite(b2,b2.skins[0],'jump',0,true),Math.round(w/2)+12,h-SH-12);pixText(c,'VS',Math.round(w/2)-4,14,'#ffd400',2)}
+ else if(kind==='pass'){c.fillStyle='#1d1608';c.fillRect(0,0,w,h);for(let i=0;i<6;i++){const x=Math.round(w/2-36+i*12),y=40-i*4;c.fillStyle=i<passLv()/2?'#ffd400':'#3a3220';c.fillRect(x,y,9,h-y-8)}pixText(c,'S1',Math.round(w/2)-3,8,'#ffd400')}else if(kind==='me'){c.fillStyle='#10244f';c.fillRect(0,0,w,h);const me=myChar();if(me){const [ps,pf]=sigOf(me);c.drawImage(sprite(me,me.skins[0],ps,pf),Math.round(w/2)-10,h-SH-6)}else{pixText(c,'CREA',Math.round(w/2)-8,24,'#ffd400');pixText(c,'+',Math.round(w/2)-1,36,'#fff',2)}}else if(kind==='hero'){const R2=mulberry(7);const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a1650');g.addColorStop(.55,'#c2336a');g.addColorStop(.75,'#ff9a46');g.addColorStop(.76,'#1f6fa8');g.addColorStop(.86,'#1f6fa8');g.addColorStop(.861,'#e9c47e');g.addColorStop(1,'#d9b06a');c.fillStyle=g;c.fillRect(0,0,w,h);
+  for(let i=0;i<14;i++){c.fillStyle='rgba(255,240,200,.7)';c.fillRect(Math.round(R2()*w),Math.round(R2()*h*.4),1,1)}c.fillStyle='#ffd06a';c.beginPath();c.arc(Math.round(w*.75),Math.round(h*.75),9,Math.PI,0);c.fill();
+  const me=myChar()||CHM.kossi,sk=me.skins[0],[ps,pf]=sigOf(me);const sp=sprite(me,sk,ps,pf);const sc=Math.max(1,Math.floor(Math.min((h*.62)/SH,(w*.7)/SW)));c.fillStyle='rgba(0,0,0,.3)';c.fillRect(Math.round(w/2-SW*sc*.35),Math.round(h*.93),Math.round(SW*sc*.7),Math.max(2,sc));c.drawImage(sp,Math.round(w/2-SW*sc/2),Math.round(h*.94-SH*sc),SW*sc,SH*sc)}
+ else if(kind==='online'){c.fillStyle='#101a3a';c.fillRect(0,0,w,h);for(let i=0;i<24;i++){c.fillStyle='rgba(79,216,255,.35)';c.fillRect(Math.round(R()*w),Math.round(R()*h),1,1)}const a=CHM.dash,b2=CHM.ingrid;c.drawImage(sprite(a,a.skins[0],'spike',1),Math.round(w/2)-34,h-SH-12);c.drawImage(sprite(b2,b2.skins[0],'jump',0,true),Math.round(w/2)+12,h-SH-12);pixText(c,'VS',Math.round(w/2)-4,14,'#ffd400',2)}
  else if(kind==='missions'){c.fillStyle='#0f2a22';c.fillRect(0,0,w,h);const x=Math.round(w/2)-14,y=8;c.fillStyle='#14141c';c.fillRect(x-1,y-1,30,h-14);c.fillStyle='#e8dcc0';c.fillRect(x,y,28,h-16);c.fillStyle='#8a6a3a';c.fillRect(x+9,y-3,10,5);for(let i=0;i<4;i++){const yy=y+8+i*12;c.fillStyle=i<2?'#3ddc84':'#b8ab90';c.fillRect(x+4,yy,5,5);if(i<2){c.fillStyle='#14141c';c.fillRect(x+5,yy+2,1,1);c.fillRect(x+6,yy+3,1,1);c.fillRect(x+7,yy+1,1,2)}c.fillStyle='#6a6050';c.fillRect(x+12,yy+1,12,2)}}
  else{c.fillStyle='#2a1630';c.fillRect(0,0,w,h);const ch=CHM.rocco;c.drawImage(sprite(ch,ch.skins[2],'cheer',1),Math.round(w/2)-10,h-SH-6);for(let i=0;i<8;i++){c.fillStyle=i%2?'#ffd400':'#4fd8ff';c.fillRect(Math.round(R()*w),Math.round(R()*h*.6),2,2)}}}
 
@@ -1196,7 +1277,7 @@ function renderMis(){const {M,daily,weekly}=misState();const allD=daily.every(m=
  $('#misBody').innerHTML=`<div class="mcol"><h3>Giornaliere <small>· nuove tra ${untilTxt(0)}</small></h3>${daily.map(m=>misCard(m,M.dp,M.dc,0)).join('')}<div class="mis bonus${M.db?' claimed':allD?' ready':''}"><div class="mt"><b>Completale tutte</b><small>${GEM}${DAILY_BONUS_G} gemme</small></div><button class="btn sm${allD&&!M.db?'':' dis'}" id="misBonus"${allD&&!M.db?'':' disabled'}>${M.db?'Fatto':allD?'Riscatta':daily.filter(m=>M.dc[m.id]).length+'/3'}</button></div></div>
  <div class="mcol"><h3>Settimanali <small>· nuove tra ${untilTxt(1)}</small></h3>${weekly.map(m=>misCard(m,M.wp,M.wc,1)).join('')}</div>`;
  $$('#misBody [data-mis]').forEach(b=>b.onclick=()=>claimMis(b.dataset.mis,b.dataset.wk==='1'));const bb=$('#misBonus');if(bb)bb.onclick=claimDailyBonus;misBadge()}
-function misBadge(){const n=misClaimable(),t=$('#misTag');if(t){t.textContent=n?n+' da riscattare':'3 + 3 attive';t.classList.toggle('y',n>0)}}
+function misBadge(){const n=misClaimable(),t=$('#misTag');if(t)t.textContent=n?String(n):''}
 function openMis(){renderMis();show('missions')}
 dragScroll($('#misBody'),'y');
 
@@ -1214,7 +1295,8 @@ async function onlineInit(){
   ON.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});onSet('conn');
   let {data:{session}}=await ON.sb.auth.getSession();
   if(!session){const r=await ON.sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
-  ON.user=session.user;await pullSave();await refreshProfile();onSet('on')
+  ON.user=session.user;await pullSave();await refreshProfile();onSet('on');if(typeof acctChip==='function')acctChip();
+  if(sessionStorage.getItem('sd_login')){sessionStorage.removeItem('sd_login');if(!ON.user.is_anonymous)toast('Accesso fatto: i progressi sono salvati')}
  }catch(e){ON.user=null;onSet('off',(e&&e.message)||'offline')}}
 async function refreshProfile(){if(!ON.user)return;const {data,error}=await ON.sb.from('profiles').select('*').eq('id',ON.user.id).single();if(error)throw error;ON.prof=data;
  if(data.matches>0){S.prof.rating=data.rating;save(true)}if(screen==='menu')menuInfo()}
@@ -1246,6 +1328,15 @@ async function openBoard(){const el=$('#boardBody');el.innerHTML='<p class="bmsg
 (function(){const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';sc.async=true;sc.onload=()=>onlineInit();sc.onerror=()=>onSet('off','libreria non raggiungibile');document.head.appendChild(sc)})();
 dragScroll($('#boardBody'),'y');
 dragScroll($('#pKpis'),'y');
+
+/* accesso con Google / Apple. Da ospite provo a "collegare" l'account: stesso utente, non si perde niente.
+   Se quell'account Google è già usato (es. su un altro telefono) entro direttamente in quello e tengo il salvataggio più recente. */
+async function loginWith(provider){if(!ON.sb){toast('Online non disponibile adesso');return}
+ const redirectTo=location.origin+location.pathname;try{sessionStorage.setItem('sd_login','1')}catch(e){}
+ let r=null;if(ON.user&&ON.user.is_anonymous&&ON.sb.auth.linkIdentity){r=await ON.sb.auth.linkIdentity({provider,options:{redirectTo}});if(!r.error)return}
+ r=await ON.sb.auth.signInWithOAuth({provider,options:{redirectTo}});
+ if(r.error){const m=String(r.error.message||'');toast(/not enabled|unsupported provider|provider is not/i.test(m)?(provider==='apple'?'Accesso con Apple in arrivo':'Accesso con Google non ancora attivo'):'Accesso non riuscito: '+m)}}
+async function logout(){if(!ON.sb)return;await ON.sb.auth.signOut();ON.user=null;ON.prof=null;$('#acctOv').classList.remove('on');toast('Sei uscito: ora giochi come ospite');await onlineInit();acctChip()}
 
 /* ===== 30-net.js ===== */
 /* ============ MULTIPLAYER ONLINE 1v1 ============
@@ -1341,7 +1432,7 @@ function autoJoinFromLink(){const m=/^#([A-Z0-9]{4})$/.exec((location.hash||'').
 
 /* ===== 99-main.js ===== */
 /* ============ CICLO ============ */
-function refreshCanvases(){if(screen==='menu')$$('#modes canvas').forEach(modeArt);if(screen==='courts')$$('#courtRow .court').forEach(b=>courtPreview(b.querySelector('canvas'),CTM[b.dataset.ct]))}
+function refreshCanvases(){if(screen==='menu')$$('#modes canvas').forEach(modeArt);if(screen==='menu')acctChip();if(screen==='courts')$$('#courtRow .court').forEach(b=>courtPreview(b.querySelector('canvas'),CTM[b.dataset.ct]))}
 /* Logica a passo fisso 60 Hz: identica su telefoni lenti e veloci; il rendering va al ritmo dello schermo */
 const STEP=1/60;let last=performance.now(),acc=0;
 function frame(now){const dt=Math.min(.25,(now-last)/1000);last=now;if(GM.teams&&!GM.paused&&!(GM.mode==='play'&&GM.state==='end')){acc+=dt;let n=0;while(acc>=STEP&&n<8){if(GM.net&&!netReady()){acc=Math.min(acc,STEP*3);break}update(STEP);acc-=STEP;n++}if(n===8)acc=0}else acc=0;if(GM.net)netFrame(now);render();hudFrame();if(screen==='chars'){const c=charOf(DET);const fr=Math.floor(now/500)%2;const k=c.id+fr+(S.equip[c.id]||'');if(frame.k!==k){frame.k=k;const [ps,pf]=sigOf(c);drawPortrait($('#detailCv'),c,skinOf(DET),null,fr?ps:'idle',fr?pf:0)}}requestAnimationFrame(frame)}
