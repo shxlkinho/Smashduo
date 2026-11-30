@@ -6,9 +6,14 @@ const joyEnd=e=>{if(e.pointerId!==joyId)return;joyId=null;INP.jx=INP.jy=0;joyK.s
 act.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();actId=e.pointerId;act.setPointerCapture(e.pointerId);const r=act.getBoundingClientRect();actC=toApp(r.left+r.width/2,r.top+r.height/2);RAW.hold={ax:0,ay:0,L:0};RAW.press++;act.classList.add('down');actK.style.transform=''});
 act.addEventListener('pointermove',e=>{if(e.pointerId!==actId||!RAW.hold)return;const [x,y]=toApp(e.clientX,e.clientY);let dx=x-actC[0],dy=y-actC[1];const R=80,L=Math.hypot(dx,dy);const k=L>R?R/L:1;dx*=k;dy*=k;actK.style.transform=`translate(${dx*.6}px,${dy*.6}px)`;RAW.hold={ax:dx/R,ay:dy/R,L:Math.min(1,L/R)}});
 const actEnd=e=>{if(e.pointerId!==actId)return;actId=null;act.classList.remove('down');actK.style.transform='';const h=RAW.hold||{L:0,ax:0,ay:0};RAW.hold=null;RAW.rel={type:h.L>.2&&e.type!=='pointercancel'?'aim':'tap',ax:h.ax,ay:h.ay,L:h.L,c:e.type==='pointercancel'}};act.addEventListener('pointerup',actEnd);act.addEventListener('pointercancel',actEnd);
-const KEYS={};addEventListener('keydown',e=>{if(e.repeat)return;KEYS[e.code]=1;keyVec();if(e.code==='Space'&&GM.mode==='play'){initAudio();RAW.hold={ax:0,ay:0,L:0};RAW.press++}if(e.code==='Escape'&&GM.mode==='play')togglePause(true);if(e.code==='KeyE'&&GM.mode==='play')RAW.arm=1});
-addEventListener('keyup',e=>{KEYS[e.code]=0;keyVec();if(e.code==='Space'&&GM.mode==='play'){RAW.hold=null;RAW.rel={type:'tap',ax:0,ay:0,L:0}}});
-function keyVec(){INP.kx=(KEYS.ArrowRight||KEYS.KeyD?1:0)-(KEYS.ArrowLeft||KEYS.KeyA?1:0);INP.ky=(KEYS.ArrowDown||KEYS.KeyS?1:0)-(KEYS.ArrowUp||KEYS.KeyW?1:0)}
+/* tastiera (PC): WASD o frecce per muoversi, Spazio per l'azione, Spazio + direzione per mirare, E per la super, Esc pausa */
+const KEYS={};const GAMEKEYS=['Space','KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
+function keyAim(){const x=INP.kx,y=INP.ky,l=Math.hypot(x,y);return l?{ax:x/l,ay:y/l,L:1}:{ax:0,ay:0,L:0}}
+addEventListener('keydown',e=>{if(GM.mode==='play'&&screen==='game'&&GAMEKEYS.includes(e.code)&&!(e.target&&e.target.tagName==='INPUT'))e.preventDefault();if(e.repeat)return;KEYS[e.code]=1;keyVec();
+ if(e.code==='Space'&&GM.mode==='play'){initAudio();RAW.hold=keyAim();RAW.press++}if(e.code==='Escape'&&GM.mode==='play')togglePause(true);if(e.code==='KeyE'&&GM.mode==='play')RAW.arm=1});
+addEventListener('keyup',e=>{KEYS[e.code]=0;keyVec();if(e.code==='Space'&&GM.mode==='play'){const h=RAW.hold||{ax:0,ay:0,L:0};RAW.hold=null;RAW.rel={type:h.L>.2?'aim':'tap',ax:h.ax,ay:h.ay,L:h.L}}});
+addEventListener('blur',()=>{for(const k in KEYS)KEYS[k]=0;keyVec()});
+function keyVec(){INP.kx=(KEYS.ArrowRight||KEYS.KeyD?1:0)-(KEYS.ArrowLeft||KEYS.KeyA?1:0);INP.ky=(KEYS.ArrowDown||KEYS.KeyS?1:0)-(KEYS.ArrowUp||KEYS.KeyW?1:0);if(KEYS.Space&&RAW.hold)RAW.hold=keyAim()}
 /* tasto SUPER: tocchi la barra quando è carica per attivarla (e di nuovo per annullare) */
 $('#meter').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();if(GM.mode==='play')RAW.arm=1});
 /* Un passo di input per ogni passo logico: legge l'input grezzo (o il replay), lo registra e lo applica allo stato */

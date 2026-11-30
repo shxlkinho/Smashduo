@@ -325,3 +325,4 @@ input,textarea{-webkit-user-select:text;user-select:text;touch-action:manipulati
 
 .cg #fsBtn,.cg #acctBtns,.cg .acctNote,.cg #onShare{display:none!important}
 .cg #shopTabs [data-t=gemme]{display:none!important}
+.pckeys{display:none;margin:8px 0 0;font-size:13px;color:var(--mut);text-align:center}.pckeys b{color:var(--acc)}@media (hover:hover) and (pointer:fine){.pckeys{display:block}}
