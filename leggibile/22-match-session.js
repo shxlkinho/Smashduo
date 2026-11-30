@@ -1,0 +1,119 @@
+/* --- pausa / fine --- */
+function togglePause(on) {
+  GM.paused = on && !GM.net;
+  $("#restartBtn").hidden = !!GM.net;
+  $("#pauseOv").classList.toggle("on", on);
+}
+$("#pauseBtn").onclick = () => {
+  SFX.click();
+  togglePause(true);
+};
+$("#resumeBtn").onclick = () => {
+  SFX.click();
+  togglePause(false);
+};
+$("#restartBtn").onclick = () => {
+  SFX.click();
+  togglePause(false);
+  if (lastStart) beginMatch(...lastStart);
+};
+$("#quitBtn").onclick = () => {
+  SFX.click();
+  togglePause(false);
+  toMenu();
+};
+$("#howBtn2").onclick = () => {
+  $("#pauseOv").classList.remove("on");
+  showTut(() => $("#pauseOv").classList.add("on"));
+};
+function toMenu() {
+  netQuit();
+  $("#endOv").classList.remove("on");
+  showPop(null);
+  startDemo();
+  show("menu");
+  playMusic("menu");
+}
+function passLv() {
+  return Math.min(PASS.length, 1 + Math.floor(S.pass.xp / PASSXP));
+}
+function endMatch() {
+  GM.lastRec = GM.rec;
+  const A = GM.teams[GM.meT || 0],
+    B = GM.teams[1 - (GM.meT || 0)],
+    win = A.score > B.score,
+    ms = GM.ms;
+  const mult = [0.8, 1, 1.4][GM.diff];
+  const coins = Math.round(((win ? 100 : 30) + A.score * 5) * mult);
+  S.coins += coins;
+  win ? S.st.w++ : S.st.l++;
+  const P = S.prof;
+  P.m++;
+  if (win) P.w++;
+  P.pts += ms.pts;
+  P.aces += ms.aces;
+  P.spk += ms.spk;
+  P.sup += ms.sup;
+  const lvBefore = passLv();
+  const xp = (win ? 150 : 70) + ms.pts * 5;
+  S.pass.xp += xp;
+  let rk = "";
+  if (GM.ranked) {
+    const d = win ? 25 + Math.max(0, A.score - B.score - 2) * 2 : -18;
+    P.rating = Math.max(0, P.rating + d);
+    rk = ` · Ranked ${d > 0 ? "+" : ""}${d} (${P.rating} ${league(P.rating)[1]})`;
+  }
+  const ev = {
+    win,
+    online: !!GM.net,
+    ranked: GM.ranked,
+    n: GM.n,
+    cls: GM.ctrl.ch.cls,
+    me: A.score,
+    oppPts: B.score,
+    pts: ms.pts,
+    aces: ms.aces,
+    spk: ms.spk,
+    sup: ms.sup,
+    perf: ms.perf,
+    blk: ms.blk,
+    dive: ms.dive,
+    seed: GM.seed,
+  };
+  const mdone = misProgress(ev);
+  save();
+  submitMatch(ev);
+  $("#endTitle").textContent = win ? "Vittoria" : "Sconfitta";
+  $("#endTitle").style.color = win ? "#ffd400" : "#ff3d5a";
+  $("#endScore").textContent = A.score + " - " + B.score;
+  $("#endReward").innerHTML =
+    `${COIN}+${coins} · +${xp} XP pass${rk}${passLv() > lvBefore ? " · Pass livello " + passLv() + "!" : ""}${mdone.length ? "<br>Missione completata: " + mdone.join(", ") : ""}`;
+  $("#againBtn").textContent = GM.net ? "Altra online" : GM.ranked ? "Altra Ranked" : "Rivincita";
+  $("#teamBtn").hidden = !!GM.net;
+  GM.endNet = !!GM.net;
+  setTimeout(() => {
+    $("#endOv").classList.add("on");
+    SFX.coin();
+  }, 300);
+}
+$("#againBtn").onclick = () => {
+  SFX.click();
+  if (GM.endNet) {
+    GM.endNet = false;
+    $("#endOv").classList.remove("on");
+    openOnline();
+    return;
+  }
+  if (lastStart && lastStart[5]) startRanked();
+  else if (lastStart) beginMatch(...lastStart);
+};
+$("#teamBtn").onclick = () => {
+  SFX.click();
+  $("#endOv").classList.remove("on");
+  startDemo();
+  openChars("select");
+};
+$("#menuBtn").onclick = () => {
+  SFX.click();
+  toMenu();
+};
