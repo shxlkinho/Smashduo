@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#0c0e13">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Smash Duo">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Smash Duo</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -24,7 +30,7 @@
 </section>
 
 <section id="menu" class="screen">
-  <header class="bar"><div class="prof" data-go="profile" style="cursor:pointer"><span class="lv" id="lvl">1000</span><span><b id="pname">Giocatore</b><small id="rec">0 V · 0 S</small></span></div><div class="wallet"></div><button class="icbtn" data-go="opts" aria-label="Opzioni"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M7 1h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2V5h2V3h2zM6 6v4h4V6z"/></svg></button></header>
+  <header class="bar"><div class="prof" data-go="profile" style="cursor:pointer"><span class="lv" id="lvl">1000</span><span><b id="pname">Giocatore</b><small id="rec">0 V · 0 S</small></span></div><div class="wallet"></div><button class="icbtn" id="fsBtn" aria-label="Schermo intero"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg></button><button class="icbtn" data-go="opts" aria-label="Opzioni"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M7 1h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2V5h2V3h2zM6 6v4h4V6z"/></svg></button></header>
   <nav class="hs modes" id="modes">
     <button class="mode main" data-go="play"><span class="tagl y">2v2 · 3v3</span><canvas class="px" data-art="play"></canvas><span class="mi"><b>Open Match</b><small>Partita libera contro la CPU</small></span><span class="btn go">Gioca</span></button>
     <button class="mode" data-go="online"><span class="tagl y">1 vs 1</span><canvas class="px" data-art="online"></canvas><span class="mi"><b>Online</b><small>Sfida giocatori veri</small></span></button>

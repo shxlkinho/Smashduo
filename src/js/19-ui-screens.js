@@ -4,7 +4,13 @@ function menuInfo(){const P=S.prof,lg=league(P.rating);$('#lvl').textContent=P.r
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
 function refreshWallets(){$$('.wallet').forEach(w=>w.innerHTML=`<span class="pill">${COIN}<span>${S.coins}</span></span><span class="pill">${GEM}<span>${S.gems}</span></span>`)}
 function startDemo(){const n=Math.random()<.3?3:2;const ids=[...CH].sort(()=>Math.random()-.5).slice(0,n*2);const ct=COURTS[Math.floor(Math.random()*COURTS.length)];newMatch('demo',ids,ids.map(c=>c.skins[Math.floor(Math.random()*2)]),ct,99,1,n)}
-$('#startBtn').onclick=()=>{initAudio();SFX.click();show('menu');playMusic('menu')};
+/* schermo intero: va chiesto durante un tocco (regola dei browser). Su Android blocca anche l'orizzontale */
+function goFull(){const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement||!rq)return;
+ try{const p=rq.call(d,{navigationUI:'hide'});const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};p&&p.then?p.then(lock,()=>{}):lock()}catch(e){}}
+function toggleFull(){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else goFull()}
+const IOS=/iP(hone|od)/.test(navigator.userAgent)&&!window.MSStream,STANDALONE=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
+$('#fsBtn').onclick=()=>{SFX.click();if(IOS&&!STANDALONE){toast('Su iPhone: tocca Condividi → Aggiungi a schermata Home, poi apri il gioco da lì');return}toggleFull()};
+$('#startBtn').onclick=()=>{initAudio();goFull();SFX.click();show('menu');playMusic('menu')};
 $('#title').addEventListener('click',e=>{if(e.target.id!=='startBtn')$('#startBtn').click()});
 $$('[data-back]').forEach(b=>b.onclick=()=>{SFX.click();show(b.dataset.back)});
 $$('[data-go]').forEach(t=>t.onclick=()=>{SFX.click();const g=t.dataset.go;if(g==='play')openChars('select');else if(g==='ranked')startRanked();else if(g==='chars')openChars('roster');else if(g==='shop')openShop('skin');else if(g==='opts')openOpts();else if(g==='pass')openPass();else if(g==='me')openCreate();else if(g==='profile')openProfile();else if(g==='missions')openMis();else if(g==='online')openOnline()});
