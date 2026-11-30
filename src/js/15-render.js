@@ -21,7 +21,7 @@ function render(){const c=bx,cm=GM.cam;if(!GM.teams||!GM.bg)return;c.imageSmooth
  for(const p of all){const q=P(cm,p.x,0,p.z);pell(c,q.x,q.y,5,1,'rgba(10,12,20,.35)');c.fillStyle=pcol(p);c.fillRect(Math.round(q.x)-4,Math.round(q.y)+2,9,1);c.fillRect(Math.round(q.x)-5,Math.round(q.y)+1,1,1);c.fillRect(Math.round(q.x)+5,Math.round(q.y)+1,1,1)}
  if(!ballHidden()){const q=P(cm,b.x,0,b.z);if(q.d>1.5)pell(c,q.x,q.y,clamp(3-b.y*.15,1,3)|0,1,'rgba(10,12,20,.4)')}
  if(GM.state==='rally'&&!b.dead){for(const tm of GM.teams){if(GM.cine&&tm===GM.teams[GM.cine.p.t])continue;if(tm.des&&(tm.plan==='receive'||tm.plan==='set'||tm.plan==='attack')){const pu=.5+Math.sin(GM.t*9)*.1,cc=pcol(tm.des);pring(c,cm,tm.dp.x,tm.dp.z,pu,cc);pring(c,cm,tm.dp.x,tm.dp.z,pu*.4,cc,12)}}}
- if(GM.mode==='play'&&GM.hold&&GM.hold.L>.2&&GM.ctrl){const tg=aimPreview(GM.ctrl,GM.hold.ax,GM.hold.ay);const col='#ff3d5a';pring(c,cm,tg.x,tg.z,.45,col);wline(c,cm,[tg.x-.7,0,tg.z],[tg.x+.7,0,tg.z],col);wline(c,cm,[tg.x,0,tg.z-.6],[tg.x,0,tg.z+.6],col)}
+ const HL=GM.ctrl&&GM.ctrl.in&&GM.ctrl.in.hold;if(GM.mode==='play'&&HL&&HL.L>.2){const tg=aimPreview(GM.ctrl,HL.ax,HL.ay);const col='#ff3d5a';pring(c,cm,tg.x,tg.z,.45,col);wline(c,cm,[tg.x-.7,0,tg.z],[tg.x+.7,0,tg.z],col);wline(c,cm,[tg.x,0,tg.z-.6],[tg.x,0,tg.z+.6],col)}
  if(GM.lastLand&&GM.t-GM.lastLand.t<1.4){const k=(GM.t-GM.lastLand.t)/1.4;pring(c,cm,GM.lastLand.x,GM.lastLand.z,.3+k*.7,GM.lastLand.inb?'#ffffff':'#ff3d5a')}
  const items=all.map(p=>({x:p.x,d:P(cm,p.x,0,p.z).d,f:()=>drawPlayerPx(c,cm,p)}));items.push({x:b.x,d:P(cm,b.x,b.y,b.z).d,f:()=>drawBallPx(c,cm,b)});
  for(const q of GM.parts)items.push({x:q.x,d:P(cm,q.x,q.y,q.z).d,f:()=>{const s=P(cm,q.x,q.y,q.z);c.globalAlpha=1-q.t/q.life;c.fillStyle=q.col;c.fillRect(Math.round(s.x),Math.round(s.y),q.r>.09?2:1,q.r>.09?2:1);c.globalAlpha=1}});
@@ -53,7 +53,7 @@ function drawCine(m){const c=GM.cine,p=c.p,col=pcol(p),t=c.t,D=c.dur;const q=P(G
  if(c.tg){const pu=.55+Math.sin(GM.t*12)*.12;screenRing(m,c.tg.x,c.tg.z,pu,'#000',6);screenRing(m,c.tg.x,c.tg.z,pu,col,3);screenRing(m,c.tg.x,c.tg.z,pu*.35,col,3)}
  // primo piano stile manga: entra da sinistra, resta, esce
  const CI=D*.5;if(t<CI+.22){const ein=1-Math.pow(1-Math.min(1,t/.15),3),kout=t>CI?(t-CI)/.22:0;const ox=-W*.7*(1-ein)-W*.8*kout*kout;
-  const top=H*.1,bot=H*.97,tipX=W*.62,tipY=H*.58;if(p.t!==0){m.translate(W,0);m.scale(-1,1)}m.translate(Math.round(ox),0);
+  const top=H*.1,bot=H*.97,tipX=W*.62,tipY=H*.58;if(p.t!==(GM.meT||0)){m.translate(W,0);m.scale(-1,1)}m.translate(Math.round(ox),0);
   m.globalAlpha=.18;m.strokeStyle='#fff';m.lineWidth=2;for(let i=0;i<22;i++){const a=-.9+i*.085+Math.sin(GM.t*30+i)*.01,L=W*1.2;m.beginPath();m.moveTo(W*.18,H*.55);m.lineTo(W*.18+Math.cos(a)*L,H*.55+Math.sin(a)*L);m.stroke()}m.globalAlpha=1;
   m.fillStyle='#000';m.beginPath();m.moveTo(0,top-12);m.lineTo(tipX+22,tipY);m.lineTo(0,bot+12);m.closePath();m.fill();
   m.fillStyle='#e3261b';m.beginPath();m.moveTo(0,top);m.lineTo(tipX,tipY);m.lineTo(0,bot);m.closePath();m.fill();

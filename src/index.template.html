@@ -20,13 +20,14 @@
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v0.9 · Super per personaggio</span>
+  <span class="ver">v1.0 · Online 1v1</span>
 </section>
 
 <section id="menu" class="screen">
   <header class="bar"><div class="prof" data-go="profile" style="cursor:pointer"><span class="lv" id="lvl">1000</span><span><b id="pname">Giocatore</b><small id="rec">0 V · 0 S</small></span></div><div class="wallet"></div><button class="icbtn" data-go="opts" aria-label="Opzioni"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M7 1h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2V5h2V3h2zM6 6v4h4V6z"/></svg></button></header>
   <nav class="hs modes" id="modes">
     <button class="mode main" data-go="play"><span class="tagl y">2v2 · 3v3</span><canvas class="px" data-art="play"></canvas><span class="mi"><b>Open Match</b><small>Partita libera contro la CPU</small></span><span class="btn go">Gioca</span></button>
+    <button class="mode" data-go="online"><span class="tagl y">1 vs 1</span><canvas class="px" data-art="online"></canvas><span class="mi"><b>Online</b><small>Sfida giocatori veri</small></span></button>
     <button class="mode" data-go="ranked"><span class="tagl" id="rkTag">Bronzo</span><canvas class="px" data-art="ranked"></canvas><span class="mi"><b>Ranked</b><small id="rkSub">Col tuo giocatore</small></span></button>
     <button class="mode" data-go="missions"><span class="tagl" id="misTag">3 + 3 attive</span><canvas class="px" data-art="missions"></canvas><span class="mi"><b>Missioni</b><small>Giornaliere e settimanali</small></span></button>
     <button class="mode" data-go="pass"><span class="tagl" id="psTag">Livello 1</span><canvas class="px" data-art="pass"></canvas><span class="mi"><b>Pass</b><small>Stagione 1 · premi</small></span></button>
@@ -65,6 +66,15 @@
 <section id="profile" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Profilo</h2><div class="wallet"></div></header>
   <div class="pbody"><div class="scell" id="pCard"></div><div class="kpis" id="pKpis"></div></div>
+</section>
+<section id="online" class="screen">
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Online 1 vs 1</h2><div class="wallet"></div></header>
+  <div class="onBody">
+    <p id="onMsg" class="onMsg"></p>
+    <div class="onRow"><button class="btn" id="onQuick" data-on>Partita rapida</button><button class="btn dark" id="onCreate" data-on>Crea stanza</button></div>
+    <div class="onRow"><input id="onCode" maxlength="4" placeholder="CODICE" autocomplete="off" autocapitalize="characters"><button class="btn dark" id="onJoin" data-on>Entra con codice</button></div>
+    <button class="btn sm" id="onCancel" style="display:none">Annulla</button>
+  </div>
 </section>
 <section id="missions" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Missioni</h2><div class="wallet"></div></header>

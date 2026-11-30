@@ -278,3 +278,10 @@ canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
 #meter.armed .bars i{background:#fff}
 @keyframes pulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.08)}}
 @media (prefers-reduced-motion:reduce){#meter.full{animation:none}}
+
+/* online */
+.onBody{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0 calc(var(--vw)*4) calc(var(--vh)*4);text-align:center}
+.onMsg{max-width:560px;font-size:15px;line-height:1.35;margin:0;min-height:2.6em}.onMsg.err{color:#ff8a8a}
+.onRow{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;align-items:center}
+.onRow input{font:700 20px/1 'Pixelify Sans',monospace;letter-spacing:.2em;text-transform:uppercase;width:150px;text-align:center;padding:10px;background:var(--p3);color:inherit;border:2px solid var(--line)}
+.onBody .btn:disabled{filter:grayscale(1);opacity:.5}

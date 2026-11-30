@@ -22,7 +22,7 @@ var _pushH=0;
 function pushSave(delay=1500){if(typeof ON==='undefined'||!ON||!ON.user)return;clearTimeout(_pushH);_pushH=setTimeout(async()=>{const {error}=await ON.sb.from('saves').update({data:S,updated_at:new Date().toISOString()}).eq('user_id',ON.user.id);if(error)console.warn('cloud save',error.message)},delay)}
 /* fine partita */
 async function submitMatch(ev){if(!ON.user)return null;
- const {data,error}=await ON.sb.rpc('submit_match',{p_mode:(ev.ranked?'ranked':'open')+ev.n,p_won:ev.win,p_score_me:ev.me,p_score_opp:ev.oppPts,p_aces:ev.aces,p_spikes:ev.spk,p_supers:ev.sup,p_seed:ev.seed>>>0});
+ const {data,error}=await ON.sb.rpc('submit_match',{p_mode:(ev.online?'online':ev.ranked?'ranked':'open')+ev.n,p_won:ev.win,p_score_me:ev.me,p_score_opp:ev.oppPts,p_aces:ev.aces,p_spikes:ev.spk,p_supers:ev.sup,p_seed:ev.seed>>>0});
  if(error){console.warn('submit',error.message);return null}ON.prof=data;S.prof.rating=data.rating;save();return data}
 async function fetchBoard(){if(!ON.sb)return null;const {data,error}=await ON.sb.from('leaderboard').select('*');return error?null:data}
 async function setNick(n){if(!ON.user)return'Sei offline';const {error}=await ON.sb.from('profiles').update({nickname:n}).eq('id',ON.user.id);if(error)return error.code==='23505'?'Nome già preso':'Da 3 a 16 caratteri: lettere, numeri o _';await refreshProfile();return null}
