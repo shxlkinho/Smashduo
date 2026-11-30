@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#0c0e13">
+<title>Smash Duo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/*@@STYLE@@*/
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="game"></canvas>
+
+<section id="title" class="screen on">
+  <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
+  <p class="tag">Beach volley arcade · 2 contro 2</p>
+  <button class="press blink" id="startBtn">Tocca per iniziare</button>
+  <span class="ver">v0.8 · Super nuova</span>
+</section>
+
+<section id="menu" class="screen">
+  <header class="bar"><div class="prof" data-go="profile" style="cursor:pointer"><span class="lv" id="lvl">1000</span><span><b id="pname">Giocatore</b><small id="rec">0 V · 0 S</small></span></div><div class="wallet"></div><button class="icbtn" data-go="opts" aria-label="Opzioni"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M7 1h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2V5h2V3h2zM6 6v4h4V6z"/></svg></button></header>
+  <nav class="hs modes" id="modes">
+    <button class="mode main" data-go="play"><span class="tagl y">2v2 · 3v3</span><canvas class="px" data-art="play"></canvas><span class="mi"><b>Open Match</b><small>Partita libera contro la CPU</small></span><span class="btn go">Gioca</span></button>
+    <button class="mode" data-go="ranked"><span class="tagl" id="rkTag">Bronzo</span><canvas class="px" data-art="ranked"></canvas><span class="mi"><b>Ranked</b><small id="rkSub">Col tuo giocatore</small></span></button>
+    <button class="mode" data-go="missions"><span class="tagl" id="misTag">3 + 3 attive</span><canvas class="px" data-art="missions"></canvas><span class="mi"><b>Missioni</b><small>Giornaliere e settimanali</small></span></button>
+    <button class="mode" data-go="pass"><span class="tagl" id="psTag">Livello 1</span><canvas class="px" data-art="pass"></canvas><span class="mi"><b>Pass</b><small>Stagione 1 · premi</small></span></button>
+    <button class="mode" data-go="me"><canvas class="px" data-art="me"></canvas><span class="mi"><b>Il mio giocatore</b><small id="meSub">Crealo e personalizzalo</small></span></button>
+    <button class="mode" data-go="chars"><canvas class="px" data-art="chars"></canvas><span class="mi"><b>Campioni</b><small>8 personaggi · 4 classi</small></span></button>
+    <button class="mode" data-go="shop"><canvas class="px" data-art="shop"></canvas><span class="mi"><b>Negozio</b><small>Skin · campi · bonus</small></span></button>
+  </nav>
+</section>
+
+<section id="chars" class="screen">
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2 id="charsTitle">Squadra</h2><div class="seg" id="segMode"></div><div class="wallet"></div></header>
+  <div class="charsBody">
+    <div class="grid" id="charGrid"></div>
+    <aside class="detail">
+      <canvas id="detailCv" class="px"></canvas>
+      <div class="dinfo" id="dinfo"><div class="inner"><span class="clsb" id="dCls"></span><h3 id="dName"></h3><p class="nick" id="dNick"></p><div id="dStats"></div><p class="special" id="dSpec"></p><p class="bio" id="dBio"></p><div class="skins" id="dSkins"></div></div></div>
+    </aside>
+  </div>
+  <footer class="slots" id="slots"></footer>
+</section>
+
+<section id="courts" class="screen">
+  <header class="bar"><button class="back" data-back="chars" aria-label="Indietro">‹</button><h2>Campo</h2><div class="wallet"></div></header>
+  <div class="hs courtRow" id="courtRow"></div>
+  <div class="optrow"><div class="seg" id="segPts"></div><div class="seg" id="segDiff"></div><button class="btn" id="goMatch">Gioca ▶</button></div>
+</section>
+
+
+<section id="create" class="screen">
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Il mio giocatore</h2><div class="wallet"></div></header>
+  <div class="cbody">
+    <div class="cprev"><div class="scell" id="cPrev"></div><input id="cName" maxlength="12" placeholder="Il tuo nome" autocomplete="off"></div>
+    <div class="copts"><div class="ctabs" id="cTabs"></div><div id="cOpts"></div><div class="cbar"><span class="msg" id="cMsg">Le opzioni con il prezzo si provano gratis: si comprano per salvarle.</span><button class="btn dark sm" id="cBuy" hidden>Compra</button><button class="btn" id="cSave">Salva</button></div></div>
+  </div>
+</section>
+<section id="profile" class="screen">
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Profilo</h2><div class="wallet"></div></header>
+  <div class="pbody"><div class="scell" id="pCard"></div><div class="kpis" id="pKpis"></div></div>
+</section>
+<section id="missions" class="screen">
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Missioni</h2><div class="wallet"></div></header>
+  <div class="misBody" id="misBody"></div>
+</section>
+<section id="board" class="screen">
+  <header class="bar"><button class="back" data-back="profile" aria-label="Indietro">‹</button><h2>Classifica Ranked</h2><div class="wallet"></div></header>
+  <div class="boardBody" id="boardBody"></div>
+</section>
+<section id="pass" class="screen">
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Pass Stagione 1</h2><div class="wallet"></div></header>
+  <div class="passTop"><b id="passLv">Livello 1</b><div class="xp"><u id="passXp"></u></div><span id="passXpT" style="font-size:12px;color:var(--mut)"></span><button class="btn sm" id="passBuy">Premium</button></div>
+  <div class="hs passRow" id="passRow"></div>
+</section>
+<section id="shop" class="screen">
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Negozio</h2><div class="wallet"></div></header>
+  <div class="tabs" id="shopTabs"><button data-t="skin" class="on">Skin</button><button data-t="campi">Campi</button><button data-t="gemme">Gemme</button><button data-t="bonus">Bonus</button></div>
+  <div class="hs shopRow" id="shopRow"></div>
+</section>
+
+<section id="opts" class="screen">
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
+  <div class="optsBody" id="optsBody"></div>
+  <div class="verl" id="ver">Smash Duo v0.2 · Open Match</div>
+</section>
+
+<div id="hud" hidden>
+  <div class="sb">
+    <span class="tn"><i style="background:#2f7bff"></i><span id="nmA"></span><span class="srv" id="srvA">●</span></span><span class="sc" id="scA">0</span>
+    <span class="tn"><i style="background:#ff3d5a"></i><span id="nmB"></span><span class="srv" id="srvB">●</span></span><span class="sc" id="scB">0</span>
+    <span class="info"><span id="toPts">a 11</span><span class="dots" id="dots">tocchi <i></i><i></i><i></i></span></span>
+  </div>
+  <button id="pauseBtn" aria-label="Pausa"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
+  <div id="meter"><span id="meterLbl">Super</span><div class="bars" id="bars"></div></div>
+  <div id="pop"></div>
+</div>
+<div id="controls" hidden>
+  <div id="joyZone"><div id="joyBase"><div id="joyKnob"></div></div></div>
+  <div id="actBtn"><div id="actKnob"></div><span id="actLbl">Tocca</span></div>
+</div>
+
+<div class="ov" id="pauseOv"><div class="box"><h2>Pausa</h2><div class="row"><button class="btn" id="resumeBtn">Riprendi</button><button class="btn dark" id="restartBtn">Ricomincia</button><button class="btn dark" id="howBtn2">Comandi</button><button class="btn red" id="quitBtn">Esci</button></div></div></div>
+<div class="ov" id="endOv"><div class="box"><h2 id="endTitle">Vittoria</h2><div class="big" id="endScore">15 - 9</div><div class="reward" id="endReward"></div><div class="row"><button class="btn" id="againBtn">Rivincita</button><button class="btn dark" id="teamBtn">Cambia squadra</button><button class="btn dark" id="menuBtn">Menu</button></div></div></div>
+<div class="ov" id="tutOv"><div class="box" style="position:relative"><h2>Comandi</h2>
+  <div class="tut">
+    <div><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z" fill="none" stroke="#8b94a8" stroke-width="1"/><path d="M8 5h3v3H8z" fill="#fff"/></svg><b>Muoviti</b><p>Muovi solo il tuo giocatore. L'anello del tuo colore dice che la palla è tua.</p></div>
+    <div><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z" fill="#ffd400"/></svg><b>Tempismo</b><p>Premi il tasto destro per battuta, bagher, alzata e schiacciata. Perfetto = alone rosso, buono = blu.</p></div>
+    <div><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z" fill="#ffd400"/><path d="M7 9h2V7h2V5h2v2h-2v2H9v2H7z" fill="#111"/></svg><b>Mira</b><p>Tieni premuto e trascina: la schiacciata va dove miri, senza lasciare.</p></div>
+    <div><svg viewBox="0 0 16 16"><path d="M1 6h14v4H1z" fill="#2a3142"/><path d="M2 7h9v2H2z" fill="#ff3d5a"/></svg><b>Muro e tuffo</b><p>Sotto rete premi per il muro. Palla lontana: premi e ti tuffi.</p></div>
+  </div>
+  <div class="row"><button class="btn" id="tutOk">Ho capito ▶</button></div></div></div>
+<div id="toast"></div>
+</div>
+<script>
+{
+/*@@SCRIPT@@*/
+}
+</script>
+</body>
+</html>
