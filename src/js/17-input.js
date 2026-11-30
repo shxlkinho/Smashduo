@@ -18,7 +18,7 @@ function keyVec(){INP.kx=(KEYS.ArrowRight||KEYS.KeyD?1:0)-(KEYS.ArrowLeft||KEYS.
 $('#meter').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();if(GM.mode==='play')RAW.arm=1});
 /* Un passo di input per ogni passo logico: legge l'input grezzo (o il replay), lo registra e lo applica allo stato */
 const q2=v=>Math.round(v*100)/100;
-function inputStep(){if(GM.net){netInputStep();return}let e;const rp=GM.replay;
+function inputStep(){if(GM.net&&GM.net.spec){specInputStep();return}if(GM.net){netInputStep();return}let e;const rp=GM.replay;
  if(rp){const L=rp.log;while(rp.i<L.length&&L[rp.i][0]<GM.tick)rp.i++;const cur=rp.i<L.length&&L[rp.i][0]===GM.tick?L[rp.i]:null;if(cur){rp.st={jx:cur[1],jy:cur[2],h:cur[5]};e={jx:cur[1],jy:cur[2],p:cur[3],r:cur[4],h:cur[5],a:cur[6]||0}}else{const s=rp.st||{jx:0,jy:0,h:null};e={jx:s.jx,jy:s.jy,p:0,r:null,h:s.h,a:0}}}
  else{e={jx:q2(clamp(INP.jx+INP.kx,-1,1)),jy:q2(clamp(INP.jy+INP.ky,-1,1)),p:RAW.press?1:0,r:RAW.rel,h:RAW.hold?[q2(RAW.hold.ax),q2(RAW.hold.ay),q2(RAW.hold.L)]:null,a:RAW.arm?1:0};RAW.press=0;RAW.rel=null;RAW.arm=0;
   const rec=GM.rec;if(rec){const l=rec.log,pv=l.length?l[l.length-1]:null;const hs=JSON.stringify(e.h);if(e.p||e.r||e.a||!pv||pv[1]!==e.jx||pv[2]!==e.jy||JSON.stringify(pv[5])!==hs)l.push(e.a?[GM.tick,e.jx,e.jy,e.p,e.r,e.h,1]:[GM.tick,e.jx,e.jy,e.p,e.r,e.h])}}
@@ -32,4 +32,4 @@ function sampleLocal(){const e={jx:q2(clamp(INP.jx+INP.kx,-1,1)),jy:q2(clamp(INP
 /* Rigioca una partita registrata (stesso seed + stessi input = stessa partita) */
 function replayMatch(rec){const a=rec.args;S.set.assist=rec.assist;newMatch(a[0],a[1].map(charOf),a[1].map((id,i)=>{const c=charOf(id);return c.skins.find(k=>k.id===a[2][i])||c.skins[0]}),CTM[a[3]],a[4],a[5],a[6],a[7],rec.seed);GM.replay={log:rec.log,i:0,st:null};GM.rec=null}
 const stateHash=()=>{const b=GM.ball;let h=[GM.tick,GM.state,GM.teams.map(t=>t.score).join(':'),b.x.toFixed(4),b.y.toFixed(4),b.z.toFixed(4)];for(const t of GM.teams)for(const p of t.p)h.push(p.x.toFixed(4),p.z.toFixed(4));return h.join('|')};
-window.__smash={getRec:()=>GM.rec||GM.lastRec,replay:r=>replayMatch(r||GM.lastRec),step:n=>{for(let i=0;i<n;i++)update(STEP)},hash:stateHash,raw:RAW,inp:INP,gm:GM,S:()=>S,mis:{state:()=>misState(),progress:e=>misProgress(e),claimable:()=>misClaimable()},on:()=>ON,net:{host:r=>netHost(r),join:r=>netJoin(r),rx:m=>netRx(m),st:()=>NET}};
+window.__smash={getRec:()=>GM.rec||GM.lastRec,replay:r=>replayMatch(r||GM.lastRec),step:n=>{for(let i=0;i<n;i++)update(STEP)},hash:stateHash,raw:RAW,inp:INP,gm:GM,S:()=>S,mis:{state:()=>misState(),progress:e=>misProgress(e),claimable:()=>misClaimable()},on:()=>ON,net:{host:r=>netHost(r),join:r=>netJoin(r),spec:r=>netSpectate(r,'test'),rx:m=>netRx(m),st:()=>NET}};

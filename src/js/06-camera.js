@@ -8,7 +8,7 @@ function projN(c,x,y,z){const dx=x-c.x,dy=y-c.y,dz=z-c.z,zc=dx*c.f[0]+dy*c.f[1]+
 function P(c,x,y,z){const q=projN(c,x,y,z);return{x:c.cx+q[0]*c.F,y:c.cy-q[1]*c.F,d:q[2],s:c.F/q[2]}}
 function poly(c,cm,pts){c.beginPath();pts.forEach((p,i)=>{const q=P(cm,p[0],p[1],p[2]);i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y)});c.closePath()}
 /* linee pixel nitide */
-function pline(c,x0,y0,x1,y1,col){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);c.fillStyle=col;const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy,n=0;while(n++<2000){c.fillRect(x0,y0,1,1);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}}
-function wline(c,cm,a,b,col){const p=P(cm,a[0],a[1],a[2]),q=P(cm,b[0],b[1],b[2]);pline(c,p.x,p.y,q.x,q.y,col)}
-function pring(c,cm,x,z,r,col,n=24){let pr=null;for(let i=0;i<=n;i++){const a=i/n*TAU,q=P(cm,x+Math.cos(a)*r,0,z+Math.sin(a)*r);if(pr)pline(c,pr.x,pr.y,q.x,q.y,col);pr=q}}
+function pline(c,x0,y0,x1,y1,col,s=1){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);c.fillStyle=col;const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy,n=0;while(n++<4000){c.fillRect(x0,y0,s,s);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}}
+function wline(c,cm,a,b,col,s=1){const p=P(cm,a[0],a[1],a[2]),q=P(cm,b[0],b[1],b[2]);pline(c,p.x,p.y,q.x,q.y,col,s)}
+function pring(c,cm,x,z,r,col,n=24,s=1){let pr=null;for(let i=0;i<=n;i++){const a=i/n*TAU,q=P(cm,x+Math.cos(a)*r,0,z+Math.sin(a)*r);if(pr)pline(c,pr.x,pr.y,q.x,q.y,col,s);pr=q}}
 function pell(c,x,y,rx,ry,col){c.fillStyle=col;x=Math.round(x);y=Math.round(y);for(let j=-ry;j<=ry;j++){const w=Math.round(rx*Math.sqrt(1-(j*j)/((ry+.5)*(ry+.5))));c.fillRect(x-w,y+j,w*2+1,1)}}

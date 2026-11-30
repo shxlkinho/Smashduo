@@ -1,5 +1,5 @@
 /* ============ SCHERMATE ============ */
-let screen='title';function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));screen=id;const inGame=id==='game';hud.hidden=!inGame;ctr.hidden=!inGame;if(id==='menu'){menuInfo();misBadge()}refreshWallets();requestAnimationFrame(refreshCanvases)}
+let screen='title';function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));screen=id;const inGame=id==='game';hud.hidden=!inGame;ctr.hidden=!inGame;if(id==='menu'){menuInfo();misBadge();if(typeof FR!=='undefined'&&FR)frSetStatus('menu')}refreshWallets();requestAnimationFrame(refreshCanvases)}
 function menuInfo(){const P=S.prof,lg=league(P.rating),me=myChar();$('#pname').textContent=me&&me.n?me.n:'Giocatore';$('#rec').textContent=`${P.rating} · ${P.w} V / ${P.m-P.w} S`;
  const b=$('#lgBadge');b.textContent=lg[1];b.style.background=lg[2];$('#rkTag').textContent=lg[1]+' · '+P.rating;$('#rkSub').textContent=S.me?'Contro la CPU':'Crea prima il tuo giocatore';
  $('#psTag').textContent=S.pass.prem?'':('Lv '+passLv());$('#meBtn').textContent=S.me?'Personalizza':'Crea';acctChip()}
@@ -12,7 +12,7 @@ function openAcct(){const u=ON.user,real=u&&!u.is_anonymous;$('#acctTitle').text
  $('#acctBtns').style.display=(real||window.CG_BUILD)?'none':'';if(window.CG_BUILD&&!real)$('#acctText').textContent='I tuoi progressi sono salvati in automatico su questo dispositivo e sul cloud del gioco.';$('#acctOut').style.display=real?'':'none';$('#acctOv').classList.add('on')}
 $('#acctClose').onclick=()=>{SFX.click();$('#acctOv').classList.remove('on')};
 $('#acctOv').addEventListener('click',e=>{if(e.target.id==='acctOv')$('#acctOv').classList.remove('on')});
-$('#ssoGoogle').onclick=()=>{SFX.click();loginWith('google')};$('#ssoApple').onclick=()=>{SFX.click();loginWith('apple')};
+$('#ssoGoogle').onclick=()=>{SFX.click();loginWith('google')};
 $('#acctOut').onclick=()=>{SFX.click();logout()};
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove('on'),2400)}
 function refreshWallets(){$$('.wallet').forEach(w=>w.innerHTML=`<span class="pill">${COIN}<span>${S.coins}</span></span><span class="pill">${GEM}<span>${S.gems}</span></span>`)}
@@ -26,7 +26,7 @@ $('#fsBtn').onclick=()=>{SFX.click();if(IOS&&!STANDALONE){toast('Su iPhone: tocc
 $('#startBtn').onclick=()=>{initAudio();goFull();SFX.click();show('menu');playMusic('menu');autoJoinFromLink()};
 $('#title').addEventListener('click',e=>{if(e.target.id!=='startBtn')$('#startBtn').click()});
 $$('[data-back]').forEach(b=>b.onclick=()=>{SFX.click();show(b.dataset.back)});
-$$('[data-go]').forEach(t=>t.onclick=()=>{SFX.click();const g=t.dataset.go;if(g==='play')openChars('select');else if(g==='ranked')startRanked();else if(g==='chars')openChars('roster');else if(g==='shop')openShop('skin');else if(g==='opts')openOpts();else if(g==='pass')openPass();else if(g==='me')openCreate();else if(g==='profile')openProfile();else if(g==='missions')openMis();else if(g==='online')openOnline();else if(g==='acct')openAcct();else if(g==='board')openBoard()});
+$$('[data-go]').forEach(t=>t.onclick=()=>{SFX.click();const g=t.dataset.go;if(g==='play')openChars('select');else if(g==='ranked')startRanked();else if(g==='chars')openChars('roster');else if(g==='shop')openShop('skin');else if(g==='opts')openOpts();else if(g==='pass')openPass();else if(g==='me')openCreate();else if(g==='profile')openProfile();else if(g==='missions')openMis();else if(g==='online')openOnline();else if(g==='acct')openAcct();else if(g==='board')openBoard();else if(g==='friends')openFriends()});
 /* arte delle carte modalità */
 function modeArt(cvs){const kind=cvs.dataset.art,r={width:cvs.offsetWidth,height:cvs.offsetHeight};const h=72,w=Math.max(60,Math.round(h*(r.width/Math.max(1,r.height))));cvs.width=w;cvs.height=h;const c=cvs.getContext('2d');c.imageSmoothingEnabled=false;const R=mulberry(kind.length*7);
  if(kind==='play'){c.fillStyle='#e0bf80';c.fillRect(0,0,w,h);for(let x=0;x<w;x+=12){c.fillStyle='#d6b574';c.fillRect(x,0,6,h)}c.fillStyle='#fff';c.fillRect(0,h-14,w,1);c.fillStyle='#1a1d26';c.fillRect(Math.round(w/2),10,1,h-20);c.fillStyle='#fff';c.fillRect(Math.round(w/2)-1,10,3,1);

@@ -11,7 +11,7 @@ async function onlineInit(){
   ON.sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:true,autoRefreshToken:true}});onSet('conn');
   let {data:{session}}=await ON.sb.auth.getSession();
   if(!session){const r=await ON.sb.auth.signInAnonymously();if(r.error)throw r.error;session=r.data.session}
-  ON.user=session.user;await pullSave();await refreshProfile();onSet('on');if(typeof acctChip==='function')acctChip();
+  ON.user=session.user;await pullSave();await refreshProfile();onSet('on');if(typeof acctChip==='function')acctChip();friendsInit().catch(e=>console.warn('amici',e));
   if(sessionStorage.getItem('sd_login')){sessionStorage.removeItem('sd_login');if(!ON.user.is_anonymous)toast('Accesso fatto: i progressi sono salvati')}
  }catch(e){ON.user=null;onSet('off',(e&&e.message)||'offline')}}
 async function refreshProfile(){if(!ON.user)return;const {data,error}=await ON.sb.from('profiles').select('*').eq('id',ON.user.id).single();if(error)throw error;ON.prof=data;
