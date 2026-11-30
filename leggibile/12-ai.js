@@ -101,7 +101,16 @@ function aiTouch(p) {
     (tm.touches >= 3 && b.lastTeam === p.t)
   )
     return;
-  const m = b.fx && b.lastTeam !== p.t ? 0.8 : 1.1;
+  const m =
+    b.lastTeam === p.t
+      ? 1.1
+      : b.fx
+        ? 0.75
+        : b.kind === "spike"
+          ? 0.8
+          : b.serve
+            ? 1.05
+            : 1.1;
   const hd = hyp(b.x - p.x, b.z - p.z);
   if (tm.plan === "receive") {
     if (b.vy < 0 && reachOK(p, b, 0.15, 1.9, m)) {

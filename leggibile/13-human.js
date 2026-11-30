@@ -89,14 +89,15 @@ function humanThink(p, dt) {
   if (!I.pbuf && !(forzaIn(p) && GM.t - I.pressT < 0.5)) return;
   if (!I.pbuf) I.pbuf = { t: I.pressT };
   const ideal = ttype === "receive" ? 0.95 : 2.1,
-    top = ttype === "receive" ? 2.3 : 3.2;
-  if (b.vy < 0 && reachOK(p, b, 0.05, top, 1.6)) {
+    top = ttype === "receive" ? 2.3 : 3.2,
+    rm = recvM(p, b, ttype);
+  if (b.vy < 0 && reachOK(p, b, 0.05, top, rm)) {
     if (b.y > ideal + 0.15) return;
     const late = ideal - b.y,
       early = GM.t - I.pbuf.t;
     let q =
       late > 0.5 ? 0 : late > 0.25 ? 1 : early < 0.2 ? 2 : early < 0.38 ? 1 : 0;
-    if (hd > p.reach * 1.15) q = Math.max(0, q - 1);
+    if (hd > p.reach * rm * 0.7) q = Math.max(0, q - 1);
     I.pbuf = null;
     tm.des = p;
     if (ttype === "receive" && forzaIn(p)) {
@@ -116,7 +117,7 @@ function humanThink(p, dt) {
     ttype === "receive" &&
     b.vy < 0 &&
     b.y < 1.1 &&
-    hd > p.reach * 1.3 &&
+    hd > p.reach * rm &&
     hd < p.reach * 2.2 &&
     !(p.diveCD > 0)
   ) {

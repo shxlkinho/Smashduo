@@ -182,12 +182,7 @@ function render() {
   if (GM.state === "rally" && !b.dead) {
     for (const tm of GM.teams) {
       if (GM.cine && tm === GM.teams[GM.cine.p.t]) continue;
-      if (
-        b.fx &&
-        b.lastTeam !== GM.teams.indexOf(tm) &&
-        (b.vy > 0 || b.y > 2.2)
-      )
-        continue;
+      if (b.fx && b.lastTeam !== GM.teams.indexOf(tm)) continue;
       if (
         tm.des &&
         (tm.plan === "receive" || tm.plan === "set" || tm.plan === "attack")
@@ -405,7 +400,7 @@ function drawCine(m) {
   // dove cadrà la palla
   const zn = c.zone || c.tg;
   if (zn) {
-    const pu = 1.75 + Math.sin(GM.t * 8) * 0.12;
+    const pu = 2.4 + Math.sin(GM.t * 8) * 0.12;
     m.save();
     m.setLineDash([10, 8]);
     screenRing(m, zn.x, zn.z, pu, "#000", 5);

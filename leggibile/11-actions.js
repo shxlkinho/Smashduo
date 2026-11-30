@@ -293,8 +293,8 @@ function startCine(p, aim, q, d) {
     tg,
   };
   const zone = {
-    x: tg.x + rr(-1.4, 1.4),
-    z: clamp(tg.z + rr(-1.6, 1.6), -4, 4),
+    x: tg.x + rr(-1.5, 1.5),
+    z: clamp(tg.z + rr(-1.5, 1.5), -4, 4),
   };
   GM.cine.zone = zone;
   op.plan = "receive";
@@ -482,6 +482,12 @@ function knockBack(p) {
   SFX.net();
   GM.shake = 0.3;
   vib(40);
+}
+/* quanto lontano si arriva senza tuffo: su una schiacciata devi essere quasi sotto la palla */
+function recvM(p, b, tt) {
+  if (tt !== "receive") return 1.6;
+  if (b.fx) return 0.75;
+  return b.kind === "spike" ? 0.72 : b.serve ? 1.05 : 1.4;
 }
 function reachOK(p, b, h0, h1, m = 1) {
   return (

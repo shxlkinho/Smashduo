@@ -899,7 +899,7 @@ function wantSuper(p){if(p.meter<100)return false;if(isHuman(p))return p.in.arme
 function startCine(p,aim,q,d){const tm=GM.teams[p.t],op=GM.teams[1-p.t];let tg;
  if(aim)tg=aimTarget(p,aim.ax,aim.ay);else tg=superTarget(p);tg.y=0;
  GM.cine={p,aim,q,t:0,dur:GM.net?1.6:p.t===0?1.25:1.8,y1:Math.max(p.y,.9)+.85,tg};
- const zone={x:tg.x+rr(-1.4,1.4),z:clamp(tg.z+rr(-1.6,1.6),-4,4)};GM.cine.zone=zone;op.plan='receive';op.dp={x:zone.x,z:zone.z};let best=null,bt=1e9;for(const o of op.p){if(o.knock>0)continue;const dd=hyp(o.x-zone.x,o.z-zone.z)/o.spd;if(dd<bt){bt=dd;best=o}}if(best){op.des=best;best.react=.35}
+ const zone={x:tg.x+rr(-1.5,1.5),z:clamp(tg.z+rr(-1.5,1.5),-4,4)};GM.cine.zone=zone;op.plan='receive';op.dp={x:zone.x,z:zone.z};let best=null,bt=1e9;for(const o of op.p){if(o.knock>0)continue;const dd=hyp(o.x-zone.x,o.z-zone.z)/o.spd;if(dd<bt){bt=dd;best=o}}if(best){op.des=best;best.react=.35}
  for(const o of op.p)o.triedBlock=false;tm.des=p;tm.plan='attack';if(typeof showPop==='function')showPop(null);SFX.super();vib(60);GM.shake=.15}
 /* super: mira dove i difensori sono più lontani, vicino a righe e angoli */
 function superTarget(p){const op=GM.teams[1-p.t],s=-GM.teams[p.t].side;let best=null,bs=-1;
@@ -917,6 +917,8 @@ function blockHit(p,q){if(GM.ball.fx&&!(q===2&&R()<.4)){const b=GM.ball,s=GM.tea
  else if(R()<.16){b.x=s*.45;b.vx=s*rr(1,3);b.vy=rr(3.5,5.5);b.vz=sgn(rr(-1,1))*rr(5.5,8);b.q=0;b.lastTeam=p.t;tm.touches=3;floatTxt('Mani fuori!',p,'#ff8a1f');SFX.set();tm.plan='defend';tm.des=null}
  else{b.x=s*.45;b.vx=s*rr(.8,4.4);b.vy=rr(2.6,6);b.vz=rr(-3.2,3.2);b.q=q;tm.touches=0;b.lastTeam=-1;floatTxt('Toccata!',p,'#4a9bff');SFX.set();const pr=simulate(b,1);tm.plan='receive';tm.dp={x:pr.x,z:pr.z};const oth=tm.p.filter(x=>x!==p);tm.des=oth.length?nearest(oth,pr.x,pr.z):p;tm.des.react=.1}}
 function knockBack(p){const b=GM.ball,tm=GM.teams[p.t];p.knock=.9;p.vx=sgn(b.vx||tm.side)*7;p.vz=clamp(b.vz*.3,-3,3);setPose(p,'knock',.9);tm.des=null;floatTxt('KO!',p,'#ff3d5a');SFX.net();GM.shake=.3;vib(40)}
+/* quanto lontano si arriva senza tuffo: su una schiacciata devi essere quasi sotto la palla */
+function recvM(p,b,tt){if(tt!=='receive')return 1.6;if(b.fx)return .75;return b.kind==='spike'?.72:b.serve?1.05:1.4}
 function reachOK(p,b,h0,h1,m=1){return hyp(b.x-p.x,b.z-p.z)<p.reach*m&&b.y>=h0+p.y&&b.y<=h1+p.y}
 function spikeOK(p,b,m=1){return p.jumping&&hyp(b.x-p.x,b.z-p.z)<p.reach*1.15*m&&b.y>=p.y+1.6&&b.y<=p.y+3.1}
 function onMySide(p){return GM.ball.x*GM.teams[p.t].side>-.15}
@@ -934,7 +936,7 @@ function aiThink(p,dt){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p),side=tm.side;le
  else if(GM.state==='serve'&&p!==GM.server&&GM.teams[GM.serveTeam]!==tm){const q=basePos(tm)[p.i];tx=q[0];tz=q[1]}
  if(GM.state==='rally'){const op=GM.teams[1-p.t];if(op.plan==='attack'&&op.des&&tm.des!==p){const rest=tm.p.filter(q=>q!==tm.des);const bl=nearest(rest,side*.6,op.des.z);if(bl===p){tx=side*.6;tz=clamp(op.des.z,-3.5,3.5);if(op.des.jumping&&!p.jumping&&Math.abs(p.x)<1.3&&!p.triedBlock&&(!GM.cine||GM.cine.dur-GM.cine.t<.3)){p.triedBlock=true;if(R()<(p.t===1?[.35,.55,.75][GM.mode==='play'?GM.diff:1]:.6)){p.block=true;jumpP(p);setPose(p,'block',.6)}}}}if(op.plan!=='attack')p.triedBlock=false}
  moveTo(p,tx,tz,dt,d.spd);if(GM.state==='rally')aiTouch(p)}
-function aiTouch(p){const tm=GM.teams[p.t],b=GM.ball;if(tm.des!==p||p.cool>0||p.knock>0||p.dive>0||b.dead||b.held||!onMySide(p)||tm.touches>=3&&b.lastTeam===p.t)return;const m=b.fx&&b.lastTeam!==p.t?.8:1.1;const hd=hyp(b.x-p.x,b.z-p.z);
+function aiTouch(p){const tm=GM.teams[p.t],b=GM.ball;if(tm.des!==p||p.cool>0||p.knock>0||p.dive>0||b.dead||b.held||!onMySide(p)||tm.touches>=3&&b.lastTeam===p.t)return;const m=b.lastTeam===p.t?1.1:b.fx?.75:b.kind==='spike'?.8:b.serve?1.05:1.1;const hd=hyp(b.x-p.x,b.z-p.z);
  if(tm.plan==='receive'){if(b.vy<0&&reachOK(p,b,.15,1.9,m)){if(forzaIn(p)){if(R()<(p.t===1?[.15,.25,.38][GM.diff]:.3))doPass(p,0);else knockBack(p)}else if(superIn(p)){if(R()<(p.t===1?[.25,.35,.48][GM.diff]:.38)){doPass(p,0);floatTxt('PARATA!',p,'#3ddc84')}else deflect(p)}else doPass(p,b.kind==='spike'&&b.q===2&&R()<.45?0:aiQ(p))}else if(b.vy<0&&b.y<.8&&hd>p.reach*m&&hd<p.reach*2.1&&!forzaIn(p)&&!superIn(p)&&!p.noDive&&!(p.diveCD>0)){if(R()<.5)doDive(p,R()<.35?1:0,R()<.8);else p.noDive=true}}
  else if(tm.plan==='set'){if(b.vy<0&&reachOK(p,b,.15,3))doSet(p,aiQ(p))}
  else if(tm.plan==='attack'){if(!p.jumping){const tc=timeTo(b,2.35+p.jump*.9),tr=Math.sqrt(2*p.jump/G);if(tc!==null&&tc<=tr+.04&&hd<2.3&&b.vy<1)jumpP(p)}
@@ -966,12 +968,12 @@ function humanThink(p,dt){const tm=GM.teams[p.t],b=GM.ball,I=p.in,me=p.t,op=1-p.
   return}
  if(!I.pbuf&&!(forzaIn(p)&&GM.t-I.pressT<.5))return;
  if(!I.pbuf)I.pbuf={t:I.pressT};
- const ideal=ttype==='receive'?.95:2.1,top=ttype==='receive'?2.3:3.2;
- if(b.vy<0&&reachOK(p,b,.05,top,1.6)){if(b.y>ideal+.15)return;const late=ideal-b.y,early=GM.t-I.pbuf.t;let q=late>.5?0:late>.25?1:early<.2?2:early<.38?1:0;if(hd>p.reach*1.15)q=Math.max(0,q-1);I.pbuf=null;tm.des=p;
+ const ideal=ttype==='receive'?.95:2.1,top=ttype==='receive'?2.3:3.2,rm=recvM(p,b,ttype);
+ if(b.vy<0&&reachOK(p,b,.05,top,rm)){if(b.y>ideal+.15)return;const late=ideal-b.y,early=GM.t-I.pbuf.t;let q=late>.5?0:late>.25?1:early<.2?2:early<.38?1:0;if(hd>p.reach*rm*.7)q=Math.max(0,q-1);I.pbuf=null;tm.des=p;
   if(ttype==='receive'&&forzaIn(p)){if(GM.t-I.pressT<.5&&q>0){doPass(p,0);floatTxt('PRESA!',p,'#3ddc84')}else knockBack(p);return}
   if(ttype==='receive'&&superIn(p)){if(q===2&&(early>.13||late>.16))q=1;superRecv(p,q);return}
   ttype==='receive'?doPass(p,q):doSet(p,q)}
- else if(ttype==='receive'&&b.vy<0&&b.y<1.1&&hd>p.reach*1.3&&hd<p.reach*2.2&&!(p.diveCD>0)){const early=GM.t-I.pbuf.t;I.pbuf=null;tm.des=p;if(superIn(p)){doDive(p,0,false);return}doDive(p,hd>p.reach*1.8?0:1,early<.32)}}
+ else if(ttype==='receive'&&b.vy<0&&b.y<1.1&&hd>p.reach*rm&&hd<p.reach*2.2&&!(p.diveCD>0)){const early=GM.t-I.pbuf.t;I.pbuf=null;tm.des=p;if(superIn(p)){doDive(p,0,false);return}doDive(p,hd>p.reach*1.8?0:1,early<.32)}}
 
 /* ===== 14-match-flow.js ===== */
 /* ---------- aggiornamento ---------- */
@@ -1040,7 +1042,7 @@ function render(){const c=bx,cm=GM.camHD||GM.cam,K=HDK;if(!GM.teams||!GM.bg)retu
  const b=GM.ball,all=[...GM.teams[0].p,...GM.teams[1].p];
  for(const p of all){const q=P(cm,p.x,0,p.z);pell(c,q.x,q.y,10,2,'rgba(10,12,20,.35)');c.fillStyle=pcol(p);c.fillRect(Math.round(q.x)-8,Math.round(q.y)+4,17,2);c.fillRect(Math.round(q.x)-10,Math.round(q.y)+2,2,2);c.fillRect(Math.round(q.x)+9,Math.round(q.y)+2,2,2)}
  if(!ballHidden()){const q=P(cm,b.x,0,b.z);if(q.d>1.5)pell(c,q.x,q.y,(clamp(3-b.y*.15,1,3)|0)*K,K,'rgba(10,12,20,.4)')}
- if(GM.state==='rally'&&!b.dead){for(const tm of GM.teams){if(GM.cine&&tm===GM.teams[GM.cine.p.t])continue;if(b.fx&&b.lastTeam!==GM.teams.indexOf(tm)&&(b.vy>0||b.y>2.2))continue;if(tm.des&&(tm.plan==='receive'||tm.plan==='set'||tm.plan==='attack')){const pu=.5+Math.sin(GM.t*9)*.1,cc=pcol(tm.des);pring(c,cm,tm.dp.x,tm.dp.z,pu,cc,32,K);pring(c,cm,tm.dp.x,tm.dp.z,pu*.4,cc,16,K)}}}
+ if(GM.state==='rally'&&!b.dead){for(const tm of GM.teams){if(GM.cine&&tm===GM.teams[GM.cine.p.t])continue;if(b.fx&&b.lastTeam!==GM.teams.indexOf(tm))continue;if(tm.des&&(tm.plan==='receive'||tm.plan==='set'||tm.plan==='attack')){const pu=.5+Math.sin(GM.t*9)*.1,cc=pcol(tm.des);pring(c,cm,tm.dp.x,tm.dp.z,pu,cc,32,K);pring(c,cm,tm.dp.x,tm.dp.z,pu*.4,cc,16,K)}}}
  const HL=GM.ctrl&&GM.ctrl.in&&GM.ctrl.in.hold;if(GM.mode==='play'&&HL&&HL.L>.2){const tg=aimPreview(GM.ctrl,HL.ax,HL.ay);const col='#ff3d5a';pring(c,cm,tg.x,tg.z,.45,col,32,K);wline(c,cm,[tg.x-.7,0,tg.z],[tg.x+.7,0,tg.z],col,K);wline(c,cm,[tg.x,0,tg.z-.6],[tg.x,0,tg.z+.6],col,K)}
  if(GM.lastLand&&GM.t>=GM.lastLand.t&&GM.t-GM.lastLand.t<1.4){const k=(GM.t-GM.lastLand.t)/1.4;pring(c,cm,GM.lastLand.x,GM.lastLand.z,.3+k*.7,GM.lastLand.inb?'#ffffff':'#ff3d5a',32,K)}
  const items=all.map(p=>({x:p.x,d:P(cm,p.x,0,p.z).d,f:()=>drawPlayerPx(c,cm,p)}));items.push({x:b.x,d:P(cm,b.x,b.y,b.z).d,f:()=>drawBallPx(c,cm,b)});
@@ -1070,7 +1072,7 @@ function drawCine(m){const c=GM.cine,p=c.p,col=pcol(p),t=c.t,D=c.dur;const q=P(G
  // schermo che si scurisce, luce solo sul personaggio
  const dk=Math.min(1,t/.12);const g=m.createRadialGradient(sx,sy,H*.09,sx,sy,H*.7);g.addColorStop(0,'rgba(5,6,12,0)');g.addColorStop(.3,`rgba(5,6,12,${.42*dk})`);g.addColorStop(1,`rgba(5,6,12,${.78*dk})`);m.fillStyle=g;m.fillRect(0,0,W,H);
  // dove cadrà la palla
- const zn=c.zone||c.tg;if(zn){const pu=1.75+Math.sin(GM.t*8)*.12;m.save();m.setLineDash([10,8]);screenRing(m,zn.x,zn.z,pu,'#000',5);screenRing(m,zn.x,zn.z,pu,col,2.5);m.restore()}
+ const zn=c.zone||c.tg;if(zn){const pu=2.4+Math.sin(GM.t*8)*.12;m.save();m.setLineDash([10,8]);screenRing(m,zn.x,zn.z,pu,'#000',5);screenRing(m,zn.x,zn.z,pu,col,2.5);m.restore()}
  // primo piano stile manga: entra da sinistra, resta, esce
  const CI=D*.5;if(t<CI+.22){const ein=1-Math.pow(1-Math.min(1,t/.15),3),kout=t>CI?(t-CI)/.22:0;const ox=-W*.7*(1-ein)-W*.8*kout*kout;
   const top=H*.1,bot=H*.97,tipX=W*.62,tipY=H*.58;if(p.t!==(GM.meT||0)){m.translate(W,0);m.scale(-1,1)}m.translate(Math.round(ox),0);

@@ -33,7 +33,7 @@ function wantSuper(p){if(p.meter<100)return false;if(isHuman(p))return p.in.arme
 function startCine(p,aim,q,d){const tm=GM.teams[p.t],op=GM.teams[1-p.t];let tg;
  if(aim)tg=aimTarget(p,aim.ax,aim.ay);else tg=superTarget(p);tg.y=0;
  GM.cine={p,aim,q,t:0,dur:GM.net?1.6:p.t===0?1.25:1.8,y1:Math.max(p.y,.9)+.85,tg};
- const zone={x:tg.x+rr(-1.4,1.4),z:clamp(tg.z+rr(-1.6,1.6),-4,4)};GM.cine.zone=zone;op.plan='receive';op.dp={x:zone.x,z:zone.z};let best=null,bt=1e9;for(const o of op.p){if(o.knock>0)continue;const dd=hyp(o.x-zone.x,o.z-zone.z)/o.spd;if(dd<bt){bt=dd;best=o}}if(best){op.des=best;best.react=.35}
+ const zone={x:tg.x+rr(-1.5,1.5),z:clamp(tg.z+rr(-1.5,1.5),-4,4)};GM.cine.zone=zone;op.plan='receive';op.dp={x:zone.x,z:zone.z};let best=null,bt=1e9;for(const o of op.p){if(o.knock>0)continue;const dd=hyp(o.x-zone.x,o.z-zone.z)/o.spd;if(dd<bt){bt=dd;best=o}}if(best){op.des=best;best.react=.35}
  for(const o of op.p)o.triedBlock=false;tm.des=p;tm.plan='attack';if(typeof showPop==='function')showPop(null);SFX.super();vib(60);GM.shake=.15}
 /* super: mira dove i difensori sono più lontani, vicino a righe e angoli */
 function superTarget(p){const op=GM.teams[1-p.t],s=-GM.teams[p.t].side;let best=null,bs=-1;
@@ -51,6 +51,8 @@ function blockHit(p,q){if(GM.ball.fx&&!(q===2&&R()<.4)){const b=GM.ball,s=GM.tea
  else if(R()<.16){b.x=s*.45;b.vx=s*rr(1,3);b.vy=rr(3.5,5.5);b.vz=sgn(rr(-1,1))*rr(5.5,8);b.q=0;b.lastTeam=p.t;tm.touches=3;floatTxt('Mani fuori!',p,'#ff8a1f');SFX.set();tm.plan='defend';tm.des=null}
  else{b.x=s*.45;b.vx=s*rr(.8,4.4);b.vy=rr(2.6,6);b.vz=rr(-3.2,3.2);b.q=q;tm.touches=0;b.lastTeam=-1;floatTxt('Toccata!',p,'#4a9bff');SFX.set();const pr=simulate(b,1);tm.plan='receive';tm.dp={x:pr.x,z:pr.z};const oth=tm.p.filter(x=>x!==p);tm.des=oth.length?nearest(oth,pr.x,pr.z):p;tm.des.react=.1}}
 function knockBack(p){const b=GM.ball,tm=GM.teams[p.t];p.knock=.9;p.vx=sgn(b.vx||tm.side)*7;p.vz=clamp(b.vz*.3,-3,3);setPose(p,'knock',.9);tm.des=null;floatTxt('KO!',p,'#ff3d5a');SFX.net();GM.shake=.3;vib(40)}
+/* quanto lontano si arriva senza tuffo: su una schiacciata devi essere quasi sotto la palla */
+function recvM(p,b,tt){if(tt!=='receive')return 1.6;if(b.fx)return .75;return b.kind==='spike'?.72:b.serve?1.05:1.4}
 function reachOK(p,b,h0,h1,m=1){return hyp(b.x-p.x,b.z-p.z)<p.reach*m&&b.y>=h0+p.y&&b.y<=h1+p.y}
 function spikeOK(p,b,m=1){return p.jumping&&hyp(b.x-p.x,b.z-p.z)<p.reach*1.15*m&&b.y>=p.y+1.6&&b.y<=p.y+3.1}
 function onMySide(p){return GM.ball.x*GM.teams[p.t].side>-.15}
