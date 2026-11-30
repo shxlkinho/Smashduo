@@ -1,5 +1,6 @@
 /* --- pausa / fine --- */
 function togglePause(on) {
+  if (GM.mode === "play") cgGame(!on);
   GM.paused = on && !GM.net;
   $("#restartBtn").hidden = !!GM.net;
   $("#pauseOv").classList.toggle("on", on);
@@ -28,6 +29,7 @@ $("#howBtn2").onclick = () => {
 };
 function toMenu() {
   netQuit();
+  cgGame(false);
   $("#endOv").classList.remove("on");
   showPop(null);
   startDemo();
@@ -38,10 +40,22 @@ function passLv() {
   return Math.min(PASS.length, 1 + Math.floor(S.pass.xp / PASSXP));
 }
 function endMatch() {
+  if (GM.net && GM.net.spec) {
+    const [A, B] = GM.teams;
+    toast("Finita " + A.score + " - " + B.score);
+    setTimeout(
+      () => specEnd("Partita finita: " + A.score + " - " + B.score),
+      2500,
+    );
+    return;
+  }
   GM.lastRec = GM.rec;
   const A = GM.teams[GM.meT || 0],
     B = GM.teams[1 - (GM.meT || 0)],
-    win = A.score > B.score,
+    win = A.score > B.score;
+  cgGame(false);
+  if (win) cgHappy();
+  const _w = win,
     ms = GM.ms;
   const mult = [0.8, 1, 1.4][GM.diff];
   const coins = Math.round(((win ? 100 : 30) + A.score * 5) * mult);
@@ -88,7 +102,11 @@ function endMatch() {
   $("#endScore").textContent = A.score + " - " + B.score;
   $("#endReward").innerHTML =
     `${COIN}+${coins} · +${xp} XP pass${rk}${passLv() > lvBefore ? " · Pass livello " + passLv() + "!" : ""}${mdone.length ? "<br>Missione completata: " + mdone.join(", ") : ""}`;
-  $("#againBtn").textContent = GM.net ? "Altra online" : GM.ranked ? "Altra Ranked" : "Rivincita";
+  $("#againBtn").textContent = GM.net
+    ? "Altra online"
+    : GM.ranked
+      ? "Altra Ranked"
+      : "Rivincita";
   $("#teamBtn").hidden = !!GM.net;
   GM.endNet = !!GM.net;
   setTimeout(() => {
@@ -97,23 +115,29 @@ function endMatch() {
   }, 300);
 }
 $("#againBtn").onclick = () => {
-  SFX.click();
-  if (GM.endNet) {
-    GM.endNet = false;
-    $("#endOv").classList.remove("on");
-    openOnline();
-    return;
-  }
-  if (lastStart && lastStart[5]) startRanked();
-  else if (lastStart) beginMatch(...lastStart);
+  cgMidgame(() => {
+    SFX.click();
+    if (GM.endNet) {
+      GM.endNet = false;
+      $("#endOv").classList.remove("on");
+      openOnline();
+      return;
+    }
+    if (lastStart && lastStart[5]) startRanked();
+    else if (lastStart) beginMatch(...lastStart);
+  });
 };
 $("#teamBtn").onclick = () => {
-  SFX.click();
-  $("#endOv").classList.remove("on");
-  startDemo();
-  openChars("select");
+  cgMidgame(() => {
+    SFX.click();
+    $("#endOv").classList.remove("on");
+    startDemo();
+    openChars("select");
+  });
 };
 $("#menuBtn").onclick = () => {
-  SFX.click();
-  toMenu();
+  cgMidgame(() => {
+    SFX.click();
+    toMenu();
+  });
 };

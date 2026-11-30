@@ -44,7 +44,11 @@ function aiThink(p, dt) {
       tx = q[0];
       tz = q[1] + clamp(b.z * 0.2, -0.8, 0.8);
     }
-  } else if (GM.state === "serve" && p !== GM.server && GM.teams[GM.serveTeam] !== tm) {
+  } else if (
+    GM.state === "serve" &&
+    p !== GM.server &&
+    GM.teams[GM.serveTeam] !== tm
+  ) {
     const q = basePos(tm)[p.i];
     tx = q[0];
     tz = q[1];
@@ -65,7 +69,12 @@ function aiThink(p, dt) {
           (!GM.cine || GM.cine.dur - GM.cine.t < 0.3)
         ) {
           p.triedBlock = true;
-          if (R() < (p.t === 1 ? [0.35, 0.55, 0.75][GM.mode === "play" ? GM.diff : 1] : 0.6)) {
+          if (
+            R() <
+            (p.t === 1
+              ? [0.35, 0.55, 0.75][GM.mode === "play" ? GM.diff : 1]
+              : 0.6)
+          ) {
             p.block = true;
             jumpP(p);
             setPose(p, "block", 0.6);
@@ -97,15 +106,22 @@ function aiTouch(p) {
   if (tm.plan === "receive") {
     if (b.vy < 0 && reachOK(p, b, 0.15, 1.9, m)) {
       if (forzaIn(p)) {
-        if (R() < (p.t === 1 ? [0.25, 0.4, 0.55][GM.diff] : 0.45)) doPass(p, 0);
+        if (R() < (p.t === 1 ? [0.15, 0.25, 0.38][GM.diff] : 0.3)) doPass(p, 0);
         else knockBack(p);
-      } else doPass(p, b.kind === "spike" && b.q === 2 && R() < 0.45 ? 0 : aiQ(p));
+      } else if (superIn(p)) {
+        if (R() < (p.t === 1 ? [0.25, 0.35, 0.48][GM.diff] : 0.38)) {
+          doPass(p, 0);
+          floatTxt("PARATA!", p, "#3ddc84");
+        } else deflect(p);
+      } else
+        doPass(p, b.kind === "spike" && b.q === 2 && R() < 0.45 ? 0 : aiQ(p));
     } else if (
       b.vy < 0 &&
       b.y < 0.8 &&
       hd > p.reach * m &&
       hd < p.reach * 2.1 &&
       !forzaIn(p) &&
+      !superIn(p) &&
       !p.noDive &&
       !(p.diveCD > 0)
     ) {
@@ -121,7 +137,8 @@ function aiTouch(p) {
       if (tc !== null && tc <= tr + 0.04 && hd < 2.3 && b.vy < 1) jumpP(p);
     }
     if (spikeOK(p, b)) doSpike(p, null, aiQ(p));
-    else if (!p.jumping && b.vy < 0 && b.y < 2.1 && reachOK(p, b, 0.15, 2.1)) doFree(p);
+    else if (!p.jumping && b.vy < 0 && b.y < 2.1 && reachOK(p, b, 0.15, 2.1))
+      doFree(p);
   }
 }
 function moveTo(p, tx, tz, dt, m = 1) {

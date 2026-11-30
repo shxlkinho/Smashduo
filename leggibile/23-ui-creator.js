@@ -31,7 +31,8 @@ function lockedSel() {
 }
 function renderCreate() {
   $("#cTabs").innerHTML = CTABS.map(
-    (t, i) => `<button class="${i === CTAB ? "on" : ""}" data-i="${i}">${t[0]}</button>`,
+    (t, i) =>
+      `<button class="${i === CTAB ? "on" : ""}" data-i="${i}">${t[0]}</button>`,
   ).join("");
   $$("#cTabs button").forEach(
     (b) =>
@@ -107,7 +108,9 @@ function renderCreate() {
 $("#cSave").onclick = () => {
   const lk = lockedSel();
   if (lk.length) {
-    toast("Prima sblocca: " + lk.map(([k, o]) => o.n || CUST[k].lab).join(", "));
+    toast(
+      "Prima sblocca: " + lk.map(([k, o]) => o.n || CUST[k].lab).join(", "),
+    );
     return;
   }
   CR.name = (CR.name || "").trim() || "Giocatore";

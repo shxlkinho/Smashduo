@@ -7,7 +7,15 @@ function dragScroll(el, axis = "x") {
   el.addEventListener("pointerdown", (e) => {
     cancelAnimationFrame(raf);
     const [x, y] = toApp(e.clientX, e.clientY);
-    st = { x, y, sl: el.scrollLeft, stp: el.scrollTop, lx: x, ly: y, t: performance.now() };
+    st = {
+      x,
+      y,
+      sl: el.scrollLeft,
+      stp: el.scrollTop,
+      lx: x,
+      ly: y,
+      t: performance.now(),
+    };
     dragMoved = false;
     vel = 0;
   });
@@ -64,7 +72,7 @@ function dragScroll(el, axis = "x") {
     { passive: true },
   );
 }
-["#modes", "#courtRow", "#shopRow", "#passRow"].forEach((s) => dragScroll($(s), "x"));
+["#courtRow", "#shopRow", "#passRow"].forEach((s) => dragScroll($(s), "x"));
 /* testo lungo nel dettaglio personaggio: scorre trascinando */
 {
   const box = $("#dinfo");

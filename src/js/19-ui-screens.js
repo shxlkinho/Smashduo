@@ -5,11 +5,14 @@ function menuInfo(){const P=S.prof,lg=league(P.rating),me=myChar();$('#pname').t
  $('#psTag').textContent=S.pass.prem?'':('Lv '+passLv());$('#meBtn').textContent=S.me?'Personalizza':'Crea';acctChip()}
 /* account: ospite o collegato con Google/Apple */
 function acctChip(){const c=$('#acctChip');if(!c)return;const u=typeof ON!=='undefined'&&ON.user,real=u&&!u.is_anonymous;c.classList.toggle('on',!!real);
- $('#acctName').textContent=real?((u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email||'Account'):((typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname)||'Ospite');
+ const nk=typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname;$('#acctName').textContent=nk||(real?((u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'Account'):'Ospite');
  $('#acctSub').textContent=real?'Progressi salvati':(u?'Ospite · salva i progressi':'Offline')}
 function openAcct(){const u=ON.user,real=u&&!u.is_anonymous;$('#acctTitle').textContent=real?'Il tuo account':'Salva i progressi';
  $('#acctText').textContent=real?('Sei collegato come '+(u.email||'utente')+'. Monete, skin, pass e classifica sono salvati sul cloud: entra con lo stesso account su un altro telefono e li ritrovi.'):'Accedi per non perdere monete, skin, pass e classifica, e per giocare con gli stessi progressi su qualsiasi telefono.';
- $('#acctBtns').style.display=(real||window.CG_BUILD)?'none':'';if(window.CG_BUILD&&!real)$('#acctText').textContent='I tuoi progressi sono salvati in automatico su questo dispositivo e sul cloud del gioco.';$('#acctOut').style.display=real?'':'none';$('#acctOv').classList.add('on')}
+ $('#acctBtns').style.display=(real||window.CG_BUILD)?'none':'';if(window.CG_BUILD&&!real)$('#acctText').textContent='I tuoi progressi sono salvati in automatico su questo dispositivo e sul cloud del gioco.';$('#acctOut').style.display=real?'':'none';$('#nickIn').value=(ON.prof&&ON.prof.nickname)||'';$('#nickMsg').textContent=u?'Lo vedono gli avversari online, gli amici e la classifica.':'Serve la connessione per cambiare nickname.';$('#nickMsg').className='';$('#acctOv').classList.add('on')}
+$('#nickSave').onclick=async()=>{SFX.click();const v=$('#nickIn').value.trim(),m=$('#nickMsg');if(!/^[A-Za-z0-9_]{3,16}$/.test(v)){m.textContent='Da 3 a 16 caratteri: lettere, numeri o _';m.className='err';return}
+ m.textContent='Salvo…';m.className='';const e=await setNick(v);if(e){m.textContent=e;m.className='err';return}m.textContent='Fatto! Ora sei '+v;m.className='ok';acctChip();if(typeof frTrack==='function')frTrack();if(typeof renderOnline==='function'&&screen==='online')renderOnline()};
+$('#nickIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('#nickSave').click()});
 $('#acctClose').onclick=()=>{SFX.click();$('#acctOv').classList.remove('on')};
 $('#acctOv').addEventListener('click',e=>{if(e.target.id==='acctOv')$('#acctOv').classList.remove('on')});
 $('#ssoGoogle').onclick=()=>{SFX.click();loginWith('google')};

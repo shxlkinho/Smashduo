@@ -28,9 +28,10 @@ function layout() {
   cv.width = Math.round(W * DPR);
   cv.height = Math.round(H * DPR);
   LW = Math.round((W / H) * LH);
-  buf.width = LW;
-  buf.height = LH;
+  buf.width = LW * HDK;
+  buf.height = LH * HDK;
   GM.cam = makeCam(LW, LH);
+  GM.camHD = makeCam(LW * HDK, LH * HDK);
   buildBG();
   refreshCanvases();
 }

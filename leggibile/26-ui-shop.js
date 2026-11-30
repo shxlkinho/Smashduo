@@ -14,7 +14,9 @@ $$("#shopTabs button").forEach(
     }),
 );
 function renderShop() {
-  $$("#shopTabs button").forEach((b) => b.classList.toggle("on", b.dataset.t === shopTab));
+  $$("#shopTabs button").forEach((b) =>
+    b.classList.toggle("on", b.dataset.t === shopTab),
+  );
   const row = $("#shopRow");
   let h = "";
   if (shopTab === "skin") {
@@ -40,11 +42,11 @@ function renderShop() {
     ].forEach(([g, p]) => {
       h += `<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${GEM.replace(/<\/?svg[^>]*>/g, "")}</svg><b>${g}</b><small>${p}</small><button class="buy dis" disabled>In arrivo</button></div>`;
     });
-    h += `<div class="item pack" style="text-align:left;flex-basis:calc(var(--vw)*26)"><b style="font-size:16px">Gemme</b><small style="text-transform:none">Servono per le skin leggendarie. Gli acquisti si attivano con la pubblicazione su App Store e Google Play.</small></div>`;
+    h += `<div class="item pack" style="text-align:left;flex-basis:calc(var(--vw)*26)"><b style="font-size:16px">Gemme</b><small style="text-transform:none">Servono per le skin leggendarie e il pass Premium. Per ora si guadagnano con missioni, pass e vittorie.</small></div>`;
   } else {
     const today = new Date().toISOString().slice(0, 10),
       done = S.daily === today;
-    h += `<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${COIN.replace(/<\/?svg[^>]*>/g, "")}</svg><b>Bonus</b><small>150 monete al giorno</small><button class="buy${done ? " owned" : ""}" id="dailyBtn">${done ? "Domani" : "Riscatta"}</button></div><div class="item pack"><b>Video</b><small>Uno spot: +50 monete</small><button class="buy dis" disabled>In arrivo</button></div><div class="item pack"><b>Pass</b><small>Skin esclusive e premi Ranked</small><button class="buy dis" disabled>Stagione 1</button></div>`;
+    h += `<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${COIN.replace(/<\/?svg[^>]*>/g, "")}</svg><b>Bonus</b><small>150 monete al giorno</small><button class="buy${done ? " owned" : ""}" id="dailyBtn">${done ? "Domani" : "Riscatta"}</button></div><div class="item pack"><b>Video</b><small>Uno spot: +50 monete</small><button class="buy${CG.ok ? "" : " dis"}" id="adBtn"${CG.ok ? "" : " disabled"}>${CG.ok ? "Guarda" : "In arrivo"}</button></div><div class="item pack"><b>Pass</b><small>Skin esclusive e premi Ranked</small><button class="buy dis" disabled>Stagione 1</button></div>`;
   }
   row.innerHTML = h;
   row.scrollLeft = 0;
@@ -63,7 +65,9 @@ function renderShop() {
         if (b.dataset.ask) {
           const have = s.cur === "g" ? S.gems : S.coins;
           if (have < s.price) {
-            toast(s.cur === "g" ? "Gemme insufficienti." : "Monete insufficienti.");
+            toast(
+              s.cur === "g" ? "Gemme insufficienti." : "Monete insufficienti.",
+            );
             renderShop();
             return;
           }
@@ -106,6 +110,16 @@ function renderShop() {
         renderShop();
       }),
   );
+  const ab = $("#adBtn");
+  if (ab && CG.ok)
+    ab.onclick = () =>
+      cgRewarded(() => {
+        S.coins += 50;
+        save();
+        SFX.coin();
+        toast("+50 monete!");
+        refreshWallets();
+      });
   const db = $("#dailyBtn");
   if (db)
     db.onclick = () => {
@@ -131,6 +145,8 @@ function renderShop() {
         0,
       );
     });
-    $$("#shopRow canvas[data-ct]").forEach((cv2) => courtPreview(cv2, CTM[cv2.dataset.ct]));
+    $$("#shopRow canvas[data-ct]").forEach((cv2) =>
+      courtPreview(cv2, CTM[cv2.dataset.ct]),
+    );
   });
 }

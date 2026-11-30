@@ -31,7 +31,9 @@ function hudFrame() {
   if (m !== lastMeter) {
     lastMeter = m;
     const v = GM.ctrl.meter;
-    $$("#bars i").forEach((e, i) => e.classList.toggle("on", i < Math.round(v / 10)));
+    $$("#bars i").forEach((e, i) =>
+      e.classList.toggle("on", i < Math.round(v / 10)),
+    );
     $("#meter").classList.toggle("full", v >= 100 && !IN.armed);
     $("#meter").classList.toggle("armed", IN.armed);
     $("#meterLbl").textContent = IN.armed
@@ -45,7 +47,8 @@ function hudFrame() {
   let l = "Tocca";
   const me = GM.ctrl,
     bb = GM.ball;
-  if (GM.state === "serve" && GM.server === me) l = GM.toss ? "Colpisci!" : "Lancia";
+  if (GM.state === "serve" && GM.server === me)
+    l = GM.toss ? "Colpisci!" : "Lancia";
   else if (GM.state === "rally") {
     if (
       Math.abs(me.x) < 1.8 &&
@@ -58,7 +61,12 @@ function hudFrame() {
     else l = IN.armed ? "Super!" : "Schiaccia";
   }
   if (IN.hold && IN.hold.L > 0.2) l = "Mira";
-  if (A.des === GM.ctrl && GM.state === "rally" && forzaIn(GM.ctrl) && GM.ball.x * A.side > -1)
+  if (
+    A.des === GM.ctrl &&
+    GM.state === "rally" &&
+    forzaIn(GM.ctrl) &&
+    GM.ball.x * A.side > -1
+  )
     l = "PREMI!";
   if (l !== lastLbl) {
     lastLbl = l;
@@ -77,7 +85,8 @@ function showPop(scorer, assist) {
     return;
   }
   el.innerHTML =
-    shieldHTML(scorer.ch, "Punto") + (assist ? shieldHTML(assist.ch, "Assist", " sm") : "");
+    shieldHTML(scorer.ch, "Punto") +
+    (assist ? shieldHTML(assist.ch, "Assist", " sm") : "");
   const cs = el.querySelectorAll("canvas");
   const [sp, sf] = sigOf(scorer.ch);
   drawPortrait(cs[0], scorer.ch, scorer.sk, null, sp, sf);

@@ -37,7 +37,8 @@ function simulate(b, hc, maxT = 5) {
     y += vy * dt;
     z += vz * dt;
     t += dt;
-    if (px * x < 0 && y < NET_H + BR && !b.dead) return { x: px, z, y, t, net: 1 };
+    if (px * x < 0 && y < NET_H + BR && !b.dead)
+      return { x: px, z, y, t, net: 1 };
     if (vy < 0 && y <= hc) return { x, z, y, t };
   }
   return { x, z, y, t };
@@ -50,7 +51,10 @@ function timeTo(b, h) {
 }
 function aimPreview(p, ax, ay) {
   const s = -GM.teams[p.t].side;
-  return { x: s * clamp(4.2 + ax * s * 3.6, 1.2, 7.6), z: clamp(ay * 3.8, -3.7, 3.7) };
+  return {
+    x: s * clamp(4.2 + ax * s * 3.6, 1.2, 7.6),
+    z: clamp(ay * 3.8, -3.7, 3.7),
+  };
 }
 function aimTarget(p, ax, ay) {
   const q = aimPreview(p, ax, ay);
@@ -77,7 +81,8 @@ function aiTarget(p) {
 const PCOL = ["#ff3d3d", "#2f7bff", "#3ddc84", "#ffd400", "#b25cff", "#ff8a1f"];
 const pcol = (p) => PCOL[p.t * GM.n + p.i] || "#fff";
 function aiQ(p) {
-  const pp = p.t === 0 ? 0.4 : [0.2, 0.35, 0.5][GM.mode === "play" ? GM.diff : 1],
+  const pp =
+      p.t === 0 ? 0.4 : [0.2, 0.35, 0.5][GM.mode === "play" ? GM.diff : 1],
     r = R();
   return r < pp ? 2 : r < pp + 0.45 ? 1 : 0;
 }

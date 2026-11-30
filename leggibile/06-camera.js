@@ -10,7 +10,11 @@ function makeCam(w, h, o = {}) {
   const c = { x: -0.6, y: 12, z: 13.5, w, h };
   const f = nrm([0, 0.2 - c.y, 0.8 - c.z]);
   const r = nrm([-f[2], 0, f[0]]);
-  const u = [r[1] * f[2] - r[2] * f[1], r[2] * f[0] - r[0] * f[2], r[0] * f[1] - r[1] * f[0]];
+  const u = [
+    r[1] * f[2] - r[2] * f[1],
+    r[2] * f[0] - r[0] * f[2],
+    r[0] * f[1] - r[1] * f[0],
+  ];
   c.f = f;
   c.r = r;
   c.u = u;
@@ -68,7 +72,7 @@ function poly(c, cm, pts) {
   c.closePath();
 }
 /* linee pixel nitide */
-function pline(c, x0, y0, x1, y1, col) {
+function pline(c, x0, y0, x1, y1, col, s = 1) {
   x0 = Math.round(x0);
   y0 = Math.round(y0);
   x1 = Math.round(x1);
@@ -80,8 +84,8 @@ function pline(c, x0, y0, x1, y1, col) {
     sy = y0 < y1 ? 1 : -1;
   let e = dx + dy,
     n = 0;
-  while (n++ < 2000) {
-    c.fillRect(x0, y0, 1, 1);
+  while (n++ < 4000) {
+    c.fillRect(x0, y0, s, s);
     if (x0 === x1 && y0 === y1) break;
     const e2 = 2 * e;
     if (e2 >= dy) {
@@ -94,17 +98,17 @@ function pline(c, x0, y0, x1, y1, col) {
     }
   }
 }
-function wline(c, cm, a, b, col) {
+function wline(c, cm, a, b, col, s = 1) {
   const p = P(cm, a[0], a[1], a[2]),
     q = P(cm, b[0], b[1], b[2]);
-  pline(c, p.x, p.y, q.x, q.y, col);
+  pline(c, p.x, p.y, q.x, q.y, col, s);
 }
-function pring(c, cm, x, z, r, col, n = 24) {
+function pring(c, cm, x, z, r, col, n = 24, s = 1) {
   let pr = null;
   for (let i = 0; i <= n; i++) {
     const a = (i / n) * TAU,
       q = P(cm, x + Math.cos(a) * r, 0, z + Math.sin(a) * r);
-    if (pr) pline(c, pr.x, pr.y, q.x, q.y, col);
+    if (pr) pline(c, pr.x, pr.y, q.x, q.y, col, s);
     pr = q;
   }
 }
@@ -113,7 +117,9 @@ function pell(c, x, y, rx, ry, col) {
   x = Math.round(x);
   y = Math.round(y);
   for (let j = -ry; j <= ry; j++) {
-    const w = Math.round(rx * Math.sqrt(1 - (j * j) / ((ry + 0.5) * (ry + 0.5))));
+    const w = Math.round(
+      rx * Math.sqrt(1 - (j * j) / ((ry + 0.5) * (ry + 0.5))),
+    );
     c.fillRect(x - w, y + j, w * 2 + 1, 1);
   }
 }

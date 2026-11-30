@@ -346,3 +346,10 @@ small,p,.mi small,.mode small,.heroInfo small,.mis .mt small,.onMsg,.acctBox p,.
 .frow.dim{opacity:.6}.frow .fn{flex:1;min-width:0}.frow .fn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frow .fn small{color:var(--mut);font-size:12px}
 .dot{width:10px;height:10px;flex:none;box-shadow:0 0 0 2px #000;background:#555}.dot.on{background:#3ddc84}.dot.play{background:#ffd400}.dot.busy{background:#ff8a1f}
 .xbtn{width:36px;height:36px;background:var(--p3);border:2px solid var(--line);color:var(--mut);font:700 16px/1 var(--fp);flex:none}
+#specBar[hidden]{display:none!important}
+#actLbl{font-family:var(--fpx)!important;font-size:15px;letter-spacing:.06em}
+.opt p{flex:1;min-width:0}.opt>.seg,.opt>.btn,.opt>.tog{flex:none}
+.nickRow{margin:6px 0 12px;text-align:left}.nickRow label{display:block;font:700 13px var(--fp);opacity:.8;margin-bottom:5px}
+.nickRow>div{display:flex;gap:8px}.nickRow input{flex:1;min-width:0;font:700 17px var(--fpx);padding:9px 11px;border-radius:10px;border:2px solid #ffffff33;background:#0006;color:#fff;user-select:text;-webkit-user-select:text}
+.nickRow small{display:block;margin-top:5px;font:600 12px var(--fp);opacity:.75}.nickRow small.err{color:#ff8a8a;opacity:1}.nickRow small.ok{color:#3ddc84;opacity:1}
+.acctBox{max-height:94vh;max-height:94dvh;overflow-y:auto}@media (max-height:440px){.acctBox h2{font-size:24px;margin:0 0 6px}.acctBox>p{font-size:13px;margin:6px 0}.nickRow{margin:2px 0 8px}}

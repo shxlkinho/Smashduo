@@ -9,22 +9,112 @@ function show(id) {
   if (id === "menu") {
     menuInfo();
     misBadge();
+    if (typeof FR !== "undefined" && FR) frSetStatus("menu");
   }
   refreshWallets();
   requestAnimationFrame(refreshCanvases);
 }
 function menuInfo() {
   const P = S.prof,
-    lg = league(P.rating);
-  $("#lvl").textContent = P.rating;
-  $("#lvl").style.background = lg[2];
-  $("#pname").textContent = S.me && S.me.name ? S.me.name : "Giocatore";
-  $("#rec").textContent = `${lg[1]} · ${P.w} V / ${P.m - P.w} S`;
+    lg = league(P.rating),
+    me = myChar();
+  $("#pname").textContent = me && me.n ? me.n : "Giocatore";
+  $("#rec").textContent = `${P.rating} · ${P.w} V / ${P.m - P.w} S`;
+  const b = $("#lgBadge");
+  b.textContent = lg[1];
+  b.style.background = lg[2];
   $("#rkTag").textContent = lg[1] + " · " + P.rating;
-  $("#rkSub").textContent = S.me ? "Col tuo giocatore" : "Crea prima il tuo giocatore";
-  $("#psTag").textContent = "Livello " + passLv() + (S.pass.prem ? " · Premium" : "");
-  $("#meSub").textContent = S.me ? "Modifica aspetto e posa" : "Crealo e personalizzalo";
+  $("#rkSub").textContent = S.me
+    ? "Contro la CPU"
+    : "Crea prima il tuo giocatore";
+  $("#psTag").textContent = S.pass.prem ? "" : "Lv " + passLv();
+  $("#meBtn").textContent = S.me ? "Personalizza" : "Crea";
+  acctChip();
 }
+/* account: ospite o collegato con Google/Apple */
+function acctChip() {
+  const c = $("#acctChip");
+  if (!c) return;
+  const u = typeof ON !== "undefined" && ON.user,
+    real = u && !u.is_anonymous;
+  c.classList.toggle("on", !!real);
+  const nk = typeof ON !== "undefined" && ON.prof && ON.prof.nickname;
+  $("#acctName").textContent =
+    nk ||
+    (real
+      ? (u.user_metadata &&
+          (u.user_metadata.full_name || u.user_metadata.name)) ||
+        "Account"
+      : "Ospite");
+  $("#acctSub").textContent = real
+    ? "Progressi salvati"
+    : u
+      ? "Ospite · salva i progressi"
+      : "Offline";
+}
+function openAcct() {
+  const u = ON.user,
+    real = u && !u.is_anonymous;
+  $("#acctTitle").textContent = real ? "Il tuo account" : "Salva i progressi";
+  $("#acctText").textContent = real
+    ? "Sei collegato come " +
+      (u.email || "utente") +
+      ". Monete, skin, pass e classifica sono salvati sul cloud: entra con lo stesso account su un altro telefono e li ritrovi."
+    : "Accedi per non perdere monete, skin, pass e classifica, e per giocare con gli stessi progressi su qualsiasi telefono.";
+  $("#acctBtns").style.display = real || window.CG_BUILD ? "none" : "";
+  if (window.CG_BUILD && !real)
+    $("#acctText").textContent =
+      "I tuoi progressi sono salvati in automatico su questo dispositivo e sul cloud del gioco.";
+  $("#acctOut").style.display = real ? "" : "none";
+  $("#nickIn").value = (ON.prof && ON.prof.nickname) || "";
+  $("#nickMsg").textContent = u
+    ? "Lo vedono gli avversari online, gli amici e la classifica."
+    : "Serve la connessione per cambiare nickname.";
+  $("#nickMsg").className = "";
+  $("#acctOv").classList.add("on");
+}
+$("#nickSave").onclick = async () => {
+  SFX.click();
+  const v = $("#nickIn").value.trim(),
+    m = $("#nickMsg");
+  if (!/^[A-Za-z0-9_]{3,16}$/.test(v)) {
+    m.textContent = "Da 3 a 16 caratteri: lettere, numeri o _";
+    m.className = "err";
+    return;
+  }
+  m.textContent = "Salvo…";
+  m.className = "";
+  const e = await setNick(v);
+  if (e) {
+    m.textContent = e;
+    m.className = "err";
+    return;
+  }
+  m.textContent = "Fatto! Ora sei " + v;
+  m.className = "ok";
+  acctChip();
+  if (typeof frTrack === "function") frTrack();
+  if (typeof renderOnline === "function" && screen === "online") renderOnline();
+};
+$("#nickIn").addEventListener("keydown", (e) => {
+  e.stopPropagation();
+  if (e.key === "Enter") $("#nickSave").click();
+});
+$("#acctClose").onclick = () => {
+  SFX.click();
+  $("#acctOv").classList.remove("on");
+};
+$("#acctOv").addEventListener("click", (e) => {
+  if (e.target.id === "acctOv") $("#acctOv").classList.remove("on");
+});
+$("#ssoGoogle").onclick = () => {
+  SFX.click();
+  loginWith("google");
+};
+$("#acctOut").onclick = () => {
+  SFX.click();
+  logout();
+};
 function toast(t) {
   const e = $("#toast");
   e.textContent = t;
@@ -54,9 +144,11 @@ function startDemo() {
 }
 /* schermo intero: va chiesto durante un tocco (regola dei browser). Su Android blocca anche l'orizzontale */
 function goFull() {
+  if (window.CG_BUILD) return;
   const d = document.documentElement,
     rq = d.requestFullscreen || d.webkitRequestFullscreen;
-  if (document.fullscreenElement || document.webkitFullscreenElement || !rq) return;
+  if (document.fullscreenElement || document.webkitFullscreenElement || !rq)
+    return;
   try {
     const p = rq.call(d, { navigationUI: "hide" });
     const lock = () => {
@@ -76,12 +168,14 @@ function toggleFull() {
 }
 const IOS = /iP(hone|od)/.test(navigator.userAgent) && !window.MSStream,
   STANDALONE =
-    matchMedia("(display-mode: fullscreen), (display-mode: standalone)").matches ||
-    navigator.standalone;
+    matchMedia("(display-mode: fullscreen), (display-mode: standalone)")
+      .matches || navigator.standalone;
 $("#fsBtn").onclick = () => {
   SFX.click();
   if (IOS && !STANDALONE) {
-    toast("Su iPhone: tocca Condividi → Aggiungi a schermata Home, poi apri il gioco da lì");
+    toast(
+      "Su iPhone: tocca Condividi → Aggiungi a schermata Home, poi apri il gioco da lì",
+    );
     return;
   }
   toggleFull();
@@ -119,12 +213,15 @@ $$("[data-go]").forEach(
       else if (g === "profile") openProfile();
       else if (g === "missions") openMis();
       else if (g === "online") openOnline();
+      else if (g === "acct") openAcct();
+      else if (g === "board") openBoard();
+      else if (g === "friends") openFriends();
     }),
 );
 /* arte delle carte modalità */
 function modeArt(cvs) {
   const kind = cvs.dataset.art,
-    r = cvs.getBoundingClientRect();
+    r = { width: cvs.offsetWidth, height: cvs.offsetHeight };
   const h = 72,
     w = Math.max(60, Math.round(h * (r.width / Math.max(1, r.height))));
   cvs.width = w;
@@ -148,9 +245,21 @@ function modeArt(cvs) {
     const a = CHM.kossi,
       b = CHM.zuri,
       d = CHM.rocco;
-    c.drawImage(sprite(a, a.skins[0], "spike", 1), Math.round(w / 2) - 34, h - SH - 16);
-    c.drawImage(sprite(b, b.skins[0], "run", 0), Math.round(w / 2) - 58, h - SH - 8);
-    c.drawImage(sprite(d, d.skins[0], "jump", 0, true), Math.round(w / 2) + 10, h - SH - 18);
+    c.drawImage(
+      sprite(a, a.skins[0], "spike", 1),
+      Math.round(w / 2) - 34,
+      h - SH - 16,
+    );
+    c.drawImage(
+      sprite(b, b.skins[0], "run", 0),
+      Math.round(w / 2) - 58,
+      h - SH - 8,
+    );
+    c.drawImage(
+      sprite(d, d.skins[0], "jump", 0, true),
+      Math.round(w / 2) + 10,
+      h - SH - 18,
+    );
     c.fillStyle = "#14141c";
     c.fillRect(Math.round(w / 2) - 6, 13, 5, 5);
     c.fillStyle = "#fff";
@@ -202,11 +311,57 @@ function modeArt(cvs) {
     const me = myChar();
     if (me) {
       const [ps, pf] = sigOf(me);
-      c.drawImage(sprite(me, me.skins[0], ps, pf), Math.round(w / 2) - 10, h - SH - 6);
+      c.drawImage(
+        sprite(me, me.skins[0], ps, pf),
+        Math.round(w / 2) - 10,
+        h - SH - 6,
+      );
     } else {
       pixText(c, "CREA", Math.round(w / 2) - 8, 24, "#ffd400");
       pixText(c, "+", Math.round(w / 2) - 1, 36, "#fff", 2);
     }
+  } else if (kind === "hero") {
+    const R2 = mulberry(7);
+    const g = c.createLinearGradient(0, 0, 0, h);
+    g.addColorStop(0, "#2a1650");
+    g.addColorStop(0.55, "#c2336a");
+    g.addColorStop(0.75, "#ff9a46");
+    g.addColorStop(0.76, "#1f6fa8");
+    g.addColorStop(0.86, "#1f6fa8");
+    g.addColorStop(0.861, "#e9c47e");
+    g.addColorStop(1, "#d9b06a");
+    c.fillStyle = g;
+    c.fillRect(0, 0, w, h);
+    for (let i = 0; i < 14; i++) {
+      c.fillStyle = "rgba(255,240,200,.7)";
+      c.fillRect(Math.round(R2() * w), Math.round(R2() * h * 0.4), 1, 1);
+    }
+    c.fillStyle = "#ffd06a";
+    c.beginPath();
+    c.arc(Math.round(w * 0.75), Math.round(h * 0.75), 9, Math.PI, 0);
+    c.fill();
+    const me = myChar() || CHM.kossi,
+      sk = me.skins[0],
+      [ps, pf] = sigOf(me);
+    const sp = sprite(me, sk, ps, pf);
+    const sc = Math.max(
+      1,
+      Math.floor(Math.min((h * 0.62) / SH, (w * 0.7) / SW)),
+    );
+    c.fillStyle = "rgba(0,0,0,.3)";
+    c.fillRect(
+      Math.round(w / 2 - SW * sc * 0.35),
+      Math.round(h * 0.93),
+      Math.round(SW * sc * 0.7),
+      Math.max(2, sc),
+    );
+    c.drawImage(
+      sp,
+      Math.round(w / 2 - (SW * sc) / 2),
+      Math.round(h * 0.94 - SH * sc),
+      SW * sc,
+      SH * sc,
+    );
   } else if (kind === "online") {
     c.fillStyle = "#101a3a";
     c.fillRect(0, 0, w, h);
@@ -216,8 +371,16 @@ function modeArt(cvs) {
     }
     const a = CHM.dash,
       b2 = CHM.ingrid;
-    c.drawImage(sprite(a, a.skins[0], "spike", 1), Math.round(w / 2) - 34, h - SH - 12);
-    c.drawImage(sprite(b2, b2.skins[0], "jump", 0, true), Math.round(w / 2) + 12, h - SH - 12);
+    c.drawImage(
+      sprite(a, a.skins[0], "spike", 1),
+      Math.round(w / 2) - 34,
+      h - SH - 12,
+    );
+    c.drawImage(
+      sprite(b2, b2.skins[0], "jump", 0, true),
+      Math.round(w / 2) + 12,
+      h - SH - 12,
+    );
     pixText(c, "VS", Math.round(w / 2) - 4, 14, "#ffd400", 2);
   } else if (kind === "missions") {
     c.fillStyle = "#0f2a22";
@@ -247,7 +410,11 @@ function modeArt(cvs) {
     c.fillStyle = "#2a1630";
     c.fillRect(0, 0, w, h);
     const ch = CHM.rocco;
-    c.drawImage(sprite(ch, ch.skins[2], "cheer", 1), Math.round(w / 2) - 10, h - SH - 6);
+    c.drawImage(
+      sprite(ch, ch.skins[2], "cheer", 1),
+      Math.round(w / 2) - 10,
+      h - SH - 6,
+    );
     for (let i = 0; i < 8; i++) {
       c.fillStyle = i % 2 ? "#ffd400" : "#4fd8ff";
       c.fillRect(Math.round(R() * w), Math.round(R() * h * 0.6), 2, 2);

@@ -24,14 +24,18 @@ function netOpen(room) {
   }
   if (!ON.sb || !ON.user) return Promise.reject(new Error("Sei offline"));
   return new Promise((res, rej) => {
-    const ch = ON.sb.channel("sd-" + room, { config: { broadcast: { self: false, ack: false } } });
+    const ch = ON.sb.channel("sd-" + room, {
+      config: { broadcast: { self: false, ack: false } },
+    });
     ch.on("broadcast", { event: "m" }, ({ payload }) => netRx(payload));
     const to = setTimeout(() => rej(new Error("Connessione lenta")), 9000);
     ch.subscribe((st) => {
       if (st === "SUBSCRIBED") {
         clearTimeout(to);
         NET.ch = ch;
-        NET.tx = { send: (m) => ch.send({ type: "broadcast", event: "m", payload: m }) };
+        NET.tx = {
+          send: (m) => ch.send({ type: "broadcast", event: "m", payload: m }),
+        };
         res();
       } else if (st === "CHANNEL_ERROR" || st === "TIMED_OUT") {
         clearTimeout(to);
@@ -102,6 +106,10 @@ async function netJoin(room) {
 function netRx(m) {
   if (typeof m === "string") m = JSON.parse(m);
   NET.lastRx = performance.now();
+  if (NET.spec) {
+    specRx(m);
+    return;
+  }
   if (m.k === "hi" && NET.host) {
     if (m.card.v !== NETV) {
       netSend({ k: "old" });
@@ -125,6 +133,10 @@ function netRx(m) {
     netSetup(NET.guest, clamp(Math.round(rtt / 2 / 16.67) + 5, 6, 20), rtt);
     return;
   }
+  if (m.k === "spec" && NET.host && NET.st === "play") {
+    specSend();
+    return;
+  }
   if (m.k === "go" && !NET.host && NET.st === "join") {
     NET.go = m;
     netStart(m);
@@ -132,9 +144,13 @@ function netRx(m) {
   }
   if (m.k === "old") {
     netReset();
-    onlineMsg("Le versioni del gioco sono diverse: aggiornate la pagina tutti e due.", true);
+    onlineMsg(
+      "Le versioni del gioco sono diverse: aggiornate la pagina tutti e due.",
+      true,
+    );
     return;
   }
+  if (m.k === "in" && m.p === NET.meT && NET.st === "play") return;
   if (m.k === "in" && NET.st !== "play") {
     NET.pre = NET.pre || {};
     for (let i = 0; i < m.d.length; i++) NET.pre[m.t + i] = m.d[i];
@@ -142,12 +158,15 @@ function netRx(m) {
   }
   if (NET.st !== "play") return;
   if (m.k === "in") {
-    for (let i = 0; i < m.d.length; i++) NET.rem[m.t + i] = m.d[i];
+    for (let i = 0; i < m.d.length; i++) {
+      NET.rem[m.t + i] = m.d[i];
+      histPush(1 - NET.meT, m.t + i, m.d[i]);
+    }
   } else if (m.k === "h") {
     const mine = NET.hash[m.t];
     if (mine !== undefined && mine !== m.h) netDesync(m.t);
     else NET.rhash[m.t] = m.h;
-  } else if (m.k === "bye") {
+  } else if (m.k === "bye" && m.p !== -1) {
     netEnd("L'avversario ha abbandonato: vinci a tavolino.", true);
   }
 }
@@ -156,7 +175,9 @@ function netSetup(guest, d, rtt) {
   const seed = newSeed(),
     R2 = mulberry(seed ^ 0x9e3779b9);
   const own = myNetCard();
-  const pool = CH.map((c) => c.id).filter((id) => id !== own.c.id && id !== guest.c.id);
+  const pool = CH.map((c) => c.id).filter(
+    (id) => id !== own.c.id && id !== guest.c.id,
+  );
   const pick = () => pool.splice(Math.floor(R2() * pool.length), 1)[0];
   const courts = COURTS.filter((c) => S.courts.includes(c.id));
   NET.go = {
@@ -203,6 +224,14 @@ function netStart(g) {
   }
   Object.assign(NET.rem, pre);
   NET.pre = null;
+  NET.hist = [
+    { ev: [[0, neutral]], last: D - 1, ls: JSON.stringify(neutral) },
+    { ev: [[0, neutral]], last: D - 1, ls: JSON.stringify(neutral) },
+  ];
+  Object.keys(pre)
+    .map(Number)
+    .sort((a, b) => a - b)
+    .forEach((t) => histPush(1 - meT, t, pre[t]));
   GM.netPending = { meT, assist: [g.cards[0].assist, g.cards[1].assist] };
   clearInterval(NET.pingT);
   if (NET.host && ON.sb)
@@ -221,6 +250,8 @@ function netStart(g) {
     true,
     g.seed,
   );
+  frSetStatus("online", NET.room);
+  cgGame(true);
   show("game");
   lastLbl = "";
   lastMeter = -1;
@@ -229,7 +260,11 @@ function netStart(g) {
   showPop(null);
   playMusic("match");
   SFX.whistle();
-  bigTxt("VS " + String(NET.opp.nick).toUpperCase().slice(0, 14), "#ffd400", 1.6);
+  bigTxt(
+    "VS " + String(NET.opp.nick).toUpperCase().slice(0, 14),
+    "#ffd400",
+    1.6,
+  );
 }
 /* --- passo logico: genera l'input locale (per il futuro) e controlla che ci sia quello dell'altro --- */
 function netReady() {
@@ -237,6 +272,7 @@ function netReady() {
   while (NET.gen < GM.tick + NET.d) {
     const e = sampleLocal();
     NET.loc[NET.gen] = e;
+    histPush(NET.meT, NET.gen, e);
     NET.buf.push(e);
     NET.gen++;
   }
@@ -247,7 +283,7 @@ function netReady() {
 }
 function netFlush() {
   if (!NET.buf.length) return;
-  netSend({ k: "in", t: NET.bufT, d: NET.buf });
+  netSend({ k: "in", t: NET.bufT, d: NET.buf, p: NET.meT });
   NET.bufT += NET.buf.length;
   NET.buf = [];
   NET.lastFlush = performance.now();
@@ -283,7 +319,10 @@ function netFrame(now) {
 }
 function netDesync(t) {
   console.warn("desync al passo", t);
-  netEnd("Partita interrotta: i due telefoni non erano più sincronizzati. Riprova.", false);
+  netEnd(
+    "Partita interrotta: i due telefoni non erano più sincronizzati. Riprova.",
+    false,
+  );
 }
 function netEnd(msg, iWin) {
   if (NET.st !== "play") return;
@@ -334,7 +373,12 @@ function onlineMsg(t, err) {
   const c = $("#onCancel");
   if (c)
     c.style.display =
-      NET.st === "wait" || NET.st === "join" || NET.st === "mm" || NET.st === "ping" ? "" : "none";
+      NET.st === "wait" ||
+      NET.st === "join" ||
+      NET.st === "mm" ||
+      NET.st === "ping"
+        ? ""
+        : "none";
 }
 function openOnline() {
   netQuit();
@@ -357,10 +401,15 @@ $("#onQuick").onclick = async () => {
     netReset();
     NET.st = "mm";
     onlineMsg("Cerco un avversario…");
-    const { data, error } = await ON.sb.rpc("mm_find", { p_rating: S.prof.rating });
+    const { data, error } = await ON.sb.rpc("mm_find", {
+      p_rating: S.prof.rating,
+    });
     if (error) throw error;
     if (data.host) {
-      await netHost(data.room, "Cerco un avversario… (puoi annullare quando vuoi)");
+      await netHost(
+        data.room,
+        "Cerco un avversario… (puoi annullare quando vuoi)",
+      );
       NET.mm = true;
       NET.pingT = setInterval(
         () =>
@@ -379,9 +428,13 @@ $("#onQuick").onclick = async () => {
 $("#onCreate").onclick = async () => {
   SFX.click();
   let code = "";
-  for (let i = 0; i < 4; i++) code += CODE_CH[Math.floor(Math.random() * CODE_CH.length)];
+  for (let i = 0; i < 4; i++)
+    code += CODE_CH[Math.floor(Math.random() * CODE_CH.length)];
   try {
-    await netHost("p-" + code, "Codice stanza: " + code + " · fallo inserire al tuo amico");
+    await netHost(
+      "p-" + code,
+      "Codice stanza: " + code + " · fallo inserire al tuo amico",
+    );
     $("#onCode").value = code;
   } catch (e) {
     netReset();
@@ -415,7 +468,11 @@ $("#onCancel").onclick = () => {
 
 /* l'host spesso esce dal gioco per mandare il codice: al rientro mi ricollego alla stanza */
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden || !(NET.st === "wait" || NET.st === "join" || NET.st === "ping")) return;
+  if (
+    document.hidden ||
+    !(NET.st === "wait" || NET.st === "join" || NET.st === "ping")
+  )
+    return;
   const ch = NET.ch;
   if (!ch || window.__netMock) return;
   const ok = ch.state === "joined";
@@ -439,7 +496,10 @@ $("#onShare").onclick = async () => {
     return;
   }
   const url = inviteLink(code),
-    txt = "Sfidami a Smash Duo! Codice stanza: " + code;
+    txt =
+      "Sfidami a Smash Duo! 🏐\nCODICE STANZA: " +
+      code +
+      "\nHai l'app? Aprila → Online → Entra con codice.\nNon ce l'hai? Tocca il link:";
   try {
     if (navigator.share) {
       await navigator.share({ title: "Smash Duo", text: txt, url });
@@ -460,10 +520,35 @@ function autoJoinFromLink() {
   if (!m) return;
   const code = m[1];
   history.replaceState(null, "", location.pathname);
-  const go = () => {
+  const join = () => {
     show("online");
     $("#onCode").value = code;
-    netJoin("p-" + code).catch((e) => onlineMsg("Errore: " + (e.message || e), true));
+    netJoin("p-" + code).catch((e) =>
+      onlineMsg("Errore: " + (e.message || e), true),
+    );
+  };
+  // aperto da un link (es. dentro WhatsApp): chi ha l'app installata può aprirla e mettere il codice, così gioca a schermo intero
+  const go = () => {
+    if (STANDALONE || window.CG_BUILD) {
+      join();
+      return;
+    }
+    $("#linkCode").textContent = code;
+    $("#linkOv").classList.add("on");
+    $("#linkHere").onclick = () => {
+      SFX.click();
+      $("#linkOv").classList.remove("on");
+      join();
+    };
+    $("#linkCopy").onclick = async () => {
+      SFX.click();
+      try {
+        await navigator.clipboard.writeText(code);
+        toast("Codice copiato: " + code);
+      } catch (e) {
+        toast("Codice: " + code);
+      }
+    };
   };
   if (ON.state === "on") go();
   else {
@@ -479,3 +564,167 @@ function autoJoinFromLink() {
     }, 250);
   }
 }
+
+/* ============ SPETTATORE ============
+   Chi guarda riceve dall'host lo storico degli input dei due giocatori (solo i cambi) e poi quelli in diretta:
+   ricostruisce la partita identica sul suo telefono. Non manda comandi e non incide sulla partita. */
+function histPush(team, t, e) {
+  const h = NET.hist && NET.hist[team];
+  if (!h || t <= h.last) return;
+  const s = JSON.stringify(e);
+  if (s !== h.ls) {
+    h.ev.push([t, e]);
+    h.ls = s;
+  }
+  h.last = t;
+}
+function specSend() {
+  const H = NET.hist;
+  if (!H) return;
+  const CH = 300,
+    n = Math.max(1, Math.ceil(Math.max(H[0].ev.length, H[1].ev.length) / CH));
+  for (let i = 0; i < n; i++)
+    netSend({
+      k: "sg",
+      i,
+      n,
+      go: i === 0 ? NET.go : undefined,
+      a: H[0].ev.slice(i * CH, (i + 1) * CH),
+      b: H[1].ev.slice(i * CH, (i + 1) * CH),
+      la: H[0].last,
+      lb: H[1].last,
+    });
+}
+async function netSpectate(room, nick) {
+  netReset();
+  NET = {
+    st: "spec",
+    spec: true,
+    room,
+    parts: {},
+    S: [{}, {}],
+    last: [-1, -1],
+    t0: performance.now(),
+    nick,
+  };
+  show("online");
+  onlineMsg("Mi collego alla partita di " + (nick || "un amico") + "…");
+  await netOpen(room);
+  NET.lastRx = performance.now();
+  const ask = () => netSend({ k: "spec" });
+  ask();
+  NET.hiT = setInterval(() => {
+    if (NET.st === "spec") ask();
+    else clearInterval(NET.hiT);
+  }, 1500);
+  setTimeout(() => {
+    if (NET.spec && NET.st === "spec" && NET.room === room) {
+      netReset();
+      onlineMsg("La partita non risponde: forse è appena finita.", true);
+    }
+  }, 15000);
+}
+function specFill(team, t, e) {
+  NET.S[team][t] = e;
+  if (t > NET.last[team]) NET.last[team] = t;
+}
+function specRx(m) {
+  if (m.k === "in" && (m.p === 0 || m.p === 1)) {
+    for (let i = 0; i < m.d.length; i++) specFill(m.p, m.t + i, m.d[i]);
+    return;
+  }
+  if (m.k === "bye") {
+    specEnd("La partita è finita.");
+    return;
+  }
+  if (m.k === "sg" && NET.st === "spec") {
+    NET.parts[m.i] = m;
+    if (m.go) NET.go = m.go;
+    if (Object.keys(NET.parts).length < m.n || !NET.go) return;
+    clearInterval(NET.hiT);
+    const ev = [[], []];
+    for (let i = 0; i < m.n; i++) {
+      ev[0].push(...NET.parts[i].a);
+      ev[1].push(...NET.parts[i].b);
+    }
+    const lastT = [m.la, m.lb];
+    for (const tm of [0, 1]) {
+      const E = ev[tm];
+      for (let k = 0; k < E.length; k++) {
+        const t0 = E[k][0],
+          t1 = k + 1 < E.length ? E[k + 1][0] - 1 : lastT[tm];
+        for (let t = t0; t <= t1; t++)
+          if (!NET.S[tm][t]) NET.S[tm][t] = E[k][1];
+      }
+      if (lastT[tm] > NET.last[tm]) NET.last[tm] = lastT[tm];
+    }
+    specStart(NET.go);
+  }
+}
+function specStart(g) {
+  const [c0, s0] = cardChar(g.cards[0].c, "h");
+  const [c1, s1] = cardChar(g.cards[1].c, "g");
+  const m0 = CHM[g.mates[0]],
+    m1 = CHM[g.mates[1]];
+  NET.st = "watch";
+  frSetStatus("spec");
+  NET.d = g.d || NETD;
+  NET.lastRx = performance.now();
+  GM.netPending = {
+    meT: 0,
+    assist: [g.cards[0].assist, g.cards[1].assist],
+    spec: true,
+  };
+  newMatch(
+    "play",
+    [c0, m0, c1, m1],
+    [s0, m0.skins[0], s1, m1.skins[0]],
+    CTM[g.court] || COURTS[0],
+    g.pts,
+    1,
+    2,
+    false,
+    g.seed,
+  );
+  show("game");
+  ctr.hidden = true;
+  hud.classList.add("spec");
+  $("#specBar").hidden = false;
+  $("#specName").textContent = g.cards[0].nick + " vs " + g.cards[1].nick;
+  lastLbl = "";
+  lastMeter = -1;
+  showPop(null);
+  playMusic("match");
+}
+function specReady() {
+  if (NET.st !== "watch") return false;
+  const t = GM.tick;
+  return !!(NET.S[0][t] && NET.S[1][t]);
+}
+function specInputStep() {
+  const t = GM.tick;
+  if (t % 120 === 0 && t > 0) {
+    NET.shash = NET.shash || {};
+    NET.shash[t] = stateHash();
+  }
+  applyIn(GM.teams[0].p[0], NET.S[0][t]);
+  applyIn(GM.teams[1].p[0], NET.S[1][t]);
+  delete NET.S[0][t - 2];
+  delete NET.S[1][t - 2];
+}
+function specLag() {
+  return Math.min(NET.last[0], NET.last[1]) - GM.tick;
+}
+function specEnd(msg) {
+  if (!NET.spec) return;
+  netReset();
+  GM.net = null;
+  $("#specBar").hidden = true;
+  hud.classList.remove("spec");
+  toast(msg);
+  toMenu();
+}
+$("#specExit").onclick = () => {
+  SFX.click();
+  specEnd("Hai smesso di guardare.");
+};

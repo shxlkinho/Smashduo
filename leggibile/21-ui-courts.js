@@ -50,7 +50,9 @@ function renderCourts() {
         SFX.click();
         S.court = ct.id;
         save();
-        $$("#courtRow .court").forEach((x) => x.classList.toggle("sel", x === b));
+        $$("#courtRow .court").forEach((x) =>
+          x.classList.toggle("sel", x === b),
+        );
       }),
   );
   requestAnimationFrame(() =>
@@ -64,7 +66,8 @@ function seg(el, label, vals, names, get, setv) {
     (label ? `<span>${label}</span>` : "") +
     vals
       .map(
-        (v, i) => `<button data-v="${i}" class="${get() === v ? "on" : ""}">${names[i]}</button>`,
+        (v, i) =>
+          `<button data-v="${i}" class="${get() === v ? "on" : ""}">${names[i]}</button>`,
       )
       .join("");
   el.querySelectorAll("button").forEach(
@@ -112,7 +115,18 @@ function withTut(fn) {
 let lastStart = null;
 function beginMatch(ids, court, pts, diff, n, ranked) {
   lastStart = [ids, court, pts, diff, n, ranked];
-  newMatch("play", ids.map(charOf), ids.map(skinOf), court, pts, diff, n, ranked);
+  cgGame(true);
+  if (typeof FR !== "undefined" && FR) frSetStatus("match");
+  newMatch(
+    "play",
+    ids.map(charOf),
+    ids.map(skinOf),
+    court,
+    pts,
+    diff,
+    n,
+    ranked,
+  );
   show("game");
   lastLbl = "";
   lastMeter = -1;
@@ -128,7 +142,14 @@ function beginMatch(ids, court, pts, diff, n, ranked) {
   );
 }
 function startMatch() {
-  beginMatch(SEL.slots.slice(), CTM[S.court], S.set.pts, S.set.diff, SEL.n, false);
+  beginMatch(
+    SEL.slots.slice(),
+    CTM[S.court],
+    S.set.pts,
+    S.set.diff,
+    SEL.n,
+    false,
+  );
 }
 function startRanked() {
   if (!S.me) {

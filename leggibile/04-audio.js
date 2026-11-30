@@ -35,7 +35,15 @@ function tone(f, d, type = "sine", v = 0.3, to = 0, dl = 0) {
   o.start(t);
   o.stop(t + d + 0.03);
 }
-function noise(d, v = 0.3, ft = "lowpass", fq = 1000, q = 1, dl = 0, att = 0.005) {
+function noise(
+  d,
+  v = 0.3,
+  ft = "lowpass",
+  fq = 1000,
+  q = 1,
+  dl = 0,
+  att = 0.005,
+) {
   if (!AC || !S.set.sfx) return;
   const t = AC.currentTime + dl,
     s = AC.createBufferSource(),
@@ -122,10 +130,14 @@ const SFX = {
     noise(0.5, 0.25, "highpass", 3000, 0.5, 0.05, 0.2);
   },
   win() {
-    [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.25, "square", 0.14, 0, i * 0.12));
+    [523, 659, 784, 1046].forEach((f, i) =>
+      tone(f, 0.25, "square", 0.14, 0, i * 0.12),
+    );
   },
   lose() {
-    [392, 330, 262].forEach((f, i) => tone(f, 0.3, "triangle", 0.18, 0, i * 0.16));
+    [392, 330, 262].forEach((f, i) =>
+      tone(f, 0.3, "triangle", 0.18, 0, i * 0.16),
+    );
   },
 };
 function playMusic(k) {

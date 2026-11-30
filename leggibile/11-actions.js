@@ -61,7 +61,7 @@ function afterHit(p, kind, tg, to) {
       }
     }
     op.des = best;
-    best.react = dOf(best).react + (b.fx ? 0.15 : 0) + (b.serve ? 0.1 : 0);
+    best.react = dOf(best).react + (b.fx ? 0.3 : 0) + (b.serve ? 0.1 : 0);
     GM.predT = 0;
   }
 }
@@ -135,7 +135,8 @@ function doPass(p, q = 1) {
   tg.x += rr(-e, e) * 0.7;
   tg.z += rr(-e, e);
   tg.x = tm.side * clamp(Math.abs(tg.x), 0.5, 8);
-  if (hot && R() < 0.35) tg = { x: tm.side * rr(-3, 11), z: rr(-6.5, 6.5), y: 0 };
+  if (hot && R() < 0.35)
+    tg = { x: tm.side * rr(-3, 11), z: rr(-6.5, 6.5), y: 0 };
   let T = q ? 1.3 : 1.05;
   if (tg.x * tm.side < 0) T = clearNet(b, tg, T, 0.2);
   launch(b, tg, T);
@@ -223,10 +224,12 @@ function doSpike(p, aim, q = 1) {
     const ty = p.ch.cls;
     fx = { type: ty, t: 0 };
     if (p === GM.ctrl && GM.ms) GM.ms.sup++;
-    if (ty === "forza") speed *= 1.35;
+    if (ty === "forza") speed *= 1.55;
+    if (ty === "velocita") speed *= 1.1;
+    if (ty === "abilita") speed *= 1.1;
     if (ty === "versatile") {
-      speed *= 1.1;
-      fx.sw = 0.42;
+      speed *= 1.2;
+      fx.sw = 0.6;
     }
     GM.shake = 0.4;
     bigTxt(CLS[ty].sp.toUpperCase() + "!", CLS[ty].c);
@@ -239,7 +242,7 @@ function doSpike(p, aim, q = 1) {
   qFb(p, q);
   if (fx) {
     fx.T = T;
-    if (fx.sw) fx.alt = clamp(-tg.z + sgn(-tg.z || 1) * 0.6, -3.7, 3.7);
+    if (fx.sw) fx.alt = clamp(-tg.z + sgn(-tg.z || 1) * 1.2, -4, 4);
     if (fx.type === "velocita") {
       const wp = {
         x: lerp(b.x, tg.x, 0.62),
@@ -278,12 +281,7 @@ function startCine(p, aim, q, d) {
     op = GM.teams[1 - p.t];
   let tg;
   if (aim) tg = aimTarget(p, aim.ax, aim.ay);
-  else {
-    tg = aiTarget(p);
-    const e = isHuman(p) ? p.err * 0.5 : d.err * (1 + (6 - p.ch.st.tec) * 0.12);
-    tg.x += rr(-e, e);
-    tg.z += rr(-e, e);
-  }
+  else tg = superTarget(p);
   tg.y = 0;
   GM.cine = {
     p,
@@ -294,13 +292,18 @@ function startCine(p, aim, q, d) {
     y1: Math.max(p.y, 0.9) + 0.85,
     tg,
   };
+  const zone = {
+    x: tg.x + rr(-1.4, 1.4),
+    z: clamp(tg.z + rr(-1.6, 1.6), -4, 4),
+  };
+  GM.cine.zone = zone;
   op.plan = "receive";
-  op.dp = { x: tg.x, z: tg.z };
+  op.dp = { x: zone.x, z: zone.z };
   let best = null,
     bt = 1e9;
   for (const o of op.p) {
     if (o.knock > 0) continue;
-    const dd = hyp(o.x - tg.x, o.z - tg.z) / o.spd;
+    const dd = hyp(o.x - zone.x, o.z - zone.z) / o.spd;
     if (dd < bt) {
       bt = dd;
       best = o;
@@ -308,7 +311,7 @@ function startCine(p, aim, q, d) {
   }
   if (best) {
     op.des = best;
-    best.react = 0.18;
+    best.react = 0.35;
   }
   for (const o of op.p) o.triedBlock = false;
   tm.des = p;
@@ -317,6 +320,62 @@ function startCine(p, aim, q, d) {
   SFX.super();
   vib(60);
   GM.shake = 0.15;
+}
+/* super: mira dove i difensori sono più lontani, vicino a righe e angoli */
+function superTarget(p) {
+  const op = GM.teams[1 - p.t],
+    s = -GM.teams[p.t].side;
+  let best = null,
+    bs = -1;
+  for (const x of [2.6, 5, 7.6])
+    for (const z of [-3.7, -1.8, 0, 1.8, 3.7]) {
+      const tx = s * x;
+      let dm = 1e9;
+      for (const o of op.p) dm = Math.min(dm, hyp(o.x - tx, o.z - z));
+      const sc =
+        dm + (Math.abs(z) > 3 ? 0.6 : 0) + (x > 7 ? 0.5 : 0) + R() * 0.8;
+      if (sc > bs) {
+        bs = sc;
+        best = { x: tx, z };
+      }
+    }
+  const e = isHuman(p) ? 0.2 : 0.45;
+  return {
+    x: best.x + rr(-e, e),
+    z: clamp(best.z + rr(-e, e), -4.1, 4.1),
+    y: 0,
+  };
+}
+/* ricevere una super è difficile: serve un tocco perfetto, altrimenti la palla schizza via (punto per chi attacca) */
+function superIn(p) {
+  const b = GM.ball;
+  return !!(b.fx && b.lastTeam !== p.t && b.fx.type !== "forza");
+}
+function deflect(p, txt = "Respinta!") {
+  const b = GM.ball,
+    tm = GM.teams[p.t];
+  registerTouch(p);
+  tm.touches = 3;
+  b.fx = null;
+  b.vx = tm.side * rr(2.5, 6);
+  b.vy = rr(3, 6.5);
+  b.vz = sgn(rr(-1, 1)) * rr(2.5, 7);
+  b.q = 0;
+  b.kind = "deflect";
+  floatTxt(txt, p, "#ff8a8a");
+  SFX.set();
+  GM.shake = 0.2;
+  tm.plan = "defend";
+  tm.des = null;
+  setPose(p, "bump", 0.4);
+}
+function superRecv(p, q) {
+  if (q === 2 || (q === 1 && R() < 0.35)) {
+    doPass(p, 0);
+    floatTxt("PARATA!", p, "#3ddc84");
+    return;
+  }
+  deflect(p);
 }
 function jumpP(p) {
   if (p.jumping) return;
@@ -344,6 +403,25 @@ function doDive(p, q, hit = true) {
   doPass(p, q);
 }
 function blockHit(p, q) {
+  if (GM.ball.fx && !(q === 2 && R() < 0.4)) {
+    const b = GM.ball,
+      s = GM.teams[p.t].side;
+    p.block = false;
+    registerTouch(p);
+    b.fx = null;
+    b.x = s * 0.45;
+    b.vx = s * rr(1, 3);
+    b.vy = rr(3.5, 5.5);
+    b.vz = sgn(rr(-1, 1)) * rr(5.5, 8);
+    b.q = 0;
+    b.lastTeam = p.t;
+    GM.teams[p.t].touches = 3;
+    floatTxt("Mani fuori!", p, "#ff8a1f");
+    SFX.set();
+    GM.teams[p.t].plan = "defend";
+    GM.teams[p.t].des = null;
+    return;
+  }
   if (p === GM.ctrl && isHuman(p) && GM.ms) GM.ms.blk++;
   const b = GM.ball,
     tm = GM.teams[p.t],
@@ -406,7 +484,11 @@ function knockBack(p) {
   vib(40);
 }
 function reachOK(p, b, h0, h1, m = 1) {
-  return hyp(b.x - p.x, b.z - p.z) < p.reach * m && b.y >= h0 + p.y && b.y <= h1 + p.y;
+  return (
+    hyp(b.x - p.x, b.z - p.z) < p.reach * m &&
+    b.y >= h0 + p.y &&
+    b.y <= h1 + p.y
+  );
 }
 function spikeOK(p, b, m = 1) {
   return (

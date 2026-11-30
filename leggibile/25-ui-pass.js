@@ -13,13 +13,18 @@ function renderPass() {
   const lv = passLv(),
     into = S.pass.xp % PASSXP;
   $("#passLv").textContent = "Livello " + lv + "/" + PASS.length;
-  $("#passXp").style.width = (lv >= PASS.length ? 100 : (into / PASSXP) * 100) + "%";
-  $("#passXpT").textContent = lv >= PASS.length ? "Completato" : `${into}/${PASSXP} XP`;
+  $("#passXp").style.width =
+    (lv >= PASS.length ? 100 : (into / PASSXP) * 100) + "%";
+  $("#passXpT").textContent =
+    lv >= PASS.length ? "Completato" : `${into}/${PASSXP} XP`;
   const pb = $("#passBuy");
   pb.textContent = S.pass.prem ? "Premium attivo" : `Premium ${PASSPRICE}`;
   pb.classList.toggle("dark", !!S.pass.prem);
   if (!S.pass.prem)
-    pb.insertAdjacentHTML("beforeend", GEM.replace("<svg", '<svg style="width:16px;height:16px"'));
+    pb.insertAdjacentHTML(
+      "beforeend",
+      GEM.replace("<svg", '<svg style="width:16px;height:16px"'),
+    );
   $("#passRow").innerHTML = PASS.map((t, i) => {
     const n = i + 1,
       ok = lv >= n;
@@ -43,7 +48,11 @@ function renderPass() {
         S.pass.cl[key] = 1;
         save();
         SFX.coin();
-        toast(r.own ? r.n + " sbloccato: lo trovi nel tuo giocatore" : "Premio riscattato!");
+        toast(
+          r.own
+            ? r.n + " sbloccato: lo trovi nel tuo giocatore"
+            : "Premio riscattato!",
+        );
         refreshWallets();
         renderPass();
       }),
@@ -52,7 +61,9 @@ function renderPass() {
 $("#passBuy").onclick = () => {
   if (S.pass.prem) return;
   if (S.gems < PASSPRICE) {
-    toast(`Servono ${PASSPRICE} gemme: il negozio gemme arriva con la versione store.`);
+    toast(
+      `Servono ${PASSPRICE} gemme: il negozio gemme arriva con la versione store.`,
+    );
     return;
   }
   S.gems -= PASSPRICE;

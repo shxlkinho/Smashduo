@@ -20,10 +20,13 @@ function mulberry(a) {
 }
 function shade(h, a) {
   const n = parseInt(h.slice(1), 16),
-    f = (v) => clamp(Math.round(a < 0 ? v * (1 + a) : v + (255 - v) * a), 0, 255);
+    f = (v) =>
+      clamp(Math.round(a < 0 ? v * (1 + a) : v + (255 - v) * a), 0, 255);
   return (
     "#" +
-    ((1 << 24) | (f(n >> 16) << 16) | (f((n >> 8) & 255) << 8) | f(n & 255)).toString(16).slice(1)
+    ((1 << 24) | (f(n >> 16) << 16) | (f((n >> 8) & 255) << 8) | f(n & 255))
+      .toString(16)
+      .slice(1)
   );
 }
 const COIN =
@@ -80,7 +83,8 @@ function pixText(c, s, x, y, col, sc = 1) {
     const g = GL[ch] || GL[" "];
     for (let r = 0; r < 5; r++) {
       const v = +g[r];
-      for (let b = 0; b < 3; b++) if (v & (4 >> b)) c.fillRect(x + b * sc, y + r * sc, sc, sc);
+      for (let b = 0; b < 3; b++)
+        if (v & (4 >> b)) c.fillRect(x + b * sc, y + r * sc, sc, sc);
     }
     x += 4 * sc;
   }

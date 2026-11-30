@@ -5,7 +5,13 @@ function boards(c, w, y, R, dark) {
     i = 0;
   while (x < w) {
     const bw = 64;
-    const bgc = dark ? (i % 2 ? "#101425" : "#141a30") : i % 2 ? "#ffffff" : "#ffd400";
+    const bgc = dark
+      ? i % 2
+        ? "#101425"
+        : "#141a30"
+      : i % 2
+        ? "#ffffff"
+        : "#ffd400";
     c.fillStyle = bgc;
     c.fillRect(x, y, bw, 9);
     c.fillStyle = "rgba(0,0,0,.25)";
@@ -27,7 +33,15 @@ function boards(c, w, y, R, dark) {
 function crowd(c, w, y0, y1, R, bgc) {
   c.fillStyle = bgc;
   c.fillRect(0, y0, w, y1 - y0);
-  const cols = ["#ff5a4e", "#ffd400", "#ffffff", "#2f7bff", "#3ddc84", "#ff9ad5", "#19c3ff"],
+  const cols = [
+      "#ff5a4e",
+      "#ffd400",
+      "#ffffff",
+      "#2f7bff",
+      "#3ddc84",
+      "#ff9ad5",
+      "#19c3ff",
+    ],
     sks = ["#e2a877", "#7a4a2a", "#f1c6a0", "#5e3a22", "#c98d5e"];
   for (let y = y0 + 2; y < y1 - 1; y += 4) {
     c.fillStyle = "rgba(0,0,0,.25)";
@@ -61,7 +75,8 @@ const BACK = {
     c.fillStyle = "#3aa9ee";
     c.fillRect(0, sy, w, 2);
     c.fillStyle = "rgba(255,255,255,.7)";
-    for (let i = 0; i < 30; i++) c.fillRect(R() * w, sy + 3 + R() * (b - sy - 14), 4, 1);
+    for (let i = 0; i < 30; i++)
+      c.fillRect(R() * w, sy + 3 + R() * (b - sy - 14), 4, 1);
     crowd(c, w, b - 20, b - 9, R, "#e3c385");
     boards(c, w, b - 9, R);
   },
@@ -103,13 +118,16 @@ const BACK = {
       c.fillRect(x, b - th, tw, th);
       for (let k = 0; k < tw; k += 2) c.fillRect(x + k, b - th - 2, 1, 2);
       c.fillStyle = "#3a2216";
-      for (let y = b - th + 4; y < b - 14; y += 6) c.fillRect(x + Math.floor(tw / 2), y, 1, 2);
+      for (let y = b - th + 4; y < b - 14; y += 6)
+        c.fillRect(x + Math.floor(tw / 2), y, 1, 2);
     }
     let x = 0;
     while (x < w) {
       const bw = 18 + Math.round(R() * 16),
         bh = 10 + Math.round(R() * 10);
-      c.fillStyle = ["#e7b47e", "#f0c793", "#d99c6a", "#eccf9f"][Math.floor(R() * 4)];
+      c.fillStyle = ["#e7b47e", "#f0c793", "#d99c6a", "#eccf9f"][
+        Math.floor(R() * 4)
+      ];
       c.fillRect(x, b - 9 - bh, bw, bh);
       c.fillStyle = "#c4553a";
       c.fillRect(x, b - 9 - bh - 2, bw, 2);
@@ -174,11 +192,14 @@ function drawBG(c, cm, ct, w, h) {
   }
   if (ct.id === "piazza") {
     c.fillStyle = "rgba(60,35,20,.18)";
-    for (let z = -6; z < 10; z += 1.5) wline(c, cm, [-24, 0, z], [24, 0, z], "rgba(60,35,20,.22)");
+    for (let z = -6; z < 10; z += 1.5)
+      wline(c, cm, [-24, 0, z], [24, 0, z], "rgba(60,35,20,.22)");
   }
   if (ct.id === "neon") {
-    for (let x = -24; x <= 24; x += 2) wline(c, cm, [x, 0, BZ], [x, 0, 10], "rgba(60,242,255,.18)");
-    for (let z = -6; z < 10; z += 2) wline(c, cm, [-24, 0, z], [24, 0, z], "rgba(60,242,255,.18)");
+    for (let x = -24; x <= 24; x += 2)
+      wline(c, cm, [x, 0, BZ], [x, 0, 10], "rgba(60,242,255,.18)");
+    for (let z = -6; z < 10; z += 2)
+      wline(c, cm, [-24, 0, z], [24, 0, z], "rgba(60,242,255,.18)");
   }
   BACK[ct.id](c, w, back, R);
   // campo

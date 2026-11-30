@@ -8,7 +8,7 @@ function sprite(ch, skn, pose, fr = 0, flip = false) {
   const cv2 = document.createElement("canvas");
   cv2.width = SW;
   cv2.height = SH;
-  const c = cv2.getContext("2d");
+  const c = cv2.getContext("2d", { willReadFrequently: true });
   const px = (x, y, col, w = 1, h = 1) => {
     c.fillStyle = col;
     c.fillRect(x, y, w, h);
@@ -362,7 +362,8 @@ function sprite(ch, skn, pose, fr = 0, flip = false) {
   const im = c.getImageData(0, 0, SW, SH),
     d = im.data,
     out = new Uint8ClampedArray(d);
-  const op = (x, y) => x >= 0 && y >= 0 && x < SW && y < SH && d[(y * SW + x) * 4 + 3] > 0;
+  const op = (x, y) =>
+    x >= 0 && y >= 0 && x < SW && y < SH && d[(y * SW + x) * 4 + 3] > 0;
   for (let y = 0; y < SH; y++)
     for (let x = 0; x < SW; x++) {
       if (op(x, y)) continue;
@@ -403,7 +404,15 @@ function poseFrame(p) {
   }
 }
 /* mini-scena per carte e menu */
-function drawPortrait(cvs, ch, skn, bg = null, pose = "idle", fr = 0, scale = 0) {
+function drawPortrait(
+  cvs,
+  ch,
+  skn,
+  bg = null,
+  pose = "idle",
+  fr = 0,
+  scale = 0,
+) {
   const w = SW + 4,
     h = SH + 2;
   cvs.width = w;
@@ -418,4 +427,153 @@ function drawPortrait(cvs, ch, skn, bg = null, pose = "idle", fr = 0, scale = 0)
   c.fillStyle = "rgba(0,0,0,.25)";
   c.fillRect(6, h - 3, 12, 2);
   c.drawImage(sprite(ch, skn, pose, fr), 2, h - SH - 1);
+}
+/* ---------- versione HD (doppia risoluzione) per la partita ----------
+   Scale2x arrotonda i contorni senza perdere lo stile pixel; poi aggiungo dettagli che a 20×28 non ci stavano:
+   occhio con riflesso, bocca, luce sui capelli e sulla maglia. */
+const SPRHD = {},
+  HDK = 2;
+function scale2x(src) {
+  const w = src.width,
+    h = src.height,
+    sc = src.getContext("2d").getImageData(0, 0, w, h),
+    s = new Uint32Array(sc.data.buffer);
+  const o = document.createElement("canvas");
+  o.width = w * 2;
+  o.height = h * 2;
+  const oc = o.getContext("2d", { willReadFrequently: true }),
+    oi = oc.createImageData(w * 2, h * 2),
+    d = new Uint32Array(oi.data.buffer);
+  const at = (x, y) =>
+    s[Math.min(h - 1, Math.max(0, y)) * w + Math.min(w - 1, Math.max(0, x))];
+  for (let y = 0; y < h; y++)
+    for (let x = 0; x < w; x++) {
+      const E = s[y * w + x],
+        B = at(x, y - 1),
+        D = at(x - 1, y),
+        F = at(x + 1, y),
+        H = at(x, y + 1);
+      let e0 = E,
+        e1 = E,
+        e2 = E,
+        e3 = E;
+      if (B !== H && D !== F) {
+        e0 = D === B ? D : E;
+        e1 = B === F ? F : E;
+        e2 = D === H ? D : E;
+        e3 = H === F ? F : E;
+      }
+      const i = y * 2 * w * 2 + x * 2;
+      d[i] = e0;
+      d[i + 1] = e1;
+      d[i + w * 2] = e2;
+      d[i + w * 2 + 1] = e3;
+    }
+  oc.putImageData(oi, 0, 0);
+  return o;
+}
+function spriteHD(ch, skn, pose, fr = 0, flip = false) {
+  const key = ch.id + "|" + skn.id + "|" + pose + "|" + fr + "|" + flip;
+  if (SPRHD[key]) return SPRHD[key];
+  const o = scale2x(sprite(ch, skn, pose, fr, false)),
+    c = o.getContext("2d", { willReadFrequently: true });
+  const u = pose === "bump" || pose === "sad" ? 1 : 0,
+    hy = 4 + u;
+  const px = (x, y, col, w = 1, h = 1) => {
+    c.fillStyle = col;
+    c.fillRect(x, y, w, h);
+  };
+  // occhio: bianco + pupilla + riflesso
+  px(21, hy * 2 + 3, "#f4f6fa", 2, 2);
+  px(22, hy * 2 + 4, "#14141c", 2, 2);
+  px(22, hy * 2 + 4, "#ffffff");
+  // sopracciglio e bocca
+  px(21, hy * 2 + 2, shade(ch.hair, -0.2), 3, 1);
+  px(21, hy * 2 + 8, shade(ch.skin, -0.32), 3, 1);
+  // luce sui capelli (prima riga di pixel del colore dei capelli)
+  const im = c.getImageData(0, 0, o.width, o.height),
+    dd = im.data,
+    hr = parseInt(ch.hair.slice(1), 16),
+    hR = (hr >> 16) & 255,
+    hG = (hr >> 8) & 255,
+    hB = hr & 255;
+  for (let x = 0; x < o.width; x++)
+    for (let y = 0; y < o.height * 0.4; y++) {
+      const i = (y * o.width + x) * 4;
+      if (dd[i + 3] && dd[i] === hR && dd[i + 1] === hG && dd[i + 2] === hB) {
+        const up = ((y - 1) * o.width + x) * 4;
+        if (y > 0 && dd[up + 3] && dd[up] === 16) continue;
+        dd[i] = Math.min(255, hR + 60);
+        dd[i + 1] = Math.min(255, hG + 60);
+        dd[i + 2] = Math.min(255, hB + 60);
+        break;
+      }
+    }
+  c.putImageData(im, 0, 0);
+  // riflesso sulla maglia
+  const tx0 = ch.b === "big" ? 6 : 7;
+  px(tx0 * 2 + 2, (11 + u) * 2 + 1, "rgba(255,255,255,.35)", 1, 10);
+  if (flip) {
+    const f = document.createElement("canvas");
+    f.width = o.width;
+    f.height = o.height;
+    const fc = f.getContext("2d");
+    fc.translate(o.width, 0);
+    fc.scale(-1, 1);
+    fc.drawImage(o, 0, 0);
+    return (SPRHD[key] = f);
+  }
+  return (SPRHD[key] = o);
+}
+/* palla HD: spicchi gialli/bianchi/blu come una vera palla da beach volley, 8 fotogrammi di rotazione */
+const BALLHD = [];
+function ballFrame(k) {
+  if (BALLHD[k]) return BALLHD[k];
+  const R = 7,
+    N = R * 2 + 3,
+    o = document.createElement("canvas");
+  o.width = N;
+  o.height = N;
+  const c = o.getContext("2d"),
+    im = c.createImageData(N, N),
+    d = im.data;
+  const pal = [
+      [255, 212, 0],
+      [247, 248, 251],
+      [47, 123, 255],
+    ],
+    cx = N / 2,
+    cy = N / 2,
+    rot = ((k / 8) * Math.PI * 2) / 3;
+  for (let y = 0; y < N; y++)
+    for (let x = 0; x < N; x++) {
+      const dx = x + 0.5 - cx,
+        dy = y + 0.5 - cy,
+        r = Math.hypot(dx, dy),
+        i = (y * N + x) * 4;
+      if (r > R + 1) continue;
+      let col;
+      if (r > R - 0.2) col = [20, 20, 28];
+      else {
+        const a = Math.atan2(dy, dx) + rot + 0.9 * Math.sin((r / R) * Math.PI),
+          t = ((a + Math.PI * 4) / ((Math.PI * 2) / 3)) % 3,
+          b = Math.floor(t),
+          fr = t - b;
+        col = pal[b];
+        if (fr < 0.08 || fr > 0.94) col = [58, 63, 82];
+        const sh = (dx * 0.55 + dy * 0.8) / R;
+        if (sh > 0.45) col = col.map((v) => (v * 0.76) | 0);
+        else if (sh < -0.55 && r < R - 1.5)
+          col = col.map((v) => Math.min(255, (v * 1.08 + 18) | 0));
+      }
+      d[i] = col[0];
+      d[i + 1] = col[1];
+      d[i + 2] = col[2];
+      d[i + 3] = 255;
+    }
+  c.putImageData(im, 0, 0);
+  c.fillStyle = "#fff";
+  c.fillRect(Math.round(cx - 3), Math.round(cy - 4), 2, 1);
+  c.fillRect(Math.round(cx - 4), Math.round(cy - 3), 1, 1);
+  return (BALLHD[k] = o);
 }

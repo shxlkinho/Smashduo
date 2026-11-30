@@ -1,6 +1,7 @@
 /* ============ CICLO ============ */
 function refreshCanvases() {
   if (screen === "menu") $$("#modes canvas").forEach(modeArt);
+  if (screen === "menu") acctChip();
   if (screen === "courts")
     $$("#courtRow .court").forEach((b) =>
       courtPreview(b.querySelector("canvas"), CTM[b.dataset.ct]),
@@ -16,8 +17,11 @@ function frame(now) {
   if (GM.teams && !GM.paused && !(GM.mode === "play" && GM.state === "end")) {
     acc += dt;
     let n = 0;
-    while (acc >= STEP && n < 8) {
-      if (GM.net && !netReady()) {
+    const spec = GM.net && GM.net.spec,
+      lim = spec && specLag() > 40 ? 400 : 8;
+    if (spec && lim > 8) acc = lim * STEP;
+    while (acc >= STEP && n < lim) {
+      if (spec ? !specReady() : GM.net && !netReady()) {
         acc = Math.min(acc, STEP * 3);
         break;
       }
@@ -25,9 +29,16 @@ function frame(now) {
       acc -= STEP;
       n++;
     }
-    if (n === 8) acc = 0;
+    if (n === lim) acc = 0;
   } else acc = 0;
-  if (GM.net) netFrame(now);
+  if (GM.net && !GM.net.spec) netFrame(now);
+  if (
+    GM.net &&
+    GM.net.spec &&
+    GM.state !== "end" &&
+    now - NET.lastRx > NET_TIMEOUT
+  )
+    specEnd("La partita non risponde più.");
   render();
   hudFrame();
   if (screen === "chars") {
@@ -37,7 +48,14 @@ function frame(now) {
     if (frame.k !== k) {
       frame.k = k;
       const [ps, pf] = sigOf(c);
-      drawPortrait($("#detailCv"), c, skinOf(DET), null, fr ? ps : "idle", fr ? pf : 0);
+      drawPortrait(
+        $("#detailCv"),
+        c,
+        skinOf(DET),
+        null,
+        fr ? ps : "idle",
+        fr ? pf : 0,
+      );
     }
   }
   requestAnimationFrame(frame);
@@ -47,7 +65,8 @@ addEventListener("resize", () => {
   layout.h = setTimeout(layout, 120);
 });
 document.addEventListener("visibilitychange", () => {
-  if (document.hidden && GM.mode === "play" && GM.state !== "end") togglePause(true);
+  if (document.hidden && GM.mode === "play" && GM.state !== "end")
+    togglePause(true);
 });
 startDemo();
 layout();

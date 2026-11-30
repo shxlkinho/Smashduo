@@ -4,9 +4,14 @@ let CM = "roster",
   askSkin = null;
 const SEL = { n: S.mode || 2, act: 0, slots: [] };
 function defSlots(n) {
-  const base = (n === 3 ? S.last3 : S.last).filter((id) => (id === "me" ? !!S.me : !!CHM[id]));
-  const all = ["me", ...CH.map((c) => c.id)].filter((id) => id !== "me" || S.me);
-  for (const id of all) if (base.length < n * 2 && !base.includes(id)) base.push(id);
+  const base = (n === 3 ? S.last3 : S.last).filter((id) =>
+    id === "me" ? !!S.me : !!CHM[id],
+  );
+  const all = ["me", ...CH.map((c) => c.id)].filter(
+    (id) => id !== "me" || S.me,
+  );
+  for (const id of all)
+    if (base.length < n * 2 && !base.includes(id)) base.push(id);
   const r = base.slice(0, n * 2);
   if (S.me && !r.includes("me")) r[0] = "me";
   return r;
@@ -105,7 +110,8 @@ function renderDetail() {
   $("#dSpec").innerHTML = `Super: <b>${SP[c.cls]}</b>.`;
   $("#dBio").textContent = c.bio;
   if (c.me) {
-    $("#dSkins").innerHTML = `<button class="chip on" id="editMe">Modifica giocatore</button>`;
+    $("#dSkins").innerHTML =
+      `<button class="chip on" id="editMe">Modifica giocatore</button>`;
     $("#editMe").onclick = () => {
       SFX.click();
       openCreate();
@@ -116,7 +122,8 @@ function renderDetail() {
   $("#dSkins").innerHTML = c.skins
     .map((s) => {
       const o = owns(c.id, s.id);
-      const cls = s.id === eq ? "chip on" : askSkin === s.id ? "chip ask" : "chip";
+      const cls =
+        s.id === eq ? "chip on" : askSkin === s.id ? "chip ask" : "chip";
       const lab =
         s.id === eq
           ? "In uso"
@@ -128,7 +135,9 @@ function renderDetail() {
       return `<button class="${cls}" data-s="${s.id}"><span class="sw" style="background:${s.shirt}"></span>${s.n} · ${lab}</button>`;
     })
     .join("");
-  $$("#dSkins .chip").forEach((b) => (b.onclick = () => skinTap(c, b.dataset.s)));
+  $$("#dSkins .chip").forEach(
+    (b) => (b.onclick = () => skinTap(c, b.dataset.s)),
+  );
 }
 function skinTap(c, sid) {
   const s = c.skins.find((x) => x.id === sid);
@@ -144,7 +153,9 @@ function skinTap(c, sid) {
     const have = s.cur === "g" ? S.gems : S.coins;
     if (have < s.price) {
       toast(
-        s.cur === "g" ? "Gemme insufficienti." : "Monete insufficienti: gioca per guadagnarne.",
+        s.cur === "g"
+          ? "Gemme insufficienti."
+          : "Monete insufficienti: gioca per guadagnarne.",
       );
       askSkin = null;
     } else {

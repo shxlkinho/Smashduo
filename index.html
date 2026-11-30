@@ -364,6 +364,13 @@ small,p,.mi small,.mode small,.heroInfo small,.mis .mt small,.onMsg,.acctBox p,.
 .frow.dim{opacity:.6}.frow .fn{flex:1;min-width:0}.frow .fn b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.frow .fn small{color:var(--mut);font-size:12px}
 .dot{width:10px;height:10px;flex:none;box-shadow:0 0 0 2px #000;background:#555}.dot.on{background:#3ddc84}.dot.play{background:#ffd400}.dot.busy{background:#ff8a1f}
 .xbtn{width:36px;height:36px;background:var(--p3);border:2px solid var(--line);color:var(--mut);font:700 16px/1 var(--fp);flex:none}
+#specBar[hidden]{display:none!important}
+#actLbl{font-family:var(--fpx)!important;font-size:15px;letter-spacing:.06em}
+.opt p{flex:1;min-width:0}.opt>.seg,.opt>.btn,.opt>.tog{flex:none}
+.nickRow{margin:6px 0 12px;text-align:left}.nickRow label{display:block;font:700 13px var(--fp);opacity:.8;margin-bottom:5px}
+.nickRow>div{display:flex;gap:8px}.nickRow input{flex:1;min-width:0;font:700 17px var(--fpx);padding:9px 11px;border-radius:10px;border:2px solid #ffffff33;background:#0006;color:#fff;user-select:text;-webkit-user-select:text}
+.nickRow small{display:block;margin-top:5px;font:600 12px var(--fp);opacity:.75}.nickRow small.err{color:#ff8a8a;opacity:1}.nickRow small.ok{color:#3ddc84;opacity:1}
+.acctBox{max-height:94vh;max-height:94dvh;overflow-y:auto}@media (max-height:440px){.acctBox h2{font-size:24px;margin:0 0 6px}.acctBox>p{font-size:13px;margin:6px 0}.nickRow{margin:2px 0 8px}}
 
 </style>
 </head>
@@ -413,6 +420,7 @@ small,p,.mi small,.mode small,.heroInfo small,.mis .mt small,.onMsg,.acctBox p,.
 </section>
 <div class="ov" id="acctOv"><div class="box acctBox">
   <h2 id="acctTitle">Salva i progressi</h2>
+  <div class="nickRow"><label for="nickIn">Il tuo nickname</label><div><input id="nickIn" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="3-16 caratteri"><button class="btn sm" id="nickSave">Salva</button></div><small id="nickMsg">Lo vedono gli avversari online, gli amici e la classifica.</small></div>
   <p id="acctText">Accedi per non perdere monete, skin, pass e classifica, e per giocare con gli stessi progressi su qualsiasi telefono.</p>
   <div id="acctBtns">
     <button class="sso g" id="ssoGoogle"><svg viewBox="0 0 16 16"><path d="M15 8.2c0-.6 0-1.1-.1-1.6H8v3h4a3.4 3.4 0 0 1-1.5 2.2v1.9h2.4c1.4-1.3 2.1-3.2 2.1-5.5z" fill="#4285f4"/><path d="M8 15c2 0 3.7-.7 4.9-1.8l-2.4-1.9c-.7.5-1.5.7-2.5.7-1.9 0-3.6-1.3-4.2-3.1H1.3v2A7 7 0 0 0 8 15z" fill="#34a853"/><path d="M3.8 8.9a4.2 4.2 0 0 1 0-2.7v-2H1.3a7 7 0 0 0 0 6.3z" fill="#fbbc05"/><path d="M8 3.9c1.1 0 2.1.4 2.9 1.1l2.1-2.1A7 7 0 0 0 1.3 4.2l2.5 2c.6-1.9 2.3-3.3 4.2-3.3z" fill="#ea4335"/></svg>Continua con Google</button>
@@ -489,7 +497,7 @@ small,p,.mi small,.mode small,.heroInfo small,.mis .mt small,.onMsg,.acctBox p,.
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v0.2 · Open Match</div>
+  <div class="verl" id="ver">Smash Duo v1.2</div>
 </section>
 
 <div id="hud" hidden>
@@ -832,7 +840,7 @@ const newIn=(assist=S.set.assist)=>({assist,jx:0,jy:0,hold:null,press:false,rel:
 /* chi è umano: offline il primo della squadra 0; online anche il primo della squadra 1 (GM.net) */
 function setHumans(){GM.meT=GM.net?GM.net.meT:0;for(const t of GM.teams)for(const p of t.p)p.in=null;if(GM.mode!=='play')return;GM.teams[0].p[0].in=newIn(GM.net?GM.net.assist[0]:S.set.assist);if(GM.net)GM.teams[1].p[0].in=newIn(GM.net.assist[1]);GM.ctrl=GM.teams[GM.meT].p[0]}
 const dOf=p=>GM.mode!=='play'?DIFF[1]:p.t===0?DIFF[Math.max(1,GM.diff)]:DIFF[GM.diff];
-function newMatch(mode,chars,skins,court,pts,diff,n=2,ranked=false,seed=newSeed()){GM.net=GM.netPending||null;GM.netPending=null;seedRNG(seed);GM.seed=seed;GM.tick=0;GM.t=0;GM.cin={jx:0,jy:0};GM.rec=mode==='play'?{seed,args:[mode,chars.map(c=>c.me?'me':c.id),skins.map(k=>k.id),court.id,pts,diff,n,ranked],assist:S.set.assist,log:[]}:null;GM.mode=mode;GM.court=court;GM.ptsTo=pts;GM.diff=diff;GM.n=n;GM.ranked=ranked;GM.teams=[mkTeam(-1,chars.slice(0,n),skins.slice(0,n),0),mkTeam(1,chars.slice(n,2*n),skins.slice(n,2*n),1)];GM.ball={x:0,y:1,z:0,vx:0,vy:0,vz:0,az:0,rot:0,spin:0,held:true,dead:false,fx:null,trail:[],lastTeam:-1,lastP:null,prevP:null,serve:true};GM.parts=[];GM.texts=[];GM.ms={pts:0,aces:0,spk:0,sup:0,perf:0,blk:0,dive:0};GM.serveTeam=mode==='play'?0:R()<.5?0:1;GM.paused=false;setHumans();GM.over=false;buildBG();resetRally();if(mode==='play')updHUD(true)}
+function newMatch(mode,chars,skins,court,pts,diff,n=2,ranked=false,seed=newSeed()){GM.net=GM.netPending||null;GM.netPending=null;seedRNG(seed);GM.seed=seed;GM.tick=0;GM.t=0;GM.cin={jx:0,jy:0};GM.rec=mode==='play'?{seed,args:[mode,chars.map(c=>c.me?'me':c.id),skins.map(k=>k.id),court.id,pts,diff,n,ranked],assist:S.set.assist,log:[]}:null;GM.mode=mode;GM.court=court;GM.ptsTo=pts;GM.diff=diff;GM.n=n;GM.ranked=ranked;GM.teams=[mkTeam(-1,chars.slice(0,n),skins.slice(0,n),0),mkTeam(1,chars.slice(n,2*n),skins.slice(n,2*n),1)];GM.ball={x:0,y:1,z:0,vx:0,vy:0,vz:0,az:0,rot:0,spin:0,held:true,dead:false,fx:null,trail:[],lastTeam:-1,lastP:null,prevP:null,serve:true};GM.parts=[];GM.texts=[];GM.lastLand=null;GM.ms={pts:0,aces:0,spk:0,sup:0,perf:0,blk:0,dive:0};GM.serveTeam=mode==='play'?0:R()<.5?0:1;GM.paused=false;setHumans();GM.over=false;buildBG();resetRally();if(mode==='play')updHUD(true)}
 function basePos(tm){const s=tm.side;return tm.p.length===3?[[s*5.6,-2.5],[s*5.6,2.5],[s*2.8,0]]:[[s*5,-2],[s*5,2]]}
 function resetRally(){const st=GM.serveTeam,T=GM.teams[st],R=GM.teams[1-st],N=T.p.length,srv=T.p[T.nextSrv%N],b=GM.ball;GM.server=srv;Object.assign(b,{dead:false,fx:null,trail:[],lastTeam:-1,lastP:null,prevP:null,serve:true,vx:0,vy:0,vz:0,az:0,held:true,landed:false,kind:null,ng:false,q:1});
  for(const tm of GM.teams){tm.touches=0;tm.des=null;tm.plan=null;for(const p of tm.p){Object.assign(p,{y:0,vy:0,jumping:false,pose:'idle',lock:0,cool:0,vx:0,vz:0,react:0,knock:0,dive:0,block:false,spk:false,noDive:false,face:-tm.side})}}
@@ -863,7 +871,7 @@ function afterHit(p,kind,tg,to){const b=GM.ball;b.kind=kind;const my=GM.teams[p.
  if(!crossing&&kind==='pass'){my.des=to;my.plan='set';my.dp={x:tg.x,z:tg.z};to.react=.05}
  else if(!crossing&&kind==='set'){my.des=to;my.plan='attack';my.dp={x:tg.x,z:tg.z};to.react=.02}
  else if(!crossing){my.des=null;my.plan='defend'}
- else{my.des=null;my.plan='defend';const pr=simulate(b,1);op.plan='receive';op.dp={x:pr.x,z:pr.z};let best=op.p[0],bt=1e9;for(const q of op.p){if(q.knock>0)continue;const dd=hyp(q.x-pr.x,q.z-pr.z)/q.spd;if(dd<bt){bt=dd;best=q}}op.des=best;best.react=dOf(best).react+(b.fx?.15:0)+(b.serve?.1:0);GM.predT=0}
+ else{my.des=null;my.plan='defend';const pr=simulate(b,1);op.plan='receive';op.dp={x:pr.x,z:pr.z};let best=op.p[0],bt=1e9;for(const q of op.p){if(q.knock>0)continue;const dd=hyp(q.x-pr.x,q.z-pr.z)/q.spd;if(dd<bt){bt=dd;best=q}}op.des=best;best.react=dOf(best).react+(b.fx?.3:0)+(b.serve?.1:0);GM.predT=0}
  }
 function puff(x,z,n,col,sp=2){for(let i=0;i<n;i++)GM.parts.push({x,y:.05,z,vx:rnd(-sp,sp),vy:rnd(1,3.5),vz:rnd(-sp,sp),life:rnd(.4,.8),t:0,col,r:rnd(.05,.12)})}
 function doServe(aim,q=1){const srv=GM.server,T=GM.teams[srv.t],b=GM.ball,d=dOf(srv);b.held=false;GM.toss=null;b.x=srv.x-T.side*.3;b.y=Math.max(b.y,2.2);b.z=srv.z;setPose(srv,'serve',.35);
@@ -880,23 +888,31 @@ function doShot(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball;registerTouch(p);con
 function doSpike(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p);const sup=GM.mode==='play'&&(GM.cineGo||wantSuper(p));if(sup&&!GM.cineGo){startCine(p,aim,q,d);return}registerTouch(p);
  let tg;if(aim)tg=aimTarget(p,aim.ax,aim.ay);else if(GM.cineTg)tg={...GM.cineTg};else{tg=aiTarget(p);const e=isHuman(p)?p.err*.5:d.err*(1+(6-p.ch.st.tec)*.12);tg.x+=rr(-e,e);tg.z+=rr(-e,e)}tg.y=0;
  let speed=p.pow*[.6,.9,1.25][q]*(isHuman(p)?1:d.pow),fx=null;if(q===0){tg.x+=rr(-1,1);tg.z+=rr(-1,1)}
- if(sup){p.meter=0;if(isHuman(p))p.in.armed=false;const ty=p.ch.cls;fx={type:ty,t:0};if(p===GM.ctrl&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.35;if(ty==='versatile'){speed*=1.1;fx.sw=.42}GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
+ if(sup){p.meter=0;if(isHuman(p))p.in.armed=false;const ty=p.ch.cls;fx={type:ty,t:0};if(p===GM.ctrl&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.55;if(ty==='velocita')speed*=1.1;if(ty==='abilita')speed*=1.1;if(ty==='versatile'){speed*=1.2;fx.sw=.6}GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
  const dist=hyp(tg.x-b.x,tg.y-b.y,tg.z-b.z);let T=clearNet(b,tg,dist/speed,.32);launch(b,tg,T);b.fx=fx;b.q=q;qFb(p,q);
- if(fx){fx.T=T;if(fx.sw)fx.alt=clamp(-tg.z+sgn(-tg.z||1)*.6,-3.7,3.7);
+ if(fx){fx.T=T;if(fx.sw)fx.alt=clamp(-tg.z+sgn(-tg.z||1)*1.2,-4,4);
   if(fx.type==='velocita'){const wp={x:lerp(b.x,tg.x,.62),z:lerp(b.z,tg.z,.62),y:Math.max(b.y,NET_H+.9)};const v1=speed*1.5,d1=hyp(wp.x-b.x,wp.y-b.y,wp.z-b.z);b.vx=(wp.x-b.x)/d1*v1;b.vy=(wp.y-b.y)/d1*v1;b.vz=(wp.z-b.z)/d1*v1;b.ng=true;fx.t1=d1/v1;fx.tg=tg;fx.T=fx.t1+.35}}
  setPose(p,'spike',.3);SFX.spike();vib(25);GM.shake=Math.max(GM.shake,.14);afterHit(p,'spike',tg)}
 /* la super è di ogni personaggio: si carica toccando la palla e facendo punti, e si usa solo se si vuole */
 function wantSuper(p){if(p.meter<100)return false;if(isHuman(p))return p.in.armed;const my=GM.teams[p.t],op=GM.teams[1-p.t];const late=Math.max(my.score,op.score)>=GM.ptsTo-2;return R()<(late?.8:.45)}
 /* super: parte la scena (schermo scuro, primo piano, salto con aura) mentre gli altri si muovono */
 function startCine(p,aim,q,d){const tm=GM.teams[p.t],op=GM.teams[1-p.t];let tg;
- if(aim)tg=aimTarget(p,aim.ax,aim.ay);else{tg=aiTarget(p);const e=isHuman(p)?p.err*.5:d.err*(1+(6-p.ch.st.tec)*.12);tg.x+=rr(-e,e);tg.z+=rr(-e,e)}tg.y=0;
+ if(aim)tg=aimTarget(p,aim.ax,aim.ay);else tg=superTarget(p);tg.y=0;
  GM.cine={p,aim,q,t:0,dur:GM.net?1.6:p.t===0?1.25:1.8,y1:Math.max(p.y,.9)+.85,tg};
- op.plan='receive';op.dp={x:tg.x,z:tg.z};let best=null,bt=1e9;for(const o of op.p){if(o.knock>0)continue;const dd=hyp(o.x-tg.x,o.z-tg.z)/o.spd;if(dd<bt){bt=dd;best=o}}if(best){op.des=best;best.react=.18}
+ const zone={x:tg.x+rr(-1.4,1.4),z:clamp(tg.z+rr(-1.6,1.6),-4,4)};GM.cine.zone=zone;op.plan='receive';op.dp={x:zone.x,z:zone.z};let best=null,bt=1e9;for(const o of op.p){if(o.knock>0)continue;const dd=hyp(o.x-zone.x,o.z-zone.z)/o.spd;if(dd<bt){bt=dd;best=o}}if(best){op.des=best;best.react=.35}
  for(const o of op.p)o.triedBlock=false;tm.des=p;tm.plan='attack';if(typeof showPop==='function')showPop(null);SFX.super();vib(60);GM.shake=.15}
+/* super: mira dove i difensori sono più lontani, vicino a righe e angoli */
+function superTarget(p){const op=GM.teams[1-p.t],s=-GM.teams[p.t].side;let best=null,bs=-1;
+ for(const x of [2.6,5,7.6])for(const z of [-3.7,-1.8,0,1.8,3.7]){const tx=s*x;let dm=1e9;for(const o of op.p)dm=Math.min(dm,hyp(o.x-tx,o.z-z));const sc=dm+(Math.abs(z)>3?.6:0)+(x>7?.5:0)+R()*.8;if(sc>bs){bs=sc;best={x:tx,z}}}
+ const e=isHuman(p)?.2:.45;return{x:best.x+rr(-e,e),z:clamp(best.z+rr(-e,e),-4.1,4.1),y:0}}
+/* ricevere una super è difficile: serve un tocco perfetto, altrimenti la palla schizza via (punto per chi attacca) */
+function superIn(p){const b=GM.ball;return !!(b.fx&&b.lastTeam!==p.t&&b.fx.type!=='forza')}
+function deflect(p,txt='Respinta!'){const b=GM.ball,tm=GM.teams[p.t];registerTouch(p);tm.touches=3;b.fx=null;b.vx=tm.side*rr(2.5,6);b.vy=rr(3,6.5);b.vz=sgn(rr(-1,1))*rr(2.5,7);b.q=0;b.kind='deflect';floatTxt(txt,p,'#ff8a8a');SFX.set();GM.shake=.2;tm.plan='defend';tm.des=null;setPose(p,'bump',.4)}
+function superRecv(p,q){if(q===2||(q===1&&R()<.35)){doPass(p,0);floatTxt('PARATA!',p,'#3ddc84');return}deflect(p)}
 function jumpP(p){if(p.jumping)return;p.jumping=true;p.vy=Math.sqrt(2*G*p.jump);SFX.jump();if(GM.court.sand)puff(p.x,p.z,5,'#fff1cc',1.2)}
 function doDive(p,q,hit=true){const b=GM.ball,hd=Math.max(.1,hyp(b.x-p.x,b.z-p.z));p.dive=.95;p.diveCD=2.4;p.vx=(b.x-p.x)/hd*6.5;p.vz=(b.z-p.z)/hd*6.5;setPose(p,'dive',1);if(GM.court.sand)puff(p.x,p.z,8,'#fff1cc',1.5);
  if(!hit){floatTxt('Mancato!',p,'#ff8a8a');SFX.jump();return}if(p===GM.ctrl&&GM.mode==='play'&&GM.ms)GM.ms.dive++;floatTxt('Tuffo!',p,'#fff');doPass(p,q)}
-function blockHit(p,q){if(p===GM.ctrl&&isHuman(p)&&GM.ms)GM.ms.blk++;const b=GM.ball,tm=GM.teams[p.t],s=tm.side;p.block=false;registerTouch(p);b.prevP=null;
+function blockHit(p,q){if(GM.ball.fx&&!(q===2&&R()<.4)){const b=GM.ball,s=GM.teams[p.t].side;p.block=false;registerTouch(p);b.fx=null;b.x=s*.45;b.vx=s*rr(1,3);b.vy=rr(3.5,5.5);b.vz=sgn(rr(-1,1))*rr(5.5,8);b.q=0;b.lastTeam=p.t;GM.teams[p.t].touches=3;floatTxt('Mani fuori!',p,'#ff8a1f');SFX.set();GM.teams[p.t].plan='defend';GM.teams[p.t].des=null;return}if(p===GM.ctrl&&isHuman(p)&&GM.ms)GM.ms.blk++;const b=GM.ball,tm=GM.teams[p.t],s=tm.side;p.block=false;registerTouch(p);b.prevP=null;
  if(q===2){b.x=-s*.45;b.vx=-s*rr(2.2,7.5);b.vy=rr(-4,1.8);b.vz=rr(-4.2,4.2);b.kind='block';b.q=2;floatTxt('MURO!',p,'#ff3d3d');SFX.spike();GM.shake=.25;afterHit(p,'block',{x:-s*3,z:b.z,y:0})}
  else if(R()<.16){b.x=s*.45;b.vx=s*rr(1,3);b.vy=rr(3.5,5.5);b.vz=sgn(rr(-1,1))*rr(5.5,8);b.q=0;b.lastTeam=p.t;tm.touches=3;floatTxt('Mani fuori!',p,'#ff8a1f');SFX.set();tm.plan='defend';tm.des=null}
  else{b.x=s*.45;b.vx=s*rr(.8,4.4);b.vy=rr(2.6,6);b.vz=rr(-3.2,3.2);b.q=q;tm.touches=0;b.lastTeam=-1;floatTxt('Toccata!',p,'#4a9bff');SFX.set();const pr=simulate(b,1);tm.plan='receive';tm.dp={x:pr.x,z:pr.z};const oth=tm.p.filter(x=>x!==p);tm.des=oth.length?nearest(oth,pr.x,pr.z):p;tm.des.react=.1}}
@@ -919,7 +935,7 @@ function aiThink(p,dt){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p),side=tm.side;le
  if(GM.state==='rally'){const op=GM.teams[1-p.t];if(op.plan==='attack'&&op.des&&tm.des!==p){const rest=tm.p.filter(q=>q!==tm.des);const bl=nearest(rest,side*.6,op.des.z);if(bl===p){tx=side*.6;tz=clamp(op.des.z,-3.5,3.5);if(op.des.jumping&&!p.jumping&&Math.abs(p.x)<1.3&&!p.triedBlock&&(!GM.cine||GM.cine.dur-GM.cine.t<.3)){p.triedBlock=true;if(R()<(p.t===1?[.35,.55,.75][GM.mode==='play'?GM.diff:1]:.6)){p.block=true;jumpP(p);setPose(p,'block',.6)}}}}if(op.plan!=='attack')p.triedBlock=false}
  moveTo(p,tx,tz,dt,d.spd);if(GM.state==='rally')aiTouch(p)}
 function aiTouch(p){const tm=GM.teams[p.t],b=GM.ball;if(tm.des!==p||p.cool>0||p.knock>0||p.dive>0||b.dead||b.held||!onMySide(p)||tm.touches>=3&&b.lastTeam===p.t)return;const m=b.fx&&b.lastTeam!==p.t?.8:1.1;const hd=hyp(b.x-p.x,b.z-p.z);
- if(tm.plan==='receive'){if(b.vy<0&&reachOK(p,b,.15,1.9,m)){if(forzaIn(p)){if(R()<(p.t===1?[.25,.4,.55][GM.diff]:.45))doPass(p,0);else knockBack(p)}else doPass(p,b.kind==='spike'&&b.q===2&&R()<.45?0:aiQ(p))}else if(b.vy<0&&b.y<.8&&hd>p.reach*m&&hd<p.reach*2.1&&!forzaIn(p)&&!p.noDive&&!(p.diveCD>0)){if(R()<.5)doDive(p,R()<.35?1:0,R()<.8);else p.noDive=true}}
+ if(tm.plan==='receive'){if(b.vy<0&&reachOK(p,b,.15,1.9,m)){if(forzaIn(p)){if(R()<(p.t===1?[.15,.25,.38][GM.diff]:.3))doPass(p,0);else knockBack(p)}else if(superIn(p)){if(R()<(p.t===1?[.25,.35,.48][GM.diff]:.38)){doPass(p,0);floatTxt('PARATA!',p,'#3ddc84')}else deflect(p)}else doPass(p,b.kind==='spike'&&b.q===2&&R()<.45?0:aiQ(p))}else if(b.vy<0&&b.y<.8&&hd>p.reach*m&&hd<p.reach*2.1&&!forzaIn(p)&&!superIn(p)&&!p.noDive&&!(p.diveCD>0)){if(R()<.5)doDive(p,R()<.35?1:0,R()<.8);else p.noDive=true}}
  else if(tm.plan==='set'){if(b.vy<0&&reachOK(p,b,.15,3))doSet(p,aiQ(p))}
  else if(tm.plan==='attack'){if(!p.jumping){const tc=timeTo(b,2.35+p.jump*.9),tr=Math.sqrt(2*p.jump/G);if(tc!==null&&tc<=tr+.04&&hd<2.3&&b.vy<1)jumpP(p)}
   if(spikeOK(p,b))doSpike(p,null,aiQ(p));else if(!p.jumping&&b.vy<0&&b.y<2.1&&reachOK(p,b,.15,2.1))doFree(p)}}
@@ -948,13 +964,14 @@ function humanThink(p,dt){const tm=GM.teams[p.t],b=GM.ball,I=p.in,me=p.t,op=1-p.
  if(ttype==='attack'){if(I.pbuf&&!p.jumping){I.pbuf=null;p.spk=true;jumpP(p)}
   if(p.jumping&&p.spk&&spikeOK(p,b,1.5)){const q=Math.abs(p.vy)<1.8?2:Math.abs(p.vy)<3.8?1:0;p.spk=false;tm.des=p;doSpike(p,aim,q)}
   return}
- if(!I.pbuf&&!(forzaIn(p)&&GM.t-I.pressT<.8))return;
+ if(!I.pbuf&&!(forzaIn(p)&&GM.t-I.pressT<.5))return;
  if(!I.pbuf)I.pbuf={t:I.pressT};
  const ideal=ttype==='receive'?.95:2.1,top=ttype==='receive'?2.3:3.2;
  if(b.vy<0&&reachOK(p,b,.05,top,1.6)){if(b.y>ideal+.15)return;const late=ideal-b.y,early=GM.t-I.pbuf.t;let q=late>.5?0:late>.25?1:early<.2?2:early<.38?1:0;if(hd>p.reach*1.15)q=Math.max(0,q-1);I.pbuf=null;tm.des=p;
-  if(ttype==='receive'&&forzaIn(p)){if(GM.t-I.pressT<.8){doPass(p,0);floatTxt('PRESA!',p,'#3ddc84')}else knockBack(p);return}
+  if(ttype==='receive'&&forzaIn(p)){if(GM.t-I.pressT<.5&&q>0){doPass(p,0);floatTxt('PRESA!',p,'#3ddc84')}else knockBack(p);return}
+  if(ttype==='receive'&&superIn(p)){if(q===2&&(early>.13||late>.16))q=1;superRecv(p,q);return}
   ttype==='receive'?doPass(p,q):doSet(p,q)}
- else if(ttype==='receive'&&b.vy<0&&b.y<1.1&&hd>p.reach*1.3&&hd<p.reach*2.2&&!(p.diveCD>0)){const early=GM.t-I.pbuf.t;I.pbuf=null;tm.des=p;doDive(p,hd>p.reach*1.8?0:1,early<.32)}}
+ else if(ttype==='receive'&&b.vy<0&&b.y<1.1&&hd>p.reach*1.3&&hd<p.reach*2.2&&!(p.diveCD>0)){const early=GM.t-I.pbuf.t;I.pbuf=null;tm.des=p;if(superIn(p)){doDive(p,0,false);return}doDive(p,hd>p.reach*1.8?0:1,early<.32)}}
 
 /* ===== 14-match-flow.js ===== */
 /* ---------- aggiornamento ---------- */
@@ -1008,7 +1025,7 @@ function drawNet(c,cm){const top=NET_H,bot=NET_H-1,zf=-4.5,zn=4.5;
  for(let z=zf+.2;z<=zn-.2;z+=.5)wline(c,cm,[0,top,z],[0,bot,z],'rgba(20,22,30,.45)');
  wline(c,cm,[0,top,zf+.2],[0,top,zn-.2],'#ffffff',HDK);const a=P(cm,0,top,zf+.2),b=P(cm,0,top,zn-.2);pline(c,a.x,a.y+HDK,b.x,b.y+HDK,'#c9cfdb',HDK);
  for(const z of [-4,4]){const p0=P(cm,0,top,z),p1=P(cm,0,top+.8,z);const n=Math.max(2,Math.round(Math.abs(p1.y-p0.y)));for(let i=0;i<n;i++){c.fillStyle=(i>>2)%2?'#fff':'#ff3b2e';c.fillRect(Math.round(lerp(p0.x,p1.x,i/n)),Math.round(lerp(p0.y,p1.y,i/n)),HDK,1)}}}
-function ballHidden(){const f=GM.ball&&GM.ball.fx;if(!f||f.type!=='abilita')return false;const k=f.t/f.T;return k>.3&&k<.7||(k>.2&&k<.8&&Math.sin(GM.t*40)>0)}
+function ballHidden(){const f=GM.ball&&GM.ball.fx;if(!f||f.type!=='abilita')return false;const k=f.t/f.T;return k>.22&&k<.8||(k>.14&&k<.88&&Math.sin(GM.t*40)>0)}
 function drawBallPx(c,cm,b){const q=P(cm,b.x,b.y,b.z);if(q.d<1.5)return;const fx=b.fx,K=HDK;
  const qc=b.q===2?'#ff3d3d':b.q===1?'#3f8cff':null;for(let i=0;i<b.trail.length;i++){const t=b.trail[i],p=P(cm,t.x,t.y,t.z),k=i/b.trail.length;let col=qc?qc:'#ffffff';if(fx)col=fx.type==='forza'?(i%2?'#ffd400':'#ff5a1f'):fx.type==='velocita'?'#7fe7ff':fx.type==='abilita'?'#b25cff':`hsl(${(i*40+GM.t*500)%360},95%,60%)`;c.globalAlpha=(qc||fx)?k:k*.7;c.fillStyle=col;const s=Math.max(1,Math.round(k*4))*(K>1?1:1);c.fillRect(Math.round(p.x-s/2),Math.round(p.y-s/2),s,s)}c.globalAlpha=1;
  if(ballHidden())return;
@@ -1023,9 +1040,9 @@ function render(){const c=bx,cm=GM.camHD||GM.cam,K=HDK;if(!GM.teams||!GM.bg)retu
  const b=GM.ball,all=[...GM.teams[0].p,...GM.teams[1].p];
  for(const p of all){const q=P(cm,p.x,0,p.z);pell(c,q.x,q.y,10,2,'rgba(10,12,20,.35)');c.fillStyle=pcol(p);c.fillRect(Math.round(q.x)-8,Math.round(q.y)+4,17,2);c.fillRect(Math.round(q.x)-10,Math.round(q.y)+2,2,2);c.fillRect(Math.round(q.x)+9,Math.round(q.y)+2,2,2)}
  if(!ballHidden()){const q=P(cm,b.x,0,b.z);if(q.d>1.5)pell(c,q.x,q.y,(clamp(3-b.y*.15,1,3)|0)*K,K,'rgba(10,12,20,.4)')}
- if(GM.state==='rally'&&!b.dead){for(const tm of GM.teams){if(GM.cine&&tm===GM.teams[GM.cine.p.t])continue;if(tm.des&&(tm.plan==='receive'||tm.plan==='set'||tm.plan==='attack')){const pu=.5+Math.sin(GM.t*9)*.1,cc=pcol(tm.des);pring(c,cm,tm.dp.x,tm.dp.z,pu,cc,32,K);pring(c,cm,tm.dp.x,tm.dp.z,pu*.4,cc,16,K)}}}
+ if(GM.state==='rally'&&!b.dead){for(const tm of GM.teams){if(GM.cine&&tm===GM.teams[GM.cine.p.t])continue;if(b.fx&&b.lastTeam!==GM.teams.indexOf(tm)&&(b.vy>0||b.y>2.2))continue;if(tm.des&&(tm.plan==='receive'||tm.plan==='set'||tm.plan==='attack')){const pu=.5+Math.sin(GM.t*9)*.1,cc=pcol(tm.des);pring(c,cm,tm.dp.x,tm.dp.z,pu,cc,32,K);pring(c,cm,tm.dp.x,tm.dp.z,pu*.4,cc,16,K)}}}
  const HL=GM.ctrl&&GM.ctrl.in&&GM.ctrl.in.hold;if(GM.mode==='play'&&HL&&HL.L>.2){const tg=aimPreview(GM.ctrl,HL.ax,HL.ay);const col='#ff3d5a';pring(c,cm,tg.x,tg.z,.45,col,32,K);wline(c,cm,[tg.x-.7,0,tg.z],[tg.x+.7,0,tg.z],col,K);wline(c,cm,[tg.x,0,tg.z-.6],[tg.x,0,tg.z+.6],col,K)}
- if(GM.lastLand&&GM.t-GM.lastLand.t<1.4){const k=(GM.t-GM.lastLand.t)/1.4;pring(c,cm,GM.lastLand.x,GM.lastLand.z,.3+k*.7,GM.lastLand.inb?'#ffffff':'#ff3d5a',32,K)}
+ if(GM.lastLand&&GM.t>=GM.lastLand.t&&GM.t-GM.lastLand.t<1.4){const k=(GM.t-GM.lastLand.t)/1.4;pring(c,cm,GM.lastLand.x,GM.lastLand.z,.3+k*.7,GM.lastLand.inb?'#ffffff':'#ff3d5a',32,K)}
  const items=all.map(p=>({x:p.x,d:P(cm,p.x,0,p.z).d,f:()=>drawPlayerPx(c,cm,p)}));items.push({x:b.x,d:P(cm,b.x,b.y,b.z).d,f:()=>drawBallPx(c,cm,b)});
  for(const q of GM.parts)items.push({x:q.x,d:P(cm,q.x,q.y,q.z).d,f:()=>{const s=P(cm,q.x,q.y,q.z);c.globalAlpha=1-q.t/q.life;c.fillStyle=q.col;c.fillRect(Math.round(s.x),Math.round(s.y),(q.r>.09?2:1)*K,(q.r>.09?2:1)*K);c.globalAlpha=1}});
  items.filter(i=>i.x>0).sort((a,b)=>b.d-a.d).forEach(i=>i.f());drawNet(c,cm);items.filter(i=>i.x<=0).sort((a,b)=>b.d-a.d).forEach(i=>i.f());
@@ -1053,7 +1070,7 @@ function drawCine(m){const c=GM.cine,p=c.p,col=pcol(p),t=c.t,D=c.dur;const q=P(G
  // schermo che si scurisce, luce solo sul personaggio
  const dk=Math.min(1,t/.12);const g=m.createRadialGradient(sx,sy,H*.09,sx,sy,H*.7);g.addColorStop(0,'rgba(5,6,12,0)');g.addColorStop(.3,`rgba(5,6,12,${.42*dk})`);g.addColorStop(1,`rgba(5,6,12,${.78*dk})`);m.fillStyle=g;m.fillRect(0,0,W,H);
  // dove cadrà la palla
- if(c.tg){const pu=.55+Math.sin(GM.t*12)*.12;screenRing(m,c.tg.x,c.tg.z,pu,'#000',6);screenRing(m,c.tg.x,c.tg.z,pu,col,3);screenRing(m,c.tg.x,c.tg.z,pu*.35,col,3)}
+ const zn=c.zone||c.tg;if(zn){const pu=1.75+Math.sin(GM.t*8)*.12;m.save();m.setLineDash([10,8]);screenRing(m,zn.x,zn.z,pu,'#000',5);screenRing(m,zn.x,zn.z,pu,col,2.5);m.restore()}
  // primo piano stile manga: entra da sinistra, resta, esce
  const CI=D*.5;if(t<CI+.22){const ein=1-Math.pow(1-Math.min(1,t/.15),3),kout=t>CI?(t-CI)/.22:0;const ox=-W*.7*(1-ein)-W*.8*kout*kout;
   const top=H*.1,bot=H*.97,tipX=W*.62,tipY=H*.58;if(p.t!==(GM.meT||0)){m.translate(W,0);m.scale(-1,1)}m.translate(Math.round(ox),0);
@@ -1144,11 +1161,14 @@ function menuInfo(){const P=S.prof,lg=league(P.rating),me=myChar();$('#pname').t
  $('#psTag').textContent=S.pass.prem?'':('Lv '+passLv());$('#meBtn').textContent=S.me?'Personalizza':'Crea';acctChip()}
 /* account: ospite o collegato con Google/Apple */
 function acctChip(){const c=$('#acctChip');if(!c)return;const u=typeof ON!=='undefined'&&ON.user,real=u&&!u.is_anonymous;c.classList.toggle('on',!!real);
- $('#acctName').textContent=real?((u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||u.email||'Account'):((typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname)||'Ospite');
+ const nk=typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname;$('#acctName').textContent=nk||(real?((u.user_metadata&&(u.user_metadata.full_name||u.user_metadata.name))||'Account'):'Ospite');
  $('#acctSub').textContent=real?'Progressi salvati':(u?'Ospite · salva i progressi':'Offline')}
 function openAcct(){const u=ON.user,real=u&&!u.is_anonymous;$('#acctTitle').textContent=real?'Il tuo account':'Salva i progressi';
  $('#acctText').textContent=real?('Sei collegato come '+(u.email||'utente')+'. Monete, skin, pass e classifica sono salvati sul cloud: entra con lo stesso account su un altro telefono e li ritrovi.'):'Accedi per non perdere monete, skin, pass e classifica, e per giocare con gli stessi progressi su qualsiasi telefono.';
- $('#acctBtns').style.display=(real||window.CG_BUILD)?'none':'';if(window.CG_BUILD&&!real)$('#acctText').textContent='I tuoi progressi sono salvati in automatico su questo dispositivo e sul cloud del gioco.';$('#acctOut').style.display=real?'':'none';$('#acctOv').classList.add('on')}
+ $('#acctBtns').style.display=(real||window.CG_BUILD)?'none':'';if(window.CG_BUILD&&!real)$('#acctText').textContent='I tuoi progressi sono salvati in automatico su questo dispositivo e sul cloud del gioco.';$('#acctOut').style.display=real?'':'none';$('#nickIn').value=(ON.prof&&ON.prof.nickname)||'';$('#nickMsg').textContent=u?'Lo vedono gli avversari online, gli amici e la classifica.':'Serve la connessione per cambiare nickname.';$('#nickMsg').className='';$('#acctOv').classList.add('on')}
+$('#nickSave').onclick=async()=>{SFX.click();const v=$('#nickIn').value.trim(),m=$('#nickMsg');if(!/^[A-Za-z0-9_]{3,16}$/.test(v)){m.textContent='Da 3 a 16 caratteri: lettere, numeri o _';m.className='err';return}
+ m.textContent='Salvo…';m.className='';const e=await setNick(v);if(e){m.textContent=e;m.className='err';return}m.textContent='Fatto! Ora sei '+v;m.className='ok';acctChip();if(typeof frTrack==='function')frTrack();if(typeof renderOnline==='function'&&screen==='online')renderOnline()};
+$('#nickIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')$('#nickSave').click()});
 $('#acctClose').onclick=()=>{SFX.click();$('#acctOv').classList.remove('on')};
 $('#acctOv').addEventListener('click',e=>{if(e.target.id==='acctOv')$('#acctOv').classList.remove('on')});
 $('#ssoGoogle').onclick=()=>{SFX.click();loginWith('google')};
@@ -1293,10 +1313,10 @@ function renderShop(){$$('#shopTabs button').forEach(b=>b.classList.toggle('on',
 /* --- opzioni --- */
 function openOpts(){renderOpts();show('opts')}
 function renderOpts(){const T=(k,n,d)=>`<div class="opt"><p>${n}<small>${d}</small></p><button class="tog${S.set[k]?' on':''}" data-k="${k}" aria-label="${n}"></button></div>`;
- $('#optsBody').innerHTML=T('sfx','Effetti sonori','Colpi, fischio, tifo')+T('music','Musica','La colonna sonora arriva a breve')+T('vib','Vibrazione','Sulle schiacciate, se il telefono la supporta')+`<div class="opt"><p>Aiuto<small>${['Corsa manuale: muovi tu il giocatore','Corsa assistita: se non tocchi il joystick vai verso la palla','Corsa assistita'][S.set.assist]}</small></p><div class="seg" id="segAs"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Schermo intero<small>Consigliato su telefono</small></p><button class="btn dark sm" id="fsBtn">Attiva</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div>`;
+ $('#optsBody').innerHTML=T('sfx','Effetti sonori','Colpi, fischio, tifo')+T('music','Musica','La colonna sonora arriva a breve')+T('vib','Vibrazione','Sulle schiacciate, se il telefono la supporta')+`<div class="opt"><p>Aiuto<small>Assistita: se non tocchi il joystick corri da solo verso la palla</small></p><div class="seg" id="segAs"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div>`;
  $$('#optsBody .tog').forEach(b=>b.onclick=()=>{S.set[b.dataset.k]=S.set[b.dataset.k]?0:1;save();SFX.click();if(b.dataset.k==='music')playMusic(screen==='game'?'match':'menu');renderOpts()});
  seg($('#segAs'),'',[0,1],['Manuale','Assistita'],()=>S.set.assist,v=>{S.set.assist=v;setTimeout(renderOpts)});
- $('#howBtn').onclick=()=>showTut();$('#fsBtn').onclick=()=>{const el=document.documentElement;try{(el.requestFullscreen||el.webkitRequestFullscreen).call(el).then(()=>{try{screen.orientation.lock('landscape').catch(()=>{})}catch(e){}}).catch(()=>toast('Schermo intero non disponibile qui: aprilo dal browser.'))}catch(e){toast('Schermo intero non disponibile qui.')}};
+ $('#howBtn').onclick=()=>showTut();
  $('#resetBtn').onclick=e=>{if(!e.target.dataset.ask){e.target.dataset.ask=1;e.target.textContent='Sicuro?';return}S=JSON.parse(JSON.stringify(DEF));save();refreshWallets();toast('Progressi azzerati');renderOpts()}}
 let verTaps=0;$('#ver').onclick=()=>{if(++verTaps===5){S.coins+=1000;S.gems+=200;save();refreshWallets();toast('Modalità test: +1000 monete, +200 gemme');verTaps=0}};
 

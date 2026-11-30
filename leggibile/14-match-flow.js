@@ -25,12 +25,14 @@ function update(dt) {
     b.trail.length = 0;
     if (isHuman(p) && p.in.hold && p.in.hold.L > 0.2)
       c.tg = aimTarget(p, p.in.hold.ax, p.in.hold.ay);
-    if (op.plan === "receive" && c.tg && c.t < 0.45) op.dp = { x: c.tg.x, z: c.tg.z };
+    if (op.plan === "receive" && c.tg && c.t < 0.45)
+      op.dp = { x: c.tg.x, z: c.tg.z };
     if (c.t >= c.dur) {
       GM.cine = null;
       GM.cineGo = true;
       GM.cineTg = isHuman(p) ? null : c.tg;
-      const aim = isHuman(p) && p.in.hold && p.in.hold.L > 0.2 ? p.in.hold : c.aim;
+      const aim =
+        isHuman(p) && p.in.hold && p.in.hold.L > 0.2 ? p.in.hold : c.aim;
       doSpike(p, aim, c.q);
       GM.cineGo = false;
       GM.cineTg = null;
@@ -89,7 +91,8 @@ function update(dt) {
   if (GM.state === "serve") {
     const s = GM.server;
     if (!isHuman(s)) {
-      if (GM.timer > 1.1 && s.pose !== "toss" && s.lock <= 0) setPose(s, "toss", 0.5);
+      if (GM.timer > 1.1 && s.pose !== "toss" && s.lock <= 0)
+        setPose(s, "toss", 0.5);
       if (GM.timer > 1.55) doServe(null);
     }
     if (GM.state === "serve") placeHeld();
@@ -102,7 +105,10 @@ function update(dt) {
         GM.state = "end";
         endMatch();
       } else {
-        if (GM.mode === "demo" && Math.max(GM.teams[0].score, GM.teams[1].score) >= 9)
+        if (
+          GM.mode === "demo" &&
+          Math.max(GM.teams[0].score, GM.teams[1].score) >= 9
+        )
           GM.teams[0].score = GM.teams[1].score = 0;
         resetRally();
       }
@@ -198,7 +204,8 @@ function updBall(dt, dead) {
     GM.stuck += dt;
     for (const tm of GM.teams)
       if (tm.plan === "receive" && GM.predT <= 0 && b.vx * tm.side > 0) {
-        const pr = b.fx && b.fx.type === "velocita" && b.ng ? b.fx.tg : simulate(b, 1);
+        const pr =
+          b.fx && b.fx.type === "velocita" && b.ng ? b.fx.tg : simulate(b, 1);
         tm.dp = { x: pr.x, z: pr.z };
       }
     if (GM.predT <= 0) GM.predT = 0.1;
@@ -226,7 +233,13 @@ function land() {
   const b = GM.ball;
   b.ng = false;
   SFX.land();
-  puff(b.x, b.z, GM.court.sand ? 14 : 8, GM.court.sand ? "#f3dca6" : "#ffffff", 2.2);
+  puff(
+    b.x,
+    b.z,
+    GM.court.sand ? 14 : 8,
+    GM.court.sand ? "#f3dca6" : "#ffffff",
+    2.2,
+  );
   const inb = Math.abs(b.x) <= 8 + BR && Math.abs(b.z) <= 4 + BR;
   let w, why;
   if (b.dead) {
@@ -269,7 +282,8 @@ function point(w, why) {
   T.score++;
   if (GM.mode === "play") {
     for (const q of T.p) q.meter = Math.min(100, q.meter + 5);
-    if (b.lastTeam === w && b.lastP) b.lastP.meter = Math.min(100, b.lastP.meter + 6);
+    if (b.lastTeam === w && b.lastP)
+      b.lastP.meter = Math.min(100, b.lastP.meter + 6);
   }
   if (GM.mode === "play" && w === (GM.meT || 0) && GM.ms) {
     GM.ms.pts++;
@@ -283,11 +297,21 @@ function point(w, why) {
   SFX.whistle();
   setTimeout(() => SFX.cheer(), 120);
   if (why) bigTxt(why, w === 0 ? "#ffffff" : "#ff3d5a");
-  if (GM.mode === "play" && b.lastTeam === w && b.lastP && why !== "Rete" && why !== "FUORI!")
+  if (
+    GM.mode === "play" &&
+    b.lastTeam === w &&
+    b.lastP &&
+    why !== "Rete" &&
+    why !== "FUORI!"
+  )
     showPop(b.lastP, b.prevP && b.prevP !== b.lastP ? b.prevP : null);
   if (GM.mode === "play" && T.score >= GM.ptsTo && T.score - O.score >= 2) {
     GM.over = true;
-    bigTxt(w === 0 ? "VITTORIA!" : "SCONFITTA", w === 0 ? "#ffd400" : "#ff3d5a", 2.2);
+    bigTxt(
+      w === 0 ? "VITTORIA!" : "SCONFITTA",
+      w === 0 ? "#ffd400" : "#ff3d5a",
+      2.2,
+    );
     setTimeout(() => (w === 0 ? SFX.win() : SFX.lose()), 500);
   }
   if (GM.mode === "play") {

@@ -87,14 +87,39 @@ const actEnd = (e) => {
 };
 act.addEventListener("pointerup", actEnd);
 act.addEventListener("pointercancel", actEnd);
+/* tastiera (PC): WASD o frecce per muoversi, Spazio per l'azione, Spazio + direzione per mirare, E per la super, Esc pausa */
 const KEYS = {};
+const GAMEKEYS = [
+  "Space",
+  "KeyW",
+  "KeyA",
+  "KeyS",
+  "KeyD",
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+];
+function keyAim() {
+  const x = INP.kx,
+    y = INP.ky,
+    l = Math.hypot(x, y);
+  return l ? { ax: x / l, ay: y / l, L: 1 } : { ax: 0, ay: 0, L: 0 };
+}
 addEventListener("keydown", (e) => {
+  if (
+    GM.mode === "play" &&
+    screen === "game" &&
+    GAMEKEYS.includes(e.code) &&
+    !(e.target && e.target.tagName === "INPUT")
+  )
+    e.preventDefault();
   if (e.repeat) return;
   KEYS[e.code] = 1;
   keyVec();
   if (e.code === "Space" && GM.mode === "play") {
     initAudio();
-    RAW.hold = { ax: 0, ay: 0, L: 0 };
+    RAW.hold = keyAim();
     RAW.press++;
   }
   if (e.code === "Escape" && GM.mode === "play") togglePause(true);
@@ -104,13 +129,22 @@ addEventListener("keyup", (e) => {
   KEYS[e.code] = 0;
   keyVec();
   if (e.code === "Space" && GM.mode === "play") {
+    const h = RAW.hold || { ax: 0, ay: 0, L: 0 };
     RAW.hold = null;
-    RAW.rel = { type: "tap", ax: 0, ay: 0, L: 0 };
+    RAW.rel = { type: h.L > 0.2 ? "aim" : "tap", ax: h.ax, ay: h.ay, L: h.L };
   }
 });
+addEventListener("blur", () => {
+  for (const k in KEYS) KEYS[k] = 0;
+  keyVec();
+});
 function keyVec() {
-  INP.kx = (KEYS.ArrowRight || KEYS.KeyD ? 1 : 0) - (KEYS.ArrowLeft || KEYS.KeyA ? 1 : 0);
-  INP.ky = (KEYS.ArrowDown || KEYS.KeyS ? 1 : 0) - (KEYS.ArrowUp || KEYS.KeyW ? 1 : 0);
+  INP.kx =
+    (KEYS.ArrowRight || KEYS.KeyD ? 1 : 0) -
+    (KEYS.ArrowLeft || KEYS.KeyA ? 1 : 0);
+  INP.ky =
+    (KEYS.ArrowDown || KEYS.KeyS ? 1 : 0) - (KEYS.ArrowUp || KEYS.KeyW ? 1 : 0);
+  if (KEYS.Space && RAW.hold) RAW.hold = keyAim();
 }
 /* tasto SUPER: tocchi la barra quando è carica per attivarla (e di nuovo per annullare) */
 $("#meter").addEventListener("pointerdown", (e) => {
@@ -122,6 +156,10 @@ $("#meter").addEventListener("pointerdown", (e) => {
 /* Un passo di input per ogni passo logico: legge l'input grezzo (o il replay), lo registra e lo applica allo stato */
 const q2 = (v) => Math.round(v * 100) / 100;
 function inputStep() {
+  if (GM.net && GM.net.spec) {
+    specInputStep();
+    return;
+  }
   if (GM.net) {
     netInputStep();
     return;
@@ -134,7 +172,14 @@ function inputStep() {
     const cur = rp.i < L.length && L[rp.i][0] === GM.tick ? L[rp.i] : null;
     if (cur) {
       rp.st = { jx: cur[1], jy: cur[2], h: cur[5] };
-      e = { jx: cur[1], jy: cur[2], p: cur[3], r: cur[4], h: cur[5], a: cur[6] || 0 };
+      e = {
+        jx: cur[1],
+        jy: cur[2],
+        p: cur[3],
+        r: cur[4],
+        h: cur[5],
+        a: cur[6] || 0,
+      };
     } else {
       const s = rp.st || { jx: 0, jy: 0, h: null };
       e = { jx: s.jx, jy: s.jy, p: 0, r: null, h: s.h, a: 0 };
@@ -166,7 +211,9 @@ function inputStep() {
         JSON.stringify(pv[5]) !== hs
       )
         l.push(
-          e.a ? [GM.tick, e.jx, e.jy, e.p, e.r, e.h, 1] : [GM.tick, e.jx, e.jy, e.p, e.r, e.h],
+          e.a
+            ? [GM.tick, e.jx, e.jy, e.p, e.r, e.h, 1]
+            : [GM.tick, e.jx, e.jy, e.p, e.r, e.h],
         );
     }
   }
@@ -233,7 +280,8 @@ const stateHash = () => {
     b.y.toFixed(4),
     b.z.toFixed(4),
   ];
-  for (const t of GM.teams) for (const p of t.p) h.push(p.x.toFixed(4), p.z.toFixed(4));
+  for (const t of GM.teams)
+    for (const p of t.p) h.push(p.x.toFixed(4), p.z.toFixed(4));
   return h.join("|");
 };
 window.__smash = {
@@ -253,5 +301,11 @@ window.__smash = {
     claimable: () => misClaimable(),
   },
   on: () => ON,
-  net: { host: (r) => netHost(r), join: (r) => netJoin(r), rx: (m) => netRx(m), st: () => NET },
+  net: {
+    host: (r) => netHost(r),
+    join: (r) => netJoin(r),
+    spec: (r) => netSpectate(r, "test"),
+    rx: (m) => netRx(m),
+    st: () => NET,
+  },
 };

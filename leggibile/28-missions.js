@@ -13,20 +13,64 @@ const MIS_D = [
   { id: "d_dive2", t: "Fai 2 tuffi", k: "dive", n: 2, c: 110, x: 110 },
   { id: "d_rk1", t: "Gioca 1 Ranked", k: "rkplay", n: 1, c: 130, x: 150 },
   { id: "d_3v3", t: "Gioca una 3v3", k: "p3", n: 1, c: 110, x: 110 },
-  { id: "d_forza", t: "Vinci con un Forza", k: "w_forza", n: 1, c: 140, x: 140 },
-  { id: "d_vel", t: "Vinci con un Velocità", k: "w_velocita", n: 1, c: 140, x: 140 },
-  { id: "d_abi", t: "Vinci con un Abilità", k: "w_abilita", n: 1, c: 140, x: 140 },
-  { id: "d_ver", t: "Vinci con un Versatile", k: "w_versatile", n: 1, c: 140, x: 140 },
+  {
+    id: "d_forza",
+    t: "Vinci con un Forza",
+    k: "w_forza",
+    n: 1,
+    c: 140,
+    x: 140,
+  },
+  {
+    id: "d_vel",
+    t: "Vinci con un Velocità",
+    k: "w_velocita",
+    n: 1,
+    c: 140,
+    x: 140,
+  },
+  {
+    id: "d_abi",
+    t: "Vinci con un Abilità",
+    k: "w_abilita",
+    n: 1,
+    c: 140,
+    x: 140,
+  },
+  {
+    id: "d_ver",
+    t: "Vinci con un Versatile",
+    k: "w_versatile",
+    n: 1,
+    c: 140,
+    x: 140,
+  },
 ];
 const MIS_W = [
   { id: "w_win10", t: "Vinci 10 partite", k: "win", n: 10, c: 500, x: 600 },
-  { id: "w_rkw5", t: "Vinci 5 Ranked", k: "rkwin", n: 5, c: 500, x: 700, g: 15 },
+  {
+    id: "w_rkw5",
+    t: "Vinci 5 Ranked",
+    k: "rkwin",
+    n: 5,
+    c: 500,
+    x: 700,
+    g: 15,
+  },
   { id: "w_pts100", t: "Fai 100 punti", k: "pts", n: 100, c: 450, x: 600 },
   { id: "w_perf50", t: "50 tocchi perfetti", k: "perf", n: 50, c: 450, x: 600 },
   { id: "w_sup12", t: "Usa 12 super", k: "sup", n: 12, c: 400, x: 500 },
   { id: "w_ace10", t: "Fai 10 ace", k: "aces", n: 10, c: 450, x: 600 },
   { id: "w_blk6", t: "Fai 6 muri", k: "blk", n: 6, c: 450, x: 600, g: 10 },
-  { id: "w_clean", t: "Vinci lasciando ≤3 punti", k: "clean", n: 1, c: 400, x: 500, g: 10 },
+  {
+    id: "w_clean",
+    t: "Vinci lasciando ≤3 punti",
+    k: "clean",
+    n: 1,
+    c: 400,
+    x: 500,
+    g: 10,
+  },
 ];
 const DAILY_BONUS_G = 10;
 function dayKey(d = new Date()) {
@@ -58,7 +102,11 @@ function pickMis(pool, key, n) {
   const out = [],
     ks = new Set();
   for (const m of a) {
-    if (ks.has(m.k) || (m.k.startsWith("w_") && [...ks].some((k) => k.startsWith("w_")))) continue;
+    if (
+      ks.has(m.k) ||
+      (m.k.startsWith("w_") && [...ks].some((k) => k.startsWith("w_")))
+    )
+      continue;
     out.push(m);
     ks.add(m.k);
     if (out.length === n) break;
@@ -81,7 +129,11 @@ function misState() {
     M.wp = {};
     M.wc = {};
   }
-  return { M, daily: pickMis(MIS_D, "d" + d, 3), weekly: pickMis(MIS_W, "w" + w, 3) };
+  return {
+    M,
+    daily: pickMis(MIS_D, "d" + d, 3),
+    weekly: pickMis(MIS_W, "w" + w, 3),
+  };
 }
 // chiamata a fine partita: ev = {win,ranked,n,cls,pts,aces,spk,sup,perf,blk,dive,oppPts}
 function misProgress(ev) {
@@ -188,10 +240,7 @@ function renderMis() {
 function misBadge() {
   const n = misClaimable(),
     t = $("#misTag");
-  if (t) {
-    t.textContent = n ? n + " da riscattare" : "3 + 3 attive";
-    t.classList.toggle("y", n > 0);
-  }
+  if (t) t.textContent = n ? String(n) : "";
 }
 function openMis() {
   renderMis();

@@ -31,6 +31,13 @@ async function onlineInit() {
     await pullSave();
     await refreshProfile();
     onSet("on");
+    if (typeof acctChip === "function") acctChip();
+    friendsInit().catch((e) => console.warn("amici", e));
+    if (sessionStorage.getItem("sd_login")) {
+      sessionStorage.removeItem("sd_login");
+      if (!ON.user.is_anonymous)
+        toast("Accesso fatto: i progressi sono salvati");
+    }
   } catch (e) {
     ON.user = null;
     onSet("off", (e && e.message) || "offline");
@@ -38,7 +45,11 @@ async function onlineInit() {
 }
 async function refreshProfile() {
   if (!ON.user) return;
-  const { data, error } = await ON.sb.from("profiles").select("*").eq("id", ON.user.id).single();
+  const { data, error } = await ON.sb
+    .from("profiles")
+    .select("*")
+    .eq("id", ON.user.id)
+    .single();
   if (error) throw error;
   ON.prof = data;
   if (data.matches > 0) {
@@ -107,9 +118,14 @@ async function fetchBoard() {
 }
 async function setNick(n) {
   if (!ON.user) return "Sei offline";
-  const { error } = await ON.sb.from("profiles").update({ nickname: n }).eq("id", ON.user.id);
+  const { error } = await ON.sb
+    .from("profiles")
+    .update({ nickname: n })
+    .eq("id", ON.user.id);
   if (error)
-    return error.code === "23505" ? "Nome già preso" : "Da 3 a 16 caratteri: lettere, numeri o _";
+    return error.code === "23505"
+      ? "Nome già preso"
+      : "Da 3 a 16 caratteri: lettere, numeri o _";
   await refreshProfile();
   return null;
 }
@@ -124,7 +140,8 @@ async function linkEmail(email) {
 function renderOnline() {
   const el = $("#pOnline");
   if (!el) return;
-  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
+  const esc = (s) =>
+    String(s).replace(/[&<>"']/g, (c) => "&#" + c.charCodeAt(0) + ";");
   if (ON.state !== "on") {
     el.innerHTML = `<div class="onl"><b>${ON.state === "conn" ? "Connessione…" : "Offline"}</b><small>${ON.state === "conn" ? "" : "I progressi restano salvati su questo telefono. Classifica e salvataggio cloud funzionano dalla versione online del gioco."}</small>${ON.state === "off" ? '<button class="btn sm" id="onRetry">Riprova</button>' : ""}</div>`;
     const rb = $("#onRetry");
@@ -169,7 +186,8 @@ async function openBoard() {
     return;
   }
   if (!rows.length) {
-    el.innerHTML = '<p class="bmsg">Ancora nessuno in classifica: servono almeno 3 partite.</p>';
+    el.innerHTML =
+      '<p class="bmsg">Ancora nessuno in classifica: servono almeno 3 partite.</p>';
     return;
   }
   const me = ON.prof && ON.prof.nickname;
@@ -185,7 +203,8 @@ async function openBoard() {
 /* carico la libreria Supabase dalla CDN (versione fissata) e mi collego */
 (function () {
   const sc = document.createElement("script");
-  sc.src = "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js";
+  sc.src =
+    "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js";
   sc.async = true;
   sc.onload = () => onlineInit();
   sc.onerror = () => onSet("off", "libreria non raggiungibile");
@@ -193,3 +212,42 @@ async function openBoard() {
 })();
 dragScroll($("#boardBody"), "y");
 dragScroll($("#pKpis"), "y");
+
+/* accesso con Google / Apple. Da ospite provo a "collegare" l'account: stesso utente, non si perde niente.
+   Se quell'account Google è già usato (es. su un altro telefono) entro direttamente in quello e tengo il salvataggio più recente. */
+async function loginWith(provider) {
+  if (!ON.sb) {
+    toast("Online non disponibile adesso");
+    return;
+  }
+  const redirectTo = location.origin + location.pathname;
+  try {
+    sessionStorage.setItem("sd_login", "1");
+  } catch (e) {}
+  let r = null;
+  if (ON.user && ON.user.is_anonymous && ON.sb.auth.linkIdentity) {
+    r = await ON.sb.auth.linkIdentity({ provider, options: { redirectTo } });
+    if (!r.error) return;
+  }
+  r = await ON.sb.auth.signInWithOAuth({ provider, options: { redirectTo } });
+  if (r.error) {
+    const m = String(r.error.message || "");
+    toast(
+      /not enabled|unsupported provider|provider is not/i.test(m)
+        ? provider === "apple"
+          ? "Accesso con Apple in arrivo"
+          : "Accesso con Google non ancora attivo"
+        : "Accesso non riuscito: " + m,
+    );
+  }
+}
+async function logout() {
+  if (!ON.sb) return;
+  await ON.sb.auth.signOut();
+  ON.user = null;
+  ON.prof = null;
+  $("#acctOv").classList.remove("on");
+  toast("Sei uscito: ora giochi come ospite");
+  await onlineInit();
+  acctChip();
+}

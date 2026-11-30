@@ -109,8 +109,22 @@ function setHumans() {
   GM.ctrl = GM.teams[GM.meT].p[0];
 }
 const dOf = (p) =>
-  GM.mode !== "play" ? DIFF[1] : p.t === 0 ? DIFF[Math.max(1, GM.diff)] : DIFF[GM.diff];
-function newMatch(mode, chars, skins, court, pts, diff, n = 2, ranked = false, seed = newSeed()) {
+  GM.mode !== "play"
+    ? DIFF[1]
+    : p.t === 0
+      ? DIFF[Math.max(1, GM.diff)]
+      : DIFF[GM.diff];
+function newMatch(
+  mode,
+  chars,
+  skins,
+  court,
+  pts,
+  diff,
+  n = 2,
+  ranked = false,
+  seed = newSeed(),
+) {
   GM.net = GM.netPending || null;
   GM.netPending = null;
   seedRNG(seed);
@@ -167,6 +181,7 @@ function newMatch(mode, chars, skins, court, pts, diff, n = 2, ranked = false, s
   };
   GM.parts = [];
   GM.texts = [];
+  GM.lastLand = null;
   GM.ms = { pts: 0, aces: 0, spk: 0, sup: 0, perf: 0, blk: 0, dive: 0 };
   GM.serveTeam = mode === "play" ? 0 : R() < 0.5 ? 0 : 1;
   GM.paused = false;
@@ -278,5 +293,7 @@ function placeHeld() {
   }
   b.y =
     1.15 +
-    (s.pose === "toss" ? Math.max(0, ((k) => k * (2 - k))(Math.min(1, s.poseT / 0.45))) * 1.8 : 0);
+    (s.pose === "toss"
+      ? Math.max(0, ((k) => k * (2 - k))(Math.min(1, s.poseT / 0.45))) * 1.8
+      : 0);
 }

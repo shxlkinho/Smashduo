@@ -21,7 +21,8 @@ function humanThink(p, dt) {
     if (GM.toss) {
       const tt = GM.t - GM.toss.t;
       if (rel || tt > 1.3) {
-        const q = Math.abs(tt - 0.64) < 0.09 ? 2 : Math.abs(tt - 0.64) < 0.22 ? 1 : 0;
+        const q =
+          Math.abs(tt - 0.64) < 0.09 ? 2 : Math.abs(tt - 0.64) < 0.22 ? 1 : 0;
         const a = I.pending && I.pending.type === "aim" ? I.pending : null;
         I.pending = null;
         doServe(a, tt > 1.3 ? 0 : q);
@@ -34,8 +35,19 @@ function humanThink(p, dt) {
   }
   if (p.dive > 0) return;
   if (mv) steer(p, jx * p.spd, jy * p.spd * 0.9, dt);
-  else if (I.assist >= 1 && tm.des === p && GM.state === "rally" && (p.react -= dt) <= 0)
-    moveTo(p, tm.dp.x + tm.side * (tm.plan === "attack" ? 0.3 : 0.22), tm.dp.z, dt, 0.95);
+  else if (
+    I.assist >= 1 &&
+    tm.des === p &&
+    GM.state === "rally" &&
+    (p.react -= dt) <= 0
+  )
+    moveTo(
+      p,
+      tm.dp.x + tm.side * (tm.plan === "attack" ? 0.3 : 0.22),
+      tm.dp.z,
+      dt,
+      0.95,
+    );
   else steer(p, 0, 0, dt);
   if (GM.state !== "rally") return;
   if (press) I.pbuf = { t: GM.t };
@@ -58,7 +70,8 @@ function humanThink(p, dt) {
     return;
   }
   if (!onMySide(p) || (b.lastTeam === me && tm.touches >= 3)) return;
-  const ttype = b.lastTeam !== me ? "receive" : tm.touches === 1 ? "set" : "attack";
+  const ttype =
+    b.lastTeam !== me ? "receive" : tm.touches === 1 ? "set" : "attack";
   if (ttype === "attack") {
     if (I.pbuf && !p.jumping) {
       I.pbuf = null;
@@ -73,7 +86,7 @@ function humanThink(p, dt) {
     }
     return;
   }
-  if (!I.pbuf && !(forzaIn(p) && GM.t - I.pressT < 0.8)) return;
+  if (!I.pbuf && !(forzaIn(p) && GM.t - I.pressT < 0.5)) return;
   if (!I.pbuf) I.pbuf = { t: I.pressT };
   const ideal = ttype === "receive" ? 0.95 : 2.1,
     top = ttype === "receive" ? 2.3 : 3.2;
@@ -81,15 +94,21 @@ function humanThink(p, dt) {
     if (b.y > ideal + 0.15) return;
     const late = ideal - b.y,
       early = GM.t - I.pbuf.t;
-    let q = late > 0.5 ? 0 : late > 0.25 ? 1 : early < 0.2 ? 2 : early < 0.38 ? 1 : 0;
+    let q =
+      late > 0.5 ? 0 : late > 0.25 ? 1 : early < 0.2 ? 2 : early < 0.38 ? 1 : 0;
     if (hd > p.reach * 1.15) q = Math.max(0, q - 1);
     I.pbuf = null;
     tm.des = p;
     if (ttype === "receive" && forzaIn(p)) {
-      if (GM.t - I.pressT < 0.8) {
+      if (GM.t - I.pressT < 0.5 && q > 0) {
         doPass(p, 0);
         floatTxt("PRESA!", p, "#3ddc84");
       } else knockBack(p);
+      return;
+    }
+    if (ttype === "receive" && superIn(p)) {
+      if (q === 2 && (early > 0.13 || late > 0.16)) q = 1;
+      superRecv(p, q);
       return;
     }
     ttype === "receive" ? doPass(p, q) : doSet(p, q);
@@ -104,6 +123,10 @@ function humanThink(p, dt) {
     const early = GM.t - I.pbuf.t;
     I.pbuf = null;
     tm.des = p;
+    if (superIn(p)) {
+      doDive(p, 0, false);
+      return;
+    }
     doDive(p, hd > p.reach * 1.8 ? 0 : 1, early < 0.32);
   }
 }
