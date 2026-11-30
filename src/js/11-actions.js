@@ -1,5 +1,5 @@
 /* ---------- tocchi ---------- */
-function registerTouch(p){const tm=GM.teams[p.t],b=GM.ball;if(b.lastTeam===p.t){tm.touches++;b.prevP=b.lastP}else{tm.touches=1;GM.teams[1-p.t].touches=0;b.prevP=null}b.lastTeam=p.t;b.lastP=p;b.serve=false;b.fx=null;b.az=0;b.ng=false;if(GM.mode==='play')tm.meter=Math.min(100,tm.meter+6);p.cool=.32;GM.stuck=0}
+function registerTouch(p){const tm=GM.teams[p.t],b=GM.ball;if(b.lastTeam===p.t){tm.touches++;b.prevP=b.lastP}else{tm.touches=1;GM.teams[1-p.t].touches=0;b.prevP=null}b.lastTeam=p.t;b.lastP=p;b.serve=false;b.fx=null;b.az=0;b.ng=false;if(GM.mode==='play')p.meter=Math.min(100,p.meter+9);p.cool=.32;GM.stuck=0}
 function setPose(p,pose,dur=.32){p.pose=pose;p.poseT=0;p.lock=dur}
 function afterHit(p,kind,tg,to){const b=GM.ball;b.kind=kind;const my=GM.teams[p.t],op=GM.teams[1-p.t];const crossing=tg.x*my.side<0;
  if(!crossing&&kind==='pass'){my.des=to;my.plan='set';my.dp={x:tg.x,z:tg.z};to.react=.05}
@@ -19,18 +19,20 @@ function doPass(p,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p),spd=Math.hypot(
 function doSet(p,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p),passer=b.lastTeam===p.t?b.lastP:null;registerTouch(p);const cand=tm.p.filter(q=>q!==p&&q.knock<=0);const att=cand.length?(cand.filter(q=>q!==passer)[0]||cand[0]):p;const e=[1,.35,.08][q];const tg={x:tm.side*clamp(1.05+rr(-e,e),.4,8),z:clamp(att.z,-2.8,2.8)+rr(-e,e),y:2.95};launch(b,tg,1.05);b.q=q;setPose(p,'set',.35);SFX.set();qFb(p,q);afterHit(p,'set',tg,att)}
 function doFree(p){const tm=GM.teams[p.t],b=GM.ball;registerTouch(p);const tg={x:-tm.side*rr(3.5,6.5),z:rr(-2.8,2.8),y:0};let T=clearNet(b,tg,1.45,.35);launch(b,tg,T);setPose(p,'set',.35);SFX.set();afterHit(p,'free',tg)}
 function doShot(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball;registerTouch(p);const tg=aim?aimTarget(p,aim.ax,aim.ay):aiTarget(p);const dist=Math.hypot(tg.x-b.x,tg.y-b.y,tg.z-b.z);let T=clearNet(b,tg,dist/(7+q*3),.3);launch(b,tg,T);b.q=q;setPose(p,'spike',.3);SFX.serve();qFb(p,q);afterHit(p,'shot',tg)}
-function doSpike(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p);const sup=tm.meter>=100&&GM.mode==='play';if(sup&&!GM.cineGo){startCine(p,aim,q,d);return}registerTouch(p);
+function doSpike(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p);const sup=GM.mode==='play'&&(GM.cineGo||wantSuper(p));if(sup&&!GM.cineGo){startCine(p,aim,q,d);return}registerTouch(p);
  let tg;if(aim)tg=aimTarget(p,aim.ax,aim.ay);else if(GM.cineTg)tg={...GM.cineTg};else{tg=aiTarget(p);const e=isHuman(p)?p.err*.5:d.err*(1+(6-p.ch.st.tec)*.12);tg.x+=rr(-e,e);tg.z+=rr(-e,e)}tg.y=0;
  let speed=p.pow*[.6,.9,1.25][q]*(isHuman(p)?1:d.pow),fx=null;if(q===0){tg.x+=rr(-1,1);tg.z+=rr(-1,1)}
- if(sup){tm.meter=0;const ty=p.ch.cls;fx={type:ty,t:0};if(p.t===0&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.35;if(ty==='versatile'){speed*=1.1;fx.sw=.42}GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
+ if(sup){p.meter=0;if(isHuman(p))GM.armed=false;const ty=p.ch.cls;fx={type:ty,t:0};if(p.t===0&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.35;if(ty==='versatile'){speed*=1.1;fx.sw=.42}GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
  const dist=Math.hypot(tg.x-b.x,tg.y-b.y,tg.z-b.z);let T=clearNet(b,tg,dist/speed,.32);launch(b,tg,T);b.fx=fx;b.q=q;qFb(p,q);
  if(fx){fx.T=T;if(fx.sw)fx.alt=clamp(-tg.z+sgn(-tg.z||1)*.6,-3.7,3.7);
   if(fx.type==='velocita'){const wp={x:lerp(b.x,tg.x,.62),z:lerp(b.z,tg.z,.62),y:Math.max(b.y,NET_H+.9)};const v1=speed*1.5,d1=Math.hypot(wp.x-b.x,wp.y-b.y,wp.z-b.z);b.vx=(wp.x-b.x)/d1*v1;b.vy=(wp.y-b.y)/d1*v1;b.vz=(wp.z-b.z)/d1*v1;b.ng=true;fx.t1=d1/v1;fx.tg=tg;fx.T=fx.t1+.35}}
  setPose(p,'spike',.3);SFX.spike();vib(25);GM.shake=Math.max(GM.shake,.14);afterHit(p,'spike',tg)}
+/* la super è di ogni personaggio: si carica toccando la palla e facendo punti, e si usa solo se si vuole */
+function wantSuper(p){if(p.meter<100)return false;if(isHuman(p))return GM.armed;const my=GM.teams[p.t],op=GM.teams[1-p.t];const late=Math.max(my.score,op.score)>=GM.ptsTo-2;return R()<(late?.8:.45)}
 /* super: parte la scena (schermo scuro, primo piano, salto con aura) mentre gli altri si muovono */
 function startCine(p,aim,q,d){const tm=GM.teams[p.t],op=GM.teams[1-p.t];let tg;
  if(aim)tg=aimTarget(p,aim.ax,aim.ay);else{tg=aiTarget(p);const e=isHuman(p)?p.err*.5:d.err*(1+(6-p.ch.st.tec)*.12);tg.x+=rr(-e,e);tg.z+=rr(-e,e)}tg.y=0;
- GM.cine={p,aim,q,t:0,dur:p.t===0?.95:1.35,y1:Math.max(p.y,.9)+.85,tg};
+ GM.cine={p,aim,q,t:0,dur:p.t===0?1.25:1.8,y1:Math.max(p.y,.9)+.85,tg};
  op.plan='receive';op.dp={x:tg.x,z:tg.z};let best=null,bt=1e9;for(const o of op.p){if(o.knock>0)continue;const dd=Math.hypot(o.x-tg.x,o.z-tg.z)/o.spd;if(dd<bt){bt=dd;best=o}}if(best){op.des=best;best.react=.18}
  for(const o of op.p)o.triedBlock=false;tm.des=p;tm.plan='attack';if(typeof showPop==='function')showPop(null);SFX.super();vib(60);GM.shake=.15}
 function jumpP(p){if(p.jumping)return;p.jumping=true;p.vy=Math.sqrt(2*G*p.jump);SFX.jump();if(GM.court.sand)puff(p.x,p.z,5,'#fff1cc',1.2)}

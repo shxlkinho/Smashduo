@@ -12,7 +12,7 @@ function drawBallPx(c,cm,b){const q=P(cm,b.x,b.y,b.z);if(q.d<1.5)return;const fx
  const x=Math.round(q.x),y=Math.round(q.y);c.fillStyle='#14141c';c.fillRect(x-3,y-4,7,9);c.fillRect(x-4,y-3,9,7);c.fillStyle='#fff';c.fillRect(x-3,y-3,7,7);c.fillRect(x-2,y-4+1,5,1);
  const r=Math.floor(GM.t*12)%4;c.fillStyle='#ffd400';c.fillRect(x-2+(r%2),y-2+(r>1?2:0),2,2);c.fillStyle='#2f7bff';c.fillRect(x+1-(r%2),y+1-(r>1?2:0),2,1);
  if(fx){c.fillStyle=CLS[fx.type].c;c.fillRect(x-3,y-3,1,1);c.fillRect(x+3,y+3,1,1)}if(qc&&!b.held){c.globalAlpha=.55+.35*Math.sin(GM.t*20);c.fillStyle=qc;c.fillRect(x-3,y-6,7,1);c.fillRect(x-3,y+6,7,1);c.fillRect(x-6,y-3,1,7);c.fillRect(x+6,y-3,1,7);c.fillRect(x-5,y-5,2,1);c.fillRect(x+4,y-5,2,1);c.fillRect(x-5,y+5,2,1);c.fillRect(x+4,y+5,2,1);c.fillRect(x-5,y-4,1,1);c.fillRect(x+5,y-4,1,1);c.fillRect(x-5,y+4,1,1);c.fillRect(x+5,y+4,1,1);c.globalAlpha=1}}
-function drawPlayerPx(c,cm,p){const q=P(cm,p.x,p.y,p.z);if(q.d<1.5)return;if(GM.cine&&p===GM.cine.p)drawAura(c,q,pcol(p));let [pose,fr]=poseFrame(p);if(pose==='block')pose='set';if(pose==='dive'){const s=sprite(p.ch,p.sk,'bump',0,p.vx<0);c.save();c.translate(Math.round(q.x),Math.round(q.y));c.rotate(p.vx<0?-1.25:1.25);c.drawImage(s,-SW/2,-SH+1);c.restore()}else{const s=sprite(p.ch,p.sk,pose,fr,p.face<0);c.drawImage(s,Math.round(q.x-SW/2),Math.round(q.y-SH+1))}
+function drawPlayerPx(c,cm,p){const q=P(cm,p.x,p.y,p.z);if(q.d<1.5)return;if(GM.mode==='play'&&p.meter>=100&&!(GM.cine&&GM.cine.p===p))drawSparkles(c,q,p);let [pose,fr]=poseFrame(p);if(pose==='block')pose='set';if(pose==='dive'){const s=sprite(p.ch,p.sk,'bump',0,p.vx<0);c.save();c.translate(Math.round(q.x),Math.round(q.y));c.rotate(p.vx<0?-1.25:1.25);c.drawImage(s,-SW/2,-SH+1);c.restore()}else{const s=sprite(p.ch,p.sk,pose,fr,p.face<0);c.drawImage(s,Math.round(q.x-SW/2),Math.round(q.y-SH+1))}
  if(GM.mode==='play'&&p===GM.ctrl&&!AUTO){const x=Math.round(q.x),y=Math.round(q.y-SH-3+Math.sin(GM.t*7)*1.5);c.fillStyle='#14141c';c.fillRect(x-4,y-1,9,1);c.fillRect(x-3,y+3,7,1);c.fillStyle=pcol(p);c.fillRect(x-3,y,7,1);c.fillRect(x-2,y+1,5,1);c.fillRect(x-1,y+2,3,1);c.fillStyle='#14141c';c.fillRect(x,y+3,1,1)}}
 function render(){const c=bx,cm=GM.cam;if(!GM.teams||!GM.bg)return;c.imageSmoothingEnabled=false;let sx=0,sy=0;if(GM.shake>0){sx=Math.round(rnd(-1,1)*GM.shake*6);sy=Math.round(rnd(-1,1)*GM.shake*4)}
  c.setTransform(1,0,0,1,sx,sy);c.drawImage(GM.bg,0,0);
@@ -49,12 +49,11 @@ function drawCine(m){const c=GM.cine,p=c.p,col=pcol(p),t=c.t,D=c.dur;const q=P(G
  m.save();
  // schermo che si scurisce, luce solo sul personaggio
  const dk=Math.min(1,t/.12);const g=m.createRadialGradient(sx,sy,H*.09,sx,sy,H*.7);g.addColorStop(0,'rgba(5,6,12,0)');g.addColorStop(.3,`rgba(5,6,12,${.42*dk})`);g.addColorStop(1,`rgba(5,6,12,${.78*dk})`);m.fillStyle=g;m.fillRect(0,0,W,H);
- m.globalCompositeOperation='lighter';const rg=m.createRadialGradient(sx,sy,0,sx,sy,H*.2);rg.addColorStop(0,hexA(col,.28*dk));rg.addColorStop(1,hexA(col,0));m.fillStyle=rg;m.fillRect(sx-H*.25,sy-H*.3,H*.5,H*.6);m.globalCompositeOperation='source-over';
  // dove cadrà la palla
  if(c.tg){const pu=.55+Math.sin(GM.t*12)*.12;screenRing(m,c.tg.x,c.tg.z,pu,'#000',6);screenRing(m,c.tg.x,c.tg.z,pu,col,3);screenRing(m,c.tg.x,c.tg.z,pu*.35,col,3)}
  // primo piano stile manga: entra da sinistra, resta, esce
- const CI=.6;if(t<CI+.2){const ein=1-Math.pow(1-Math.min(1,t/.13),3),kout=t>CI?(t-CI)/.2:0;const ox=-W*.7*(1-ein)-W*.8*kout*kout;
-  const top=H*.1,bot=H*.97,tipX=W*.62,tipY=H*.58;m.translate(Math.round(ox),0);
+ const CI=D*.5;if(t<CI+.22){const ein=1-Math.pow(1-Math.min(1,t/.15),3),kout=t>CI?(t-CI)/.22:0;const ox=-W*.7*(1-ein)-W*.8*kout*kout;
+  const top=H*.1,bot=H*.97,tipX=W*.62,tipY=H*.58;if(p.t!==0){m.translate(W,0);m.scale(-1,1)}m.translate(Math.round(ox),0);
   m.globalAlpha=.18;m.strokeStyle='#fff';m.lineWidth=2;for(let i=0;i<22;i++){const a=-.9+i*.085+Math.sin(GM.t*30+i)*.01,L=W*1.2;m.beginPath();m.moveTo(W*.18,H*.55);m.lineTo(W*.18+Math.cos(a)*L,H*.55+Math.sin(a)*L);m.stroke()}m.globalAlpha=1;
   m.fillStyle='#000';m.beginPath();m.moveTo(0,top-12);m.lineTo(tipX+22,tipY);m.lineTo(0,bot+12);m.closePath();m.fill();
   m.fillStyle='#e3261b';m.beginPath();m.moveTo(0,top);m.lineTo(tipX,tipY);m.lineTo(0,bot);m.closePath();m.fill();
@@ -65,3 +64,8 @@ function drawCine(m){const c=GM.cine,p=c.p,col=pcol(p),t=c.t,D=c.dur;const q=P(G
   const img=cutSprite(p,col),ph=H*.8,sc=ph/img.height,jx=Math.round(Math.sin(GM.t*70)*2),jy=Math.round(Math.cos(GM.t*63)*2);m.imageSmoothingEnabled=false;m.drawImage(img,Math.round(W*.05)+jx,Math.round(H*.58-ph*.5)+jy,Math.round(img.width*sc),Math.round(ph))}
  m.restore();
  if(D-t<.09){m.fillStyle=`rgba(255,255,255,${(.09-(D-t))/.09*.55})`;m.fillRect(0,0,W,H)}}
+
+/* super carica: brillantini leggeri intorno al personaggio */
+function drawSparkles(c,q,p){const cx=Math.round(q.x),by=Math.round(q.y),lt=lighten(pcol(p),.65);
+ for(let i=0;i<6;i++){const a=GM.t*1.6+i*TAU/6+p.i,ph=(Math.sin(GM.t*7+i*1.9)+1)/2;if(ph<.35)continue;const x=cx+Math.round(Math.cos(a)*11),y=by-14+Math.round(Math.sin(a)*13);
+  c.fillStyle=i%2?'#fff':lt;c.fillRect(x,y,1,1);if(ph>.7){c.fillRect(x-1,y,3,1);c.fillRect(x,y-1,1,3)}}}

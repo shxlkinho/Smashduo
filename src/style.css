@@ -157,7 +157,7 @@ canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
 .big{font:700 calc(var(--vh)*16)/1 'Pixelify Sans'}
 .reward{display:inline-flex;align-items:center;gap:8px;background:var(--p3);border:2px solid #000;padding:7px 12px;margin-top:8px;font:700 16px/1 'Pixelify Sans'}
 .reward svg{width:20px;height:20px}
-.tut{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;text-align:left}
+.tut{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;text-align:left}
 .tut div{background:var(--p2);border:2px solid var(--line);padding:8px}
 .tut b{display:block;font:700 calc(var(--vh)*4.6)/1.05 'Pixelify Sans';color:var(--acc);margin-bottom:4px;text-transform:uppercase}
 .tut p{margin:0;font:500 calc(var(--vh)*3.5)/1.3 'Pixelify Sans'}
@@ -270,3 +270,11 @@ canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
 .brow b{font:700 16px/1 'Pixelify Sans'}.brow .bn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.brow .bl{font-size:11px;text-transform:uppercase}.brow .br{font:700 15px/1 'Pixelify Sans';text-align:right}.brow small{font-size:11px;color:var(--mut);text-align:right}
 .brow.me{border-color:#ffd400}.bmsg{color:var(--mut);font-size:14px}
 .kpis{overflow-y:auto;min-height:0;max-height:100%;padding-bottom:8px}
+/* tasto super (la barra): si tocca quando è carica */
+#meter{left:59%;pointer-events:auto;cursor:pointer;z-index:3}
+#meter .bars{width:min(calc(var(--vw)*13),130px)}
+#meter.full{border-color:var(--acc2);box-shadow:0 0 14px rgba(255,61,90,.55);animation:pulse .7s ease-in-out infinite alternate}
+#meter.armed{background:var(--acc2);border-color:#fff;box-shadow:0 0 20px rgba(255,61,90,.9)}
+#meter.armed .bars i{background:#fff}
+@keyframes pulse{from{transform:translateX(-50%) scale(1)}to{transform:translateX(-50%) scale(1.08)}}
+@media (prefers-reduced-motion:reduce){#meter.full{animation:none}}

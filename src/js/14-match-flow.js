@@ -32,7 +32,7 @@ function updBall(dt,dead){const b=GM.ball;if(!b.ng)b.vy-=G*dt;
 function land(){const b=GM.ball;b.ng=false;SFX.land();puff(b.x,b.z,GM.court.sand?14:8,GM.court.sand?'#f3dca6':'#ffffff',2.2);const inb=Math.abs(b.x)<=8+BR&&Math.abs(b.z)<=4+BR;let w,why;
  if(b.dead){w=1-b.lastTeam;why='Rete'}else if(inb){const side=b.x<0?0:1;w=1-side;why=b.serve?'ACE!':b.lastTeam!==w?'PUNTO!':b.kind==='spike'?(b.fx?'SUPER!':'SCHIACCIATA!'):b.kind==='block'?'MURO!':'PUNTO!'}else{w=b.lastTeam<0?(b.x<0?1:0):1-b.lastTeam;why='FUORI!'}
  GM.lastLand={x:b.x,z:b.z,inb,t:GM.t};point(w,why)}
-function point(w,why){const b=GM.ball;b.vy=Math.abs(b.vy)*.4;b.vx*=.5;b.vz*=.5;b.y=Math.max(b.y,BR);b.landed=false;b.ng=false;GM.state='point';GM.timer=0;GM.lastWin=w;const T=GM.teams[w],O=GM.teams[1-w];T.score++;if(GM.mode==='play')T.meter=Math.min(100,T.meter+8);
+function point(w,why){const b=GM.ball;b.vy=Math.abs(b.vy)*.4;b.vx*=.5;b.vz*=.5;b.y=Math.max(b.y,BR);b.landed=false;b.ng=false;GM.state='point';GM.timer=0;GM.lastWin=w;const T=GM.teams[w],O=GM.teams[1-w];T.score++;if(GM.mode==='play'){for(const q of T.p)q.meter=Math.min(100,q.meter+5);if(b.lastTeam===w&&b.lastP)b.lastP.meter=Math.min(100,b.lastP.meter+6)}
  if(GM.mode==='play'&&w===0&&GM.ms){GM.ms.pts++;if(b.serve&&b.lastTeam===0)GM.ms.aces++;if(b.kind==='spike'&&b.lastTeam===0)GM.ms.spk++}
  if(GM.serveTeam!==w){GM.serveTeam=w;T.nextSrv=(T.nextSrv+1)%T.p.length}
  SFX.whistle();setTimeout(()=>SFX.cheer(),120);if(why)bigTxt(why,w===0?'#ffffff':'#ff3d5a');if(GM.mode==='play'&&b.lastTeam===w&&b.lastP&&why!=='Rete'&&why!=='FUORI!')showPop(b.lastP,b.prevP&&b.prevP!==b.lastP?b.prevP:null);

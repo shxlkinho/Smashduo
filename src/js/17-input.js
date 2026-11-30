@@ -6,17 +6,19 @@ const joyEnd=e=>{if(e.pointerId!==joyId)return;joyId=null;INP.jx=INP.jy=0;joyK.s
 act.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();actId=e.pointerId;act.setPointerCapture(e.pointerId);const r=act.getBoundingClientRect();actC=toApp(r.left+r.width/2,r.top+r.height/2);RAW.hold={ax:0,ay:0,L:0};RAW.press++;act.classList.add('down');actK.style.transform=''});
 act.addEventListener('pointermove',e=>{if(e.pointerId!==actId||!RAW.hold)return;const [x,y]=toApp(e.clientX,e.clientY);let dx=x-actC[0],dy=y-actC[1];const R=80,L=Math.hypot(dx,dy);const k=L>R?R/L:1;dx*=k;dy*=k;actK.style.transform=`translate(${dx*.6}px,${dy*.6}px)`;RAW.hold={ax:dx/R,ay:dy/R,L:Math.min(1,L/R)}});
 const actEnd=e=>{if(e.pointerId!==actId)return;actId=null;act.classList.remove('down');actK.style.transform='';const h=RAW.hold||{L:0,ax:0,ay:0};RAW.hold=null;RAW.rel={type:h.L>.2&&e.type!=='pointercancel'?'aim':'tap',ax:h.ax,ay:h.ay,L:h.L,c:e.type==='pointercancel'}};act.addEventListener('pointerup',actEnd);act.addEventListener('pointercancel',actEnd);
-const KEYS={};addEventListener('keydown',e=>{if(e.repeat)return;KEYS[e.code]=1;keyVec();if(e.code==='Space'&&GM.mode==='play'){initAudio();RAW.hold={ax:0,ay:0,L:0};RAW.press++}if(e.code==='Escape'&&GM.mode==='play')togglePause(true)});
+const KEYS={};addEventListener('keydown',e=>{if(e.repeat)return;KEYS[e.code]=1;keyVec();if(e.code==='Space'&&GM.mode==='play'){initAudio();RAW.hold={ax:0,ay:0,L:0};RAW.press++}if(e.code==='Escape'&&GM.mode==='play')togglePause(true);if(e.code==='KeyE'&&GM.mode==='play')RAW.arm=1});
 addEventListener('keyup',e=>{KEYS[e.code]=0;keyVec();if(e.code==='Space'&&GM.mode==='play'){RAW.hold=null;RAW.rel={type:'tap',ax:0,ay:0,L:0}}});
 function keyVec(){INP.kx=(KEYS.ArrowRight||KEYS.KeyD?1:0)-(KEYS.ArrowLeft||KEYS.KeyA?1:0);INP.ky=(KEYS.ArrowDown||KEYS.KeyS?1:0)-(KEYS.ArrowUp||KEYS.KeyW?1:0)}
+/* tasto SUPER: tocchi la barra quando è carica per attivarla (e di nuovo per annullare) */
+$('#meter').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();if(GM.mode==='play')RAW.arm=1});
 /* Un passo di input per ogni passo logico: legge l'input grezzo (o il replay), lo registra e lo applica allo stato */
 const q2=v=>Math.round(v*100)/100;
 function inputStep(){let e;const rp=GM.replay;
- if(rp){const L=rp.log;while(rp.i<L.length&&L[rp.i][0]<GM.tick)rp.i++;const cur=rp.i<L.length&&L[rp.i][0]===GM.tick?L[rp.i]:null;if(cur){rp.st={jx:cur[1],jy:cur[2],h:cur[5]};e={jx:cur[1],jy:cur[2],p:cur[3],r:cur[4],h:cur[5]}}else{const s=rp.st||{jx:0,jy:0,h:null};e={jx:s.jx,jy:s.jy,p:0,r:null,h:s.h}}}
- else{e={jx:q2(clamp(INP.jx+INP.kx,-1,1)),jy:q2(clamp(INP.jy+INP.ky,-1,1)),p:RAW.press?1:0,r:RAW.rel,h:RAW.hold?[q2(RAW.hold.ax),q2(RAW.hold.ay),q2(RAW.hold.L)]:null};RAW.press=0;RAW.rel=null;
-  const rec=GM.rec;if(rec){const l=rec.log,pv=l.length?l[l.length-1]:null;const hs=JSON.stringify(e.h);if(e.p||e.r||!pv||pv[1]!==e.jx||pv[2]!==e.jy||JSON.stringify(pv[5])!==hs)l.push([GM.tick,e.jx,e.jy,e.p,e.r,e.h])}}
+ if(rp){const L=rp.log;while(rp.i<L.length&&L[rp.i][0]<GM.tick)rp.i++;const cur=rp.i<L.length&&L[rp.i][0]===GM.tick?L[rp.i]:null;if(cur){rp.st={jx:cur[1],jy:cur[2],h:cur[5]};e={jx:cur[1],jy:cur[2],p:cur[3],r:cur[4],h:cur[5],a:cur[6]||0}}else{const s=rp.st||{jx:0,jy:0,h:null};e={jx:s.jx,jy:s.jy,p:0,r:null,h:s.h,a:0}}}
+ else{e={jx:q2(clamp(INP.jx+INP.kx,-1,1)),jy:q2(clamp(INP.jy+INP.ky,-1,1)),p:RAW.press?1:0,r:RAW.rel,h:RAW.hold?[q2(RAW.hold.ax),q2(RAW.hold.ay),q2(RAW.hold.L)]:null,a:RAW.arm?1:0};RAW.press=0;RAW.rel=null;RAW.arm=0;
+  const rec=GM.rec;if(rec){const l=rec.log,pv=l.length?l[l.length-1]:null;const hs=JSON.stringify(e.h);if(e.p||e.r||e.a||!pv||pv[1]!==e.jx||pv[2]!==e.jy||JSON.stringify(pv[5])!==hs)l.push(e.a?[GM.tick,e.jx,e.jy,e.p,e.r,e.h,1]:[GM.tick,e.jx,e.jy,e.p,e.r,e.h])}}
  GM.cin.jx=e.jx;GM.cin.jy=e.jy;GM.hold=e.h?{ax:e.h[0],ay:e.h[1],L:e.h[2]}:null;
- GM.pressEdge=!!e.p;GM.relEdge=!!e.r;if(e.p)GM.pressT=GM.t;
+ if(e.a&&GM.ctrl&&GM.ctrl.meter>=100&&!GM.cine)GM.armed=!GM.armed;GM.pressEdge=!!e.p;GM.relEdge=!!e.r;if(e.p)GM.pressT=GM.t;
  if(e.r){if(!e.r.c){GM.pending={type:e.r.type,ax:e.r.ax,ay:e.r.ay,L:e.r.L,t:GM.t};if(e.r.type==='aim')GM.lastAim={type:'aim',ax:e.r.ax,ay:e.r.ay}}}}
 /* Rigioca una partita registrata (stesso seed + stessi input = stessa partita) */
 function replayMatch(rec){const a=rec.args;S.set.assist=rec.assist;newMatch(a[0],a[1].map(charOf),a[1].map((id,i)=>{const c=charOf(id);return c.skins.find(k=>k.id===a[2][i])||c.skins[0]}),CTM[a[3]],a[4],a[5],a[6],a[7],rec.seed);GM.replay={log:rec.log,i:0,st:null};GM.rec=null}
