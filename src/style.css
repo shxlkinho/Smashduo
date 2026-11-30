@@ -322,3 +322,6 @@ input,textarea{-webkit-user-select:text;user-select:text;touch-action:manipulati
 .sso.a{background:#000;color:#fff;border-color:#444}
 .acctNote{display:block;color:var(--mut);font-size:11px;margin:6px 0 10px}.acctNote a{color:var(--acc)}
 @media (max-height:340px){.heroInfo small{display:none}.tabbar button span{display:none}}
+
+.cg #fsBtn,.cg #acctBtns,.cg .acctNote,.cg #onShare{display:none!important}
+.cg #shopTabs [data-t=gemme]{display:none!important}

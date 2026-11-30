@@ -9,7 +9,7 @@ function acctChip(){const c=$('#acctChip');if(!c)return;const u=typeof ON!=='und
  $('#acctSub').textContent=real?'Progressi salvati':(u?'Ospite · salva i progressi':'Offline')}
 function openAcct(){const u=ON.user,real=u&&!u.is_anonymous;$('#acctTitle').textContent=real?'Il tuo account':'Salva i progressi';
  $('#acctText').textContent=real?('Sei collegato come '+(u.email||'utente')+'. Monete, skin, pass e classifica sono salvati sul cloud: entra con lo stesso account su un altro telefono e li ritrovi.'):'Accedi per non perdere monete, skin, pass e classifica, e per giocare con gli stessi progressi su qualsiasi telefono.';
- $('#acctBtns').style.display=real?'none':'';$('#acctOut').style.display=real?'':'none';$('#acctOv').classList.add('on')}
+ $('#acctBtns').style.display=(real||window.CG_BUILD)?'none':'';if(window.CG_BUILD&&!real)$('#acctText').textContent='I tuoi progressi sono salvati in automatico su questo dispositivo e sul cloud del gioco.';$('#acctOut').style.display=real?'':'none';$('#acctOv').classList.add('on')}
 $('#acctClose').onclick=()=>{SFX.click();$('#acctOv').classList.remove('on')};
 $('#acctOv').addEventListener('click',e=>{if(e.target.id==='acctOv')$('#acctOv').classList.remove('on')});
 $('#ssoGoogle').onclick=()=>{SFX.click();loginWith('google')};$('#ssoApple').onclick=()=>{SFX.click();loginWith('apple')};
@@ -18,7 +18,7 @@ function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clea
 function refreshWallets(){$$('.wallet').forEach(w=>w.innerHTML=`<span class="pill">${COIN}<span>${S.coins}</span></span><span class="pill">${GEM}<span>${S.gems}</span></span>`)}
 function startDemo(){const n=Math.random()<.3?3:2;const ids=[...CH].sort(()=>Math.random()-.5).slice(0,n*2);const ct=COURTS[Math.floor(Math.random()*COURTS.length)];newMatch('demo',ids,ids.map(c=>c.skins[Math.floor(Math.random()*2)]),ct,99,1,n)}
 /* schermo intero: va chiesto durante un tocco (regola dei browser). Su Android blocca anche l'orizzontale */
-function goFull(){const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement||!rq)return;
+function goFull(){if(window.CG_BUILD)return;const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement||!rq)return;
  try{const p=rq.call(d,{navigationUI:'hide'});const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};p&&p.then?p.then(lock,()=>{}):lock()}catch(e){}}
 function toggleFull(){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else goFull()}
 const IOS=/iP(hone|od)/.test(navigator.userAgent)&&!window.MSStream,STANDALONE=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;

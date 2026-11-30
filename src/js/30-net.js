@@ -43,7 +43,7 @@ function netStart(g){const meT=NET.host?0:1;const [c0,s0]=cardChar(g.cards[0].c,
  const neutral={jx:0,jy:0,p:0,r:null,h:null,a:0};for(let t=0;t<D;t++){NET.loc[t]=neutral;NET.rem[t]=neutral}Object.assign(NET.rem,pre);NET.pre=null;
  GM.netPending={meT,assist:[g.cards[0].assist,g.cards[1].assist]};clearInterval(NET.pingT);if(NET.host&&ON.sb)ON.sb.rpc('mm_cancel').then(()=>{},()=>{});
  newMatch('play',[c0,m0,c1,m1],[s0,m0.skins[0],s1,m1.skins[0]],CTM[g.court]||COURTS[0],g.pts,1,2,true,g.seed);
- show('game');lastLbl='';lastMeter=-1;$('#pauseOv').classList.remove('on');$('#endOv').classList.remove('on');showPop(null);playMusic('match');SFX.whistle();
+ cgGame(true);show('game');lastLbl='';lastMeter=-1;$('#pauseOv').classList.remove('on');$('#endOv').classList.remove('on');showPop(null);playMusic('match');SFX.whistle();
  bigTxt('VS '+String(NET.opp.nick).toUpperCase().slice(0,14),'#ffd400',1.6)}
 /* --- passo logico: genera l'input locale (per il futuro) e controlla che ci sia quello dell'altro --- */
 function netReady(){if(NET.st!=='play')return false;while(NET.gen<GM.tick+NET.d){const e=sampleLocal();NET.loc[NET.gen]=e;NET.buf.push(e);NET.gen++}
