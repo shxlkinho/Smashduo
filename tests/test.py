@@ -23,13 +23,23 @@ async def menus(b, vp, name):
     print(f'[menu {name}]')
     pg, errs = await page(b, vp)
     await pg.click('#startBtn', force=True)
-    for go, scr in [('play', 'chars'), ('online', 'online'), ('friends', 'friends'), ('shop', 'shop'), ('pass', 'pass'), ('me', 'create'), ('profile', 'profile'), ('missions', 'missions'), ('opts', 'opts')]:
+    for go, scr in [('team', 'team'), ('friends', 'friends'), ('shop', 'shop'), ('pass', 'pass'), ('me', 'create'), ('profile', 'profile'), ('missions', 'missions'), ('opts', 'opts')]:
         await pg.evaluate("()=>document.querySelector('#menu').classList.contains('on')||document.querySelector('.screen.on [data-back]').click()")
         await pg.evaluate("()=>{const b=[...document.querySelectorAll('.screen.on [data-back]')];if(b[0])b[0].click()}")
         await pg.evaluate("()=>{document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.querySelector('#menu').classList.add('on')}")
         await pg.click(f'[data-go="{go}"]', force=True); await pg.wait_for_timeout(250)
         on = await pg.evaluate("()=>document.querySelector('.screen.on')?.id")
         check(on == scr, f'{name}: "{go}" apre {scr} (aperto: {on})')
+    # lobby: menu modalità dal basso, scelta del formato, PRONTO
+    await pg.evaluate("()=>{document.querySelectorAll('.screen').forEach(s=>s.classList.remove('on'));document.querySelector('#menu').classList.add('on')}")
+    await pg.click('#lMode', force=True); await pg.wait_for_timeout(200)
+    sh = await pg.evaluate("()=>document.querySelector('#lSheet').classList.contains('on')")
+    await pg.click('#modes [data-mode=libera][data-f="3v3"]', force=True); await pg.wait_for_timeout(200)
+    st = await pg.evaluate("()=>[!document.querySelector('#lSheet').classList.contains('on'),document.querySelector('#lFmt').textContent,document.querySelectorAll('#lNames .lname').length]")
+    check(sh and st[0] and st[1] == '3 VS 3' and st[2] == 3, f'{name}: menu modalità si apre, scelgo 3v3 e torno alla lobby con 3 giocatori {st}')
+    await pg.click('#lReady', force=True); await pg.wait_for_timeout(250)
+    on = await pg.evaluate("()=>document.querySelector('.screen.on')?.id")
+    check(on == 'courts', f'{name}: PRONTO in partita libera porta alla scelta del campo ({on})')
     await pg.close()
     check(not errs, f'{name}: nessun errore nei menu {errs[:2]}')
 
@@ -41,7 +51,8 @@ async def full_match(b):
     check(res[0], f'la partita finisce: {res[1]}-{res[2]} in {res[3]} passi ({res[3]/3600:.1f} min di gioco)')
     check(max(res[1], res[2]) >= 11 and abs(res[1] - res[2]) >= 2, 'punteggio finale valido (almeno 11 e 2 di scarto)')
     m = await pg.evaluate("()=>{const S=__smash.S();return [S.prof.m, S.mis&&S.mis.d, Object.values(S.mis.dp).concat(Object.values(S.mis.wp)).reduce((a,b)=>a+b,0)]}")
-    check(m[0] == 1 and m[1] and m[2] > 0, f'missioni: la partita fa avanzare le missioni (progresso totale {m[2]})')
+    won = res[1] > res[2]
+    check(m[0] == 1 and m[1] and (m[2] > 0 or not won), f'missioni: la partita viene contata (progresso totale {m[2]}, {"vinta" if won else "persa: le missioni di oggi possono richiedere vittorie"})')
     r = await pg.evaluate("""()=>{const s=__smash;s.mis.progress({win:true,ranked:true,n:3,cls:'forza',me:11,oppPts:2,pts:200,aces:50,spk:90,sup:30,perf:90,blk:20,dive:20,seed:1});const c0=s.S().coins;const n=s.mis.claimable();document.querySelector('#endOv').classList.remove('on');document.querySelector('[data-go=missions]').click();const bs=[...document.querySelectorAll('#misBody [data-mis]:not([disabled])')];bs.forEach(b=>b.click());const bb=document.querySelector('#misBonus');if(bb&&!bb.disabled)bb.click();return [n,bs.length,s.S().coins-c0,s.mis.claimable(),document.querySelector('#missions').classList.contains('on')]}""")
     check(r[1] >= 3 and r[1] == r[0] and r[2] > 0 and r[3] == 0 and r[4], f'missioni: riscatto premi ({r[1]}/{r[0]} riscattate, +{r[2]} monete, rimaste {r[3]})')
     on = await pg.evaluate("()=>__smash.on().state")
@@ -52,7 +63,7 @@ async def full_match(b):
 async def determinism(b):
     print('[determinismo e replay]')
     pg, errs = await page(b, {'width': 844, 'height': 390})
-    await pg.click('#startBtn', force=True); await pg.click('[data-go=play]', force=True); await pg.click('#nextBtn', force=True)
+    await pg.click('#startBtn', force=True); await pg.evaluate("()=>__smash.lobby.sel('libera','2v2')"); await pg.click('#lReady', force=True)
     await pg.evaluate("()=>{S_tut=1}")
     await pg.click('#goMatch', force=True); await pg.wait_for_timeout(200)
     await pg.evaluate("()=>{const a=document.querySelector('#askSkip');if(a&&a.offsetParent)a.click()}")

@@ -27,36 +27,14 @@
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v1.3 · Online 2v2 · Team</span>
+  <span class="ver">v1.4 · Nuova lobby</span>
 </section>
 
-<section id="menu" class="screen">
-  <header class="bar mbar">
+<section id="menu" class="screen lobby">
+  <canvas id="lobbyCv"></canvas>
+  <header class="ltop">
     <button class="acct" id="acctChip" data-go="acct"><i id="acctDot"></i><span><b id="acctName">Ospite</b><small id="acctSub">Salva i progressi</small></span></button>
-    <div class="wallet"></div>
-    <button class="icbtn" id="fsBtn" aria-label="Schermo intero"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg></button>
-    <button class="icbtn" data-go="opts" aria-label="Opzioni"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M7 1h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2V5h2V3h2zM6 6v4h4V6z"/></svg></button>
-  </header>
-  <div class="hub" id="modes">
-    <div class="hero">
-      <canvas class="px" data-art="hero"></canvas>
-      <div class="heroInfo">
-        <span class="lg" id="lgBadge">Sabbia</span>
-        <b id="pname">Giocatore</b>
-        <small id="rec">1000 · 0 V / 0 S</small>
-        <button class="btn sm dark" data-go="me" id="meBtn">Personalizza</button>
-      </div>
-    </div>
-    <div class="playcol">
-      <button class="mode main" data-go="online"><span class="tagl y">1v1 · 2v2</span><canvas class="px" data-art="online"></canvas><span class="mi"><b>Gioca online</b><small>1 contro 1 o 2 contro 2 con gli amici · 3 minuti</small></span><span class="btn go">Gioca</span></button>
-      <div class="prow">
-        <button class="mode" data-go="ranked"><span class="tagl" id="rkTag">Sabbia</span><canvas class="px" data-art="ranked"></canvas><span class="mi"><b>Ranked</b><small id="rkSub">Contro la CPU</small></span></button>
-        <button class="mode" data-go="play"><span class="tagl">2v2 · 3v3</span><canvas class="px" data-art="play"></canvas><span class="mi"><b>Partita libera</b><small>Scegli squadra e campo</small></span></button>
-        <button class="mode" data-go="train"><span class="tagl g">Nuovo</span><canvas class="px" data-art="train"></canvas><span class="mi"><b>Allenamento</b><small>Tutorial e prove libere</small></span></button>
-      </div>
-    </div>
-  </div>
-  <nav class="tabbar">
+    <nav class="tabbar ltabs"><button class="on lt-lobby" id="ltLobby"><span>Lobby</span></button>
     <button data-go="missions"><svg viewBox="0 0 16 16"><path d="M3 1h10v14H3z" fill="#e8dcc0"/><path d="M5 4h2v2H5zM5 8h2v2H5zM8 4h4v1H8zM8 8h4v1H8zM5 12h7v1H5z" fill="#3ddc84"/></svg><span>Missioni</span><em id="misTag"></em></button>
     <button data-go="pass"><svg viewBox="0 0 16 16"><path d="M2 12h3v3H2zM6 9h3v6H6zM10 5h3v10h-3z" fill="#ffd400"/><path d="M11 1h2v2h-2z" fill="#fff"/></svg><span>Pass</span><em id="psTag"></em></button>
     <button data-go="shop"><svg viewBox="0 0 16 16"><path d="M2 5h12l-1 10H3z" fill="#ff8a1f"/><path d="M5 5V3h6v2h-2V4H7v1z" fill="#fff"/></svg><span>Negozio</span></button>
@@ -64,7 +42,32 @@
     <button data-go="friends"><svg viewBox="0 0 16 16"><path d="M3 2h4v4H3zM9 3h4v4H9zM1 8h8v6H1zM9 9h6v5H9z" fill="#4fd8ff"/></svg><span>Amici</span><em id="frTag"></em></button>
     <button data-go="profile"><svg viewBox="0 0 16 16"><path d="M5 1h6v6H5zM2 9h12v6H2z" fill="#b25cff"/></svg><span>Profilo</span></button>
   </nav>
+    <div class="wallet"></div>
+    <button class="icbtn" id="fsBtn" aria-label="Schermo intero"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg></button>
+    <button class="icbtn" data-go="opts" aria-label="Opzioni"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M7 1h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2V5h2V3h2zM6 6v4h4V6z"/></svg></button>
+  </header>
+  <div class="lseason">
+    <div class="lsrow"><span class="lg" id="lgBadge">Sabbia</span><b>Stagione 1</b></div>
+    <div class="lsrow"><b class="lslv" id="lsLv">Livello 1</b><small id="rec">1000 · 0 V / 0 S</small></div>
+    <div class="lsxp"><u id="lsXp"></u></div>
+    <div class="lsrow"><b id="pname">Giocatore</b><button class="btn sm dark" data-go="me" id="meBtn">Personalizza</button></div>
+  </div>
+  <div id="lNames"></div>
+  <button class="lemote" id="lEmote" aria-label="Emote"><svg viewBox="0 0 16 16"><path d="M5 1h6v1h2v2h1v8h-1v2h-2v1H5v-1H3v-2H2V4h1V2h2z" fill="#ffd400"/><path d="M5 5h2v2H5zM9 5h2v2H9zM4 9h1v1h6V9h1v2h-1v1H5v-1H4z" fill="#14141c"/></svg><span>Emote</span></button>
+  <button class="lmode" id="lMode"><canvas class="px" id="lModeArt" data-art="online"></canvas><span class="lmi"><small>Modalità</small><b id="lModeName">Online</b><em id="lModeSub">1 vs 1</em></span><span class="lmup">▲</span></button>
+  <div class="lplay"><button class="lfmt" id="lFmt">1 VS 1</button><button class="lready" id="lReady">PRONTO</button></div>
+  <div class="lhint" id="lHint">▲ Scorri in su per cambiare modalità</div>
+  <div class="lsheet" id="lSheet">
+    <div class="lsh-handle"></div><h3>Scegli la modalità</h3>
+    <div class="lsh-grid" id="modes">
+      <div class="mode main" data-mode="online"><span class="tagl y">1v1 · 2v2</span><canvas class="px" data-art="online"></canvas><span class="mi"><b>Gioca online</b><small>Contro giocatori veri · 3 minuti</small></span><span class="fchips"><button data-mode="online" data-f="1v1">1 vs 1</button><button data-mode="online" data-f="2v2">2 vs 2</button></span></div>
+      <div class="mode" data-mode="ranked"><span class="tagl" id="rkTag">Sabbia</span><canvas class="px" data-art="ranked"></canvas><span class="mi"><b>Ranked</b><small id="rkSub">Contro la CPU</small></span><span class="fchips"><button data-mode="ranked" data-f="2v2">2 vs 2</button></span></div>
+      <div class="mode" data-mode="libera"><span class="tagl">Scegli tu</span><canvas class="px" data-art="play"></canvas><span class="mi"><b>Partita libera</b><small>Squadra, campo e punti</small></span><span class="fchips"><button data-mode="libera" data-f="2v2">2 vs 2</button><button data-mode="libera" data-f="3v3">3 vs 3</button></span></div>
+      <div class="mode" data-mode="train"><span class="tagl g">Nuovo</span><canvas class="px" data-art="train"></canvas><span class="mi"><b>Allenamento</b><small>Tutorial e prove libere</small></span><span class="fchips"><button data-mode="train" data-f="solo">Da solo</button></span></div>
+    </div>
+  </div>
 </section>
+<div class="ov" id="emoteOv"><div class="box emoBox"><h2>Emote</h2><div class="emoGrid" id="emoteGrid"></div><div class="row"><button class="btn dark" data-go="shop" id="emoteShop">Negozio emote</button><button class="btn" id="emoteClose">Chiudi</button></div></div></div>
 <div class="ov" id="acctOv"><div class="box acctBox">
   <h2 id="acctTitle">Salva i progressi</h2>
   <div class="nickRow"><label for="nickIn">Il tuo nickname</label><div><input id="nickIn" maxlength="16" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="3-16 caratteri"><button class="btn sm" id="nickSave">Salva</button></div><small id="nickMsg">Lo vedono gli avversari online, gli amici e la classifica.</small></div>
@@ -150,14 +153,14 @@
 </section>
 <section id="shop" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Negozio</h2><div class="wallet"></div></header>
-  <div class="tabs" id="shopTabs"><button data-t="skin" class="on">Skin</button><button data-t="campi">Campi</button><button data-t="gemme">Gemme</button><button data-t="bonus">Bonus</button></div>
+  <div class="tabs" id="shopTabs"><button data-t="skin" class="on">Skin</button><button data-t="campi">Campi</button><button data-t="emote">Emote</button><button data-t="gemme">Gemme</button><button data-t="bonus">Bonus</button></div>
   <div class="hs shopRow" id="shopRow"></div>
 </section>
 
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v1.3</div>
+  <div class="verl" id="ver">Smash Duo v1.4</div>
 </section>
 
 <div id="hud" hidden>

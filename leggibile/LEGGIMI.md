@@ -16,3 +16,6 @@ Il gioco vero si modifica in `src/js` e si ricostruisce con `node tools/build.mj
 8. `30-net.js` – online 1v1 e 2v2: lobby, lockstep a 4 posti, sostituzione con la CPU di chi esce
 9. `33-training.js` – tutorial a passi e allenamento libero
 10. `34-teams.js` – team con stemma e classifica team
+11. `35-emotes.js` – emote (pose animate + effetti)
+12. `36-lobby.js` – lobby: cielo che cambia, partitella sullo sfondo, PRONTO e menu modalità
+13. `37-music.js` – colonna sonora 8-bit: note, strumenti e sequencer

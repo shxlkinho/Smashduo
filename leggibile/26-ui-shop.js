@@ -33,6 +33,12 @@ function renderShop() {
       const o = S.courts.includes(ct.id);
       h += `<div class="item" style="flex-basis:calc(var(--vw)*30)"><canvas data-ct="${ct.id}"></canvas><div class="it"><b>${ct.n}</b><small>${ct.sub}</small><button class="buy${o ? " owned" : ""}" data-ct="${ct.id}">${o ? "Sbloccato" : COIN + ct.price}</button></div></div>`;
     });
+  } else if (shopTab === "emote") {
+    EMOTES.forEach((e) => {
+      const o = emOwned(e.id),
+        eq = S.emote === e.id;
+      h += `<div class="item pcard" style="color:#111"><canvas class="px" data-em="${e.id}"></canvas><div class="it" style="background:#111;color:#fff"><b>${e.n}</b><small>${e.d}</small><button class="buy${eq ? " eq" : o ? " owned" : ""}" data-emb="${e.id}">${eq ? "In uso" : o ? "Usa" : (e.cur === "g" ? GEM : COIN) + e.price}</button></div></div>`;
+    });
   } else if (shopTab === "gemme") {
     [
       [80, "0,99 €"],
@@ -110,6 +116,44 @@ function renderShop() {
         renderShop();
       }),
   );
+  $$("#shopRow .buy[data-emb]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        const e = EMM[b.dataset.emb];
+        if (emOwned(e.id)) {
+          S.emote = e.id;
+          save();
+          SFX.click();
+          renderShop();
+          return;
+        }
+        if (!b.dataset.ask) {
+          b.dataset.ask = 1;
+          b.textContent = "Conferma";
+          SFX.click();
+          return;
+        }
+        const have = e.cur === "g" ? S.gems : S.coins;
+        if (have < e.price) {
+          toast(
+            e.cur === "g"
+              ? "Gemme insufficienti."
+              : "Monete insufficienti: gioca per guadagnarne.",
+          );
+          renderShop();
+          return;
+        }
+        if (e.cur === "g") S.gems -= e.price;
+        else S.coins -= e.price;
+        (S.emotes = S.emotes || ["palleggio"]).push(e.id);
+        S.emote = e.id;
+        save();
+        SFX.coin();
+        toast("Emote " + e.n + " sbloccata!");
+        refreshWallets();
+        renderShop();
+      }),
+  );
   const ab = $("#adBtn");
   if (ab && CG.ok)
     ab.onclick = () =>
@@ -148,5 +192,11 @@ function renderShop() {
     $$("#shopRow canvas[data-ct]").forEach((cv2) =>
       courtPreview(cv2, CTM[cv2.dataset.ct]),
     );
+    $$("#shopRow canvas[data-em]").forEach((cv2) => {
+      const e = EMM[cv2.dataset.em],
+        a = e.at(0.35),
+        me = lobbyMe();
+      drawPortrait(cv2, me.ch, me.sk, null, a.pose, a.fr || 0);
+    });
   });
 }

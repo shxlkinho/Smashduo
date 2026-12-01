@@ -38,7 +38,7 @@ async def main():
             await pg.add_init_script("window.__netMock=m=>window.__relay(m)")
             await pg.goto(URL); await pg.wait_for_timeout(600)
             await pg.click('#startBtn', force=True)
-            await pg.wait_for_timeout(200); await pg.click('[data-go=online]', force=True)
+            await pg.wait_for_timeout(200); await pg.evaluate("f=>{__smash.lobby.sel('online',f);__smash.lobby.ready()}", FMT)
         print(f'[lobby {FMT}]')
         await pages[0].evaluate(f"()=>__smash.net.host('test','', '{FMT}')")
         for pg in pages[1:]:

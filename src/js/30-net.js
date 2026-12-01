@@ -6,7 +6,7 @@
    si aspetta. Ogni 2 secondi si confronta un hash dello stato per scoprire subito eventuali desync.
    Chi esce durante la partita viene sostituito dalla CPU in un passo concordato da tutti.
    Prima della partita c'è la lobby, gestita dall'host. Trasporto: Supabase Realtime (broadcast). */
-const NETV=3,NETD=10,NETB=4,NET_TIMEOUT=7000,DROP_MS=5000,HIST_KEEP=900;
+const NETV=4,NETD=10,NETB=4,NET_TIMEOUT=7000,DROP_MS=5000,HIST_KEEP=900;
 var NET={st:'idle'};
 const myNetId=(()=>{try{let v=sessionStorage.getItem('sd_nid');if(!v){v=Math.random().toString(36).slice(2,10);sessionStorage.setItem('sd_nid',v)}return v}catch(e){return Math.random().toString(36).slice(2,10)}})();
 const slotTeam=s=>s>>1,slotP=s=>GM.teams[s>>1].p[s&1];

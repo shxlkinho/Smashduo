@@ -40,7 +40,8 @@ function frame(now) {
   )
     specEnd("La partita non risponde più.");
   if (GM.train) trainFrame(dt);
-  render();
+  if (screen === "menu") lobbyFrame(now);
+  else render();
   hudFrame();
   if (screen === "chars") {
     const c = charOf(DET);
@@ -87,6 +88,17 @@ if (AUTO) {
   }, 300);
 }
 Object.assign(window.__smash, {
+  courtShot: (id, w = 400, h = 200) => {
+    const cv2 = document.createElement("canvas");
+    cv2.width = w;
+    cv2.height = h;
+    const c = cv2.getContext("2d");
+    const cm = makeCam(w, h);
+    drawBG(c, cm, CTM[id], w, h);
+    drawNet(c, cm);
+    return cv2.toDataURL();
+  },
+  COURTS,
   submit: submitMatch,
   beginMatch,
   startTraining,
@@ -94,4 +106,59 @@ Object.assign(window.__smash, {
   resetRally,
   CTM,
   TSTEPS,
+});
+Object.assign(window.__smash, {
+  music: async (k, b) => {
+    const buf = await chipRender(k, b);
+    const L = buf.getChannelData(0),
+      R2 = buf.getChannelData(1),
+      n = L.length,
+      dv = new DataView(new ArrayBuffer(44 + n * 4));
+    const ws = (o, s) => {
+      for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i));
+    };
+    ws(0, "RIFF");
+    dv.setUint32(4, 36 + n * 4, true);
+    ws(8, "WAVEfmt ");
+    dv.setUint32(16, 16, true);
+    dv.setUint16(20, 1, true);
+    dv.setUint16(22, 2, true);
+    dv.setUint32(24, buf.sampleRate, true);
+    dv.setUint32(28, buf.sampleRate * 4, true);
+    dv.setUint16(32, 4, true);
+    dv.setUint16(34, 16, true);
+    ws(36, "data");
+    dv.setUint32(40, n * 4, true);
+    let peak = 0;
+    for (let i = 0; i < n; i++)
+      peak = Math.max(peak, Math.abs(L[i]), Math.abs(R2[i]));
+    const g = peak > 0.95 ? 0.95 / peak : 1;
+    for (let i = 0; i < n; i++) {
+      dv.setInt16(
+        44 + i * 4,
+        Math.max(-1, Math.min(1, L[i] * g)) * 32767,
+        true,
+      );
+      dv.setInt16(
+        46 + i * 4,
+        Math.max(-1, Math.min(1, R2[i] * g)) * 32767,
+        true,
+      );
+    }
+    const u8 = new Uint8Array(dv.buffer);
+    let s = "";
+    for (let i = 0; i < u8.length; i += 32768)
+      s += String.fromCharCode.apply(null, u8.subarray(i, i + 32768));
+    return [btoa(s), peak];
+  },
+  lobby: {
+    phase: (v) => {
+      LB.phaseT = v;
+    },
+    sel: (m, f) => lobbySelect(m, f),
+    sheet: (v) => lobbySheet(v),
+    emote: (id) => lobbyEmote(id),
+    ready: () => lobbyReady(),
+    st: () => LB,
+  },
 });

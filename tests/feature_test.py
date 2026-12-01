@@ -22,7 +22,7 @@ async def main():
 
         print('[conto alla rovescia e palleggio]')
         await pg.evaluate("()=>{const S=__smash.S();S.tut=1;S.set.pts=0;SEL_=0}")
-        await pg.click('[data-go=play]', force=True); await pg.click('#nextBtn', force=True); await pg.click('#goMatch', force=True)
+        await pg.evaluate("()=>__smash.lobby.sel('libera','2v2')"); await pg.click('#lReady', force=True); await pg.click('#goMatch', force=True)
         await pg.wait_for_timeout(1500)
         await pg.screenshot(path=f'{SHOTS}/countdown.png')
         r = await pg.evaluate("""()=>{const s=__smash,g=s.gm;g.paused=true;const st0=g.state;let seen={};let ys=[];

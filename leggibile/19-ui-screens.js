@@ -30,6 +30,7 @@ function menuInfo() {
   $("#psTag").textContent = S.pass.prem ? "" : "Lv " + passLv();
   $("#meBtn").textContent = S.me ? "Personalizza" : "Crea";
   acctChip();
+  if (typeof lobbyRefresh === "function") lobbyRefresh();
 }
 /* account: ospite o collegato con Google/Apple */
 function acctChip() {

@@ -16,6 +16,9 @@ const DEF = {
   prof: { rating: 1000, m: 0, w: 0, pts: 0, aces: 0, spk: 0, sup: 0 },
   pass: { xp: 0, prem: 0, cl: {} },
   mode: 2,
+  emotes: ["palleggio"],
+  emote: "palleggio",
+  lobby: { m: "online", f: "1v1" },
   last3: ["kossi", "bea", "lumi", "rocco", "zuri", "dash"],
 };
 let S;

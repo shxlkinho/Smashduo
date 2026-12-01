@@ -40,7 +40,17 @@ const COURTS=[
  {id:'piazza',n:'Piazza delle Torri',sub:'Terra rossa tra le torri',price:0,seed:9,sand:1,g1:'#b5ab9a',g2:'#aba190',c1:'#d8875a',c2:'#cd7d51',line:'#ffffff'},
  {id:'palazzetto',n:'Palazzetto',sub:'Parquet e spalti pieni',price:0,seed:5,sand:0,g1:'#2557ad',g2:'#2251a3',c1:'#e8893a',c2:'#df8235',line:'#ffffff'},
  {id:'neon',n:'Tetto Neon',sub:'Notte sopra la città',price:300,seed:12,sand:0,g1:'#191335',g2:'#1e173f',c1:'#2f2563',c2:'#2a215a',line:'#3cf2ff'},
- {id:'laguna',n:'Laguna Tropicale',sub:'Campo in mezzo all\'acqua',price:600,seed:21,sand:1,g1:'#3fcac6',g2:'#38c0bc',c1:'#fff3d6',c2:'#f7eacb',line:'#ff5a4e'}];
+ {id:'laguna',n:'Laguna Tropicale',sub:'Campo in mezzo all\'acqua',price:600,seed:21,sand:1,g1:'#3fcac6',g2:'#38c0bc',c1:'#fff3d6',c2:'#f7eacb',line:'#ff5a4e'},
+ {id:'sakura',n:'Giardino Sakura',sub:'Ciliegi in fiore e monte innevato',price:400,seed:31,sand:1,g1:'#8fbf73',g2:'#86b66b',c1:'#f6e3c6',c2:'#efdabb',line:'#ff5f9e'},
+ {id:'oasi',n:'Oasi del Deserto',sub:'Dune, piramidi e una pozza d\'acqua',price:400,seed:37,sand:1,g1:'#e2b86a',g2:'#d9ae60',c1:'#f3d896',c2:'#ecd08c',line:'#ffffff'},
+ {id:'giungla',n:'Cascata nella Giungla',sub:'Liane, foglie e acqua che scroscia',price:500,seed:41,sand:1,g1:'#3f8a3a',g2:'#3a8135',c1:'#e8d096',c2:'#e0c88c',line:'#ffffff'},
+ {id:'ghiaccio',n:'Ghiacciaio Polare',sub:'Aurora boreale sul ghiaccio',price:500,seed:43,sand:0,g1:'#dce9f5',g2:'#d2e2f1',c1:'#bfe3f5',c2:'#b4dcf0',line:'#2a5bff'},
+ {id:'lome',n:'Spiaggia di Lomé',sub:'Piroghe colorate e palme in Togo',price:600,seed:47,sand:1,g1:'#e6c98a',g2:'#dec182',c1:'#f6dfa8',c2:'#efd79e',line:'#ffffff'},
+ {id:'vulcano',n:'Vulcano',sub:'Sabbia nera e lava che brilla',price:700,seed:53,sand:1,g1:'#2e2222',g2:'#291e1e',c1:'#4c3c38',c2:'#453632',line:'#ffb21f'},
+ {id:'pirati',n:'Isola dei Pirati',sub:'Galeone al tramonto e tesoro',price:700,seed:59,sand:1,g1:'#d9b878',g2:'#d0ae6e',c1:'#f2d79c',c2:'#ead092',line:'#ffffff'},
+ {id:'retro',n:'Game Boy',sub:'Quattro verdi e tanta nostalgia',price:800,seed:61,sand:0,g1:'#8bac0f',g2:'#84a40e',c1:'#9bbc0f',c2:'#92b20e',line:'#0f380f'},
+ {id:'stadio',n:'Arena Notturna',sub:'Riflettori e stadio pieno',price:1000,seed:67,sand:0,g1:'#1e5f3a',g2:'#1b5835',c1:'#2a5bff',c2:'#2653ef',line:'#ffffff'},
+ {id:'luna',n:'Base Lunare',sub:'Con la Terra all\'orizzonte',price:1200,seed:71,sand:0,g1:'#7d808a',g2:'#767983',c1:'#565b6b',c2:'#505565',line:'#7fe7ff'}];
 const CTM={};COURTS.forEach(c=>CTM[c.id]=c);
 const DIFF=[{n:'Facile',react:.42,spd:.8,err:1.1,pow:.8,serveErr:.12},{n:'Normale',react:.26,spd:.93,err:.6,pow:.92,serveErr:.06},{n:'Difficile',react:.14,spd:1.03,err:.3,pow:1,serveErr:.03}];
 const TEAMC=['#2f7bff','#ff3d5a'];

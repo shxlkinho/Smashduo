@@ -3,7 +3,7 @@ const SPR={};const SW=20,SH=28;
 function sprite(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose+'|'+fr+'|'+flip;if(SPR[key])return SPR[key];
  const cv2=document.createElement('canvas');cv2.width=SW;cv2.height=SH;const c=cv2.getContext('2d',{willReadFrequently:true});const px=(x,y,col,w=1,h=1)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
  const skin=ch.skin,dsk=shade(skin,-.25),hair=ch.hair,sh=skn.shirt,dsh=shade(sh,-.22),shorts=skn.shorts,trim=skn.trim;
- const big=ch.b==='big',slim=ch.b==='slim';const u=pose==='bump'?1:pose==='sad'?1:0;const air=pose==='jump'||pose==='spike'||pose==='knock';
+ const big=ch.b==='big',slim=ch.b==='slim';const u=pose==='bump'?1:pose==='sad'?1:pose==='idle'&&fr===1?1:0;const air=pose==='jump'||pose==='spike'||pose==='knock';
  const tx0=big?6:7,tx1=slim?11:12;
  // gambe
  const leg=(pts,col)=>pts.forEach(([x,y])=>px(x,y,col,2,1));
@@ -60,7 +60,9 @@ function sprite(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose
  im.data.set(out);c.putImageData(im,0,0);
  if(flip){const f=document.createElement('canvas');f.width=SW;f.height=SH;const fc=f.getContext('2d');fc.translate(SW,0);fc.scale(-1,1);fc.drawImage(cv2,0,0);return SPR[key]=f}
  return SPR[key]=cv2}
-function poseFrame(p){const t=GM.t;switch(p.pose){case'run':return['run',[0,1,2,1][Math.floor(t*10+p.i*2)%4]];case'spike':case'serve':return[p.pose,p.poseT<.08?0:1];case'cheer':return['cheer',Math.floor(t*6)%2];default:return[p.pose,0]}}
+function poseFrame(p){const t=GM.t;switch(p.pose){case'run':return['run',[0,1,2,1][Math.floor(t*10+p.i*2)%4]];case'spike':case'serve':return[p.pose,p.poseT<.08?0:1];case'cheer':return['cheer',Math.floor(t*6)%2];case'idle':return['idle',idleFr(t,p.t*2+p.i)];default:return[p.pose,0]}}
+/* respiro da fermo: ogni tanto il busto scende di un pixel (sfasato per ogni giocatore) */
+const idleFr=(t,k)=>(Math.floor(t*1.6+k*.37)%2)
 /* mini-scena per carte e menu */
 function drawPortrait(cvs,ch,skn,bg=null,pose='idle',fr=0,scale=0){const w=SW+4,h=SH+2;cvs.width=w;cvs.height=h;const c=cvs.getContext('2d');c.imageSmoothingEnabled=false;c.clearRect(0,0,w,h);if(bg){c.fillStyle=bg;c.fillRect(0,0,w,h)}c.fillStyle='rgba(0,0,0,.25)';c.fillRect(6,h-3,12,2);c.drawImage(sprite(ch,skn,pose,fr),2,h-SH-1)}
 /* ---------- versione HD (doppia risoluzione) per la partita ----------
@@ -75,7 +77,7 @@ function scale2x(src){const w=src.width,h=src.height,sc=src.getContext('2d').get
   const i=(y*2)*w*2+x*2;d[i]=e0;d[i+1]=e1;d[i+w*2]=e2;d[i+w*2+1]=e3}
  oc.putImageData(oi,0,0);return o}
 function spriteHD(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose+'|'+fr+'|'+flip;if(SPRHD[key])return SPRHD[key];
- const o=scale2x(sprite(ch,skn,pose,fr,false)),c=o.getContext('2d',{willReadFrequently:true});const u=pose==='bump'||pose==='sad'?1:0,hy=4+u;const px=(x,y,col,w=1,h=1)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
+ const o=scale2x(sprite(ch,skn,pose,fr,false)),c=o.getContext('2d',{willReadFrequently:true});const u=pose==='bump'||pose==='sad'||(pose==='idle'&&fr===1)?1:0,hy=4+u;const px=(x,y,col,w=1,h=1)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
  // occhio: bianco + pupilla + riflesso
  px(21,hy*2+3,'#f4f6fa',2,2);px(22,hy*2+4,'#14141c',2,2);px(22,hy*2+4,'#ffffff');
  // sopracciglio e bocca

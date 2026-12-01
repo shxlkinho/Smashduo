@@ -1,4 +1,4 @@
-# Smash Duo · v1.3
+# Smash Duo · v1.4
 
 Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (solo il font Pixelify Sans da Google Fonts).
 
@@ -85,3 +85,16 @@ mentre team, partita rapida 2v2 ed ELO mostrano un messaggio.
 **Protocollo online (NETV 3):** messaggi `hi`/`lobby`/`move`/`leave` nella lobby, `pg`/`po` per il ping, `go` per partire,
 `in` (input di un posto), `h` (hash ogni 2 s), `hb` (battito ogni secondo), `bye` (uscita con l'ultimo passo inviato),
 `drop` (l'host dichiara uscito chi non risponde da 5 s, con gli ultimi input ricevuti). Chi esce passa alla CPU dallo stesso passo su tutti i telefoni.
+
+## Novità v1.4
+
+| Novità | Dove |
+| --- | --- |
+| **Lobby stile Fortnite**: il tuo personaggio al centro con i compagni accanto, modalità in basso a sinistra, **PRONTO** in basso a destra, tab rettangolari in alto | `36-lobby.js`, `index.template.html` (`#menu`) |
+| Menu modalità che si apre **trascinando dal basso** (o toccando la modalità): Online 1v1/2v2, Ranked, Partita libera 2v2/3v3, Allenamento | `36-lobby.js` (`lobbySheet`, `lobbySelect`) |
+| Sfondo in pixel art: cielo al tramonto, mare con riflessi, palme che ondeggiano, partitella con la palla a colombella e schiacciate | `36-lobby.js` (`lobbyFrame`, `mmUpdate`) |
+| **Ciclo del cielo**: se non tocchi niente per 10 s il cielo passa tramonto → notte → alba → giorno (14 s fermo + 7 s di passaggio) | `36-lobby.js` (`LSKY`, `skyNow`) |
+| **Animazioni da fermo**: respiro in partita e nella lobby, gesti casuali dei compagni | `07-sprites.js` (`idleFr`), `36-lobby.js` |
+| **Emote**: 8 emote, *Palleggio* gratis per tutti, le altre nel negozio (scheda Emote) | `35-emotes.js`, `26-ui-shop.js` |
+| **10 campi nuovi**: Giardino Sakura, Oasi del Deserto, Cascata nella Giungla, Ghiacciaio Polare, Spiaggia di Lomé, Vulcano, Isola dei Pirati, Game Boy, Arena Notturna, Base Lunare | `08-scenery.js`, `02-data.js` |
+| **Colonna sonora 8-bit originale** generata dal vivo: *Fischi in Spiaggia* (lobby, 104 BPM, melodia fischiata) e *Set Point* (partita, 128 BPM). Se metti i tuoi mp3 in `MUSIC` il gioco usa quelli | `37-music.js`, `04-audio.js` |

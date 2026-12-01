@@ -22,7 +22,14 @@ function sprite(ch, skn, pose, fr = 0, flip = false) {
     trim = skn.trim;
   const big = ch.b === "big",
     slim = ch.b === "slim";
-  const u = pose === "bump" ? 1 : pose === "sad" ? 1 : 0;
+  const u =
+    pose === "bump"
+      ? 1
+      : pose === "sad"
+        ? 1
+        : pose === "idle" && fr === 1
+          ? 1
+          : 0;
   const air = pose === "jump" || pose === "spike" || pose === "knock";
   const tx0 = big ? 6 : 7,
     tx1 = slim ? 11 : 12;
@@ -399,10 +406,14 @@ function poseFrame(p) {
       return [p.pose, p.poseT < 0.08 ? 0 : 1];
     case "cheer":
       return ["cheer", Math.floor(t * 6) % 2];
+    case "idle":
+      return ["idle", idleFr(t, p.t * 2 + p.i)];
     default:
       return [p.pose, 0];
   }
 }
+/* respiro da fermo: ogni tanto il busto scende di un pixel (sfasato per ogni giocatore) */
+const idleFr = (t, k) => Math.floor(t * 1.6 + k * 0.37) % 2;
 /* mini-scena per carte e menu */
 function drawPortrait(
   cvs,
@@ -477,7 +488,10 @@ function spriteHD(ch, skn, pose, fr = 0, flip = false) {
   if (SPRHD[key]) return SPRHD[key];
   const o = scale2x(sprite(ch, skn, pose, fr, false)),
     c = o.getContext("2d", { willReadFrequently: true });
-  const u = pose === "bump" || pose === "sad" ? 1 : 0,
+  const u =
+      pose === "bump" || pose === "sad" || (pose === "idle" && fr === 1)
+        ? 1
+        : 0,
     hy = 4 + u;
   const px = (x, y, col, w = 1, h = 1) => {
     c.fillStyle = col;

@@ -8,7 +8,11 @@ function renderOpts() {
     `<div class="opt"><p>${n}<small>${d}</small></p><button class="tog${S.set[k] ? " on" : ""}" data-k="${k}" aria-label="${n}"></button></div>`;
   $("#optsBody").innerHTML =
     T("sfx", "Effetti sonori", "Colpi, fischio, tifo") +
-    T("music", "Musica", "La colonna sonora arriva a breve") +
+    T(
+      "music",
+      "Musica",
+      "Colonna sonora 8-bit originale: Fischi in Spiaggia e Set Point",
+    ) +
     T("vib", "Vibrazione", "Sulle schiacciate, se il telefono la supporta") +
     `<div class="opt"><p>Aiuto<small>Assistita: se non tocchi il joystick corri da solo verso la palla</small></p><div class="seg" id="segAs"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div>`;
   $$("#optsBody .tog").forEach(

@@ -157,16 +157,26 @@ const SFX = {
 };
 function playMusic(k) {
   try {
-    if (musicEl) {
+    const src = MUSIC[k];
+    if (musicEl && (!src || musicEl.dataset.k !== k)) {
       musicEl.pause();
       musicEl = null;
     }
-    const src = MUSIC[k];
-    if (!src || !S.set.music) return;
-    musicEl = new Audio(src);
-    musicEl.loop = true;
-    musicEl.volume = 0.5;
-    musicEl.play().catch(() => {});
+    if (!S.set.music) {
+      if (typeof chipStop === "function") chipStop();
+      return;
+    }
+    if (src) {
+      if (typeof chipStop === "function") chipStop();
+      if (musicEl) return;
+      musicEl = new Audio(src);
+      musicEl.dataset.k = k;
+      musicEl.loop = true;
+      musicEl.volume = 0.5;
+      musicEl.play().catch(() => {});
+      return;
+    }
+    if (CHIP.k !== k) chipPlay(k);
   } catch (e) {}
 }
 function vib(ms) {
