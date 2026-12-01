@@ -1,4 +1,4 @@
-# Smash Duo · v0.6 (Fase 1: architettura)
+# Smash Duo · v1.3
 
 Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (solo il font Pixelify Sans da Google Fonts).
 
@@ -6,7 +6,12 @@ Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza e
 
 ```bash
 node tools/build.mjs          # unisce src/ in dist/index.html
-python3 tests/test.py         # test automatici (serve Playwright + Chrome)
+python3 tests/test.py         # menu, partita completa, replay (serve Playwright + Chrome)
+python3 tests/feature_test.py # conto alla rovescia, palleggio, 3 minuti + punto d'oro, super Gemelli, tutorial
+python3 tests/net4_test.py 2v2   # 4 telefoni finti: lobby, partita, uno sparisce, uno esce
+python3 tests/net4_test.py 1v1   # online 1 contro 1
+python3 tests/spec_test.py    # spettatore
+python3 tests/online_mock.py  # Supabase finto: salvataggi, classifiche, team
 ```
 
 `dist/index.html` è il file unico da pubblicare: va bene per il browser, per l'artifact e come `www/index.html` in Capacitor.
@@ -57,3 +62,26 @@ python3 tests/test.py         # test automatici (serve Playwright + Chrome)
 - La registrazione resta in memoria (`GM.lastRec`): non viene salvata.
 - I replay automatici dei punti sono nella Fase 2.
 - Le misure di prestazioni su telefoni di fascia bassa vanno fatte sui dispositivi veri (Fase 5).
+
+## Novità v1.3
+
+| Novità | Dove |
+| --- | --- |
+| Conto alla rovescia 3-2-1-VIA con zoom della telecamera dal tuo giocatore al campo | `14-match-flow.js` (`count`), `15-render.js` (`camZoom`) |
+| Il battitore palleggia due volte prima di battere | `09-state.js` (`placeHeld`), `14-match-flow.js` |
+| Schiacciata a segno: zoom sul punto, onde d'urto, lampo e colonna di luce | `14-match-flow.js` (`land`), `15-render.js` (`drawSpkFx`) |
+| Nuova classe **Tattica** con super **Gemelli**: a metà volo la palla si sdoppia, solo una è vera. Nuovo personaggio Ama Lawson | `02-data.js`, `14-match-flow.js` (`splitBall`) |
+| Partite a **3 minuti** (online, Ranked e opzione "3 min" in Partita libera). In parità allo scadere: **punto d'oro** | `09-state.js`, `14-match-flow.js` (`timeUp`, `goldenPoint`) |
+| **Tutorial** a 9 passi e **allenamento libero** (CPU facile, battuta verso di te, super sempre carica) | `33-training.js` |
+| **Online 2v2**: lobby a 4 posti con codice o partita rapida, i posti vuoti li prende la CPU, chi esce viene sostituito dalla CPU | `30-net.js` |
+| **ELO** vero online (K 32 contro il rating medio degli avversari) | `29-online.js` (`eloDelta`), server `submit_match` |
+| **Team** fino a 10 giocatori con nome, sigla e stemma; il team guadagna/perde un terzo dei punti dei membri (doppio in 2v2 con compagno dello stesso team) | `34-teams.js`, `supabase/002_team_elo_2v2.sql` |
+| **Classifica globale** a schede: giocatori (con sigla del team) e team | `29-online.js` (`openBoard`) |
+
+**Server:** `supabase/002_team_elo_2v2.sql` va applicato al progetto Supabase "Smash Duo" (SQL Editor → incolla → Run).
+Finché non è applicato il gioco funziona lo stesso: le partite si salvano col formato vecchio, le lobby 2v2 con codice funzionano,
+mentre team, partita rapida 2v2 ed ELO mostrano un messaggio.
+
+**Protocollo online (NETV 3):** messaggi `hi`/`lobby`/`move`/`leave` nella lobby, `pg`/`po` per il ping, `go` per partire,
+`in` (input di un posto), `h` (hash ogni 2 s), `hb` (battito ogni secondo), `bye` (uscita con l'ultimo passo inviato),
+`drop` (l'host dichiara uscito chi non risponde da 5 s, con gli ultimi input ricevuti). Chi esce passa alla CPU dallo stesso passo su tutti i telefoni.
