@@ -302,7 +302,7 @@ window.__smash = {
   },
   on: () => ON,
   net: {
-    host: (r) => netHost(r),
+    host: (r, l, f) => netHost(r, l, f || "1v1"),
     join: (r) => netJoin(r),
     spec: (r) => netSpectate(r, "test"),
     rx: (m) => netRx(m),

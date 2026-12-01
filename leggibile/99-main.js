@@ -39,6 +39,7 @@ function frame(now) {
     now - NET.lastRx > NET_TIMEOUT
   )
     specEnd("La partita non risponde più.");
+  if (GM.train) trainFrame(dt);
   render();
   hudFrame();
   if (screen === "chars") {
@@ -85,3 +86,12 @@ if (AUTO) {
     startMatch();
   }, 300);
 }
+Object.assign(window.__smash, {
+  submit: submitMatch,
+  beginMatch,
+  startTraining,
+  trEv,
+  resetRally,
+  CTM,
+  TSTEPS,
+});

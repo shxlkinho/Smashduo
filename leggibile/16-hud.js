@@ -18,13 +18,14 @@ function updHUD(full) {
     $("#nmB").innerHTML = B.p
       .map((q) => `<span style="color:${pcol(q)}">${shortName(q)}</span>`)
       .join(" / ");
-    $("#toPts").textContent = "a " + GM.ptsTo + " punti";
+    lastClk = "";
   }
   $("#srvA").classList.toggle("on", GM.serveTeam === 0);
   $("#srvB").classList.toggle("on", GM.serveTeam === 1);
 }
 function hudFrame() {
   if (GM.mode !== "play") return;
+  clockFrame();
   const A = GM.teams[GM.meT || 0],
     IN = GM.ctrl.in || {};
   const m = Math.round(GM.ctrl.meter) + (IN.armed ? 1000 : 0);
@@ -97,4 +98,25 @@ function showPop(scorer, assist) {
   el.classList.add("on");
   clearTimeout(showPop.h);
   showPop.h = setTimeout(() => el.classList.remove("on"), 1600);
+}
+
+/* cronometro (partite a tempo), punto d'oro, allenamento */
+let lastClk = "";
+function clockFrame() {
+  let t,
+    low = false;
+  if (GM.train) t = GM.train.kind === "tut" ? "Tutorial" : "Allenamento";
+  else if (!GM.timed) t = "a " + GM.ptsTo + " punti";
+  else if (GM.golden) t = "Punto d'oro";
+  else {
+    const c = Math.ceil(GM.clock);
+    t = Math.floor(c / 60) + ":" + String(c % 60).padStart(2, "0");
+    low = c <= 10;
+  }
+  if (t + low === lastClk) return;
+  lastClk = t + low;
+  const e = $("#toPts");
+  e.textContent = t;
+  e.classList.toggle("low", low);
+  e.classList.toggle("gold", !!GM.golden);
 }

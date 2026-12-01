@@ -4,6 +4,8 @@
    COLOUR and TYPE: antracite, giallo elettrico, rosso e blu squadra; Pixelify Sans ovunque
    LAYOUT: tutto in orizzontale; barra in alto, carte in riga, azione principale in basso a destra */
 :root {
+  --fp: "Nunito", system-ui, sans-serif;
+  --fpx: "Pixelify Sans", monospace;
   --bg: #0c0e13;
   --p1: #151922;
   --p2: #1c2230;
@@ -30,10 +32,7 @@ body {
   overflow: hidden;
   background: var(--bg);
   color: var(--txt);
-  font:
-    500 15px/1.3 "Pixelify Sans",
-    system-ui,
-    sans-serif;
+  font: 500 15px/1.3 var(--fp);
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
@@ -94,7 +93,11 @@ canvas.px {
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background: repeating-linear-gradient(0deg, rgba(0, 0, 0, 0.18) 0 1px, transparent 1px 3px);
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.18) 0 1px,
+    transparent 1px 3px
+  );
 }
 .up {
   text-transform: uppercase;
@@ -112,7 +115,7 @@ canvas.px {
 }
 .bar h2 {
   margin: 0;
-  font: 700 calc(var(--vh) * 6.4)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 6.4)/1 var(--fp);
   text-transform: uppercase;
   letter-spacing: 0.03em;
   flex: 1;
@@ -126,7 +129,7 @@ canvas.px {
   border: 2px solid var(--line);
   display: grid;
   place-items: center;
-  font: 700 22px/1 "Pixelify Sans";
+  font: 700 22px/1 var(--fp);
 }
 .wallet {
   display: flex;
@@ -140,7 +143,7 @@ canvas.px {
   background: var(--p1);
   border: 2px solid var(--line);
   padding: 4px 10px 4px 6px;
-  font: 700 15px/1 "Pixelify Sans";
+  font: 700 15px/1 var(--fp);
 }
 .pill svg {
   width: 18px;
@@ -166,7 +169,7 @@ canvas.px {
   gap: 8px;
   min-height: 44px;
   padding: 0 18px;
-  font: 700 calc(var(--vh) * 4.6)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 4.6)/1 var(--fp);
   text-transform: uppercase;
   letter-spacing: 0.04em;
   background: var(--acc);
@@ -208,7 +211,7 @@ canvas.px {
   );
 }
 .logo {
-  font: 700 calc(var(--vh) * 20)/0.85 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 20)/0.85 var(--fp);
   text-transform: uppercase;
   letter-spacing: 0.02em;
   text-shadow:
@@ -223,7 +226,7 @@ canvas.px {
 }
 .tag {
   margin: calc(var(--vh) * 3) 0 calc(var(--vh) * 5);
-  font: 600 calc(var(--vh) * 4.6)/1.2 "Pixelify Sans";
+  font: 600 calc(var(--vh) * 4.6)/1.2 var(--fp);
   color: var(--mut);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -237,7 +240,7 @@ canvas.px {
   }
 }
 .press {
-  font: 700 calc(var(--vh) * 5.4)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 5.4)/1 var(--fp);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   color: #fff;
@@ -264,11 +267,11 @@ canvas.px {
 .prof .lv {
   background: var(--acc);
   color: #111;
-  font: 700 13px/1 "Pixelify Sans";
+  font: 700 13px/1 var(--fp);
   padding: 5px 6px;
 }
 .prof b {
-  font: 700 15px/1 "Pixelify Sans";
+  font: 700 15px/1 var(--fp);
   text-transform: uppercase;
 }
 .prof small {
@@ -313,7 +316,7 @@ canvas.px {
 }
 .mode b {
   display: block;
-  font: 700 calc(var(--vh) * 6.4)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 6.4)/1 var(--fp);
   text-transform: uppercase;
 }
 .mode small {
@@ -346,7 +349,7 @@ canvas.px {
   top: 8px;
   background: #000;
   border: 2px solid var(--line);
-  font: 700 12px/1 "Pixelify Sans";
+  font: 700 12px/1 var(--fp);
   padding: 4px 6px;
   text-transform: uppercase;
 }
@@ -396,7 +399,7 @@ canvas.px {
   position: absolute;
   left: 5px;
   top: 4px;
-  font: 700 calc(var(--vh) * 6.2)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 6.2)/1 var(--fp);
   text-align: center;
 }
 .pcard .ovr small {
@@ -407,7 +410,7 @@ canvas.px {
 .pcard .nm {
   background: #111;
   color: #fff;
-  font: 700 calc(var(--vh) * 3.6)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 3.6)/1 var(--fp);
   padding: 4px 4px;
   text-align: center;
   text-transform: uppercase;
@@ -436,7 +439,7 @@ canvas.px {
   bottom: calc(var(--vh) * 6);
   background: var(--acc2);
   color: #fff;
-  font: 700 10px/1 "Pixelify Sans";
+  font: 700 10px/1 var(--fp);
   padding: 3px 4px;
 }
 .detail {
@@ -467,7 +470,7 @@ canvas.px {
 }
 .dinfo h3 {
   margin: 4px 0 2px;
-  font: 700 calc(var(--vh) * 7)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 7)/1 var(--fp);
   text-transform: uppercase;
 }
 .nick {
@@ -479,13 +482,13 @@ canvas.px {
 .clsb {
   display: inline-block;
   padding: 3px 7px;
-  font: 700 12px/1 "Pixelify Sans";
+  font: 700 12px/1 var(--fp);
   color: #111;
   text-transform: uppercase;
 }
 .ovrbig {
   float: right;
-  font: 700 calc(var(--vh) * 9)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 9)/1 var(--fp);
   color: var(--acc);
 }
 .stat {
@@ -530,7 +533,7 @@ canvas.px {
   background: var(--p3);
   border: 2px solid var(--line);
   padding: 5px 8px;
-  font: 700 12px/1 "Pixelify Sans";
+  font: 700 12px/1 var(--fp);
   min-height: 34px;
   text-transform: uppercase;
 }
@@ -574,14 +577,14 @@ canvas.px {
   background: var(--p3);
 }
 .slot span {
-  font: 600 10px/1.1 "Pixelify Sans";
+  font: 600 10px/1.1 var(--fp);
   text-align: left;
   color: var(--mut);
   text-transform: uppercase;
 }
 .slot span b {
   display: block;
-  font: 700 14px/1 "Pixelify Sans";
+  font: 700 14px/1 var(--fp);
   color: var(--txt);
 }
 .slot.on {
@@ -594,7 +597,7 @@ canvas.px {
   box-shadow: inset 3px 0 0 var(--acc2);
 }
 .vs {
-  font: 700 18px/1 "Pixelify Sans";
+  font: 700 18px/1 var(--fp);
   color: var(--acc);
 }
 .slots .sp {
@@ -633,7 +636,7 @@ canvas.px {
 }
 .court .ci b {
   display: block;
-  font: 700 calc(var(--vh) * 5.6)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 5.6)/1 var(--fp);
   text-transform: uppercase;
 }
 .court .ci small {
@@ -657,7 +660,7 @@ canvas.px {
   background: #000;
   border: 2px solid var(--line);
   padding: 4px 8px;
-  font: 700 12px/1 "Pixelify Sans";
+  font: 700 12px/1 var(--fp);
 }
 .court .price svg {
   width: 15px;
@@ -689,7 +692,7 @@ canvas.px {
   min-width: 40px;
   min-height: 34px;
   padding: 0 9px;
-  font: 700 13px/1 "Pixelify Sans";
+  font: 700 13px/1 var(--fp);
   text-transform: uppercase;
 }
 .seg button.on {
@@ -727,7 +730,7 @@ canvas.px {
   align-items: center;
   gap: 6px;
   padding: 3px 8px 3px 6px;
-  font: 700 13px/1.2 "Pixelify Sans";
+  font: 700 13px/1.2 var(--fp);
   text-transform: uppercase;
 }
 .sb .tn i {
@@ -737,7 +740,7 @@ canvas.px {
 }
 .sb .sc {
   padding: 3px 9px;
-  font: 700 15px/1.2 "Pixelify Sans";
+  font: 700 15px/1.2 var(--fp);
   text-align: right;
   background: rgba(255, 255, 255, 0.06);
 }
@@ -748,7 +751,7 @@ canvas.px {
   gap: 10px;
   border-top: 1px solid #2c3549;
   padding: 2px 8px;
-  font: 600 11px/1.3 "Pixelify Sans";
+  font: 600 11px/1.3 var(--fp);
   color: var(--mut);
   text-transform: uppercase;
 }
@@ -798,7 +801,7 @@ canvas.px {
   padding: 4px 8px;
 }
 #meter span {
-  font: 700 12px/1 "Pixelify Sans";
+  font: 700 12px/1 var(--fp);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   min-width: 76px;
@@ -893,7 +896,7 @@ canvas.px {
   opacity: 1;
 }
 #actLbl {
-  font: 700 14px/1 "Pixelify Sans";
+  font: 700 14px/1 var(--fp);
   pointer-events: none;
   text-align: center;
   text-transform: uppercase;
@@ -934,12 +937,12 @@ canvas.px {
   position: absolute;
   left: 4px;
   top: 3px;
-  font: 700 calc(var(--vh) * 5)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 5)/1 var(--fp);
 }
 .pc .n {
   background: #111;
   color: #fff;
-  font: 700 11px/1 "Pixelify Sans";
+  font: 700 11px/1 var(--fp);
   text-align: center;
   padding: 3px;
   text-transform: uppercase;
@@ -950,7 +953,7 @@ canvas.px {
   left: 0;
   right: 0;
   text-align: center;
-  font: 700 12px/1 "Pixelify Sans";
+  font: 700 12px/1 var(--fp);
   color: #fff;
   text-shadow: 2px 2px 0 #000;
   text-transform: lowercase;
@@ -980,7 +983,7 @@ canvas.px {
 }
 .box h2 {
   margin: 0 0 calc(var(--vh) * 2);
-  font: 700 calc(var(--vh) * 9)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 9)/1 var(--fp);
   text-transform: uppercase;
 }
 .box .row {
@@ -991,7 +994,7 @@ canvas.px {
   margin-top: calc(var(--vh) * 4);
 }
 .big {
-  font: 700 calc(var(--vh) * 16)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 16)/1 var(--fp);
 }
 .reward {
   display: inline-flex;
@@ -1001,7 +1004,7 @@ canvas.px {
   border: 2px solid #000;
   padding: 7px 12px;
   margin-top: 8px;
-  font: 700 16px/1 "Pixelify Sans";
+  font: 700 16px/1 var(--fp);
 }
 .reward svg {
   width: 20px;
@@ -1020,14 +1023,14 @@ canvas.px {
 }
 .tut b {
   display: block;
-  font: 700 calc(var(--vh) * 4.6)/1.05 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 4.6)/1.05 var(--fp);
   color: var(--acc);
   margin-bottom: 4px;
   text-transform: uppercase;
 }
 .tut p {
   margin: 0;
-  font: 500 calc(var(--vh) * 3.5)/1.3 "Pixelify Sans";
+  font: 500 calc(var(--vh) * 3.5)/1.3 var(--fp);
 }
 .tut svg {
   width: calc(var(--vh) * 10);
@@ -1052,7 +1055,7 @@ canvas.px {
   padding: 0 12px;
   background: var(--p1);
   border: 2px solid var(--line);
-  font: 700 13px/1 "Pixelify Sans";
+  font: 700 13px/1 var(--fp);
   text-transform: uppercase;
 }
 .tabs button.on {
@@ -1085,7 +1088,7 @@ canvas.px {
 }
 .item .it b {
   display: block;
-  font: 700 14px/1.05 "Pixelify Sans";
+  font: 700 14px/1.05 var(--fp);
   text-transform: uppercase;
 }
 .item .it small {
@@ -1103,7 +1106,7 @@ canvas.px {
   align-items: center;
   justify-content: center;
   gap: 5px;
-  font: 700 13px/1 "Pixelify Sans";
+  font: 700 13px/1 var(--fp);
   text-transform: uppercase;
   border: 2px solid #000;
 }
@@ -1133,7 +1136,7 @@ canvas.px {
   height: 56px;
 }
 .pack b {
-  font: 700 22px/1 "Pixelify Sans";
+  font: 700 22px/1 var(--fp);
   margin: 6px 0;
 }
 .optsBody {
@@ -1198,7 +1201,7 @@ canvas.px {
   color: #111;
   border: 2px solid #000;
   padding: 9px 14px;
-  font: 700 14px/1.2 "Pixelify Sans";
+  font: 700 14px/1.2 var(--fp);
   opacity: 0;
   transition: 0.2s;
   z-index: 9;
@@ -1237,7 +1240,11 @@ canvas.px {
   position: absolute;
   inset: 4px;
   clip-path: polygon(50% 0, 100% 8%, 100% 72%, 50% 100%, 0 72%, 0 8%);
-  background: radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.35), transparent 60%);
+  background: radial-gradient(
+    circle at 50% 35%,
+    rgba(255, 255, 255, 0.35),
+    transparent 60%
+  );
   pointer-events: none;
 }
 .shield.r-s {
@@ -1262,7 +1269,7 @@ canvas.px {
   position: relative;
   background: #111;
   color: #fff;
-  font: 700 calc(var(--vh) * 3.6)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 3.6)/1 var(--fp);
   padding: 3px 8px;
   text-transform: uppercase;
   max-width: 86%;
@@ -1274,7 +1281,7 @@ canvas.px {
   position: absolute;
   left: 12%;
   top: 11%;
-  font: 700 calc(var(--vh) * 3)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 3)/1 var(--fp);
   padding: 2px 4px;
   color: #111;
   border: 2px solid #111;
@@ -1284,7 +1291,7 @@ canvas.px {
   position: absolute;
   right: 11%;
   top: 9%;
-  font: 700 calc(var(--vh) * 7)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 7)/1 var(--fp);
   z-index: 1;
   text-align: center;
 }
@@ -1298,7 +1305,7 @@ canvas.px {
   left: 0;
   right: 0;
   text-align: center;
-  font: 700 calc(var(--vh) * 3)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 3)/1 var(--fp);
   text-transform: uppercase;
   letter-spacing: 0.06em;
   z-index: 1;
@@ -1309,7 +1316,7 @@ canvas.px {
   top: 11%;
   background: var(--acc2);
   color: #fff;
-  font: 700 10px/1 "Pixelify Sans";
+  font: 700 10px/1 var(--fp);
   padding: 3px 4px;
   z-index: 1;
 }
@@ -1324,7 +1331,8 @@ canvas.px {
   outline: none;
 }
 .scell.sel {
-  filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px var(--acc)) drop-shadow(0 3px 0 #000);
+  filter: drop-shadow(0 0 0 #fff) drop-shadow(0 0 6px var(--acc))
+    drop-shadow(0 3px 0 #000);
 }
 .scell .add {
   height: 100%;
@@ -1333,7 +1341,7 @@ canvas.px {
   display: grid;
   place-items: center;
   text-align: center;
-  font: 700 13px/1.2 "Pixelify Sans";
+  font: 700 13px/1.2 var(--fp);
   text-transform: uppercase;
   color: var(--mut);
   padding: 6px;
@@ -1351,7 +1359,7 @@ canvas.px {
   filter: drop-shadow(0 3px 0 #000);
 }
 #pop .pl {
-  font: 700 calc(var(--vh) * 3.6)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 3.6)/1 var(--fp);
   color: #fff;
   text-shadow: 2px 2px 0 #000;
   text-transform: uppercase;
@@ -1391,7 +1399,7 @@ canvas.px {
 }
 .cprev input {
   width: 100%;
-  font: 700 16px "Pixelify Sans";
+  font: 700 16px var(--fp);
   background: var(--p1);
   border: 2px solid var(--line);
   color: var(--txt);
@@ -1415,7 +1423,7 @@ canvas.px {
   padding: 0 10px;
   background: var(--p1);
   border: 2px solid var(--line);
-  font: 700 12px/1 "Pixelify Sans";
+  font: 700 12px/1 var(--fp);
   text-transform: uppercase;
 }
 .ctabs button.on {
@@ -1428,7 +1436,7 @@ canvas.px {
 }
 .cgrp > span {
   display: block;
-  font: 700 12px/1 "Pixelify Sans";
+  font: 700 12px/1 var(--fp);
   color: var(--mut);
   text-transform: uppercase;
   margin-bottom: 4px;
@@ -1444,7 +1452,7 @@ canvas.px {
   padding: 0 9px;
   background: var(--p1);
   border: 2px solid var(--line);
-  font: 700 12px/1 "Pixelify Sans";
+  font: 700 12px/1 var(--fp);
   text-transform: uppercase;
   display: flex;
   align-items: center;
@@ -1513,7 +1521,7 @@ canvas.px {
 }
 .kpi b {
   display: block;
-  font: 700 calc(var(--vh) * 8)/1 "Pixelify Sans";
+  font: 700 calc(var(--vh) * 8)/1 var(--fp);
 }
 .kpi span {
   font-size: 11px;
@@ -1578,7 +1586,7 @@ canvas.px {
 }
 .tier > b {
   text-align: center;
-  font: 700 13px/1 "Pixelify Sans";
+  font: 700 13px/1 var(--fp);
   padding: 4px;
   background: var(--p2);
   border: 2px solid var(--line);
@@ -1597,7 +1605,7 @@ canvas.px {
   gap: 4px;
   padding: 6px;
   text-align: center;
-  font: 700 12px/1.1 "Pixelify Sans";
+  font: 700 12px/1.1 var(--fp);
   text-transform: uppercase;
   position: relative;
 }
@@ -1615,7 +1623,7 @@ canvas.px {
   background: var(--acc);
   color: #111;
   border: 2px solid #000;
-  font: 700 11px/1 "Pixelify Sans";
+  font: 700 11px/1 var(--fp);
   text-transform: uppercase;
 }
 .rw .cl.got {
@@ -1627,7 +1635,7 @@ canvas.px {
   font-size: 10px;
 }
 .passLbl {
-  font: 700 11px/1 "Pixelify Sans";
+  font: 700 11px/1 var(--fp);
   color: var(--mut);
   text-transform: uppercase;
   writing-mode: vertical-rl;
@@ -1652,7 +1660,7 @@ canvas.px {
 }
 .mcol h3 {
   margin: 0 0 6px;
-  font: 700 16px/1.1 "Pixelify Sans";
+  font: 700 16px/1.1 var(--fp);
   text-transform: uppercase;
 }
 .mcol h3 small {
@@ -1677,7 +1685,7 @@ canvas.px {
 }
 .mis .mt b {
   display: block;
-  font: 700 13px/1.15 "Pixelify Sans";
+  font: 700 13px/1.15 var(--fp);
   text-transform: uppercase;
 }
 .mis .mt small {
@@ -1709,7 +1717,7 @@ canvas.px {
   position: absolute;
   right: 3px;
   top: -1px;
-  font: 700 9px/10px "Pixelify Sans";
+  font: 700 9px/10px var(--fp);
   color: #fff;
   text-shadow: 1px 1px 0 #000;
 }
@@ -1744,7 +1752,7 @@ canvas.px {
   gap: 8px;
 }
 .onl b {
-  font: 700 14px/1 "Pixelify Sans";
+  font: 700 14px/1 var(--fp);
   text-transform: uppercase;
 }
 .onl small {
@@ -1778,7 +1786,7 @@ canvas.px {
   margin-bottom: 4px;
 }
 .brow b {
-  font: 700 16px/1 "Pixelify Sans";
+  font: 700 16px/1 var(--fp);
 }
 .brow .bn {
   overflow: hidden;
@@ -1790,7 +1798,7 @@ canvas.px {
   text-transform: uppercase;
 }
 .brow .br {
-  font: 700 15px/1 "Pixelify Sans";
+  font: 700 15px/1 var(--fp);
   text-align: right;
 }
 .brow small {
@@ -1877,9 +1885,7 @@ canvas.px {
   align-items: center;
 }
 .onRow input {
-  font:
-    700 20px/1 "Pixelify Sans",
-    monospace;
+  font: 700 20px/1 var(--fp);
   letter-spacing: 0.2em;
   text-transform: uppercase;
   width: 150px;
@@ -1900,4 +1906,849 @@ textarea {
   user-select: text;
   touch-action: manipulation;
   -webkit-touch-callout: default;
+}
+/* ===== nuovo menu principale ===== */
+.mbar {
+  gap: 8px;
+}
+.acct {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--p1);
+  border: 2px solid var(--line);
+  padding: 5px 12px 5px 8px;
+  text-align: left;
+  min-height: 44px;
+}
+.acct i {
+  width: 10px;
+  height: 10px;
+  background: #ff8a1f;
+  box-shadow: 0 0 0 2px #000;
+  flex: none;
+}
+.acct.on i {
+  background: #3ddc84;
+}
+.acct b {
+  display: block;
+  font: 700 14px/1 var(--fp);
+  text-transform: uppercase;
+  max-width: 30vw;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.acct small {
+  display: block;
+  color: var(--acc);
+  font-size: 11px;
+  margin-top: 2px;
+}
+.acct.on small {
+  color: var(--mut);
+}
+.hub {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 0.62fr) minmax(0, 1.38fr);
+  gap: calc(var(--vw) * 1.6);
+  padding: 0 calc(var(--vw) * 2.2) calc(var(--vh) * 2);
+  min-height: 0;
+}
+.hero {
+  position: relative;
+  background: var(--p1);
+  border: 2px solid var(--line);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+.hero canvas {
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  display: block;
+}
+.heroInfo {
+  padding: 8px 10px 10px;
+  border-top: 2px solid var(--line);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  grid-template-areas: "lg btn" "n btn" "r btn";
+  align-items: center;
+  column-gap: 8px;
+}
+.heroInfo .lg {
+  grid-area: lg;
+  justify-self: start;
+  font: 700 11px/1 var(--fp);
+  text-transform: uppercase;
+  padding: 3px 6px;
+  background: #e0bf80;
+  color: #111;
+}
+.heroInfo b {
+  grid-area: n;
+  font: 700 calc(var(--vh) * 5.6)/1.05 var(--fp);
+  text-transform: uppercase;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin-top: 4px;
+}
+.heroInfo small {
+  grid-area: r;
+  color: var(--mut);
+  font-size: 12px;
+}
+.heroInfo .btn {
+  grid-area: btn;
+}
+.playcol {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--vh) * 2.2);
+  min-height: 0;
+}
+.playcol .mode {
+  flex: 1 1 0;
+  min-width: 0;
+  min-height: 0;
+}
+.playcol .mode.main {
+  flex: 1.25 1 0;
+}
+.playcol .mode .mi {
+  padding: calc(var(--vh) * 1.6) 12px calc(var(--vh) * 1.8);
+}
+.prow {
+  flex: 1 1 0;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: calc(var(--vw) * 1.4);
+  min-height: 0;
+}
+.prow .mode b {
+  font-size: calc(var(--vh) * 5.4);
+}
+.tabbar {
+  flex: none;
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 4px;
+  padding: 0 calc(var(--vw) * 2.2) calc(var(--vh) * 2.4);
+}
+.tabbar button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 44px;
+  background: var(--p1);
+  border: 2px solid var(--line);
+  font: 700 13px/1 var(--fp);
+  text-transform: uppercase;
+}
+.tabbar svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+.tabbar em {
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  font: 700 10px/1 var(--fp);
+  font-style: normal;
+  background: var(--acc2);
+  color: #fff;
+  padding: 3px 5px;
+  box-shadow: 0 0 0 2px #000;
+}
+.tabbar em:empty {
+  display: none;
+}
+.acctBox {
+  max-width: 420px;
+  text-align: center;
+}
+.acctBox p {
+  color: var(--txt);
+  font-size: 14px;
+  line-height: 1.4;
+  margin: 6px 0 14px;
+}
+.sso {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100%;
+  min-height: 48px;
+  margin-bottom: 8px;
+  font:
+    700 15px/1 system-ui,
+    sans-serif;
+  border: 2px solid #000;
+}
+.sso svg {
+  width: 20px;
+  height: 20px;
+}
+.sso.g {
+  background: #fff;
+  color: #1f1f1f;
+}
+.sso.a {
+  background: #000;
+  color: #fff;
+  border-color: #444;
+}
+.acctNote {
+  display: block;
+  color: var(--mut);
+  font-size: 11px;
+  margin: 6px 0 10px;
+}
+.acctNote a {
+  color: var(--acc);
+}
+@media (max-height: 340px) {
+  .heroInfo small {
+    display: none;
+  }
+  .tabbar button span {
+    display: none;
+  }
+}
+
+.cg #fsBtn,
+.cg #acctBtns,
+.cg .acctNote,
+.cg #onShare {
+  display: none !important;
+}
+.cg #shopTabs [data-t="gemme"] {
+  display: none !important;
+}
+.pckeys {
+  display: none;
+  margin: 8px 0 0;
+  font-size: 13px;
+  color: var(--mut);
+  text-align: center;
+}
+.pckeys b {
+  color: var(--acc);
+}
+@media (hover: hover) and (pointer: fine) {
+  .pckeys {
+    display: block;
+  }
+}
+
+/* caratteri: pixel solo per titoli e numeri grandi, testo chiaro per tutto il resto */
+.logo,
+.bar h2,
+.box h2,
+.ov h2,
+.mode b,
+.kpi b,
+.heroInfo b,
+.press,
+#scA,
+#scB,
+.lv,
+.sh-n,
+.sh-r {
+  --fp: var(--fpx);
+}
+body {
+  font-weight: 700;
+}
+small,
+p,
+.mi small,
+.mode small,
+.heroInfo small,
+.mis .mt small,
+.onMsg,
+.acctBox p,
+.tut p {
+  font-weight: 600;
+  letter-spacing: 0;
+}
+.btn,
+.tabbar button,
+.tagl,
+.pill,
+.mis .mt b,
+.acct b {
+  letter-spacing: 0.01em;
+}
+.bigcode {
+  font: 900 44px/1 var(--fpx);
+  letter-spacing: 0.25em;
+  color: var(--acc);
+  margin: 4px 0 12px;
+}
+#specBar {
+  position: absolute;
+  left: 50%;
+  bottom: 12px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(10, 12, 16, 0.9);
+  border: 2px solid #000;
+  padding: 6px 10px;
+  pointer-events: auto;
+  z-index: 4;
+}
+#specBar b {
+  color: var(--acc);
+}
+#specBar span {
+  font-size: 13px;
+  color: var(--mut);
+}
+.spec #meter {
+  display: none !important;
+}
+
+/* amici */
+.frTop {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  padding: 0 calc(var(--vw) * 2.2) 8px;
+  flex: none;
+}
+.frMe {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+}
+.frMe b {
+  font: 700 20px/1 var(--fpx);
+  color: var(--acc);
+  letter-spacing: 0.08em;
+}
+.frAddRow {
+  display: flex;
+  gap: 6px;
+  flex: 1;
+  min-width: 220px;
+}
+.frAddRow input {
+  flex: 1;
+  min-width: 0;
+  font: 700 16px/1 var(--fp);
+  padding: 8px 10px;
+  background: var(--p3);
+  color: inherit;
+  border: 2px solid var(--line);
+}
+.frBody {
+  flex: 1;
+  overflow-y: auto;
+  padding: 0 calc(var(--vw) * 2.2) calc(var(--vh) * 3);
+  min-height: 0;
+}
+.frBody h3 {
+  margin: 8px 0 6px;
+  font: 700 15px/1 var(--fpx);
+  text-transform: uppercase;
+}
+.frBody h3 small {
+  color: var(--mut);
+}
+.frow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--p1);
+  border: 2px solid var(--line);
+  padding: 7px 8px;
+  margin-bottom: 5px;
+}
+.frow.dim {
+  opacity: 0.6;
+}
+.frow .fn {
+  flex: 1;
+  min-width: 0;
+}
+.frow .fn b {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.frow .fn small {
+  color: var(--mut);
+  font-size: 12px;
+}
+.dot {
+  width: 10px;
+  height: 10px;
+  flex: none;
+  box-shadow: 0 0 0 2px #000;
+  background: #555;
+}
+.dot.on {
+  background: #3ddc84;
+}
+.dot.play {
+  background: #ffd400;
+}
+.dot.busy {
+  background: #ff8a1f;
+}
+.xbtn {
+  width: 36px;
+  height: 36px;
+  background: var(--p3);
+  border: 2px solid var(--line);
+  color: var(--mut);
+  font: 700 16px/1 var(--fp);
+  flex: none;
+}
+#specBar[hidden] {
+  display: none !important;
+}
+#actLbl {
+  font-family: var(--fpx) !important;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+.opt p {
+  flex: 1;
+  min-width: 0;
+}
+.opt > .seg,
+.opt > .btn,
+.opt > .tog {
+  flex: none;
+}
+.nickRow {
+  margin: 6px 0 12px;
+  text-align: left;
+}
+.nickRow label {
+  display: block;
+  font: 700 13px var(--fp);
+  opacity: 0.8;
+  margin-bottom: 5px;
+}
+.nickRow > div {
+  display: flex;
+  gap: 8px;
+}
+.nickRow input {
+  flex: 1;
+  min-width: 0;
+  font: 700 17px var(--fpx);
+  padding: 9px 11px;
+  border-radius: 10px;
+  border: 2px solid #ffffff33;
+  background: #0006;
+  color: #fff;
+  user-select: text;
+  -webkit-user-select: text;
+}
+.nickRow small {
+  display: block;
+  margin-top: 5px;
+  font: 600 12px var(--fp);
+  opacity: 0.75;
+}
+.nickRow small.err {
+  color: #ff8a8a;
+  opacity: 1;
+}
+.nickRow small.ok {
+  color: #3ddc84;
+  opacity: 1;
+}
+.acctBox {
+  max-height: 94vh;
+  max-height: 94dvh;
+  overflow-y: auto;
+}
+@media (max-height: 440px) {
+  .acctBox h2 {
+    font-size: 24px;
+    margin: 0 0 6px;
+  }
+  .acctBox > p {
+    font-size: 13px;
+    margin: 6px 0;
+  }
+  .nickRow {
+    margin: 2px 0 8px;
+  }
+}
+/* cronometro */
+#toPts.low {
+  color: #ff3d5a;
+  animation: pulse 0.5s infinite alternate;
+}
+#toPts.gold {
+  color: #ffd400;
+}
+/* menu: tre modalità in basso, tab Team */
+.prow {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.prow .mode b {
+  font-size: calc(var(--vh) * 4.6);
+}
+.tabbar {
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.tagl.g {
+  background: #3ddc84;
+  color: #0b2a1f;
+}
+#toPts {
+  font-size: 13px;
+  color: #f2f4f8;
+}
+/* allenamento */
+#trBar {
+  position: absolute;
+  left: 50%;
+  top: calc(var(--vh) * 17);
+  transform: translateX(-50%);
+  width: min(560px, 70%);
+  background: rgba(12, 14, 19, 0.88);
+  border: 2px solid #3ddc84;
+  box-shadow: 0 0 0 2px #000;
+  padding: 8px 10px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  pointer-events: auto;
+  z-index: 5;
+}
+#trBar[hidden] {
+  display: none;
+}
+#trStep {
+  font: 700 12px/1 var(--fp);
+  color: #3ddc84;
+  text-transform: uppercase;
+}
+#trTxt {
+  flex: 1 1 100%;
+  order: 3;
+  margin: 0;
+  font: 600 14px/1.3 var(--fb, inherit);
+  color: #fff;
+}
+#trBtns {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+#trBtns .btn {
+  padding: 4px 8px;
+  min-height: 0;
+  font-size: 11px;
+}
+#trBar.ok {
+  border-color: #ffd400;
+}
+.chipT {
+  font: 700 11px/1 var(--fp);
+  padding: 5px 7px;
+  background: var(--p3);
+  border: 2px solid var(--line);
+  color: #fff;
+  text-transform: uppercase;
+}
+.chipT.on {
+  border-color: #3ddc84;
+  color: #3ddc84;
+}
+.prow .mode b {
+  font-size: calc(var(--vh) * 4.2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: block;
+}
+#trBar {
+  top: 8px;
+  width: min(500px, 54%);
+}
+/* online: schede e lobby 2v2 */
+.onTabs {
+  margin-left: auto;
+  margin-right: 8px;
+}
+#onMain,
+#on1,
+#on2 {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+#onMain[hidden],
+#on1[hidden],
+#on2[hidden],
+#lobby[hidden] {
+  display: none;
+}
+#lobby {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  max-width: 640px;
+}
+.lteams {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+}
+.lteam {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.lteam h3 {
+  margin: 0;
+  font: 700 12px/1 var(--fp);
+  text-transform: uppercase;
+  text-align: left;
+}
+.lteam.t0 h3 {
+  color: #4a9bff;
+}
+.lteam.t1 h3 {
+  color: #ff5a6e;
+}
+.lslot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 6px 10px;
+  background: var(--p1);
+  border: 2px solid var(--line);
+  text-align: left;
+  color: inherit;
+  width: 100%;
+}
+.lslot span {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.lslot b {
+  font: 700 15px/1.1 var(--fp);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.lslot small {
+  font-size: 11px;
+  color: var(--mut);
+}
+.lslot.me {
+  border-color: #ffd400;
+}
+.lslot.empty {
+  border-style: dashed;
+  opacity: 0.75;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+}
+.lslot svg {
+  flex: none;
+}
+.lteams .vs {
+  font: 700 18px/1 var(--fp);
+  color: #ffd400;
+}
+.lmsg {
+  margin: 0;
+  font-size: 13px;
+  color: var(--mut);
+}
+/* team */
+.teamBody {
+  flex: 1;
+  overflow-y: auto;
+  min-height: 0;
+  padding: 0 calc(var(--vw) * 2.2) calc(var(--vh) * 3);
+}
+.tgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.tform,
+.tjoin {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+.tform h3,
+.tjoin h3 {
+  margin: 0;
+  font: 700 14px/1 var(--fp);
+  text-transform: uppercase;
+  color: #ffd400;
+}
+.trow {
+  display: flex;
+  gap: 8px;
+}
+.trow input,
+#tSearch {
+  flex: 1;
+  min-width: 0;
+  font: 700 15px/1 var(--fp);
+  padding: 9px;
+  background: var(--p3);
+  color: inherit;
+  border: 2px solid var(--line);
+}
+#tTag {
+  flex: 0 0 90px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  text-align: center;
+}
+.cred {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  background: var(--p1);
+  border: 2px solid var(--line);
+  padding: 8px;
+}
+.credPrev {
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 96px;
+  height: 96px;
+  background: #0c0e13;
+}
+.credOpts {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+.copt2 {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+}
+.tsw {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #000;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.tsw.on {
+  box-shadow: 0 0 0 2px #ffd400;
+}
+.cgrp > span {
+  font: 700 10px/1 var(--fp);
+  text-transform: uppercase;
+  color: var(--mut);
+}
+.tlist {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.tlist .frow svg,
+.tmem svg {
+  flex: none;
+}
+.ttag {
+  color: #3ddc84;
+  font: 700 12px/1 var(--fp);
+}
+.thead {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+}
+.thead b {
+  font: 700 22px/1.1 var(--fp);
+}
+.thead small {
+  display: block;
+  color: var(--mut);
+  margin-top: 4px;
+}
+.thead small b {
+  font-size: 13px;
+  color: #ffd400;
+}
+.onRow.tl {
+  justify-content: flex-start;
+  margin-top: 8px;
+}
+.tnote {
+  font-size: 12px;
+  color: var(--mut);
+  margin: 8px 0;
+}
+.tmem {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+em.cap {
+  font: 700 10px/1 var(--fp);
+  font-style: normal;
+  background: #ffd400;
+  color: #000;
+  padding: 2px 4px;
+  margin-left: 6px;
+  vertical-align: middle;
+}
+.brow.tb .bn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.crest {
+  image-rendering: pixelated;
+}
+@media (max-width: 640px) {
+  .tgrid {
+    grid-template-columns: 1fr;
+  }
+}
+#tSearch {
+  flex: none;
+}
+.tjoin {
+  min-height: 0;
 }

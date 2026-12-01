@@ -19,6 +19,10 @@ const SFX={
  coin(){tone(988,.08,'square',.16);tone(1480,.16,'square',.16,0,.08)},
  super(){tone(180,.55,'sawtooth',.25,1400);noise(.5,.25,'highpass',3000,.5,.05,.2)},
  win(){[523,659,784,1046].forEach((f,i)=>tone(f,.25,'square',.14,0,i*.12))},
- lose(){[392,330,262].forEach((f,i)=>tone(f,.3,'triangle',.18,0,i*.16))}};
+ lose(){[392,330,262].forEach((f,i)=>tone(f,.3,'triangle',.18,0,i*.16))},
+ beep(hi){tone(hi?1320:660,hi?.38:.14,'square',.16)},
+ dribble(){tone(140,.07,'sine',.35,70);noise(.05,.18,'lowpass',500)},
+ split(){tone(700,.18,'square',.14,1400);tone(1050,.18,'square',.1,520,.04);noise(.2,.2,'highpass',3500)},
+ tick(){tone(1800,.03,'square',.06)}};
 function playMusic(k){try{if(musicEl){musicEl.pause();musicEl=null}const src=MUSIC[k];if(!src||!S.set.music)return;musicEl=new Audio(src);musicEl.loop=true;musicEl.volume=.5;musicEl.play().catch(()=>{})}catch(e){}}
-function vib(ms){if(!S.set.vib)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
+function vib(ms){if(!S.set.vib)return;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}

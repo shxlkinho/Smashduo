@@ -93,6 +93,7 @@ function doServe(aim, q = 1) {
   setPose(srv, "serve", 0.35);
   let tg;
   if (aim) tg = aimTarget(srv, aim.ax, aim.ay);
+  else if (GM.train && srv.t !== 0) tg = trainServeTarget();
   else {
     tg = { x: -T.side * rr(2.6, 6.9), z: rr(-3.2, 3.2), y: 0 };
     if (!isHuman(srv) && R() < d.serveErr) {
@@ -119,6 +120,7 @@ function doServe(aim, q = 1) {
   GM.state = "rally";
   GM.stuck = 0;
   afterHit(srv, "serve", tg);
+  if (srv === GM.ctrl) trEv("serve");
 }
 function doPass(p, q = 1) {
   const tm = GM.teams[p.t],
@@ -145,6 +147,7 @@ function doPass(p, q = 1) {
   SFX.bump();
   qFb(p, q);
   afterHit(p, "pass", tg, setter);
+  if (p === GM.ctrl) trEv("pass", q);
 }
 function doSet(p, q = 1) {
   const tm = GM.teams[p.t],
@@ -166,6 +169,7 @@ function doSet(p, q = 1) {
   SFX.set();
   qFb(p, q);
   afterHit(p, "set", tg, att);
+  if (p === GM.ctrl) trEv("set", q);
 }
 function doFree(p) {
   const tm = GM.teams[p.t],
@@ -231,6 +235,7 @@ function doSpike(p, aim, q = 1) {
       speed *= 1.2;
       fx.sw = 0.6;
     }
+    if (ty === "tattica") speed *= 1.15;
     GM.shake = 0.4;
     bigTxt(CLS[ty].sp.toUpperCase() + "!", CLS[ty].c);
   }
@@ -243,6 +248,7 @@ function doSpike(p, aim, q = 1) {
   if (fx) {
     fx.T = T;
     if (fx.sw) fx.alt = clamp(-tg.z + sgn(-tg.z || 1) * 1.2, -4, 4);
+    if (fx.type === "tattica") fx.alt = decoyTarget(tg);
     if (fx.type === "velocita") {
       const wp = {
         x: lerp(b.x, tg.x, 0.62),
@@ -265,6 +271,7 @@ function doSpike(p, aim, q = 1) {
   vib(25);
   GM.shake = Math.max(GM.shake, 0.14);
   afterHit(p, "spike", tg);
+  if (p === GM.ctrl) trEv(sup ? "super" : aim ? "aim" : "spike", q);
 }
 /* la super è di ogni personaggio: si carica toccando la palla e facendo punti, e si usa solo se si vuole */
 function wantSuper(p) {
@@ -272,8 +279,7 @@ function wantSuper(p) {
   if (isHuman(p)) return p.in.armed;
   const my = GM.teams[p.t],
     op = GM.teams[1 - p.t];
-  const late = Math.max(my.score, op.score) >= GM.ptsTo - 2;
-  return R() < (late ? 0.8 : 0.45);
+  return R() < (lateGame() ? 0.8 : 0.45);
 }
 /* super: parte la scena (schermo scuro, primo piano, salto con aura) mentre gli altri si muovono */
 function startCine(p, aim, q, d) {
@@ -349,7 +355,12 @@ function superTarget(p) {
 /* ricevere una super è difficile: serve un tocco perfetto, altrimenti la palla schizza via (punto per chi attacca) */
 function superIn(p) {
   const b = GM.ball;
-  return !!(b.fx && b.lastTeam !== p.t && b.fx.type !== "forza");
+  return !!(
+    b.fx &&
+    b.lastTeam !== p.t &&
+    b.fx.type !== "forza" &&
+    b.fx.type !== "tattica"
+  );
 }
 function deflect(p, txt = "Respinta!") {
   const b = GM.ball,
@@ -400,6 +411,7 @@ function doDive(p, q, hit = true) {
   }
   if (p === GM.ctrl && GM.mode === "play" && GM.ms) GM.ms.dive++;
   floatTxt("Tuffo!", p, "#fff");
+  if (p === GM.ctrl) trEv("dive");
   doPass(p, q);
 }
 function blockHit(p, q) {

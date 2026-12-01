@@ -135,7 +135,7 @@ function renderFriends() {
         : p.s === "online" && p.r
           ? `<button class="btn sm dark" data-watch="${f.id}">Guarda</button>`
           : p.s === "menu"
-            ? `<button class="btn sm" data-ch="${f.id}">Sfida</button>`
+            ? `<button class="btn sm" data-ch="${f.id}">${NET.host && NET.fmt === "2v2" && NET.st === "wait" ? "Invita in lobby" : "Sfida"}</button>`
             : "";
       return `<div class="frow"><i class="dot ${cl}"></i><span class="fn"><b>${frEsc(f.nickname)}</b><small>${lb} · ${f.rating} · ${f.wins}/${f.matches} V</small></span>${act}<button class="xbtn" data-rm="${f.id}" aria-label="Rimuovi">×</button></div>`;
     })
@@ -275,6 +275,18 @@ async function frSendTo(uid, msg) {
 async function challenge(fid) {
   const f = FR.list.find((x) => x.id === fid);
   if (!f) return;
+  if (NET.host && NET.fmt === "2v2" && NET.st === "wait") {
+    await frSendTo(fid, {
+      k: "inv",
+      from: ON.user.id,
+      nick: (ON.prof && ON.prof.nickname) || "Un amico",
+      room: NET.room,
+      fmt: "2v2",
+    });
+    toast("Invito mandato a " + f.nickname);
+    openOnline();
+    return;
+  }
   const room = "f-" + Math.random().toString(36).slice(2, 10);
   try {
     show("online");
@@ -314,6 +326,10 @@ function frRx(m) {
     }
     FR.inv = m;
     $("#invName").textContent = f.nickname;
+    $("#invWhat").textContent =
+      m.fmt === "2v2"
+        ? "ti invita nella sua lobby 2 contro 2."
+        : "ti sfida a una partita online 1 contro 1.";
     $("#invOv").classList.add("on");
     SFX.coin();
     vib(80);

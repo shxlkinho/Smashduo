@@ -62,7 +62,11 @@ function drawBallPx(c, cm, b) {
             ? "#7fe7ff"
             : fx.type === "abilita"
               ? "#b25cff"
-              : `hsl(${(i * 40 + GM.t * 500) % 360},95%,60%)`;
+              : fx.type === "tattica"
+                ? i % 2
+                  ? "#3ddc84"
+                  : "#ffffff"
+                : `hsl(${(i * 40 + GM.t * 500) % 360},95%,60%)`;
     c.globalAlpha = qc || fx ? k : k * 0.7;
     c.fillStyle = col;
     const s = Math.max(1, Math.round(k * 4)) * (K > 1 ? 1 : 1);
@@ -179,6 +183,20 @@ function render() {
         "rgba(10,12,20,.4)",
       );
   }
+  const dc = GM.decoy;
+  if (dc) {
+    const q = P(cm, dc.x, 0, dc.z);
+    if (q.d > 1.5)
+      pell(
+        c,
+        q.x,
+        q.y,
+        (clamp(3 - dc.y * 0.15, 1, 3) | 0) * K,
+        K,
+        "rgba(10,12,20,.4)",
+      );
+  }
+  drawSpkFx(c, cm);
   if (GM.state === "rally" && !b.dead) {
     for (const tm of GM.teams) {
       if (GM.cine && tm === GM.teams[GM.cine.p.t]) continue;
@@ -225,6 +243,12 @@ function render() {
     d: P(cm, b.x, b.y, b.z).d,
     f: () => drawBallPx(c, cm, b),
   });
+  if (dc)
+    items.push({
+      x: dc.x,
+      d: P(cm, dc.x, dc.y, dc.z).d,
+      f: () => drawBallPx(c, cm, dc),
+    });
   for (const q of GM.parts)
     items.push({
       x: q.x,
@@ -255,10 +279,26 @@ function render() {
   const m = ctx;
   m.setTransform(1, 0, 0, 1, 0, 0);
   m.imageSmoothingEnabled = false;
-  m.drawImage(buf, 0, 0, LW * K, LH * K, 0, 0, cv.width, cv.height);
+  camZoom();
+  m.drawImage(
+    buf,
+    ZM.cx * K,
+    ZM.cy * K,
+    ZM.cw * K,
+    ZM.ch * K,
+    0,
+    0,
+    cv.width,
+    cv.height,
+  );
   m.setTransform(DPR, 0, 0, DPR, 0, 0);
+  if (GM.spkFx && GM.t - GM.spkFx.t < 0.1) {
+    m.fillStyle = `rgba(255,255,255,${(0.1 - (GM.t - GM.spkFx.t)) * 3})`;
+    m.fillRect(0, 0, W, H);
+  }
   if (GM.cine) drawCine(m);
   for (const x of GM.texts) {
+    if (x.t < 0) continue;
     const k = x.t / x.d;
     m.save();
     m.textAlign = "center";
@@ -285,8 +325,8 @@ function render() {
       m.fillText(x.txt, 0, 0);
     } else {
       const q = x.p ? P(GM.cam, x.x, 3, x.z) : { x: LW / 2, y: LH * 0.6 };
-      const sx2 = (q.x * W) / LW,
-        sy2 = (q.y * H) / LH - k * 24;
+      const sx2 = scrX(q.x),
+        sy2 = scrY(q.y) - k * 24;
       m.globalAlpha = 1 - k;
       const fs = Math.round(H * 0.055);
       m.font = `900 ${fs}px Nunito,system-ui,sans-serif`;
@@ -371,8 +411,8 @@ function screenRing(m, x, z, r, col, w) {
   for (let i = 0; i <= 28; i++) {
     const a = (i / 28) * TAU,
       q = P(GM.cam, x + Math.cos(a) * r, 0, z + Math.sin(a) * r);
-    const X = (q.x * W) / LW,
-      Y = (q.y * H) / LH;
+    const X = scrX(q.x),
+      Y = scrY(q.y);
     i ? m.lineTo(X, Y) : m.moveTo(X, Y);
   }
   m.strokeStyle = col;
@@ -386,8 +426,8 @@ function drawCine(m) {
     t = c.t,
     D = c.dur;
   const q = P(GM.cam, p.x, p.y + 1.1, p.z),
-    sx = (q.x * W) / LW,
-    sy = (q.y * H) / LH;
+    sx = scrX(q.x),
+    sy = scrY(q.y);
   m.save();
   // schermo che si scurisce, luce solo sul personaggio
   const dk = Math.min(1, t / 0.12);
@@ -521,4 +561,82 @@ function drawSparkles(c, q, p) {
     }
   }
   c.restore();
+}
+
+/* ---------- telecamera ---------- */
+const ZM = { k: 1, x: 0, y: 0, cx: 0, cy: 0, cw: 1, ch: 1 };
+const scrX = (x) => ((x - ZM.cx) * W) / ZM.cw,
+  scrY = (y) => ((y - ZM.cy) * H) / ZM.ch;
+function camZoom() {
+  let tk = 1,
+    tx = LW / 2,
+    ty = LH / 2,
+    snap = false;
+  const f = GM.spkFx;
+  if (GM.mode === "play" && GM.state === "count" && GM.ctrl) {
+    const e = 1 - Math.pow(1 - clamp(GM.timer / (CD_T0 + 2.4), 0, 1), 3),
+      me = GM.ctrl,
+      q = P(GM.cam, me.x, 1.2, me.z);
+    tk = lerp(2.2, 1, e);
+    tx = lerp(q.x, LW / 2, e);
+    ty = lerp(q.y, LH / 2, e);
+    snap = true;
+  } else if (f && GM.t >= f.t && GM.t - f.t < 1.7) {
+    const k = (GM.t - f.t) / 1.7,
+      q = P(GM.cam, f.x, 0.4, f.z),
+      amp = f.sup ? 0.8 : 0.55;
+    tk = 1 + amp * (k < 0.1 ? k / 0.1 : Math.pow(1 - (k - 0.1) / 0.9, 2));
+    tx = q.x;
+    ty = q.y;
+    snap = k < 0.1;
+  }
+  if (snap || !ZM.cw || ZM.cw === 1) {
+    ZM.k = tk;
+    ZM.x = tx;
+    ZM.y = ty;
+  } else {
+    ZM.k += (tk - ZM.k) * 0.15;
+    ZM.x += (tx - ZM.x) * 0.15;
+    ZM.y += (ty - ZM.y) * 0.15;
+  }
+  ZM.cw = LW / ZM.k;
+  ZM.ch = LH / ZM.k;
+  ZM.cx = clamp(ZM.x - ZM.cw / 2, 0, LW - ZM.cw);
+  ZM.cy = clamp(ZM.y - ZM.ch / 2, 0, LH - ZM.ch);
+}
+/* schiacciata a segno: onde d'urto del colore di chi ha schiacciato */
+function drawSpkFx(c, cm) {
+  const f = GM.spkFx;
+  if (!f || GM.t < f.t) return;
+  const t = GM.t - f.t;
+  if (t > 1.1) return;
+  const K = HDK;
+  for (let i = 0; i < 3; i++) {
+    const tt = t - i * 0.12;
+    if (tt < 0) continue;
+    const k = tt / 0.9;
+    if (k > 1) continue;
+    c.globalAlpha = 1 - k;
+    pring(
+      c,
+      cm,
+      f.x,
+      f.z,
+      0.3 + k * (f.sup ? 3.2 : 2.2),
+      i ? "#ffffff" : f.col,
+      36,
+      K,
+    );
+  }
+  c.globalAlpha = 1;
+  if (t < 0.35) {
+    const q = P(cm, f.x, 0, f.z),
+      h = Math.round((1 - t / 0.35) * 60 * K);
+    c.globalAlpha = 0.55 * (1 - t / 0.35);
+    c.fillStyle = f.col;
+    c.fillRect(Math.round(q.x) - 3 * K, Math.round(q.y) - h, 6 * K, h);
+    c.fillStyle = "#fff";
+    c.fillRect(Math.round(q.x) - K, Math.round(q.y) - h, 2 * K, h);
+    c.globalAlpha = 1;
+  }
 }

@@ -99,14 +99,23 @@ const newIn = (assist = S.set.assist) => ({
   pbuf: null,
   armed: false,
 });
-/* chi è umano: offline il primo della squadra 0; online anche il primo della squadra 1 (GM.net) */
+/* chi è umano: offline il primo della squadra 0; online i posti dei giocatori veri (GM.net.human, posti 0-3) */
 function setHumans() {
-  GM.meT = GM.net ? GM.net.meT : 0;
+  const N = GM.net,
+    live = N && !N.spec;
+  GM.meT = live ? N.meS >> 1 : 0;
+  GM.meI = live ? N.meS & 1 : 0;
   for (const t of GM.teams) for (const p of t.p) p.in = null;
   if (GM.mode !== "play") return;
-  GM.teams[0].p[0].in = newIn(GM.net ? GM.net.assist[0] : S.set.assist);
-  if (GM.net) GM.teams[1].p[0].in = newIn(GM.net.assist[1]);
-  GM.ctrl = GM.teams[GM.meT].p[0];
+  if (N)
+    GM.teams.forEach((t, ti) =>
+      t.p.forEach((p, i) => {
+        const s = ti * 2 + i;
+        if (N.human[s]) p.in = newIn(N.assist[s]);
+      }),
+    );
+  else GM.teams[0].p[0].in = newIn(S.set.assist);
+  GM.ctrl = GM.teams[GM.meT].p[GM.meI];
 }
 const dOf = (p) =>
   GM.mode !== "play"
@@ -150,9 +159,17 @@ function newMatch(
           log: [],
         }
       : null;
+  GM.train = GM.trainPending || null;
+  GM.trainPending = null;
   GM.mode = mode;
   GM.court = court;
-  GM.ptsTo = pts;
+  GM.ptsTo = pts || 99;
+  GM.timed = mode === "play" && !pts;
+  GM.clock = MATCH_SECS;
+  GM.golden = false;
+  GM.decoy = null;
+  GM.spkFx = null;
+  GM.cdK = -1;
   GM.diff = diff;
   GM.n = n;
   GM.ranked = ranked;
@@ -189,7 +206,18 @@ function newMatch(
   GM.over = false;
   buildBG();
   resetRally();
+  if (mode === "play" && !GM.train) {
+    GM.state = "count";
+    GM.timer = 0;
+  }
   if (mode === "play") updHUD(true);
+}
+const MATCH_SECS = 180;
+/* verso fine partita: a tempo negli ultimi 35 secondi o al punto d'oro, a punti a 2 dal traguardo */
+function lateGame() {
+  return GM.timed
+    ? GM.golden || GM.clock < 35
+    : Math.max(GM.teams[0].score, GM.teams[1].score) >= GM.ptsTo - 2;
 }
 function basePos(tm) {
   const s = tm.side;
@@ -205,6 +233,9 @@ function basePos(tm) {
       ];
 }
 function resetRally() {
+  if (GM.train) trainServe();
+  GM.decoy = null;
+  GM.bounceT = 0;
   const st = GM.serveTeam,
     T = GM.teams[st],
     R = GM.teams[1 - st],
@@ -277,7 +308,7 @@ function resetRally() {
         p.in.pending = null;
         p.in.pbuf = null;
       }
-  GM.ctrl = GM.teams[GM.meT || 0].p[0];
+  GM.ctrl = GM.teams[GM.meT || 0].p[GM.meI || 0];
   placeHeld();
 }
 function placeHeld() {
@@ -291,9 +322,18 @@ function placeHeld() {
     b.y = Math.max(0.3, 1.15 + 7 * t - 0.5 * G * t * t);
     return;
   }
+  if (GM.state === "serve" && s.pose !== "toss" && GM.bounceT < BOUNCE_T) {
+    const ph = (GM.bounceT % 0.6) / 0.6,
+      k = 2 * ph - 1;
+    b.x = s.x - side * 0.5;
+    b.y = BR + (1.1 - BR) * k * k;
+    return;
+  }
   b.y =
     1.15 +
     (s.pose === "toss"
       ? Math.max(0, ((k) => k * (2 - k))(Math.min(1, s.poseT / 0.45))) * 1.8
       : 0);
 }
+
+const BOUNCE_T = 1.2;

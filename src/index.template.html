@@ -27,7 +27,7 @@
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v1.0 · Online 1v1</span>
+  <span class="ver">v1.3 · Online 2v2 · Team</span>
 </section>
 
 <section id="menu" class="screen">
@@ -48,10 +48,11 @@
       </div>
     </div>
     <div class="playcol">
-      <button class="mode main" data-go="online"><span class="tagl y">1 vs 1</span><canvas class="px" data-art="online"></canvas><span class="mi"><b>Gioca online</b><small>Contro giocatori veri · classifica</small></span><span class="btn go">Gioca</span></button>
+      <button class="mode main" data-go="online"><span class="tagl y">1v1 · 2v2</span><canvas class="px" data-art="online"></canvas><span class="mi"><b>Gioca online</b><small>1 contro 1 o 2 contro 2 con gli amici · 3 minuti</small></span><span class="btn go">Gioca</span></button>
       <div class="prow">
         <button class="mode" data-go="ranked"><span class="tagl" id="rkTag">Sabbia</span><canvas class="px" data-art="ranked"></canvas><span class="mi"><b>Ranked</b><small id="rkSub">Contro la CPU</small></span></button>
         <button class="mode" data-go="play"><span class="tagl">2v2 · 3v3</span><canvas class="px" data-art="play"></canvas><span class="mi"><b>Partita libera</b><small>Scegli squadra e campo</small></span></button>
+        <button class="mode" data-go="train"><span class="tagl g">Nuovo</span><canvas class="px" data-art="train"></canvas><span class="mi"><b>Allenamento</b><small>Tutorial e prove libere</small></span></button>
       </div>
     </div>
   </div>
@@ -59,6 +60,7 @@
     <button data-go="missions"><svg viewBox="0 0 16 16"><path d="M3 1h10v14H3z" fill="#e8dcc0"/><path d="M5 4h2v2H5zM5 8h2v2H5zM8 4h4v1H8zM8 8h4v1H8zM5 12h7v1H5z" fill="#3ddc84"/></svg><span>Missioni</span><em id="misTag"></em></button>
     <button data-go="pass"><svg viewBox="0 0 16 16"><path d="M2 12h3v3H2zM6 9h3v6H6zM10 5h3v10h-3z" fill="#ffd400"/><path d="M11 1h2v2h-2z" fill="#fff"/></svg><span>Pass</span><em id="psTag"></em></button>
     <button data-go="shop"><svg viewBox="0 0 16 16"><path d="M2 5h12l-1 10H3z" fill="#ff8a1f"/><path d="M5 5V3h6v2h-2V4H7v1z" fill="#fff"/></svg><span>Negozio</span></button>
+    <button data-go="team"><svg viewBox="0 0 16 16"><path d="M2 1h12v7l-2 4-4 3-4-3-2-4z" fill="#3ddc84"/><path d="M5 4h6v2H9v5H7V6H5z" fill="#0b2a1f"/></svg><span>Team</span></button>
     <button data-go="friends"><svg viewBox="0 0 16 16"><path d="M3 2h4v4H3zM9 3h4v4H9zM1 8h8v6H1zM9 9h6v5H9z" fill="#4fd8ff"/></svg><span>Amici</span><em id="frTag"></em></button>
     <button data-go="profile"><svg viewBox="0 0 16 16"><path d="M5 1h6v6H5zM2 9h12v6H2z" fill="#b25cff"/></svg><span>Profilo</span></button>
   </nav>
@@ -106,12 +108,21 @@
   <div class="pbody"><div class="scell" id="pCard"></div><div class="kpis" id="pKpis"></div></div>
 </section>
 <section id="online" class="screen">
-  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Online 1 vs 1</h2><div class="wallet"></div></header>
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Online</h2><div class="tabs onTabs" id="onTabs"><button data-t="1v1" class="on">1 vs 1</button><button data-t="2v2">2 vs 2</button></div><div class="wallet"></div></header>
   <div class="onBody">
     <p id="onMsg" class="onMsg"></p>
-    <div class="onRow"><button class="btn" id="onQuick" data-on>Partita rapida</button><button class="btn dark" id="onCreate" data-on>Crea stanza</button><button class="btn dark" id="onShare" data-on>Invita (link)</button></div>
-    <div class="onRow"><input id="onCode" maxlength="4" placeholder="CODICE" autocomplete="off" autocapitalize="characters"><button class="btn dark" id="onJoin" data-on>Entra con codice</button></div>
-    <button class="btn sm" id="onCancel" style="display:none">Annulla</button>
+    <div id="onMain">
+      <div id="on1">
+        <div class="onRow"><button class="btn" id="onQuick" data-on>Partita rapida</button><button class="btn dark" id="onCreate" data-on>Crea stanza</button><button class="btn dark" id="onShare" data-on>Invita (link)</button></div>
+        <div class="onRow"><input id="onCode" maxlength="4" placeholder="CODICE" autocomplete="off" autocapitalize="characters"><button class="btn dark" id="onJoin" data-on>Entra con codice</button></div>
+      </div>
+      <div id="on2" hidden>
+        <div class="onRow"><button class="btn" id="onQuick2" data-on>Partita rapida 2v2</button><button class="btn dark" id="onLobby" data-on>Crea lobby con amici</button></div>
+        <div class="onRow"><input id="onCode2" maxlength="4" placeholder="CODICE" autocomplete="off" autocapitalize="characters"><button class="btn dark" id="onJoin2" data-on>Entra in una lobby</button></div>
+      </div>
+      <button class="btn sm" id="onCancel" style="display:none">Annulla</button>
+    </div>
+    <div id="lobby" hidden></div>
   </div>
 </section>
 <section id="friends" class="screen">
@@ -120,12 +131,16 @@
    <span class="frAddRow"><input id="frInput" maxlength="20" placeholder="Codice amico o nome" autocomplete="off"><button class="btn sm" id="frAdd">Aggiungi</button></span></div>
   <div class="frBody" id="frBody"></div>
 </section>
+<section id="team" class="screen">
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Team</h2><button class="btn sm dark" data-go="board" id="teamBoardBtn">Classifica</button><div class="wallet"></div></header>
+  <div class="teamBody" id="teamBody"></div>
+</section>
 <section id="missions" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Missioni</h2><div class="wallet"></div></header>
   <div class="misBody" id="misBody"></div>
 </section>
 <section id="board" class="screen">
-  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Classifica Ranked</h2><div class="wallet"></div></header>
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Classifica globale</h2><div class="tabs onTabs" id="boardTabs"><button data-t="pl" class="on">Giocatori</button><button data-t="team">Team</button></div><div class="wallet"></div></header>
   <div class="boardBody" id="boardBody"></div>
 </section>
 <section id="pass" class="screen">
@@ -142,7 +157,7 @@
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v1.2</div>
+  <div class="verl" id="ver">Smash Duo v1.3</div>
 </section>
 
 <div id="hud" hidden>
@@ -155,6 +170,7 @@
   <button id="pauseBtn" aria-label="Pausa"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
   <div id="meter"><span id="meterLbl">Super</span><div class="bars" id="bars"></div></div>
   <div id="pop"></div>
+  <div id="trBar" hidden><span id="trStep"></span><p id="trTxt"></p><span id="trBtns"></span></div>
 </div>
 <div id="controls" hidden>
   <div id="joyZone"><div id="joyBase"><div id="joyKnob"></div></div></div>
@@ -177,8 +193,16 @@
   <p>Codice stanza</p><div class="bigcode" id="linkCode">ABCD</div>
   <p>Hai Smash Duo installato sulla Home? Aprilo dall'icona e vai su <b>Online → Entra con codice</b>: giochi a schermo intero.<br>Se il link si è aperto dentro WhatsApp puoi anche scegliere "Apri in Chrome".</p>
   <div class="row"><button class="btn dark" id="linkCopy">Copia codice</button><button class="btn" id="linkHere">Gioca qui</button></div></div></div>
-<div class="ov" id="invOv"><div class="box acctBox"><h2>Sfida!</h2><p><b id="invName">Un amico</b> ti sfida a una partita online 1 contro 1.</p>
+<div class="ov" id="invOv"><div class="box acctBox"><h2>Sfida!</h2><p><b id="invName">Un amico</b> <span id="invWhat">ti sfida a una partita online 1 contro 1.</span></p>
   <div class="row"><button class="btn dark" id="invNo">Rifiuta</button><button class="btn" id="invYes">Accetta</button></div></div></div>
+<div class="ov" id="trPick"><div class="box acctBox"><h2>Allenamento</h2>
+  <p>Il <b>tutorial</b> ti insegna tutti i colpi in 2 minuti, passo per passo. L'<b>allenamento libero</b> è una partita senza fine contro la CPU facile: la battuta arriva sempre verso di te.</p>
+  <div class="row"><button class="btn" id="trTut">Tutorial</button><button class="btn dark" id="trFree">Allenamento libero</button><button class="btn dark" id="trClose">Chiudi</button></div></div></div>
+<div class="ov" id="tutAsk"><div class="box acctBox"><h2>Prima partita?</h2>
+  <p>Ti consiglio il tutorial: 2 minuti per imparare bagher, alzata, schiacciata, muro, tuffo e super.</p>
+  <div class="row"><button class="btn" id="askTut">Fai il tutorial</button><button class="btn dark" id="askSkip">Gioca subito</button></div></div></div>
+<div class="ov" id="trEnd"><div class="box acctBox"><h2>Tutorial completato!</h2><p id="trEndTxt"></p>
+  <div class="row"><button class="btn" id="trEndFree">Allenamento libero</button><button class="btn dark" id="trEndMenu">Menu</button></div></div></div>
 <div id="toast"></div>
 </div>
 <script>

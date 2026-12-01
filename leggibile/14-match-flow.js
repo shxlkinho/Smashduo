@@ -40,6 +40,20 @@ function update(dt) {
     }
   }
   GM.timer += dt;
+  if (
+    GM.timed &&
+    !GM.golden &&
+    !GM.over &&
+    (GM.state === "rally" || GM.state === "serve") &&
+    !GM.cine
+  ) {
+    const c0 = GM.clock;
+    GM.clock = Math.max(0, c0 - dt);
+    if (GM.clock < 10 && Math.ceil(GM.clock) !== Math.ceil(c0)) SFX.tick();
+    if (c0 > 30 && GM.clock <= 30)
+      floatTxt("Ultimi 30 secondi", null, "#ffd400");
+    if (GM.clock <= 0 && GM.state === "serve") timeUp();
+  }
   for (const tm of GM.teams)
     for (const p of tm.p) {
       p.cool = Math.max(0, p.cool - dt);
@@ -67,7 +81,12 @@ function update(dt) {
         const s = tm.side;
         p.x = s < 0 ? clamp(p.x, -11, -0.35) : clamp(p.x, 0.35, 11);
         p.z = clamp(p.z, -6, 6);
-      } else if (GM.state === "point" || GM.state === "end") steer(p, 0, 0, dt);
+      } else if (
+        GM.state === "point" ||
+        GM.state === "end" ||
+        GM.state === "count"
+      )
+        steer(p, 0, 0, dt);
       else if (isHuman(p)) humanThink(p, dt);
       else aiThink(p, dt);
       if (p.jumping) {
@@ -83,20 +102,60 @@ function update(dt) {
         }
       }
       if (p.lock <= 0) {
-        if (GM.state === "point" || GM.state === "end")
+        if (GM.state === "count" && p === GM.server) p.pose = "idle";
+        else if (GM.state === "point" || GM.state === "end")
           p.pose = GM.lastWin === p.t ? "cheer" : "sad";
         else p.pose = p.jumping ? "jump" : p.run > 0.6 ? "run" : "idle";
       }
     }
-  if (GM.state === "serve") {
+  if (GM.state === "count") {
+    placeHeld();
+    if (GM.timer >= CD_T0) {
+      const k = Math.floor((GM.timer - CD_T0) / 0.75);
+      if (k !== GM.cdK && k <= 3) {
+        GM.cdK = k;
+        SFX.beep(k === 3);
+        bigTxt(
+          k < 3 ? String(3 - k) : "VIA!",
+          k < 3 ? "#ffd400" : "#3ddc84",
+          k < 3 ? 0.75 : 0.9,
+        );
+        vib(k < 3 ? 15 : 40);
+      }
+    }
+    if (GM.timer >= CD_T0 + 2.6) {
+      GM.state = "serve";
+      GM.timer = 0;
+      GM.bounceT = 0;
+    }
+  } else if (GM.state === "serve") {
     const s = GM.server;
+    if (!GM.toss && s.pose !== "toss" && GM.bounceT < BOUNCE_T) {
+      const n0 = Math.floor((GM.bounceT + 0.3) / 0.6);
+      GM.bounceT += dt;
+      if (
+        Math.floor((GM.bounceT + 0.3) / 0.6) !== n0 &&
+        GM.bounceT < BOUNCE_T
+      ) {
+        SFX.dribble();
+        if (GM.court.sand) puff(GM.ball.x, GM.ball.z, 4, "#fff1cc", 0.8);
+      }
+    } else GM.bounceT = BOUNCE_T;
+    if (GM.train && !isHuman(s) && trainHold()) {
+      GM.timer = 0;
+      GM.bounceT = 0;
+    }
     if (!isHuman(s)) {
-      if (GM.timer > 1.1 && s.pose !== "toss" && s.lock <= 0)
+      if (GM.timer > 1.35 && s.pose !== "toss" && s.lock <= 0)
         setPose(s, "toss", 0.5);
-      if (GM.timer > 1.55) doServe(null);
+      if (GM.timer > 1.8) doServe(null);
     }
     if (GM.state === "serve") placeHeld();
   } else if (GM.state === "rally" && !GM.cine) updBall(dt);
+  if (GM.decoy) {
+    if (GM.state !== "rally" || !b.fx) decoyPoof();
+    else updDecoy(dt);
+  }
   if (GM.state === "serve" && GM.toss) placeHeld();
   else if (GM.state === "point") {
     if (!b.landed) updBall(dt, true);
@@ -138,6 +197,7 @@ function updBall(dt, dead) {
       const op = GM.teams[b.x < 0 ? 0 : 1];
       if (op.des) op.des.react = Math.max(op.des.react, 0.14);
     }
+    if (f.type === "tattica" && !f.done && f.t > f.T * 0.4) splitBall(b, f);
     if (f.type === "velocita" && b.ng && f.t >= f.t1) {
       const d2 = hyp(f.tg.x - b.x, f.tg.z - b.z, b.y);
       launch(b, f.tg, clamp(d2 / 18, 0.32, 0.55));
@@ -205,7 +265,11 @@ function updBall(dt, dead) {
     for (const tm of GM.teams)
       if (tm.plan === "receive" && GM.predT <= 0 && b.vx * tm.side > 0) {
         const pr =
-          b.fx && b.fx.type === "velocita" && b.ng ? b.fx.tg : simulate(b, 1);
+          b.fx && b.fx.fool && GM.decoy && tm !== GM.teams[b.lastTeam]
+            ? GM.decoy.tg
+            : b.fx && b.fx.type === "velocita" && b.ng
+              ? b.fx.tg
+              : simulate(b, 1);
         tm.dp = { x: pr.x, z: pr.z };
       }
     if (GM.predT <= 0) GM.predT = 0.1;
@@ -264,6 +328,12 @@ function land() {
     why = "FUORI!";
   }
   GM.lastLand = { x: b.x, z: b.z, inb, t: GM.t };
+  if (inb && b.kind === "spike" && b.lastTeam === w && b.lastP) {
+    GM.spkFx = { x: b.x, z: b.z, t: GM.t, col: pcol(b.lastP), sup: !!b.fx };
+    puff(b.x, b.z, 22, pcol(b.lastP), 4.5);
+    GM.shake = Math.max(GM.shake, b.fx ? 0.5 : 0.3);
+    vib(30);
+  }
   point(w, why);
 }
 function point(w, why) {
@@ -296,7 +366,8 @@ function point(w, why) {
   }
   SFX.whistle();
   setTimeout(() => SFX.cheer(), 120);
-  if (why) bigTxt(why, w === 0 ? "#ffffff" : "#ff3d5a");
+  const mine = w === (GM.meT || 0);
+  if (why) bigTxt(why, mine ? "#ffffff" : "#ff3d5a");
   if (
     GM.mode === "play" &&
     b.lastTeam === w &&
@@ -305,25 +376,160 @@ function point(w, why) {
     why !== "FUORI!"
   )
     showPop(b.lastP, b.prevP && b.prevP !== b.lastP ? b.prevP : null);
-  if (GM.mode === "play" && T.score >= GM.ptsTo && T.score - O.score >= 2) {
-    GM.over = true;
-    bigTxt(
-      w === 0 ? "VITTORIA!" : "SCONFITTA",
-      w === 0 ? "#ffd400" : "#ff3d5a",
-      2.2,
-    );
-    setTimeout(() => (w === 0 ? SFX.win() : SFX.lose()), 500);
+  if (GM.mode === "play" && !GM.train) {
+    let over = false;
+    if (GM.timed) {
+      if (GM.golden || GM.clock <= 0) {
+        if (T.score !== O.score) over = true;
+        else goldenPoint(0.9);
+      }
+    } else over = T.score >= GM.ptsTo && T.score - O.score >= 2;
+    if (over) gameOver(w);
   }
   if (GM.mode === "play") {
-    if (T.score >= GM.ptsTo - 1 && O.score < T.score && !GM.over)
+    if (
+      !GM.timed &&
+      !GM.train &&
+      T.score >= GM.ptsTo - 1 &&
+      O.score < T.score &&
+      !GM.over
+    )
       floatTxt("Match point", null, "#ffd400");
     updHUD(true);
   }
 }
-function bigTxt(t, col, d = 1.4) {
-  GM.texts = GM.texts.filter((x) => !x.big);
-  GM.texts.push({ txt: t, col, t: 0, d, big: 1 });
+function gameOver(w) {
+  const mine = w === (GM.meT || 0);
+  GM.over = true;
+  GM.decoy = null;
+  if (GM.net && GM.net.spec) bigTxt("FINE", "#ffd400", 2.2, 0.9);
+  else
+    bigTxt(
+      mine ? "VITTORIA!" : "SCONFITTA",
+      mine ? "#ffd400" : "#ff3d5a",
+      2.2,
+      0.9,
+    );
+  setTimeout(() => (mine ? SFX.win() : SFX.lose()), 500);
+}
+function goldenPoint(delay = 0) {
+  GM.golden = true;
+  bigTxt("PUNTO D'ORO", "#ffd400", 1.8, delay);
+  floatTxt("Chi segna vince", null, "#ffd400");
+  updHUD(true);
+}
+/* tempo scaduto durante la battuta: vince chi è avanti, in parità si va al punto d'oro */
+function timeUp() {
+  const [A, B] = GM.teams;
+  if (A.score === B.score) {
+    goldenPoint();
+    return;
+  }
+  const w = A.score > B.score ? 0 : 1;
+  GM.state = "point";
+  GM.timer = 0;
+  GM.lastWin = w;
+  GM.ball.held = false;
+  SFX.whistle();
+  bigTxt("TEMPO!", "#ffffff", 1);
+  gameOver(w);
+  updHUD(true);
+}
+const CD_T0 = 1;
+function bigTxt(t, col, d = 1.4, delay = 0) {
+  if (!delay) GM.texts = GM.texts.filter((x) => !x.big);
+  GM.texts.push({ txt: t, col, t: -delay, d, big: 1 });
 }
 function floatTxt(t, p, col) {
   GM.texts.push({ txt: t, col, t: 0, d: 1, p, x: p ? p.x : 0, z: p ? p.z : 0 });
+}
+
+/* ---------- super Gemelli: la palla si sdoppia, una sola è vera ---------- */
+function splitBall(b, f) {
+  f.done = 1;
+  const Tr = Math.max(0.22, f.T - f.t);
+  const d = {
+    x: b.x,
+    y: b.y,
+    z: b.z,
+    vx: 0,
+    vy: 0,
+    vz: 0,
+    az: 0,
+    rot: b.rot,
+    spin: -b.spin,
+    trail: [],
+    q: b.q,
+    fx: { type: "tattica", t: 0, T: Tr },
+    tg: f.alt,
+  };
+  launch(d, f.alt, Tr);
+  GM.decoy = d;
+  SFX.split();
+  GM.shake = Math.max(GM.shake, 0.18);
+  for (let i = 0; i < 10; i++)
+    GM.parts.push({
+      x: b.x,
+      y: b.y,
+      z: b.z,
+      vx: rnd(-3, 3),
+      vy: rnd(-1, 3),
+      vz: rnd(-3, 3),
+      life: rnd(0.3, 0.6),
+      t: 0,
+      col: i % 2 ? "#ffffff" : CLS.tattica.c,
+      r: 0.1,
+    });
+  const op = GM.teams[1 - b.lastTeam];
+  if (
+    op &&
+    op.des &&
+    !isHuman(op.des) &&
+    R() < [0.7, 0.55, 0.4][GM.mode === "play" ? GM.diff : 1]
+  ) {
+    f.fool = 1;
+    op.dp = { x: f.alt.x, z: f.alt.z };
+  }
+}
+function updDecoy(dt) {
+  const d = GM.decoy;
+  d.vy -= G * dt;
+  d.x += d.vx * dt;
+  d.y += d.vy * dt;
+  d.z += d.vz * dt;
+  d.rot += d.spin * dt;
+  d.fx.t += dt;
+  d.trail.push({ x: d.x, y: d.y, z: d.z });
+  if (d.trail.length > 12) d.trail.shift();
+  if (d.y <= BR) decoyPoof(true);
+}
+function decoyPoof(landed) {
+  const d = GM.decoy;
+  if (!d) return;
+  GM.decoy = null;
+  for (let i = 0; i < 12; i++)
+    GM.parts.push({
+      x: d.x,
+      y: Math.max(0.1, d.y),
+      z: d.z,
+      vx: rnd(-2, 2),
+      vy: rnd(0, 3),
+      vz: rnd(-2, 2),
+      life: rnd(0.3, 0.7),
+      t: 0,
+      col: i % 3 ? "#d8fbe6" : CLS.tattica.c,
+      r: 0.08,
+    });
+  if (landed && GM.state === "rally") floatTxt("Finta!", null, CLS.tattica.c);
+}
+/* dove va la palla finta: stessa metà campo, angolo opposto */
+function decoyTarget(tg) {
+  const s = sgn(tg.x),
+    ax = Math.abs(tg.x),
+    az = Math.abs(tg.z);
+  return {
+    x: s * clamp(9.4 - ax, 1.8, 7.4),
+    z: clamp(az > 1.4 ? -tg.z : tg.z + (tg.z >= 0 ? -3 : 3), -3.9, 3.9),
+    y: 0,
+  };
 }

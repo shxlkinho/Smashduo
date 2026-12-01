@@ -3,7 +3,8 @@ const CLS={
  forza:{n:'Forza',k:'FOR',c:'#ff5a4e',sp:'Bolide',sd:'schiacciata infuocata a velocità folle'},
  abilita:{n:'Abilità',k:'ABI',c:'#b25cff',sp:'Fantasma',sd:'la palla curva e svanisce a tratti'},
  velocita:{n:'Velocità',k:'VEL',c:'#19c3ff',sp:'Picchiata',sd:'tiro radente che spiazza i riflessi'},
- versatile:{n:'Versatile',k:'VER',c:'#ffd400',sp:'Arcobaleno',sd:'a metà volo cambia direzione'}};
+ versatile:{n:'Versatile',k:'VER',c:'#ffd400',sp:'Arcobaleno',sd:'a metà volo cambia direzione'},
+ tattica:{n:'Tattica',k:'TAT',c:'#3ddc84',sp:'Gemelli',sd:'la palla si sdoppia: solo una è vera'}};
 const sk=(id,n,shirt,shorts,trim,acc,accC,price,cur,r)=>({id,n,shirt,shorts,trim,acc,accC,price,cur,r});
 const CH=[
  {id:'rocco',n:'Rocco Mazza',nick:'Il Martello',cls:'forza',ovr:84,st:{pot:5,vel:2,sal:3,tec:2},skin:'#e2a877',hair:'#2a1b12',hs:'buzz',beard:1,b:'big',h:1.95,
@@ -29,7 +30,10 @@ const CH=[
   skins:[sk('base','Classica','#ffc21a','#0b6b3a','#e63b2e','band','#e63b2e',0,'c','b'),sk('notte','Notte','#111a3a','#111a3a','#ffc21a','shades','#111111',600,'c','s'),sk('leggenda','Leggenda','#ffffff','#ffc21a','#0b6b3a','crown','#ffd54a',80,'g','g')]},
  {id:'bea',n:'Bea Ferri',nick:'Jolly',cls:'versatile',ovr:84,st:{pot:2,vel:3,sal:4,tec:3},skin:'#f1c6a0',hair:'#7a3b1c',hs:'bob',b:'normal',h:1.8,
   bio:'Certaldese doc: gioca col sorriso e trova sempre la soluzione giusta.',
-  skins:[sk('base','Classica','#ff7a1a','#ffffff','#0b1f4d','visor','#0b1f4d',0,'c','b'),sk('vigna','Vigna','#7a1a3a','#e8d8b0','#c9a227','cap','#7a1a3a',500,'c','s'),sk('iride','Iride','#ffffff','#2b2b6b','#ff5a4e','halo','#ff9ad5',80,'g','g')]}];
+  skins:[sk('base','Classica','#ff7a1a','#ffffff','#0b1f4d','visor','#0b1f4d',0,'c','b'),sk('vigna','Vigna','#7a1a3a','#e8d8b0','#c9a227','cap','#7a1a3a',500,'c','s'),sk('iride','Iride','#ffffff','#2b2b6b','#ff5a4e','halo','#ff9ad5',80,'g','g')]},
+ {id:'ama',n:'Ama Lawson',nick:'Specchio',cls:'tattica',ovr:85,st:{pot:3,vel:3,sal:2,tec:4},skin:'#8a5a36',hair:'#120a06',hs:'braid',b:'slim',h:1.79,
+  bio:'Campionessa di dama a Lomé: ti fa vedere due palloni e tu scegli sempre quello sbagliato.',
+  skins:[sk('base','Classica','#3ddc84','#0b2a1f','#ffffff','band','#ffffff',0,'c','b'),sk('kente','Kente','#ffc21a','#0b6b3a','#e63b2e','band','#e63b2e',600,'c','s'),sk('riflesso','Riflesso','#d8e2f0','#5b6b86','#3ddc84','visor','#3ddc84',80,'g','g')]}];
 const CHM={};CH.forEach(c=>CHM[c.id]=c);
 const COURTS=[
  {id:'lido',n:'Lido Tirreno',sub:'Sabbia, mare e ombrelloni',price:0,seed:3,sand:1,g1:'#d9b878',g2:'#d2b070',c1:'#f0d59a',c2:'#e9cd90',line:'#ffffff'},
@@ -40,9 +44,9 @@ const COURTS=[
 const CTM={};COURTS.forEach(c=>CTM[c.id]=c);
 const DIFF=[{n:'Facile',react:.42,spd:.8,err:1.1,pow:.8,serveErr:.12},{n:'Normale',react:.26,spd:.93,err:.6,pow:.92,serveErr:.06},{n:'Difficile',react:.14,spd:1.03,err:.3,pow:1,serveErr:.03}];
 const TEAMC=['#2f7bff','#ff3d5a'];
-const SIG={rocco:['flex',0],ingrid:['spike',0],kenji:['set',0],lumi:['point',0],zuri:['run',0],dash:['jump',0],kossi:['cheer',0],bea:['bump',0]};
-const BASEST={forza:{pot:5,vel:2,sal:3,tec:2},abilita:{pot:2,vel:3,sal:2,tec:5},velocita:{pot:2,vel:5,sal:3,tec:2},versatile:{pot:3,vel:3,sal:3,tec:3}};
-const SP={forza:'Bolide: palla velocissima, chi non preme in tempo vola via',abilita:'Fantasma: la palla sparisce e ricompare',velocita:'Picchiata: la palla va dritta e poi cade a piombo',versatile:'Arcobaleno: a metà volo cambia direzione'};
+const SIG={rocco:['flex',0],ingrid:['spike',0],kenji:['set',0],lumi:['point',0],zuri:['run',0],dash:['jump',0],kossi:['cheer',0],bea:['bump',0],ama:['point',0]};
+const BASEST={forza:{pot:5,vel:2,sal:3,tec:2},abilita:{pot:2,vel:3,sal:2,tec:5},velocita:{pot:2,vel:5,sal:3,tec:2},versatile:{pot:3,vel:3,sal:3,tec:3},tattica:{pot:3,vel:3,sal:2,tec:4}};
+const SP={forza:'Bolide: palla velocissima, chi non preme in tempo vola via',abilita:'Fantasma: la palla sparisce e ricompare',velocita:'Picchiata: la palla va dritta e poi cade a piombo',versatile:'Arcobaleno: a metà volo cambia direzione',tattica:'Gemelli: la palla si sdoppia a metà volo, solo una è vera'};
 const col=v=>({v});
 const CUST={
  cls:{lab:'Classe',opts:Object.keys(CLS).map(k=>({v:k,n:CLS[k].n}))},

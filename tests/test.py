@@ -55,6 +55,8 @@ async def determinism(b):
     await pg.click('#startBtn', force=True); await pg.click('[data-go=play]', force=True); await pg.click('#nextBtn', force=True)
     await pg.evaluate("()=>{S_tut=1}")
     await pg.click('#goMatch', force=True); await pg.wait_for_timeout(200)
+    await pg.evaluate("()=>{const a=document.querySelector('#askSkip');if(a&&a.offsetParent)a.click()}")
+    await pg.wait_for_timeout(100)
     await pg.evaluate("()=>{const o=document.querySelector('#tutOk');if(o&&o.offsetParent)o.click()}")
     await pg.wait_for_timeout(200)
     # input umano casuale ma ripetibile, applicato passo per passo

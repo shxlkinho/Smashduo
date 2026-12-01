@@ -13,3 +13,6 @@ Il gioco vero si modifica in `src/js` e si ricostruisce con `node tools/build.mj
 5. `11-actions.js` – battuta, bagher, alzata, schiacciata, muro, tuffo, super
 6. `12-ai.js` e `13-human.js` – come si muovono la CPU e il giocatore
 7. `06-camera.js` e `15-render.js` – il finto 3D e il disegno
+8. `30-net.js` – online 1v1 e 2v2: lobby, lockstep a 4 posti, sostituzione con la CPU di chi esce
+9. `33-training.js` – tutorial a passi e allenamento libero
+10. `34-teams.js` – team con stemma e classifica team

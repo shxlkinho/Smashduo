@@ -28,6 +28,13 @@ const CLS = {
     sp: "Arcobaleno",
     sd: "a metà volo cambia direzione",
   },
+  tattica: {
+    n: "Tattica",
+    k: "TAT",
+    c: "#3ddc84",
+    sp: "Gemelli",
+    sd: "la palla si sdoppia: solo una è vera",
+  },
 };
 const sk = (id, n, shirt, shorts, trim, acc, accC, price, cur, r) => ({
   id,
@@ -459,6 +466,58 @@ const CH = [
       ),
     ],
   },
+  {
+    id: "ama",
+    n: "Ama Lawson",
+    nick: "Specchio",
+    cls: "tattica",
+    ovr: 85,
+    st: { pot: 3, vel: 3, sal: 2, tec: 4 },
+    skin: "#8a5a36",
+    hair: "#120a06",
+    hs: "braid",
+    b: "slim",
+    h: 1.79,
+    bio: "Campionessa di dama a Lomé: ti fa vedere due palloni e tu scegli sempre quello sbagliato.",
+    skins: [
+      sk(
+        "base",
+        "Classica",
+        "#3ddc84",
+        "#0b2a1f",
+        "#ffffff",
+        "band",
+        "#ffffff",
+        0,
+        "c",
+        "b",
+      ),
+      sk(
+        "kente",
+        "Kente",
+        "#ffc21a",
+        "#0b6b3a",
+        "#e63b2e",
+        "band",
+        "#e63b2e",
+        600,
+        "c",
+        "s",
+      ),
+      sk(
+        "riflesso",
+        "Riflesso",
+        "#d8e2f0",
+        "#5b6b86",
+        "#3ddc84",
+        "visor",
+        "#3ddc84",
+        80,
+        "g",
+        "g",
+      ),
+    ],
+  },
 ];
 const CHM = {};
 CH.forEach((c) => (CHM[c.id] = c));
@@ -546,18 +605,21 @@ const SIG = {
   dash: ["jump", 0],
   kossi: ["cheer", 0],
   bea: ["bump", 0],
+  ama: ["point", 0],
 };
 const BASEST = {
   forza: { pot: 5, vel: 2, sal: 3, tec: 2 },
   abilita: { pot: 2, vel: 3, sal: 2, tec: 5 },
   velocita: { pot: 2, vel: 5, sal: 3, tec: 2 },
   versatile: { pot: 3, vel: 3, sal: 3, tec: 3 },
+  tattica: { pot: 3, vel: 3, sal: 2, tec: 4 },
 };
 const SP = {
   forza: "Bolide: palla velocissima, chi non preme in tempo vola via",
   abilita: "Fantasma: la palla sparisce e ricompare",
   velocita: "Picchiata: la palla va dritta e poi cade a piombo",
   versatile: "Arcobaleno: a metà volo cambia direzione",
+  tattica: "Gemelli: la palla si sdoppia a metà volo, solo una è vera",
 };
 const col = (v) => ({ v });
 const CUST = {

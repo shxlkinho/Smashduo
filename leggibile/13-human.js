@@ -67,6 +67,7 @@ function humanThink(p, dt) {
     p.block = true;
     jumpP(p);
     setPose(p, "block", 0.6);
+    if (p === GM.ctrl) trEv("block");
     return;
   }
   if (!onMySide(p) || (b.lastTeam === me && tm.touches >= 3)) return;

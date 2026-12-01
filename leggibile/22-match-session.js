@@ -2,7 +2,7 @@
 function togglePause(on) {
   if (GM.mode === "play") cgGame(!on);
   GM.paused = on && !GM.net;
-  $("#restartBtn").hidden = !!GM.net;
+  $("#restartBtn").hidden = !!GM.net || !!GM.train;
   $("#pauseOv").classList.toggle("on", on);
 }
 $("#pauseBtn").onclick = () => {
@@ -29,6 +29,8 @@ $("#howBtn2").onclick = () => {
 };
 function toMenu() {
   netQuit();
+  $("#trBar").hidden = true;
+  GM.paused = false;
   cgGame(false);
   $("#endOv").classList.remove("on");
   showPop(null);
@@ -72,14 +74,23 @@ function endMatch() {
   const xp = (win ? 150 : 70) + ms.pts * 5;
   S.pass.xp += xp;
   let rk = "";
+  const oppR = GM.net && GM.net.oppR,
+    mate = GM.net && GM.net.mate;
   if (GM.ranked) {
-    const d = win ? 25 + Math.max(0, A.score - B.score - 2) * 2 : -18;
+    const d = oppR
+      ? eloDelta(P.rating, oppR, win, A.score - B.score)
+      : win
+        ? 25 + Math.max(0, A.score - B.score - 2) * 2
+        : -18;
     P.rating = Math.max(0, P.rating + d);
     rk = ` · Ranked ${d > 0 ? "+" : ""}${d} (${P.rating} ${league(P.rating)[1]})`;
   }
   const ev = {
     win,
     online: !!GM.net,
+    duo: !!(GM.net && GM.net.human && GM.net.human.filter(Boolean).length > 2),
+    oppR,
+    mate,
     ranked: GM.ranked,
     n: GM.n,
     cls: GM.ctrl.ch.cls,

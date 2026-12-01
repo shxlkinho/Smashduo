@@ -214,8 +214,10 @@ $$("[data-go]").forEach(
       else if (g === "missions") openMis();
       else if (g === "online") openOnline();
       else if (g === "acct") openAcct();
-      else if (g === "board") openBoard();
+      else if (g === "board") openBoard("pl");
       else if (g === "friends") openFriends();
+      else if (g === "train") openTrain();
+      else if (g === "team") openTeam();
     }),
 );
 /* arte delle carte modalità */
@@ -362,6 +364,38 @@ function modeArt(cvs) {
       SW * sc,
       SH * sc,
     );
+  } else if (kind === "train") {
+    c.fillStyle = "#10301f";
+    c.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 10) {
+      c.fillStyle = "#13392a";
+      c.fillRect(x, 0, 5, h);
+    }
+    c.fillStyle = "#fff";
+    c.fillRect(0, h - 12, w, 1);
+    for (let i = 0; i < 4; i++) {
+      const x = Math.round(w / 2 - 30 + i * 18),
+        y = h - 18;
+      c.fillStyle = "#14141c";
+      c.fillRect(x - 1, y - 1, 7, 9);
+      c.fillStyle = "#ff8a1f";
+      c.fillRect(x, y, 5, 7);
+      c.fillStyle = "#fff";
+      c.fillRect(x + 1, y + 3, 3, 1);
+    }
+    const a = CHM.ama;
+    c.drawImage(
+      sprite(a, a.skins[0], "bump", 0),
+      Math.round(w / 2) - 10,
+      h - SH - 14,
+    );
+    c.fillStyle = "#14141c";
+    c.fillRect(Math.round(w / 2) - 3, 9, 7, 7);
+    c.fillStyle = "#fff";
+    c.fillRect(Math.round(w / 2) - 2, 10, 5, 5);
+    c.fillStyle = "#3ddc84";
+    c.fillRect(Math.round(w / 2) + 8, 12, 3, 1);
+    c.fillRect(Math.round(w / 2) + 12, 10, 3, 1);
   } else if (kind === "online") {
     c.fillStyle = "#101a3a";
     c.fillRect(0, 0, w, h);

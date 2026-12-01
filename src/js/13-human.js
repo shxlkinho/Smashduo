@@ -13,7 +13,7 @@ function humanThink(p,dt){const tm=GM.teams[p.t],b=GM.ball,I=p.in,me=p.t,op=1-p.
  if(p.cool>0||b.dead||b.held||p.knock>0)return;
  const hd=hyp(b.x-p.x,b.z-p.z);const aim=I.hold&&I.hold.L>.2?I.hold:(I.lastAim||null);
  // muro
- if(I.pbuf&&!p.jumping&&Math.abs(p.x)<1.8&&(b.x*tm.side<0||b.lastTeam===op)&&b.lastTeam!==me){I.pbuf=null;p.block=true;jumpP(p);setPose(p,'block',.6);return}
+ if(I.pbuf&&!p.jumping&&Math.abs(p.x)<1.8&&(b.x*tm.side<0||b.lastTeam===op)&&b.lastTeam!==me){I.pbuf=null;p.block=true;jumpP(p);setPose(p,'block',.6);if(p===GM.ctrl)trEv('block');return}
  if(!onMySide(p)||(b.lastTeam===me&&tm.touches>=3))return;
  const ttype=b.lastTeam!==me?'receive':tm.touches===1?'set':'attack';
  if(ttype==='attack'){if(I.pbuf&&!p.jumping){I.pbuf=null;p.spk=true;jumpP(p)}

@@ -139,6 +139,21 @@ const SFX = {
       tone(f, 0.3, "triangle", 0.18, 0, i * 0.16),
     );
   },
+  beep(hi) {
+    tone(hi ? 1320 : 660, hi ? 0.38 : 0.14, "square", 0.16);
+  },
+  dribble() {
+    tone(140, 0.07, "sine", 0.35, 70);
+    noise(0.05, 0.18, "lowpass", 500);
+  },
+  split() {
+    tone(700, 0.18, "square", 0.14, 1400);
+    tone(1050, 0.18, "square", 0.1, 520, 0.04);
+    noise(0.2, 0.2, "highpass", 3500);
+  },
+  tick() {
+    tone(1800, 0.03, "square", 0.06);
+  },
 };
 function playMusic(k) {
   try {
@@ -156,6 +171,8 @@ function playMusic(k) {
 }
 function vib(ms) {
   if (!S.set.vib) return;
+  if (navigator.userActivation && !navigator.userActivation.hasBeenActive)
+    return;
   try {
     navigator.vibrate && navigator.vibrate(ms);
   } catch (e) {}

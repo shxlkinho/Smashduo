@@ -28,7 +28,7 @@ function renderFriends(){const el=$('#frBody');if(!el)return;
  if(req.length)h+='<h3>Richieste</h3>'+req.map(f=>`<div class="frow"><i class="dot on"></i><span class="fn"><b>${frEsc(f.nickname)}</b><small>vuole essere tuo amico</small></span><button class="btn sm" data-acc="${f.id}">Accetta</button><button class="btn sm dark" data-rej="${f.id}">No</button></div>`).join('');
  h+='<h3>Amici <small>'+acc.length+'</small></h3>';
  if(!acc.length)h+='<p class="bmsg">Ancora nessun amico: fatti dare il codice amico e aggiungilo qui sopra.</p>';
- h+=acc.map(f=>{const p=frPres(f.id),[cl,lb]=stLbl(p);const act=!p?'':p.s==='online'&&p.r?`<button class="btn sm dark" data-watch="${f.id}">Guarda</button>`:p.s==='menu'?`<button class="btn sm" data-ch="${f.id}">Sfida</button>`:'';
+ h+=acc.map(f=>{const p=frPres(f.id),[cl,lb]=stLbl(p);const act=!p?'':p.s==='online'&&p.r?`<button class="btn sm dark" data-watch="${f.id}">Guarda</button>`:p.s==='menu'?`<button class="btn sm" data-ch="${f.id}">${NET.host&&NET.fmt==='2v2'&&NET.st==='wait'?'Invita in lobby':'Sfida'}</button>`:'';
   return `<div class="frow"><i class="dot ${cl}"></i><span class="fn"><b>${frEsc(f.nickname)}</b><small>${lb} · ${f.rating} · ${f.wins}/${f.matches} V</small></span>${act}<button class="xbtn" data-rm="${f.id}" aria-label="Rimuovi">×</button></div>`}).join('');
  if(out.length)h+='<h3>Inviate</h3>'+out.map(f=>`<div class="frow dim"><i class="dot off"></i><span class="fn"><b>${frEsc(f.nickname)}</b><small>in attesa che accetti</small></span><button class="xbtn" data-rm="${f.id}" aria-label="Annulla">×</button></div>`).join('');
  el.innerHTML=h;
@@ -44,13 +44,14 @@ $('#frCopy').onclick=async()=>{SFX.click();const c=(ON.prof&&ON.prof.friend_code
 /* --- sfide tra amici --- */
 async function frSendTo(uid,msg){const ch=ON.sb.channel('sd-u-'+uid,{config:{broadcast:{self:false}}});await new Promise(res=>{const to=setTimeout(res,4000);ch.subscribe(st=>{if(st==='SUBSCRIBED'){clearTimeout(to);res()}})});
  try{await ch.send({type:'broadcast',event:'m',payload:msg})}catch(e){}setTimeout(()=>{try{ON.sb.removeChannel(ch)}catch(e){}},1500)}
-async function challenge(fid){const f=FR.list.find(x=>x.id===fid);if(!f)return;const room='f-'+Math.random().toString(36).slice(2,10);
+async function challenge(fid){const f=FR.list.find(x=>x.id===fid);if(!f)return;
+ if(NET.host&&NET.fmt==='2v2'&&NET.st==='wait'){await frSendTo(fid,{k:'inv',from:ON.user.id,nick:(ON.prof&&ON.prof.nickname)||'Un amico',room:NET.room,fmt:'2v2'});toast('Invito mandato a '+f.nickname);openOnline();return}const room='f-'+Math.random().toString(36).slice(2,10);
  try{show('online');await netHost(room,'Hai sfidato '+f.nickname+': aspetto che accetti…');NET.chal=fid;onlineMsg('Hai sfidato '+f.nickname+': aspetto che accetti…');
   await frSendTo(fid,{k:'inv',from:ON.user.id,nick:(ON.prof&&ON.prof.nickname)||'Un amico',room});
   setTimeout(()=>{if(NET.chal===fid&&NET.st==='wait'){netReset();onlineMsg(f.nickname+' non ha risposto.',true)}},45000)}catch(e){netReset();onlineMsg('Errore: '+(e.message||e),true)}}
 function frRx(m){if(!m||!m.from)return;const f=FR.list.find(x=>x.id===m.from&&x.status==='accepted');if(!f)return;
  if(m.k==='inv'){const busy=(GM.mode==='play'&&screen==='game')||NET.st==='play'||NET.st==='watch';if(busy){frSendTo(m.from,{k:'inv-busy',from:ON.user.id});toast(f.nickname+' ti ha sfidato, ma sei in partita');return}
-  FR.inv=m;$('#invName').textContent=f.nickname;$('#invOv').classList.add('on');SFX.coin();vib(80);clearTimeout(FR.invT);FR.invT=setTimeout(()=>{$('#invOv').classList.remove('on');FR.inv=null},30000);return}
+  FR.inv=m;$('#invName').textContent=f.nickname;$('#invWhat').textContent=m.fmt==='2v2'?'ti invita nella sua lobby 2 contro 2.':'ti sfida a una partita online 1 contro 1.';$('#invOv').classList.add('on');SFX.coin();vib(80);clearTimeout(FR.invT);FR.invT=setTimeout(()=>{$('#invOv').classList.remove('on');FR.inv=null},30000);return}
  if(m.k==='inv-no'&&NET.chal===m.from){netReset();onlineMsg(f.nickname+' ha rifiutato la sfida.',true);return}
  if(m.k==='inv-busy'&&NET.chal===m.from){netReset();onlineMsg(f.nickname+' è in partita, riprova tra poco.',true)}}
 $('#invYes').onclick=()=>{SFX.click();const m=FR.inv;$('#invOv').classList.remove('on');FR.inv=null;if(!m)return;show('online');netJoin(m.room).catch(e=>onlineMsg('Errore: '+(e.message||e),true))};

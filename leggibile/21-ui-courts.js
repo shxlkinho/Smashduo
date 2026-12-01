@@ -83,9 +83,9 @@ function seg(el, label, vals, names, get, setv) {
 function renderSegs() {
   seg(
     $("#segPts"),
-    "Punti",
-    [7, 11, 15, 21],
-    ["7", "11", "15", "21"],
+    "Fine",
+    [7, 11, 15, 21, 0],
+    ["7", "11", "15", "21", "3 min"],
     () => S.set.pts,
     (v) => (S.set.pts = v),
   );
@@ -104,13 +104,26 @@ $("#goMatch").onclick = () => {
   withTut(startMatch);
 };
 function withTut(fn) {
-  if (!S.tut)
+  if (S.tut) {
+    fn();
+    return;
+  }
+  const o = $("#tutAsk");
+  o.classList.add("on");
+  $("#askTut").onclick = () => {
+    SFX.click();
+    o.classList.remove("on");
+    startTraining("tut");
+  };
+  $("#askSkip").onclick = () => {
+    SFX.click();
+    o.classList.remove("on");
     showTut(() => {
       S.tut = 1;
       save();
       fn();
     });
-  else fn();
+  };
 }
 let lastStart = null;
 function beginMatch(ids, court, pts, diff, n, ranked) {
@@ -127,6 +140,7 @@ function beginMatch(ids, court, pts, diff, n, ranked) {
     n,
     ranked,
   );
+  $("#trBar").hidden = true;
   show("game");
   lastLbl = "";
   lastMeter = -1;
@@ -165,7 +179,7 @@ function startRanked() {
     beginMatch(
       ["me", pool[0], pool[1], pool[2]],
       own[Math.floor(Math.random() * own.length)],
-      11,
+      0,
       diff,
       2,
       true,
