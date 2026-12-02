@@ -14,7 +14,7 @@ function renderOpts() {
       "Lobby: Fischi in Spiaggia · Partita: Sfida in Do minore e Salto nel Sole, alternati",
     ) +
     T("vib", "Vibrazione", "Sulle schiacciate, se il telefono la supporta") +
-    `<div class="opt"><p>Orientamento<small>Il gioco resta sempre in orizzontale. Se col telefono girato lo vedi capovolto, scegli "Capovolto"</small></p><div class="seg" id="segFl"></div></div><div class="opt"><p>Aiuto<small>Assistita: se non tocchi il joystick corri da solo verso la palla</small></p><div class="seg" id="segAs"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div>`;
+    `<div class="opt wide"><p>Orientamento<small>Il gioco resta sempre in orizzontale. Se col telefono girato lo vedi capovolto, scegli "Capovolto"</small></p><div class="seg" id="segFl"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div>`;
   $$("#optsBody .tog").forEach(
     (b) =>
       (b.onclick = () => {
@@ -36,17 +36,6 @@ function renderOpts() {
       S.set.flip = v;
       save();
       layout();
-      setTimeout(renderOpts);
-    },
-  );
-  seg(
-    $("#segAs"),
-    "",
-    [0, 1],
-    ["Manuale", "Assistita"],
-    () => S.set.assist,
-    (v) => {
-      S.set.assist = v;
       setTimeout(renderOpts);
     },
   );
@@ -75,3 +64,4 @@ $("#ver").onclick = () => {
     verTaps = 0;
   }
 };
+dragScroll($("#optsBody"), "y");

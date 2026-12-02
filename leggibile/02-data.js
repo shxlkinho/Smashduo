@@ -910,6 +910,13 @@ const CUST = {
       { v: "crown", n: "Corona S1", pass: 1 },
     ],
   },
+  chest: {
+    lab: "Petto",
+    opts: [
+      { v: "none", n: "Nessuno" },
+      { v: "star", n: "Developer Gift", gift: 1 },
+    ],
+  },
   accC: {
     lab: "Colore accessorio",
     opts: ["#ffffff", "#141414", "#e63b2e", "#2a7bff", "#ffd400"].map(col),
@@ -933,7 +940,7 @@ const CTABS = [
   ["Aspetto", ["skin", "beard"]],
   ["Capelli", ["hs", "hair"]],
   ["Divisa", ["shirt", "trim", "shorts"]],
-  ["Extra", ["acc", "accC"]],
+  ["Extra", ["acc", "accC", "chest"]],
   ["Posa", ["pose"]],
 ];
 const DEFME = {
@@ -949,6 +956,7 @@ const DEFME = {
   shorts: "#1b2440",
   acc: "band",
   accC: "#ffffff",
+  chest: "none",
   pose: "cheer",
 };
 const PASS = [
@@ -1013,6 +1021,7 @@ function buildMe(m) {
         trim: m.trim,
         acc: m.acc,
         accC: m.accC,
+        chest: m.chest || "none",
         price: 0,
         cur: "c",
         r: "g",

@@ -127,7 +127,7 @@ function endMatch() {
     SFX.coin();
   }, 300);
 }
-$("#againBtn").onclick = () => {
+const endAgain = () => {
   cgMidgame(() => {
     SFX.click();
     if (GM.endNet) {
@@ -140,17 +140,51 @@ $("#againBtn").onclick = () => {
     else if (lastStart) beginMatch(...lastStart);
   });
 };
+const endMenu = () => {
+  cgMidgame(() => {
+    SFX.click();
+    toMenu();
+  });
+};
+/* tocco affidabile: parte al rilascio del dito anche se il telefono non manda il click (bordo basso iPhone), mai due volte */
+function tapBtn(el, fn) {
+  const go = () => {
+    const n = performance.now();
+    if (n - (el._tt || 0) < 700) return;
+    el._tt = n;
+    try {
+      fn();
+    } catch (e) {
+      console.error(e);
+      el._tt = 0;
+    }
+  };
+  el.addEventListener("pointerup", (e) => {
+    if (e.pointerType === "mouse") return;
+    const r = el.getBoundingClientRect();
+    if (
+      e.clientX >= r.left - 4 &&
+      e.clientX <= r.right + 4 &&
+      e.clientY >= r.top - 4 &&
+      e.clientY <= r.bottom + 4
+    )
+      go();
+  });
+  el.onclick = go;
+}
+tapBtn($("#againBtn"), () => {
+  if (!$("#endOv").classList.contains("on")) return;
+  endAgain();
+});
+tapBtn($("#menuBtn"), () => {
+  if (!$("#endOv").classList.contains("on")) return;
+  endMenu();
+});
 $("#teamBtn").onclick = () => {
   cgMidgame(() => {
     SFX.click();
     $("#endOv").classList.remove("on");
     startDemo();
     openChars("select");
-  });
-};
-$("#menuBtn").onclick = () => {
-  cgMidgame(() => {
-    SFX.click();
-    toMenu();
   });
 };

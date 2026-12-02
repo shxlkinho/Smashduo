@@ -35,19 +35,6 @@ function humanThink(p, dt) {
   }
   if (p.dive > 0) return;
   if (mv) steer(p, jx * p.spd, jy * p.spd * 0.9, dt);
-  else if (
-    I.assist >= 1 &&
-    tm.des === p &&
-    GM.state === "rally" &&
-    (p.react -= dt) <= 0
-  )
-    moveTo(
-      p,
-      tm.dp.x + tm.side * (tm.plan === "attack" ? 0.3 : 0.22),
-      tm.dp.z,
-      dt,
-      0.95,
-    );
   else steer(p, 0, 0, dt);
   if (GM.state !== "rally") return;
   if (press) I.pbuf = { t: GM.t };

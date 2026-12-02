@@ -27,7 +27,7 @@
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v1.6 · Gioca col tuo giocatore</span>
+  <span class="ver">v1.6.1 · Gioca col tuo giocatore</span>
 </section>
 
 <section id="menu" class="screen lobby">
@@ -161,7 +161,7 @@
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v1.6</div>
+  <div class="verl" id="ver">Smash Duo v1.6.1</div>
 </section>
 
 <div id="hud" hidden>
@@ -185,7 +185,7 @@
 
 <div class="ov" id="pauseOv"><div class="box"><h2>Pausa</h2><div class="row"><button class="btn" id="resumeBtn">Riprendi</button><button class="btn dark" id="restartBtn">Ricomincia</button><button class="btn dark" id="howBtn2">Comandi</button><button class="btn red" id="quitBtn">Esci</button></div></div></div>
 <div id="vsOv"></div>
-<div class="ov" id="endOv"><div class="box endBox"><div class="endHead"><h2 id="endTitle">Vittoria</h2><div class="big" id="endScore">15 - 9</div></div><div class="endStage" id="endStage"></div><div class="reward" id="endReward"></div><div class="row"><button class="btn" id="againBtn">Rivincita</button><button class="btn dark" id="teamBtn">Cambia squadra</button><button class="btn dark" id="menuBtn">Menu</button></div></div></div>
+<div class="ov" id="endOv"><div class="box endBox"><div class="endHead"><h2 id="endTitle">Vittoria</h2><div class="big" id="endScore">15 - 9</div></div><div class="endStage" id="endStage"></div><div class="endFoot"><div class="reward" id="endReward"></div><div class="row"><button class="btn" id="againBtn">Rivincita</button><button class="btn dark" id="teamBtn">Cambia squadra</button><button class="btn dark" id="menuBtn">Menu</button></div></div></div></div>
 <div class="ov" id="tutOv"><div class="box" style="position:relative"><h2>Comandi</h2>
   <div class="tut">
     <div><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z" fill="none" stroke="#8b94a8" stroke-width="1"/><path d="M8 5h3v3H8z" fill="#fff"/></svg><b>Muoviti</b><p>Muovi solo il tuo giocatore. L'anello del tuo colore dice che la palla è tua.</p></div>
@@ -222,6 +222,11 @@
   <div class="chatMsgs" id="chatMsgs"></div>
   <div class="chatRow"><input id="chatIn" maxlength="140" placeholder="Scrivi un messaggio…" autocomplete="off" enterkeyhint="send"><button class="btn sm" id="chatSend">Invia</button></div>
   <small class="chatNote">Solo testo. I messaggi non vengono salvati: spariscono dopo 30 minuti o quando chiudi il gioco.</small></div></div>
+<div class="ov" id="giftOv"><div class="box giftBox"><small class="welTag">DONO</small><h2 class="giftT">Hai ricevuto un dono</h2>
+  <div class="giftStage"><div class="gRays"></div><div class="gPack"><canvas id="gLid" class="px"></canvas><canvas id="gBody" class="px"></canvas></div><canvas id="gStar" class="px"></canvas><i class="gSp s1"></i><i class="gSp s2"></i><i class="gSp s3"></i><i class="gSp s4"></i></div>
+  <p class="gMsg" id="gMsg"></p>
+  <div class="row" id="gRow1"><button class="btn" id="gOpen">Apri</button></div>
+  <div class="row" id="gRow2" hidden><button class="btn" id="gEquip">Equipaggia</button><button class="btn dark" id="gClose">Chiudi</button></div></div></div>
 <div class="ov" id="welOv"><div class="box welBox">
   <div class="welL"><small class="welTag">NOVITÀ</small><h2>Gioca col tuo giocatore</h2>
    <p>Da ora ognuno gioca solo con il <b>suo</b> giocatore: scegli l'aspetto (pelle, capelli, divisa, accessori, posa) e il <b>tipo di personaggio</b>. Il tipo decide i punti forti e la <b>super</b>. Compagni e avversari della CPU sono bot.</p>

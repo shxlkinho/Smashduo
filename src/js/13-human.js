@@ -6,7 +6,6 @@ function humanThink(p,dt){const tm=GM.teams[p.t],b=GM.ball,I=p.in,me=p.t,op=1-p.
   else if(GM.timer>10){GM.toss={t:GM.t-.64};doServe(null,0)}return}
  if(p.dive>0)return;
  if(mv)steer(p,jx*p.spd,jy*p.spd*.9,dt);
- else if(I.assist>=1&&tm.des===p&&GM.state==='rally'&&(p.react-=dt)<=0)moveTo(p,tm.dp.x+tm.side*(tm.plan==='attack'?.3:.22),tm.dp.z,dt,.95);
  else steer(p,0,0,dt);
  if(GM.state!=='rally')return;
  if(press)I.pbuf={t:GM.t};if(I.pbuf&&GM.t-I.pbuf.t>.5)I.pbuf=null;

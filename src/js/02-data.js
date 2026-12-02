@@ -83,16 +83,17 @@ const CUST={
  trim:{lab:'Dettagli',opts:['#ffffff','#141414','#ffd400','#e63b2e','#2a7bff'].map(col)},
  shorts:{lab:'Pantaloncini',opts:[...['#1b2440','#ffffff','#141414','#0b6b3a','#d61f3a'].map(col),{v:'#d4a62a',p:200}]},
  acc:{lab:'Accessorio',opts:[{v:'none',n:'Nessuno'},{v:'band',n:'Fascia'},{v:'cap',n:'Cappello'},{v:'visor',n:'Visiera'},{v:'shades',n:'Occhiali',p:300},{v:'halo',n:'Aureola',g:50},{v:'horns',n:'Corna',g:50},{v:'crown',n:'Corona S1',pass:1}]},
+ chest:{lab:'Petto',opts:[{v:'none',n:'Nessuno'},{v:'star',n:'Developer Gift',gift:1}]},
  accC:{lab:'Colore accessorio',opts:['#ffffff','#141414','#e63b2e','#2a7bff','#ffd400'].map(col)},
  pose:{lab:'Posa',opts:[{v:'cheer',n:'Esulta'},{v:'point',n:'Indica'},{v:'bump',n:'Bagher'},{v:'set',n:'Alzata'},{v:'flex',n:'Muscoli',p:250},{v:'spike',n:'Schiaccia',p:250},{v:'jump',n:'Salto',p:250},{v:'run',n:'Scatto',p:250}]}};
-const CTABS=[['Classe',['cls','b']],['Aspetto',['skin','beard']],['Capelli',['hs','hair']],['Divisa',['shirt','trim','shorts']],['Extra',['acc','accC']],['Posa',['pose']]];
-const DEFME={name:'',cls:'versatile',b:'normal',skin:'#c98d5e',beard:0,hs:'fade',hair:'#151515',shirt:'#2a7bff',trim:'#ffffff',shorts:'#1b2440',acc:'band',accC:'#ffffff',pose:'cheer'};
+const CTABS=[['Classe',['cls','b']],['Aspetto',['skin','beard']],['Capelli',['hs','hair']],['Divisa',['shirt','trim','shorts']],['Extra',['acc','accC','chest']],['Posa',['pose']]];
+const DEFME={name:'',cls:'versatile',b:'normal',skin:'#c98d5e',beard:0,hs:'fade',hair:'#151515',shirt:'#2a7bff',trim:'#ffffff',shorts:'#1b2440',acc:'band',accC:'#ffffff',chest:'none',pose:'cheer'};
 const PASS=[[{c:100},{g:20}],[{c:100},{own:'shirt:#ff2d55',n:'Maglia Rosso S1'}],[{c:150},{c:300}],[{own:'hs:spiky',n:'Capelli a punte'},{g:30}],[{c:150},{own:'hair:#ffd400',n:'Capelli Oro S1'}],[{c:200},{c:400}],[{own:'pose:flex',n:'Posa Muscoli'},{g:40}],[{c:200},{own:'shirt:#d4a62a',n:'Maglia Oro'}],[{c:250},{g:50}],[{g:20},{own:'acc:crown',n:'Corona S1'}],[{c:300},{c:600}],[{own:'acc:shades',n:'Occhiali'},{own:'acc:halo',n:'Aureola'}]];
 const PASSXP=400,PASSPRICE=600;
 const LEAGUES=[[0,'Sabbia','#c9a46a'],[1100,'Bronzo','#cd7f32'],[1250,'Argento','#c0c8d4'],[1400,'Oro','#ffd400'],[1600,'Diamante','#4fd8ff'],[1800,'Leggenda','#ff3d5a']];
 const league=r=>{let l=LEAGUES[0];for(const x of LEAGUES)if(r>=x[0])l=x;return l};
 const hashS=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
-function buildMe(m){return{id:'me'+hashS(JSON.stringify(m)),n:m.name||'Tu',nick:'Il tuo giocatore',cls:m.cls,st:BASEST[m.cls],skin:m.skin,hair:m.hair,hs:m.hs,b:m.b,h:1.85,beard:m.beard,bio:'Il giocatore che hai creato tu: valido in Open Match e Ranked.',pose:m.pose,me:1,skins:[{id:'me',n:'Mia',shirt:m.shirt,shorts:m.shorts,trim:m.trim,acc:m.acc,accC:m.accC,price:0,cur:'c',r:'g'}]}}
+function buildMe(m){return{id:'me'+hashS(JSON.stringify(m)),n:m.name||'Tu',nick:'Il tuo giocatore',cls:m.cls,st:BASEST[m.cls],skin:m.skin,hair:m.hair,hs:m.hs,b:m.b,h:1.85,beard:m.beard,bio:'Il giocatore che hai creato tu: valido in Open Match e Ranked.',pose:m.pose,me:1,skins:[{id:'me',n:'Mia',shirt:m.shirt,shorts:m.shorts,trim:m.trim,acc:m.acc,accC:m.accC,chest:m.chest||'none',price:0,cur:'c',r:'g'}]}}
 function myChar(){if(!S.me)return null;const k=JSON.stringify(S.me);if(myChar.k!==k){myChar.k=k;myChar.c=buildMe(S.me)}return myChar.c}
 const charOf=id=>id==='me'?myChar():CHM[id];
 const sigOf=ch=>ch.me?[ch.pose,0]:SIG[ch.id]||['cheer',0];

@@ -53,6 +53,7 @@ function sprite(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose
  if(A==='crown'){px(7,hy-1,X,6,1);px(7,hy-2,X);px(9,hy-2,X);px(12,hy-2,X)}
  if(A==='horns'){px(6,hy-2,X,1,2);px(13,hy-2,X,1,2)}
  if(A==='halo')px(8,hy-3,X,4,1);
+ if(skn.chest==='star'){const g='#ffd400',l='#fff3a0',o='#c98a00';px(10,12+u,l);px(8,13+u,g,5,1);px(10,13+u,l);px(9,14+u,g,3,1);px(11,14+u,o);px(9,15+u,g);px(11,15+u,o)}
  aF.forEach(([x,y])=>px(x,y,skin));const hF=aF[aF.length-1];if(hF)px(hF[0],hF[1],shade(skin,.12));
  // contorno
  const im=c.getImageData(0,0,SW,SH),d=im.data,out=new Uint8ClampedArray(d);const op=(x,y)=>x>=0&&y>=0&&x<SW&&y<SH&&d[(y*SW+x)*4+3]>0;

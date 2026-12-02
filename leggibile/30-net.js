@@ -6,7 +6,7 @@
    si aspetta. Ogni 2 secondi si confronta un hash dello stato per scoprire subito eventuali desync.
    Chi esce durante la partita viene sostituito dalla CPU in un passo concordato da tutti.
    Prima della partita c'è la lobby, gestita dall'host. Trasporto: Supabase Realtime (broadcast). */
-const NETV = 5,
+const NETV = 6,
   NETD = 10,
   NETB = 4,
   NET_TIMEOUT = 7000,
@@ -115,7 +115,7 @@ function myNetCard() {
     v: NETV,
     id: myNetId,
     uid: ON.user ? ON.user.id : null,
-    nick: (ON.prof && ON.prof.nickname) || "Giocatore",
+    nick: (ON.prof && ON.prof.nickname) || S.nick || "Giocatore",
     rating: S.prof.rating,
     c: meC,
     assist: S.set.assist,

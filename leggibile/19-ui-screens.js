@@ -188,8 +188,10 @@ $("#startBtn").onclick = () => {
   SFX.click();
   show("menu");
   playMusic("menu");
-  autoJoinFromLink();
-  openWelcome();
+  nickGate(() => {
+    openWelcome();
+    autoJoinFromLink();
+  });
 };
 $("#title").addEventListener("click", (e) => {
   if (e.target.id !== "startBtn") $("#startBtn").click();

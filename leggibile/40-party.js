@@ -18,7 +18,9 @@ var PT = {
 };
 const PT_MAX = 4,
   myNick = () =>
-    (typeof ON !== "undefined" && ON.prof && ON.prof.nickname) || "Giocatore",
+    (typeof ON !== "undefined" && ON.prof && ON.prof.nickname) ||
+    S.nick ||
+    "Giocatore",
   myUid = () => (typeof ON !== "undefined" && ON.user ? ON.user.id : null);
 function ptMe() {
   return { uid: myUid(), nick: myNick(), card: myNetCard() };

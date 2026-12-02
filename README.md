@@ -15,7 +15,8 @@ python3 tests/online_mock.py  # Supabase finto: salvataggi, classifiche, team
 python3 tests/p2p_test.py     # collegamento diretto WebRTC, traffico Supabase, host che esce, pacchetti persi
 python3 tests/party_test.py   # gruppo di amici, chat, ricerca partita in gruppo
 python3 tests/visual_test.py  # VS, ping, Star Player, super parabili, blocco orizzontale
-python3 tests/v16_test.py     # benvenuto con video della super, solo il proprio giocatore, Partita libera
+python3 tests/v16_test.py
+python3 tests/v161_test.py     # benvenuto con video della super, solo il proprio giocatore, Partita libera
 ```
 
 `dist/index.html` è il file unico da pubblicare: va bene per il browser, per l'artifact e come `www/index.html` in Capacitor.
@@ -138,6 +139,16 @@ Finché non è applicato, un gruppo che preme PRONTO in 2v2 finisce in una lobby
 | **Messaggio di benvenuto** una sola volta: spiega la novità, fa scegliere il tipo di personaggio e mostra a destra il **video della super** di quel tipo | `42-supervid.js` (`openWelcome`, `superVid`) |
 | Il video della super c'è anche nel creatore, scheda Classe | `23-ui-creator.js` |
 | Tolte dal negozio le skin dei vecchi personaggi | `26-ui-shop.js` |
+
+## Novità v1.6.1
+
+| Novità | Dove |
+| --- | --- |
+| Fine partita: Rivincita e Menu più in alto (lontani dalla barra home dell'iPhone) e tocco affidabile anche se il telefono non manda il click | `22-match-session.js` (`tapBtn`), `style.css` (`.endFoot`) |
+| Le impostazioni scorrono verso il basso (anche col telefono girato) | `27-ui-options.js` (`dragScroll`), `style.css` (`.optsBody`) |
+| Tolto del tutto l'aiuto "Assistita" che faceva correre da soli verso la palla | `13-human.js`, `27-ui-options.js`, `03-save.js` |
+| **Developer Gift**: stella da mettere sul petto, solo per i Game Tester (Christian0577, Samuel). Al primo avvio compare HAI RICEVUTO UN DONO → Apri → stella e ringraziamento → Equipaggia/Chiudi. Poi si trova nel creatore, scheda Extra, gruppo Petto | `44-gift.js`, `02-data.js` (`CUST.chest`), `07-sprites.js` |
+| Versione online `NETV` 6: chi ha la v1.6 deve riaprire il gioco per giocare online con la v1.6.1 | `30-net.js` |
 
 ## Dashboard
 

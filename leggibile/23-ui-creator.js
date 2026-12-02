@@ -2,7 +2,7 @@
 let CR = null,
   CTAB = 0;
 const ownKey = (k, v) => k + ":" + v;
-const optFree = (o) => !o.p && !o.g && !o.pass;
+const optFree = (o) => !o.p && !o.g && !o.pass && !o.gift;
 const optOwned = (k, o) => optFree(o) || !!S.own[ownKey(k, o.v)];
 function openCreate() {
   CR = Object.assign({}, DEFME, S.me || {});
@@ -48,12 +48,20 @@ function renderCreate() {
   $("#cOpts").innerHTML = CTABS[CTAB][1]
     .map((k) => {
       const g = CUST[k];
+      if (
+        g.opts.some((o) => o.gift) &&
+        !g.opts.some((o) => o.gift && optOwned(k, o))
+      )
+        return "";
       return `<div class="cgrp"><span>${g.lab}</span><div class="copt">${g.opts
         .map((o, i) => {
+          if (o.gift && !optOwned(k, o)) return "";
           const sw = !o.n;
           const own = optOwned(k, o);
           const pr = own
-            ? ""
+            ? o.gift
+              ? '<span class="pr gift">★</span>'
+              : ""
             : o.pass
               ? '<span class="pr">PASS</span>'
               : `<span class="pr">${o.g ? GEM : COIN}${o.g || o.p}</span>`;
@@ -84,7 +92,10 @@ function renderCreate() {
   if (lk.length) {
     const [k, o] = lk[0];
     const name = o.n || CUST[k].lab;
-    if (o.pass) {
+    if (o.gift) {
+      $("#cMsg").textContent = `${name}: è un dono, non si compra.`;
+      buy.hidden = true;
+    } else if (o.pass) {
       $("#cMsg").textContent = `${name}: si sblocca solo col Pass Stagione 1.`;
       buy.hidden = true;
     } else {

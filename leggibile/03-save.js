@@ -5,7 +5,7 @@ const DEF = {
   owned: {},
   equip: {},
   courts: ["lido", "piazza", "palazzetto"],
-  set: { sfx: 1, music: 1, vib: 1, assist: 1, diff: 1, pts: 11 },
+  set: { sfx: 1, music: 1, vib: 1, assist: 0, diff: 1, pts: 11 },
   st: { w: 0, l: 0 },
   daily: "",
   tut: 0,
@@ -32,6 +32,7 @@ S.set = Object.assign({}, DEF.set, S.set || {});
 S.prof = Object.assign({}, DEF.prof, S.prof || {});
 S.pass = Object.assign({}, DEF.pass, S.pass || {});
 S.own = S.own || {};
+S.set.assist = 0;
 function save(noPush) {
   S._t = Date.now();
   try {

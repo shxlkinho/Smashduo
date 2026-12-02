@@ -24,3 +24,5 @@ Il gioco vero si modifica in `src/js` e si ricostruisce con `node tools/build.mj
 16. `40-party.js` – gruppo di amici, inviti, chat temporanea, schermata di ricerca partita
 17. `41-p2p.js` – collegamento diretto tra telefoni (WebRTC) per non sforare i limiti di Supabase
 18. `42-supervid.js` – video delle super (scena in pixel che si ripete) e messaggio di benvenuto v1.6
+19. `43-nick.js` – nome utente obbligatorio al primo avvio
+20. `44-gift.js` – doni ai Game Tester: Developer Gift (stella sul petto) e schermata HAI RICEVUTO UN DONO
