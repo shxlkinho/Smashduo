@@ -2188,7 +2188,7 @@ function withTut(fn){if(S.tut){fn();return}const o=$('#tutAsk');o.classList.add(
 let lastStart=null;
 function beginMatch(ids,court,pts,diff,n,ranked){lastStart=[ids,court,pts,diff,n,ranked];cgGame(true);if(typeof FR!=='undefined'&&FR)frSetStatus('match');newMatch('play',ids.map(charOf),ids.map(skinOf),court,pts,diff,n,ranked);$('#trBar').hidden=true;show('game');lastLbl='';lastMeter=-1;$('#pauseOv').classList.remove('on');$('#endOv').classList.remove('on');showPop(null);playMusic('match');SFX.whistle();bigTxt(ranked?'RANKED':court.n.toUpperCase(),ranked?league(S.prof.rating)[2]:'#ffffff',1.6)}
 function startMatch(){beginMatch(SEL.slots.slice(),CTM[S.court],S.set.pts,S.set.diff,SEL.n,false)}
-function startRanked(){if(!S.me){toast('Per le Ranked serve il tuo giocatore: crealo adesso.');openCreate();return}const r=S.prof.rating,diff=r<1450?1:2;const pool=CH.map(c=>c.id).sort(()=>Math.random()-.5);const own=COURTS.filter(c=>S.courts.includes(c.id));withTut(()=>beginMatch(['me',pool[0],pool[1],pool[2]],own[Math.floor(Math.random()*own.length)],0,diff,2,true))}
+function startRanked(){if(!S.me){toast('Per le Ranked serve il tuo giocatore: crealo adesso.');openCreate();return}if(ON.state!=='on'||!ON.user||!ON.sb){toast('Le Ranked si giocano online contro altri giocatori: collegati a internet e riprova.');return}if(NET.st!=='idle'&&NET.st!=='done'){toast('Prima esci dalla stanza');return}withTut(()=>quickR())}
 function showTut(cb){const o=$('#tutOv');o.classList.add('on');const close=()=>{SFX.click();o.classList.remove('on');o.onclick=null;cb&&cb()};$('#tutOk').onclick=e=>{e.stopPropagation();close()};o.onclick=e=>{if(e.target===o)close()}}
 
 /* ===== 22-match-session.js ===== */
@@ -2472,7 +2472,7 @@ function cardChar(c,tag){if(c.me){const ch=buildMe(c.me);ch.id=tag+ch.id;return[
 const humansIn=sl=>sl.filter(Boolean).length;
 /* ---------------- LOBBY ---------------- */
 /* host: crea la stanza. fmt '1v1' parte da sola appena c'è l'avversario; '2v2' la fa partire l'host (o da sola quando è piena, nella rapida) */
-async function netHost(room,label,fmt='1v1',opt={}){netReset();NET={st:'wait',room,host:true,label,fmt,slots:[null,null,null,null],seen:{},quick:!!opt.quick,code:opt.code||'',t0:performance.now()};
+async function netHost(room,label,fmt='1v1',opt={}){netReset();NET={st:'wait',room,host:true,label,fmt,slots:[null,null,null,null],seen:{},quick:!!opt.quick,rk:!!opt.rk,code:opt.code||'',t0:performance.now()};
  NET.slots[0]=myNetCard();onlineMsg(label||(fmt==='2v2'?'Lobby 2v2: aspetto gli altri giocatori…':'In attesa di un avversario…'));await netOpen(room);NET.lastRx=performance.now();
  NET.lbT=setInterval(lobbyTick,1500);lobbyBroadcast();renderLobby()}
 async function netJoin(room,opt={}){netReset();NET={st:'join',room,host:false,t0:performance.now(),pref:opt.pref};onlineMsg('Mi collego alla stanza…');await netOpen(room);
@@ -2487,9 +2487,9 @@ function freeSlot(pref){const order=NET.fmt==='1v1'?[0,2]:pref===1?[2,3,0,1]:pre
 function autoStartCheck(){if(!NET.host||NET.st!=='wait')return;const n=humansIn(NET.slots);
  // 1v1: parto appena siamo collegati in diretta (al massimo dopo 2,5 s, altrimenti si va su Supabase)
  if(NET.fmt==='1v1'&&n===2&&!NET.autoT){const t0=performance.now(),opp=()=>{const c=NET.slots.find(c=>c&&c.id!==myNetId);return c&&c.id};const go=()=>{NET.autoT=0;if(NET.st!=='wait'||humansIn(NET.slots)!==2)return;if(performance.now()-t0<2500&&!(typeof p2pOpen==='function'&&p2pOpen(opp()))&&p2pOk()){NET.autoT=setTimeout(go,200);return}netStartGame()};NET.autoT=setTimeout(go,600)}
- if(NET.fmt==='2v2'&&NET.quick&&!NET.autoT&&(n===4||(n>=2&&performance.now()-NET.t0>45000&&teamsOk())))NET.autoT=setTimeout(()=>{NET.autoT=0;if(NET.st==='wait')netStartGame()},n===4?1500:300)}
+ if(NET.fmt==='2v2'&&NET.quick&&!NET.autoT&&(n===4||(!NET.rk&&n>=2&&performance.now()-NET.t0>45000&&teamsOk())))NET.autoT=setTimeout(()=>{NET.autoT=0;if(NET.st==='wait')netStartGame()},n===4?1500:300)}
 /* almeno un giocatore vero per squadra; nella rapida, dopo 45 s, va bene anche un gruppo di amici contro la CPU */
-const teamsOk=()=>(!!(NET.slots[0]||NET.slots[1])&&!!(NET.slots[2]||NET.slots[3]))||(NET.quick&&humansIn(NET.slots)>=2&&performance.now()-NET.t0>45000);
+const teamsOk=()=>(!!(NET.slots[0]||NET.slots[1])&&!!(NET.slots[2]||NET.slots[3]))||(NET.quick&&!NET.rk&&humansIn(NET.slots)>=2&&performance.now()-NET.t0>45000);
 function lobbyMove(to){if(NET.host){const me=NET.slots.findIndex(c=>c&&c.id===myNetId);if(me<0||NET.slots[to])return;NET.slots[to]=NET.slots[me];NET.slots[me]=null;lobbyBroadcast();renderLobby()}else netSend({k:'move',to})}
 function lobbyLeave(){if(NET.st==='lobby'||NET.st==='join')netSend({k:'leave'});if(NET.mm2&&ON.sb)ON.sb.rpc(NET.host?'mm2_close':'mm2_leave',{p_room:NET.room}).then(()=>{},()=>{});if(NET.mm&&ON.sb)ON.sb.rpc('mm_cancel').then(()=>{},()=>{});netReset();openOnline()}
 function netRx(m,src){if(typeof m==='string')m=JSON.parse(m);if(!m)return;if(m.k==='ch'){if(typeof cheerShow==='function')cheerShow(m.e,m.n);return}NET.lastRx=performance.now();if(NET.spec){specRx(m);return}
@@ -2634,6 +2634,10 @@ $('#onQuick2').onclick=()=>{SFX.click();quick2()};
 async function quick2(){mmShow('2v2');try{netReset();NET.st='mm';onlineMsg('Cerco una partita 2v2…');const {data,error}=await ON.sb.rpc('mm2_find',{p_rating:S.prof.rating});if(error)throw error;
  if(data.host){await netHost(data.room,'Partita rapida 2v2: aspetto altri giocatori…','2v2',{quick:true});NET.mm2=true;NET.pingT=setInterval(()=>ON.sb.rpc('mm2_ping',{p_room:NET.room}).then(()=>{},()=>{}),15000);onlineMsg('Partita rapida 2v2: si parte quando siete in 4 (dopo 45 secondi i posti vuoti li prende la CPU).')}
  else{await netJoin(data.room);NET.mm2=true}}catch(e){netReset();const old=e&&(e.code==='PGRST202'||/Could not find/i.test(e.message||''));mmFail(old?'La partita rapida 2v2 non è ancora attiva sul server: intanto crea una lobby e invita gli amici col codice.':'Errore: '+(e.message||e))}}
+/* v1.8 Ranked 2v2: solo giocatori veri, stanze separate dalla rapida; si parte solo quando siete in 4 (niente CPU, si aspetta) */
+async function quickR(){mmShow('2v2');try{netReset();NET.st='mm';onlineMsg('Cerco una Ranked 2v2…');const {data,error}=await ON.sb.rpc('mm2_find_ranked',{p_rating:S.prof.rating});if(error)throw error;
+ if(data.host){await netHost(data.room,'Ranked 2v2: aspetto altri giocatori…','2v2',{quick:true,rk:true});NET.mm2=true;NET.pingT=setInterval(()=>ON.sb.rpc('mm2_ping',{p_room:NET.room}).then(()=>{},()=>{}),15000);onlineMsg('Ranked 2v2: si parte quando siete in 4 giocatori veri.')}
+ else{await netJoin(data.room);NET.mm2=true}}catch(e){netReset();mmFail('Errore: '+(e.message||e))}}
 /* lobby: due squadre da due posti. Tocchi un posto vuoto per spostarti */
 function renderLobby(){const el=$('#lobby');if(!el)return;const on=inLobbyView();el.hidden=!on;const mn=$('#onMain');if(mn)mn.hidden=on;if(!on)return;if(ONTAB!=='2v2')onTab('2v2');
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');const me=NET.slots.findIndex(c=>c&&c.id===myNetId);
@@ -2649,7 +2653,7 @@ function renderLobby(){const el=$('#lobby');if(!el)return;const on=inLobbyView()
 /* l'host spesso esce dal gioco per mandare il codice: al rientro mi ricollego alla stanza */
 document.addEventListener('visibilitychange',()=>{if(document.hidden||!(NET.st==='wait'||NET.st==='join'||NET.st==='lobby'))return;
  const ch=NET.ch;if(!ch||window.__netMock)return;if(ch.state==='joined')return;
- const room=NET.room;if(NET.host){const keep={slots:NET.slots,fmt:NET.fmt,code:NET.code,quick:NET.quick,label:NET.label,mm2:NET.mm2};netHost(room,keep.label,keep.fmt,{code:keep.code,quick:keep.quick}).then(()=>{NET.slots=keep.slots;NET.mm2=keep.mm2;NET.slots.forEach(c=>{if(c)NET.seen[c.id]=performance.now()});lobbyBroadcast();renderLobby()}).catch(e=>onlineMsg('Errore: '+(e.message||e),true))}
+ const room=NET.room;if(NET.host){const keep={slots:NET.slots,fmt:NET.fmt,code:NET.code,quick:NET.quick,rk:NET.rk,label:NET.label,mm2:NET.mm2};netHost(room,keep.label,keep.fmt,{code:keep.code,quick:keep.quick,rk:keep.rk}).then(()=>{NET.slots=keep.slots;NET.mm2=keep.mm2;NET.slots.forEach(c=>{if(c)NET.seen[c.id]=performance.now()});lobbyBroadcast();renderLobby()}).catch(e=>onlineMsg('Errore: '+(e.message||e),true))}
  else netJoin(room).catch(e=>onlineMsg('Errore: '+(e.message||e),true))});
 /* invito con link: chi lo apre entra direttamente nella stanza */
 function inviteLink(code){return location.origin+location.pathname+'#'+code}
