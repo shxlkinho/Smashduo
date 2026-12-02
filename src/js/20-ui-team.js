@@ -23,3 +23,5 @@ function renderSlots(){if(CM!=='select')return;const el=$('#slots');el.innerHTML
  $('#nextBtn').onclick=()=>{SFX.click();if(SEL.n===3)S.last3=SEL.slots.slice();else S.last=SEL.slots.slice();save();openCourts()}}
 
 dragScroll($('#charGrid'),'x');
+/* v1.6: si gioca solo col proprio giocatore, compagni e avversari sono bot scelti a caso */
+function botSlots(n){const pool=CH.map(c=>c.id).sort(()=>Math.random()-.5);return['me',...pool.slice(0,n*2-1)]}

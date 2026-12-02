@@ -28,7 +28,7 @@ async def run(rpcMode):
             await page.expose_function('__pt', lambda msg, i=i: asyncio.ensure_future(deliver(1 - i, "m=>ptRx(m)", msg)))
             await page.expose_function('__nt', lambda msg, i=i: asyncio.ensure_future(deliver(1 - i, "m=>__smash.net.rx(m)", msg)))
             await page.add_init_script("window.__frMock=(u,m)=>window.__fr(u,m);window.__ptMock=m=>window.__pt(m);window.__netMock=m=>window.__nt(m);window.__noP2P=1")
-            await page.goto(URL); await page.wait_for_timeout(500); await page.click('#startBtn', force=True); await page.wait_for_timeout(200)
+            await page.goto(URL); await page.wait_for_timeout(500); await page.click('#startBtn', force=True); await page.wait_for_timeout(150); await page.evaluate("()=>__smash.ev('(()=>{S.v16=1;if(!S.me)S.me=Object.assign({},DEFME,{name:\\'Test\\'});save();document.querySelector(\\'#welOv\\').classList.remove(\\'on\\')})')()"); await page.wait_for_timeout(200)
             await page.evaluate(FAKE, [uids[i], ['Mawu', 'Luca'][i], uids[1 - i], ['Luca', 'Mawu'][i], rpcMode])
         A, B = pg
         print(f'[gruppo · server {"con" if rpcMode=="ok" else "senza"} ricerca a gruppi]')

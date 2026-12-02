@@ -37,7 +37,7 @@ async def main():
             await pg.expose_function('__relay', lambda msg, i=i: asyncio.ensure_future(relay(i, msg)))
             await pg.add_init_script("window.__netMock=m=>window.__relay(m);window.__noP2P=1")
             await pg.goto(URL); await pg.wait_for_timeout(600)
-            await pg.click('#startBtn', force=True)
+            await pg.click('#startBtn', force=True); await pg.wait_for_timeout(150); await pg.evaluate("()=>__smash.ev('(()=>{S.v16=1;if(!S.me)S.me=Object.assign({},DEFME,{name:\\'Test\\'});save();document.querySelector(\\'#welOv\\').classList.remove(\\'on\\')})')()")
             await pg.wait_for_timeout(200); await pg.evaluate("f=>{__smash.lobby.sel('online',f);__smash.lobby.ready()}", FMT)
         print(f'[lobby {FMT}]')
         await pages[0].evaluate(f"()=>__smash.net.host('test','', '{FMT}')")

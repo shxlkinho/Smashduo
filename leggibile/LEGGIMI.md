@@ -23,3 +23,4 @@ Il gioco vero si modifica in `src/js` e si ricostruisce con `node tools/build.mj
 15. `39-match-fx.js` – punteggio stile Rocket League, schermata VS, Star Player a fine partita
 16. `40-party.js` – gruppo di amici, inviti, chat temporanea, schermata di ricerca partita
 17. `41-p2p.js` – collegamento diretto tra telefoni (WebRTC) per non sforare i limiti di Supabase
+18. `42-supervid.js` – video delle super (scena in pixel che si ripete) e messaggio di benvenuto v1.6

@@ -230,10 +230,10 @@ function lobbySlots() {
   }
   if (L.m === "libera") {
     const n = L.f === "3v3" ? 3 : 2;
-    if (SEL.n !== n || SEL.slots.length !== n * 2) {
+    if (SEL.n !== n || SEL.slots.length !== n * 2 || SEL.slots[0] !== "me") {
       SEL.n = n;
       S.mode = n;
-      SEL.slots = defSlots(n);
+      SEL.slots = botSlots(n);
     }
     for (let i = 1; i < n; i++) {
       const id = SEL.slots[i];
@@ -320,13 +320,15 @@ function lobbyNames() {
               ? "???"
               : s.ch.n.split(" ")[0];
       const tag =
-        s.kind === "me"
-          ? `<small>${typeof inParty === "function" && inParty() && PT.lead ? "👑 Tu · capogruppo" : "Tu"}</small>`
-          : s.kind === "mate"
-            ? `<small class="mate">${s.lead ? "👑 Capogruppo" : "Nel gruppo"}</small>`
-            : s.kind === "mystery"
-              ? '<small class="cpu">CPU a sorpresa</small>'
-              : '<small class="cpu">CPU · cambia</small>';
+        s.kind === "cpu"
+          ? '<small class="cpu">BOT</small>'
+          : s.kind === "me"
+            ? `<small>${typeof inParty === "function" && inParty() && PT.lead ? "👑 Tu · capogruppo" : "Tu"}</small>`
+            : s.kind === "mate"
+              ? `<small class="mate">${s.lead ? "👑 Capogruppo" : "Nel gruppo"}</small>`
+              : s.kind === "mystery"
+                ? '<small class="cpu">CPU a sorpresa</small>'
+                : '<small class="cpu">CPU · cambia</small>';
       return `<div class="lname" data-li="${i}" style="left:${(p.x / W) * 100}%;top:${(top / H) * 100}%"><b>${esc(nm)}</b>${tag}</div>`;
     })
     .join("");
@@ -339,9 +341,6 @@ function lobbyNames() {
         if (s.kind === "add") openInvite();
         else if (s.kind === "mate") openChat("party");
         else if (s.kind === "cpu") {
-          SEL.act = s.si;
-          DET = SEL.slots[s.si];
-          openChars("select");
         } else if (s.kind === "me") openCreate();
       }),
   );
@@ -377,6 +376,7 @@ function lobbyEmote(id) {
 }
 /* PRONTO: parte la modalità scelta */
 function lobbyReady() {
+  if (needMe()) return;
   const L = lobbyMode();
   SFX.coin();
   vib(20);
@@ -402,7 +402,8 @@ function lobbyReady() {
     const n = L.f === "3v3" ? 3 : 2;
     SEL.n = n;
     S.mode = n;
-    if (SEL.slots.length !== n * 2) SEL.slots = defSlots(n);
+    if (SEL.slots.length !== n * 2 || SEL.slots[0] !== "me")
+      SEL.slots = botSlots(n);
     if (n === 3) S.last3 = SEL.slots.slice();
     else S.last = SEL.slots.slice();
     save();

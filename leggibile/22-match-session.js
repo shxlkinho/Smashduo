@@ -120,7 +120,7 @@ function endMatch() {
     : GM.ranked
       ? "Altra Ranked"
       : "Rivincita";
-  $("#teamBtn").hidden = !!GM.net;
+  $("#teamBtn").hidden = true;
   GM.endNet = !!GM.net;
   setTimeout(() => {
     $("#endOv").classList.add("on");

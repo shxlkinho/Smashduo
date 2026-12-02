@@ -17,7 +17,7 @@ async def main():
         pg.on('pageerror', lambda e: errs.append(str(e)))
         pg.on('console', lambda m: errs.append(m.text) if m.type == 'error' and 'Failed to load' not in m.text and 'fonts.g' not in m.text else None)
         await pg.goto(URL); await pg.wait_for_timeout(800)
-        await pg.click('#startBtn', force=True); await pg.wait_for_timeout(400)
+        await pg.click('#startBtn', force=True); await pg.wait_for_timeout(150); await pg.evaluate("()=>__smash.ev('(()=>{S.v16=1;if(!S.me)S.me=Object.assign({},DEFME,{name:\\'Test\\'});save();document.querySelector(\\'#welOv\\').classList.remove(\\'on\\')})')()"); await pg.wait_for_timeout(400)
         await pg.screenshot(path=f'{SHOTS}/menu.png')
 
         print('[conto alla rovescia e palleggio]')

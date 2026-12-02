@@ -1,5 +1,5 @@
 /* --- negozio --- */
-let shopTab = "skin";
+let shopTab = "campi";
 function openShop(t) {
   shopTab = t;
   renderShop();

@@ -27,7 +27,7 @@
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v1.5 · Gruppi, chat e online in diretta</span>
+  <span class="ver">v1.6 · Gioca col tuo giocatore</span>
 </section>
 
 <section id="menu" class="screen lobby">
@@ -94,7 +94,7 @@
 </section>
 
 <section id="courts" class="screen">
-  <header class="bar"><button class="back" data-back="chars" aria-label="Indietro">‹</button><h2>Campo</h2><div class="wallet"></div></header>
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Campo</h2><div class="wallet"></div></header>
   <div class="hs courtRow" id="courtRow"></div>
   <div class="optrow"><div class="seg" id="segPts"></div><div class="seg" id="segDiff"></div><button class="btn" id="goMatch">Gioca ▶</button></div>
 </section>
@@ -154,14 +154,14 @@
 </section>
 <section id="shop" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Negozio</h2><div class="wallet"></div></header>
-  <div class="tabs" id="shopTabs"><button data-t="skin" class="on">Skin</button><button data-t="campi">Campi</button><button data-t="emote">Emote</button><button data-t="gemme">Gemme</button><button data-t="bonus">Bonus</button></div>
+  <div class="tabs" id="shopTabs"><button data-t="campi" class="on">Campi</button><button data-t="emote">Emote</button><button data-t="gemme">Gemme</button><button data-t="bonus">Bonus</button></div>
   <div class="hs shopRow" id="shopRow"></div>
 </section>
 
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v1.5</div>
+  <div class="verl" id="ver">Smash Duo v1.6</div>
 </section>
 
 <div id="hud" hidden>
@@ -222,6 +222,12 @@
   <div class="chatMsgs" id="chatMsgs"></div>
   <div class="chatRow"><input id="chatIn" maxlength="140" placeholder="Scrivi un messaggio…" autocomplete="off" enterkeyhint="send"><button class="btn sm" id="chatSend">Invia</button></div>
   <small class="chatNote">Solo testo. I messaggi non vengono salvati: spariscono dopo 30 minuti o quando chiudi il gioco.</small></div></div>
+<div class="ov" id="welOv"><div class="box welBox">
+  <div class="welL"><small class="welTag">NOVITÀ</small><h2>Gioca col tuo giocatore</h2>
+   <p>Da ora ognuno gioca solo con il <b>suo</b> giocatore: scegli l'aspetto (pelle, capelli, divisa, accessori, posa) e il <b>tipo di personaggio</b>. Il tipo decide i punti forti e la <b>super</b>. Compagni e avversari della CPU sono bot.</p>
+   <div class="welCls" id="welCls"></div><p class="special" id="welSup"></p></div>
+  <div class="welR"><canvas id="welVid" class="px"></canvas><small id="welHint"></small>
+   <div class="row"><button class="btn dark" id="welEdit" hidden>Modifica giocatore</button><button class="btn" id="welGo">Crea il mio giocatore</button></div></div></div></div>
 <div id="toast"></div>
 </div>
 <script>

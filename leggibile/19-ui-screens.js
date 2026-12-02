@@ -189,6 +189,7 @@ $("#startBtn").onclick = () => {
   show("menu");
   playMusic("menu");
   autoJoinFromLink();
+  openWelcome();
 };
 $("#title").addEventListener("click", (e) => {
   if (e.target.id !== "startBtn") $("#startBtn").click();
@@ -205,10 +206,12 @@ $$("[data-go]").forEach(
     (t.onclick = () => {
       SFX.click();
       const g = t.dataset.go;
-      if (g === "play") openChars("select");
-      else if (g === "ranked") startRanked();
-      else if (g === "chars") openChars("roster");
-      else if (g === "shop") openShop("skin");
+      if (g === "play") {
+        lobbySelect("libera", "2v2");
+        lobbyReady();
+      } else if (g === "ranked") startRanked();
+      else if (g === "chars") openCreate();
+      else if (g === "shop") openShop("campi");
       else if (g === "opts") openOpts();
       else if (g === "pass") openPass();
       else if (g === "me") openCreate();

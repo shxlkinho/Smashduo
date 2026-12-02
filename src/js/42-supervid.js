@@ -1,0 +1,57 @@
+/* ============ VIDEO DELLE SUPER + BENVENUTO v1.6 ============
+   Una piccola scena in pixel art, vista di lato, che si ripete: un giocatore della classe scelta salta e tira la sua
+   super, l'avversario legge l'indizio e la para. Serve a far capire cosa fa ogni tipo di personaggio prima di sceglierlo.
+   Da v1.6 si gioca solo con il proprio giocatore: chi apre il gioco per la prima volta vede il messaggio di benvenuto. */
+const SVHINT={forza:'Indizio: il mirino rosso dove cadrà',abilita:"Indizio: l'ombra viola resta sempre visibile",velocita:"Indizio: il punto d'impatto azzurro",versatile:'Indizio: due cerchi, cade su uno dei due',tattica:"Indizio: solo la palla vera ha l'ombra"};
+const SVL={};
+function superVid(cv,cls){cv.dataset.cls=cls;if(SVL[cv.id])return;const BW=176,BH=99;cv.width=BW;cv.height=BH;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;const t0=performance.now();
+ const run=now=>{if(!cv.isConnected||!cv.offsetParent){delete SVL[cv.id];return}SVL[cv.id]=requestAnimationFrame(run);svDraw(c,BW,BH,cv.dataset.cls,((now-t0)/1000)%3.4)};SVL[cv.id]=requestAnimationFrame(run)}
+const svCh=cls=>{if(S.me&&S.me.cls===cls){const m=myChar();return[m,m.skins[0]]}const ch=CH.find(x=>x.cls===cls)||CH[0];return[ch,ch.skins[0]]};
+function svDraw(c,W,H,cls,t){const G=78,NX=88,col=CLS[cls].c,[ach,ask]=svCh(cls),dch=CHM.zuri||CH[1],dsk=dch.skins[0];
+ const sk=c.createLinearGradient(0,0,0,G);sk.addColorStop(0,'#2f8fe0');sk.addColorStop(1,'#bfe6fb');c.fillStyle=sk;c.fillRect(0,0,W,G);c.fillStyle='#1f8ed8';c.fillRect(0,G-14,W,6);c.fillStyle='#e9cd90';c.fillRect(0,G,W,H-G);c.fillStyle='#d9b878';for(let x=0;x<W;x+=9)c.fillRect(x,G+6+(x%18?4:0),4,1);
+ c.fillStyle='#1a1d26';c.fillRect(NX,G-36,2,36);c.fillStyle='rgba(30,32,40,.55)';for(let y=G-34;y<G-20;y+=3)c.fillRect(NX-1,y,4,1);c.fillStyle='#fff';c.fillRect(NX-2,G-36,6,2);
+ /* tempi: 0-.7 salto con aura, .7 colpo, poi volo; la parata a tL; poi la palla torna su */
+ const tH=.7,tL={forza:1.02,abilita:1.75,velocita:1.5,versatile:1.7,tattica:1.7}[cls],tgt={forza:132,abilita:130,velocita:146,versatile:150,tattica:150}[cls],alt=cls==='versatile'?122:cls==='tattica'?120:0;
+ const ell=(x,y,rw,rh,cc,f)=>{c.save();c.beginPath();c.ellipse(x,y,rw,rh,0,0,TAU);if(f){c.fillStyle=cc;c.fill()}else{c.strokeStyle=cc;c.lineWidth=1;c.stroke()}c.restore()};
+ const cross=(x,cc)=>{const p=1+Math.sin(t*14)*.15;ell(x,G+3,8*p,2.4*p,cc);ell(x,G+3,4*p,1.2*p,cc);c.fillStyle=cc;c.fillRect(x-12,G+3,4,1);c.fillRect(x+8,G+3,4,1)};
+ const rainbow=x=>['#ff3d3d','#ff8a1f','#ffd400','#3ddc84','#2f7bff','#b25cff'].forEach((cc,i)=>ell(x,G+3,9-i*1.1,2.8-i*.3,cc));
+ /* attaccante */
+ const jy=t<tH?Math.sin(t/tH*Math.PI/2)*20:t<tH+.5?20*(1-(t-tH)/.5)**2:0,ax=56,pose=t<tH-.1?'jump':t<tH+.25?'spike':'idle';
+ if(t<tH){c.globalAlpha=.35+.25*Math.sin(t*30);ell(ax,G-14-jy,13,17,col,true);c.globalAlpha=1}
+ c.drawImage(sprite(ach,ask,pose,0,false),ax-SW/2,G-SH-jy+1);
+ /* traiettoria della palla: x,y e se è visibile */
+ let bx=ax+6,by=G-SH-jy-2,vis=true,shadow=true,dec=null;const k=t<tH?0:clamp((t-tH)/(tL-tH),0,1);
+ const arc=(x0,y0,x1,h)=>[lerp(x0,x1,k),lerp(y0,G-3,k)-Math.sin(k*Math.PI)*h];
+ if(t>=tH&&t<tL){const y0=G-SH-20-2;
+  if(cls==='forza')[bx,by]=arc(ax+6,y0,tgt,2);
+  else if(cls==='abilita'){[bx,by]=arc(ax+6,y0,tgt,14);vis=!(k>.3&&k<.75)}
+  else if(cls==='velocita'){const k1=.62;if(k<k1){const q=k/k1;bx=lerp(ax+6,128,q);by=lerp(y0,10,q)}else{const q=(k-k1)/(1-k1);bx=lerp(128,tgt,q);by=lerp(10,G-3,q*q)}}
+  else if(cls==='versatile'){const q=k;bx=q<.5?lerp(ax+6,(ax+6+alt)/2,q*2):lerp((ax+6+alt)/2,tgt,(q-.5)*2);by=lerp(y0,G-3,q)-Math.sin(q*Math.PI)*16}
+  else{[bx,by]=arc(ax+6,y0,tgt,16);if(k>.45){const q=(k-.45)/.55;dec=[lerp(lerp(ax+6,tgt,.45),alt,q),by]}}}
+ else if(t>=tL){const q=Math.min(1,(t-tL)/.9);bx=lerp(tgt,tgt-30,q);by=G-12-Math.sin(q*Math.PI)*40}
+ /* indizi a terra */
+ if(t<tL){if(cls==='forza'&&t>.15)cross(tgt,'#ff3d3d');if(cls==='velocita'&&k>.62)cross(tgt,'#7fe7ff');if(cls==='versatile'&&t>=tH){rainbow(alt);rainbow(tgt)}}
+ if(t>=tH&&t<tL){if(shadow)ell(bx,G+3,3+by/G*1.5,1.2,cls==='abilita'&&!vis?'rgba(80,20,120,.75)':'rgba(10,12,20,.4)',true);if(cls==='abilita'&&!vis)ell(bx,G+3,7+Math.sin(t*16),2.2,'#b25cff')}
+ /* difensore: legge l'indizio e va sul punto */
+ const dStart=150,dGo=cls==='forza'?.2:cls==='velocita'?tH+(tL-tH)*.62:cls==='abilita'?tH:tH+(tL-tH)*.5,d0=cls==='versatile'||cls==='tattica'?(alt+tgt)/2+6:dStart,dx=t<dGo?d0:lerp(d0,tgt+5,clamp((t-dGo)/.3,0,1));
+ const dpose=t>=tL-.08&&t<tL+.35?'bump':t>dGo&&t<tL?'run':'idle';c.drawImage(sprite(dch,dsk,dpose,Math.floor(t*8)%2,true),Math.round(dx-SW/2),G-SH+1);
+ /* palla e finta */
+ const ball=(x,y,a)=>{c.globalAlpha=a;c.fillStyle='#14141c';c.fillRect(Math.round(x)-3,Math.round(y)-2,6,4);c.fillRect(Math.round(x)-2,Math.round(y)-3,4,6);c.fillStyle='#fff';c.fillRect(Math.round(x)-2,Math.round(y)-2,4,4);c.fillStyle=col;c.fillRect(Math.round(x)-1,Math.round(y)-1,2,1);c.globalAlpha=1};
+ if(t>=tH&&t<tL&&vis){c.globalAlpha=.45;c.fillStyle=cls==='forza'?'#ff8a1f':col;for(let i=1;i<6;i++){c.fillRect(Math.round(bx-(bx-ax)*i*.03),Math.round(by),2,2)}c.globalAlpha=1}
+ if(vis&&t>=tH-.02)ball(bx,by,1);else if(t<tH)ball(ax+6,G-SH-jy-2,1);
+ if(dec)ball(dec[0],dec[1],k>.95?.3:.8);
+ /* scritte */
+ c.font='bold 9px Nunito,system-ui,sans-serif';c.textAlign='center';
+ if(t<tH+.3){c.fillStyle='#000';c.fillText(CLS[cls].sp.toUpperCase()+'!',W/2+1,15);c.fillStyle=col;c.fillText(CLS[cls].sp.toUpperCase()+'!',W/2,14)}
+ if(t>=tL&&t<tL+.9){c.fillStyle='#000';c.fillText('PARATA!',tgt+1,G-34);c.fillStyle='#3ddc84';c.fillText('PARATA!',tgt,G-35)}}
+/* ---------------- BENVENUTO v1.6 ---------------- */
+let WELCLS='versatile';
+function openWelcome(force){if(!force&&S.v16&&S.me)return false;WELCLS=(S.me&&S.me.cls)||WELCLS;renderWelcome();$('#welOv').classList.add('on');return true}
+function renderWelcome(){$('#welCls').innerHTML=Object.keys(CLS).map(k=>`<button class="${k===WELCLS?'on':''}" data-k="${k}" style="--sc:${CLS[k].c}"><b>${CLS[k].n}</b><small>${CLS[k].sp}</small></button>`).join('');
+ $$('#welCls button').forEach(b=>b.onclick=()=>{SFX.click();WELCLS=b.dataset.k;renderWelcome()});
+ const sp=$('#welSup');sp.innerHTML=superHTML(WELCLS);sp.style.setProperty('--sc',CLS[WELCLS].c);$('#welHint').textContent=SVHINT[WELCLS];
+ $('#welGo').textContent=S.me?'Va bene, gioca':'Crea il mio giocatore';$('#welEdit').style.display=S.me?'':'none';requestAnimationFrame(()=>superVid($('#welVid'),WELCLS))}
+$('#welGo').onclick=()=>{SFX.click();S.v16=1;save();$('#welOv').classList.remove('on');if(!S.me){openCreate();CR.cls=WELCLS;renderCreate()}};
+$('#welEdit').onclick=()=>{SFX.click();S.v16=1;save();$('#welOv').classList.remove('on');openCreate()};
+/* serve il proprio giocatore per giocare qualsiasi modalità */
+function needMe(){if(S.me)return false;toast('Prima crea il tuo giocatore');openWelcome(true);return true}

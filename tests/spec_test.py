@@ -18,7 +18,7 @@ async def main():
     for i,pg in enumerate(pages):
       await pg.expose_function('__relay',lambda msg,i=i:asyncio.ensure_future(relay(i,msg)))
       await pg.add_init_script("window.__netMock=m=>window.__relay(m)")
-      await pg.goto('file://'+__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','dist','index.html')));await pg.wait_for_timeout(600);await pg.click('#startBtn',force=True)
+      await pg.goto('file://'+__import__('os').path.abspath(__import__('os').path.join(__import__('os').path.dirname(__file__),'..','dist','index.html')));await pg.wait_for_timeout(600);await pg.click('#startBtn',force=True); await pg.wait_for_timeout(150); await pg.evaluate("()=>__smash.ev('(()=>{S.v16=1;if(!S.me)S.me=Object.assign({},DEFME,{name:\\'Test\\'});save();document.querySelector(\\'#welOv\\').classList.remove(\\'on\\')})')()")
     await pages[0].evaluate("()=>__smash.net.host('room')");await pages[1].evaluate("()=>__smash.net.join('room')")
     for k in range(30):
       for pg in pages[:2]:

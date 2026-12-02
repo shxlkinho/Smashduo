@@ -1,4 +1,4 @@
-# Smash Duo · v1.5
+# Smash Duo · v1.6
 
 Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (solo il font Pixelify Sans da Google Fonts).
 
@@ -15,6 +15,7 @@ python3 tests/online_mock.py  # Supabase finto: salvataggi, classifiche, team
 python3 tests/p2p_test.py     # collegamento diretto WebRTC, traffico Supabase, host che esce, pacchetti persi
 python3 tests/party_test.py   # gruppo di amici, chat, ricerca partita in gruppo
 python3 tests/visual_test.py  # VS, ping, Star Player, super parabili, blocco orizzontale
+python3 tests/v16_test.py     # benvenuto con video della super, solo il proprio giocatore, Partita libera
 ```
 
 `dist/index.html` è il file unico da pubblicare: va bene per il browser, per l'artifact e come `www/index.html` in Capacitor.
@@ -127,3 +128,13 @@ mentre team, partita rapida 2v2 ed ELO mostrano un messaggio.
 Finché non è applicato, un gruppo che preme PRONTO in 2v2 finisce in una lobby privata con la CPU.
 
 **Protocollo online (NETV 5):** `rtc` (presentazione WebRTC), `in` con `h` (hash ogni 4 s) e `pi` (ping) dentro, `nd` (rimanda input), `pg`/`po` con `to:'*'`.
+
+## Novità v1.6
+
+| Novità | Dove |
+| --- | --- |
+| Si gioca **solo col proprio giocatore**: niente più selezione dei personaggi. Compagni e avversari della CPU sono bot (aspetto dei vecchi personaggi, segnati come BOT) | `20-ui-team.js` (`botSlots`), `36-lobby.js` (`lobbyReady`) |
+| Corretto il bug: PRONTO in Partita libera → campo → indietro rompeva la selezione. Ora dal campo si torna alla lobby | `index.template.html` (`#courts`) |
+| **Messaggio di benvenuto** una sola volta: spiega la novità, fa scegliere il tipo di personaggio e mostra a destra il **video della super** di quel tipo | `42-supervid.js` (`openWelcome`, `superVid`) |
+| Il video della super c'è anche nel creatore, scheda Classe | `23-ui-creator.js` |
+| Tolte dal negozio le skin dei vecchi personaggi | `26-ui-shop.js` |

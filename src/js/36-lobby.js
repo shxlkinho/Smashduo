@@ -27,7 +27,7 @@ function lobbyMe(){const L=S.lobby||{};if(L.m==='libera'&&SEL.slots[0]){const id
 function lobbySlots(){const L=lobbyMode(),me=lobbyMe(),out=[{kind:'me',...me}];
  /* gruppo di amici: tutti accanto a te, il capogruppo con la corona */
  if(typeof inParty==='function'&&inParty()){PT.members.forEach(x=>{if(x.uid===myUid()||!x.card)return;const [ch,sk]=cardChar(x.card.c,'pt'+x.uid.slice(0,6));out.push({kind:'mate',ch,sk,nick:x.nick,lead:x.uid===PT.id})});if(PT.lead&&L.m==='online'&&out.length<4)out.push({kind:'add'});return out.slice(0,4)}
- if(L.m==='libera'){const n=L.f==='3v3'?3:2;if(SEL.n!==n||SEL.slots.length!==n*2){SEL.n=n;S.mode=n;SEL.slots=defSlots(n)}for(let i=1;i<n;i++){const id=SEL.slots[i];out.push({kind:'cpu',ch:charOf(id),sk:skinOf(id),id,si:i})}}
+ if(L.m==='libera'){const n=L.f==='3v3'?3:2;if(SEL.n!==n||SEL.slots.length!==n*2||SEL.slots[0]!=='me'){SEL.n=n;S.mode=n;SEL.slots=botSlots(n)}for(let i=1;i<n;i++){const id=SEL.slots[i];out.push({kind:'cpu',ch:charOf(id),sk:skinOf(id),id,si:i})}}
  else if(L.m==='online'&&L.f==='2v2')out.push({kind:'add'});
  else if(L.m==='ranked'){const id=CH[(Math.floor(Date.now()/86400000))%CH.length].id;out.push({kind:'mystery',ch:CHM[id],sk:CHM[id].skins[0]})}
  return out}
@@ -44,17 +44,17 @@ function lobbyRefresh(){if(!$('#lobbyCv'))return;const L=lobbyMode(),M=LMODES[L.
 function lobbyNames(){const el=$('#lNames');if(!el)return;const n=LB.slots.length,esc=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');const nick=(typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname)||'';
  el.innerHTML=LB.slots.map((s,i)=>{const p=slotPos(n,i),f=figScale(p.sc),top=p.foot-56*f-6;
   if(s.kind==='add')return`<button class="lname add" data-li="${i}" style="left:${p.x/W*100}%;top:${(p.foot-28*f)/H*100}%">+</button><div class="lname" style="left:${p.x/W*100}%;top:${(p.foot-56*f*.62)/H*100}%"><small class="inv">Invita un amico</small></div>`;
-  const nm=s.kind==='me'?(nick||s.ch.n.split(' ')[0]):s.kind==='mate'?s.nick:s.kind==='mystery'?'???':s.ch.n.split(' ')[0];const tag=s.kind==='me'?`<small>${typeof inParty==='function'&&inParty()&&PT.lead?'👑 Tu · capogruppo':'Tu'}</small>`:s.kind==='mate'?`<small class="mate">${s.lead?'👑 Capogruppo':'Nel gruppo'}</small>`:s.kind==='mystery'?'<small class="cpu">CPU a sorpresa</small>':'<small class="cpu">CPU · cambia</small>';
+  const nm=s.kind==='me'?(nick||s.ch.n.split(' ')[0]):s.kind==='mate'?s.nick:s.kind==='mystery'?'???':s.ch.n.split(' ')[0];const tag=s.kind==='cpu'?'<small class="cpu">BOT</small>':s.kind==='me'?`<small>${typeof inParty==='function'&&inParty()&&PT.lead?'👑 Tu · capogruppo':'Tu'}</small>`:s.kind==='mate'?`<small class="mate">${s.lead?'👑 Capogruppo':'Nel gruppo'}</small>`:s.kind==='mystery'?'<small class="cpu">CPU a sorpresa</small>':'<small class="cpu">CPU · cambia</small>';
   return`<div class="lname" data-li="${i}" style="left:${p.x/W*100}%;top:${top/H*100}%"><b>${esc(nm)}</b>${tag}</div>`}).join('');
- el.querySelectorAll('[data-li]').forEach(b=>b.onclick=e=>{e.stopPropagation();const s=LB.slots[+b.dataset.li];SFX.click();if(s.kind==='add')openInvite();else if(s.kind==='mate')openChat('party');else if(s.kind==='cpu'){SEL.act=s.si;DET=SEL.slots[s.si];openChars('select')}else if(s.kind==='me')openCreate()})}
+ el.querySelectorAll('[data-li]').forEach(b=>b.onclick=e=>{e.stopPropagation();const s=LB.slots[+b.dataset.li];SFX.click();if(s.kind==='add')openInvite();else if(s.kind==='mate')openChat('party');else if(s.kind==='cpu'){}else if(s.kind==='me')openCreate()})}
 function lobbySelect(m,f){if(PT.id&&!PT.lead){toast('La modalità la sceglie il capogruppo');lobbySheet(false);return}if(inParty()&&m!=='online'){toast('In gruppo si gioca online: esci dal gruppo per le altre modalità');return}const L=lobbyMode();L.m=m;L.f=LMODES[m].f.includes(f)?f:LMODES[m].f[0];save();lobbySheet(false);lobbyRefresh();if(PT.lead)ptState()}
 function lobbySheet(on){LB.sheet=on;$('#lSheet').classList.toggle('on',on);$('#lHint').style.opacity=on?0:1;if(on)requestAnimationFrame(()=>$$('#modes canvas').forEach(modeArt))}
 function lobbyEmote(id){if(!emOwned(id))return;LB.emote={id,t0:LB.t};LB.act=performance.now()}
 /* PRONTO: parte la modalità scelta */
-function lobbyReady(){const L=lobbyMode();SFX.coin();vib(20);
+function lobbyReady(){if(needMe())return;const L=lobbyMode();SFX.coin();vib(20);
  if(L.m==='online'){if(PT.id&&!PT.lead){toast('Solo il capogruppo può avviare la partita');return}if(ON.state!=='on'){openOnline();onTab(L.f);openOnline();return}if(PT.id&&PT.members.length>1){partyStart(L.f);return}ONTAB=L.f;L.f==='2v2'?quick2():quick1()}
  else if(L.m==='ranked')startRanked();
- else if(L.m==='libera'){const n=L.f==='3v3'?3:2;SEL.n=n;S.mode=n;if(SEL.slots.length!==n*2)SEL.slots=defSlots(n);if(n===3)S.last3=SEL.slots.slice();else S.last=SEL.slots.slice();save();CM='select';openCourts()}
+ else if(L.m==='libera'){const n=L.f==='3v3'?3:2;SEL.n=n;S.mode=n;if(SEL.slots.length!==n*2||SEL.slots[0]!=='me')SEL.slots=botSlots(n);if(n===3)S.last3=SEL.slots.slice();else S.last=SEL.slots.slice();save();CM='select';openCourts()}
  else openTrain()}
 $('#lReady').onclick=e=>{e.stopPropagation();lobbyReady()};
 $('#lMode').onclick=e=>{e.stopPropagation();SFX.click();lobbySheet(true)};

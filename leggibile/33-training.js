@@ -203,11 +203,8 @@ function startTraining(kind) {
   $("#trPick").classList.remove("on");
   $("#tutAsk").classList.remove("on");
   $("#trEnd").classList.remove("on");
-  const me = S.me
-    ? "me"
-    : S.last && S.last[0] && S.last[0] !== "me"
-      ? S.last[0]
-      : "kossi";
+  if (needMe()) return;
+  const me = "me";
   const pool = CH.map((c) => c.id).filter((id) => id !== me);
   GM.trainPending = {
     kind,

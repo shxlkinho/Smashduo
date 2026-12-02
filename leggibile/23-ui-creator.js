@@ -62,11 +62,13 @@ function renderCreate() {
         .join("")}</div></div>`;
     })
     .join("");
-  if (CTAB === 0)
+  if (CTAB === 0) {
     $("#cOpts").insertAdjacentHTML(
       "beforeend",
-      `<p class="special" style="--sc:${CLS[CR.cls].c}">${superHTML(CR.cls)}</p>`,
+      `<div class="cSup"><p class="special" style="--sc:${CLS[CR.cls].c}">${superHTML(CR.cls)}</p><div class="cVidW"><canvas id="cVid" class="px"></canvas><small>${SVHINT[CR.cls]}</small></div></div>`,
     );
+    requestAnimationFrame(() => superVid($("#cVid"), CR.cls));
+  }
   $$("#cOpts button").forEach(
     (b) =>
       (b.onclick = () => {

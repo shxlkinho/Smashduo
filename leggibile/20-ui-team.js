@@ -210,3 +210,8 @@ function renderSlots() {
 }
 
 dragScroll($("#charGrid"), "x");
+/* v1.6: si gioca solo col proprio giocatore, compagni e avversari sono bot scelti a caso */
+function botSlots(n) {
+  const pool = CH.map((c) => c.id).sort(() => Math.random() - 0.5);
+  return ["me", ...pool.slice(0, n * 2 - 1)];
+}

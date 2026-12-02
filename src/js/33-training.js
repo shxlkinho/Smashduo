@@ -42,7 +42,7 @@ function trFinish(){const first=!S.tutDone;S.tutDone=1;S.tut=1;if(first){S.coins
  $('#trEndTxt').innerHTML=(first?`${COIN}+${TREW} monete. `:'')+'Adesso conosci tutti i colpi. Prova l\'allenamento libero o sfida qualcuno online.';$('#trEnd').classList.add('on');SFX.win()}
 function trQuit(){const T=GM.train;if(T)clearTimeout(T.h);$('#trBar').hidden=true;$('#trEnd').classList.remove('on');toMenu()}
 function startTraining(kind){$('#trPick').classList.remove('on');$('#tutAsk').classList.remove('on');$('#trEnd').classList.remove('on');
- const me=S.me?'me':((S.last&&S.last[0]&&S.last[0]!=='me')?S.last[0]:'kossi');const pool=CH.map(c=>c.id).filter(id=>id!==me);
+ if(needMe())return;const me='me';const pool=CH.map(c=>c.id).filter(id=>id!==me);
  GM.trainPending={kind,step:0,wait:false,mv:0,sup:kind==='free',srv:false};
  beginMatch([me,pool.includes('bea')?'bea':pool[0],'rocco'===me?'dash':'rocco','zuri'===me?'lumi':'zuri'],CTM.lido,99,0,2,false);
  bigTxt(kind==='tut'?'TUTORIAL':'ALLENAMENTO','#3ddc84',1.4);trShow()}

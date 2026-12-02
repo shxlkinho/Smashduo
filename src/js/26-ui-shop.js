@@ -1,5 +1,5 @@
 /* --- negozio --- */
-let shopTab='skin';
+let shopTab='campi';
 function openShop(t){shopTab=t;renderShop();show('shop')}
 $$('#shopTabs button').forEach(b=>b.onclick=()=>{SFX.click();shopTab=b.dataset.t;renderShop()});
 function renderShop(){$$('#shopTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===shopTab));const row=$('#shopRow');let h='';
