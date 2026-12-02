@@ -1,8 +1,19 @@
 /* ============ SPRITE PIXEL ============ */
 const SPR={};const SW=20,SH=28;
+/* completi (v1.7): j giacca, p pantaloni lunghi, sl maniche lunghe, sh scarpe, d dettagli sul busto */
+const FITS={
+ tux:{j:'#16161c',p:'#16161c',sl:1,sh:'#0b0b0f',d:(px,a,b,u)=>{px(9,11+u,'#ffffff',3,4);px(10,11+u,'#e8e8ee',1,4);px(9,11+u,'#c41a2a',3,1);px(10,12+u,'#16161c');px(8,12+u,'#2a2a33',1,5);px(12,12+u,'#2a2a33',1,5)}},
+ hawaii:{j:'#19b7a6',p:null,sl:0,sh:null,d:(px,a,b,u)=>{for(const [x,y,c] of [[a+1,12,'#ff5a7a'],[a+4,13,'#ffd400'],[a+2,15,'#ff5a7a'],[a+4,17,'#ffffff'],[a+1,17,'#ffd400'],[a+3,11,'#ffffff']])px(x,y+u,c);px(10,11+u,'#ffffff',1,1)}},
+ track:{j:'#2a2f8a',p:'#2a2f8a',sl:1,sh:'#ffffff',d:(px,a,b,u)=>{px(a,12+u,'#ffffff',1,6);px(b,12+u,'#ffffff',1,6);px(10,11+u,'#d8dcff',1,7)}},
+ ninja:{j:'#121218',p:'#121218',sl:1,sh:'#121218',d:(px,a,b,u)=>{px(a,17+u,'#d62a2a',b-a+1,1);px(b-1,18+u,'#d62a2a',1,2)}},
+ astro:{j:'#e9edf5',p:'#e9edf5',sl:1,sh:'#9aa3b5',d:(px,a,b,u)=>{px(9,12+u,'#3a7bd5',3,2);px(9,14+u,'#ff3d5a',1,1);px(11,14+u,'#3ddc84',1,1);px(a,16+u,'#9aa3b5',b-a+1,1)}},
+ robe:{j:'#ffffff',p:'#f3f0ff',sl:1,sh:'#e0b23a',d:(px,a,b,u)=>{px(a,17+u,'#e0b23a',b-a+1,1);px(10,11+u,'#f6e7b8',1,6)}},
+ devil:{j:'#a51616',p:'#5c0a0a',sl:0,sh:'#1a0505',d:(px,a,b,u)=>{px(9,12+u,'#1a0505',1,1);px(11,12+u,'#1a0505',1,1);px(10,14+u,'#ff6a1a',1,2)}}
+};
 function sprite(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose+'|'+fr+'|'+flip;if(SPR[key])return SPR[key];
  const cv2=document.createElement('canvas');cv2.width=SW;cv2.height=SH;const c=cv2.getContext('2d',{willReadFrequently:true});const px=(x,y,col,w=1,h=1)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
  const skin=ch.skin,dsk=shade(skin,-.25),hair=ch.hair,sh=skn.shirt,dsh=shade(sh,-.22),shorts=skn.shorts,trim=skn.trim;
+ const FIT=FITS[skn.fit]||null;const jk=FIT?FIT.j:null,pants=FIT&&FIT.p;
  const big=ch.b==='big',slim=ch.b==='slim';const u=pose==='bump'?1:pose==='sad'?1:pose==='idle'&&fr===1?1:0;const air=pose==='jump'||pose==='spike'||pose==='knock';
  const tx0=big?6:7,tx1=slim?11:12;
  // gambe
@@ -28,11 +39,11 @@ function sprite(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose
   case'point':aF=[[13,12],[14,12],[15,12],[16,12],[17,11]];aB=col(sx0,sy,sy+4);break;
   case'knock':aF=[[13,11],[14,10],[15,11],[16,10]];aB=[[6,11],[5,10],[4,11],[3,10]];break;
   default:aB=col(sx0,sy,sy+4);aF=col(sx1,sy,sy+4)}
- aB.forEach(([x,y])=>px(x,y,dsk));
- leg(back,dsk);px(shB[0],shB[1],'#bfc6d2',3,1);leg(front,skin);px(shF[0],shF[1],'#f4f6fa',3,1);
+ aB.forEach(([x,y],i)=>px(x,y,FIT&&FIT.sl&&i<aB.length-1?shade(jk,-.25):dsk));
+ const shoe=FIT&&FIT.sh;leg(back,pants?shade(pants,-.25):dsk);px(shB[0],shB[1],shoe||'#bfc6d2',3,1);leg(front,pants||skin);px(shF[0],shF[1],shoe?shade(shoe,.15):'#f4f6fa',3,1);
  // pantaloncini e maglia
- px(tx0,18+u,shorts,tx1-tx0+1,3);px(tx0,18+u,shade(shorts,-.2),1,3);
- px(tx0,11+u,sh,tx1-tx0+1,8);px(tx0,11+u,dsh,1,8);px(tx1-1,12+u,trim,1,6);px(tx0+2,11+u,trim,2,1);
+ const SHc=jk||sh,SOc=pants||shorts;px(tx0,18+u,SOc,tx1-tx0+1,3);px(tx0,18+u,shade(SOc,-.2),1,3);
+ px(tx0,11+u,SHc,tx1-tx0+1,8);px(tx0,11+u,shade(SHc,-.22),1,8);if(FIT)FIT.d(px,tx0,tx1,u);else{px(tx1-1,12+u,trim,1,6);px(tx0+2,11+u,trim,2,1)}
  // testa
  const hy=4+u;px(9,10+u,skin,2,1);px(7,hy,skin,6,6);px(7,hy+5,'transparent');c.clearRect(7,hy+5,1,1);c.clearRect(12,hy+5,1,1);px(13,hy+3,skin);px(7,hy+3,dsk);
  px(11,hy+2,'#14141c');
@@ -53,8 +64,16 @@ function sprite(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose
  if(A==='crown'){px(7,hy-1,X,6,1);px(7,hy-2,X);px(9,hy-2,X);px(12,hy-2,X)}
  if(A==='horns'){px(6,hy-2,X,1,2);px(13,hy-2,X,1,2)}
  if(A==='halo')px(8,hy-3,X,4,1);
+ if(A==='phones'){px(7,hy-1,X,6,1);px(6,hy+1,X,1,3);px(13,hy+1,X,1,3);px(6,hy+2,shade(X,-.3),1,1)}
+ if(A==='bandana'){px(7,hy,X,6,2);px(5,hy+1,X,2,1);px(5,hy+2,X,1,1)}
+ if(A==='goggles'){px(7,hy+2,'#2a2f3a',6,1);px(9,hy+2,X,2,1);px(11,hy+2,X,2,1)}
+ if(A==='wings'){const w='#ffffff',e='#d6dcea';px(3,11+u,w,3,1);px(2,12+u,w,4,1);px(2,13+u,e,3,1);px(14,11+u,w,3,1);px(14,12+u,w,4,1);px(15,13+u,e,3,1)}
+ if(A==='tail'){px(13,19+u,'#c41a1a',1,1);px(14,20+u,'#c41a1a',1,2);px(15,22+u,'#c41a1a',1,1);px(15,21+u,'#ff3d3d',2,1)}
+ if(skn.chest==='medal'){px(9,11+u,'#2f7bff',1,2);px(11,11+u,'#ff3d5a',1,2);px(9,13+u,'#ffd400',3,2);px(10,13+u,'#fff3a0')}
+ if(skn.chest==='heart'){px(8,13+u,'#ff3d5a',2,1);px(11,13+u,'#ff3d5a',2,1);px(8,14+u,'#ff3d5a',5,1);px(9,15+u,'#ff3d5a',3,1);px(10,16+u,'#ff3d5a');px(8,13+u,'#ff9aa8')}
+ if(skn.chest==='bolt'){px(10,12+u,'#ffd400',2,1);px(9,13+u,'#ffd400',2,1);px(9,14+u,'#ffd400',3,1);px(10,15+u,'#ffd400',2,1);px(10,16+u,'#ffd400')}
  if(skn.chest==='star'){const g='#ffd400',l='#fff3a0',o='#c98a00';px(10,12+u,l);px(8,13+u,g,5,1);px(10,13+u,l);px(9,14+u,g,3,1);px(11,14+u,o);px(9,15+u,g);px(11,15+u,o)}
- aF.forEach(([x,y])=>px(x,y,skin));const hF=aF[aF.length-1];if(hF)px(hF[0],hF[1],shade(skin,.12));
+ aF.forEach(([x,y],i)=>px(x,y,FIT&&FIT.sl&&i<aF.length-1?jk:skin));const hF=aF[aF.length-1];if(hF)px(hF[0],hF[1],shade(skin,.12));
  // contorno
  const im=c.getImageData(0,0,SW,SH),d=im.data,out=new Uint8ClampedArray(d);const op=(x,y)=>x>=0&&y>=0&&x<SW&&y<SH&&d[(y*SW+x)*4+3]>0;
  for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){if(op(x,y))continue;if(op(x-1,y)||op(x+1,y)||op(x,y-1)||op(x,y+1)){const i=(y*SW+x)*4;out[i]=16;out[i+1]=16;out[i+2]=24;out[i+3]=255}}

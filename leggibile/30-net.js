@@ -307,6 +307,10 @@ function lobbyLeave() {
 function netRx(m, src) {
   if (typeof m === "string") m = JSON.parse(m);
   if (!m) return;
+  if (m.k === "ch") {
+    if (typeof cheerShow === "function") cheerShow(m.e, m.n);
+    return;
+  }
   NET.lastRx = performance.now();
   if (NET.spec) {
     specRx(m);

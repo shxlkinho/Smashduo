@@ -966,6 +966,36 @@ LANGS.en = {
   "Sfida in Do minore": "Challenge in C minor",
   "Salto nel Sole": "Leap into the Sun",
   "Al chiaro di luna": "By Moonlight",
+  /* --- cosmetici v1.7 --- */
+  Completo: "Outfit",
+  Hawaiana: "Hawaiian",
+  Tuta: "Tracksuit",
+  Ninja: "Ninja",
+  Astronauta: "Astronaut",
+  Tunica: "Robe",
+  Diavolo: "Devil",
+  Tux: "Tux",
+  Cuffie: "Headphones",
+  Bandana: "Bandana",
+  Occhialini: "Goggles",
+  Ali: "Wings",
+  "Coda da diavolo": "Devil tail",
+  Cuore: "Heart",
+  Medaglia: "Medal",
+  "Completo {}": "Outfit {}",
+  "Un completo elegante nero con il papillon, pantaloni compresi. Grazie per aver giocato e testato Smash Duo fin dall'inizio!":
+    "An elegant black suit with a bow tie, trousers included. Thanks for playing and testing Smash Duo from the very beginning!",
+  "Grazie per essere stato un <b>Game Tester</b> di Smash Duo! Le tue partite e i tuoi consigli hanno reso il gioco migliore. Questa stella da mettere sul petto è solo per chi l'ha aiutato a crescere.":
+    "Thanks for being a <b>Game Tester</b> for Smash Duo! Your matches and feedback made the game better. This chest star is only for those who helped it grow.",
+  "{} equipaggiato!": "{} equipped!",
+  "Il dono resta tuo: lo trovi nel creatore, in {}":
+    "The gift is yours: find it in the creator, under {}",
+  "Crea il tuo giocatore: il dono lo trovi nel creatore, in {}":
+    "Create your player: you'll find the gift in the creator, under {}",
+  "Servono per tutti i cosmetici e il pass Premium. Si guadagnano con missioni, pass e vittorie.":
+    "Used for all cosmetics and the Premium pass. Earn them from missions, the pass and wins.",
+  "+{} gemme!": "+{} gems!",
+  "Acquisto annullato": "Purchase cancelled",
   /* --- pochi altri --- */
   "Accessorio {}": "Accessory {}",
   "Colore accessorio {}": "Accessory color {}",

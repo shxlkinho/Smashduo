@@ -714,3 +714,20 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 /* tasti: anello più sottile, super un po' più in alto */
 .cRing circle{stroke-width:3}
 #supBtn{bottom:54px}
+
+/* anteprime dei cosmetici */
+.copt button .cpv{width:34px;height:34px;object-fit:contain;image-rendering:pixelated;margin:-4px 0 -4px -5px;flex:none}
+.copt button:has(.cpv){min-height:42px;padding-left:6px}
+
+#gItem{position:absolute;height:calc(var(--vh)*30);image-rendering:pixelated;opacity:0;transform:scale(.2);z-index:3;filter:drop-shadow(0 0 16px rgba(255,212,0,.6))}
+#giftOv.opened #gItem{transition:transform .7s .25s cubic-bezier(.2,1.6,.4,1),opacity .3s .25s;opacity:1;transform:scale(1)}
+
+/* tifo spettatori */
+#cheerFx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.chFx{position:absolute;bottom:18%;display:flex;flex-direction:column;align-items:center;animation:chUp 2.6s ease-out forwards}
+.chFx span{font-size:34px;line-height:1;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.4))}.chFx small{font:800 10px/1 var(--fp);color:#fff;text-shadow:1px 1px 0 #000;margin-top:2px}
+@keyframes chUp{0%{transform:translate(0,0) scale(.4);opacity:0}12%{transform:translate(0,-20px) scale(1.15);opacity:1}100%{transform:translate(var(--dx),-55vh) scale(.9);opacity:0}}
+#cheerBar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;padding:6px 8px;background:rgba(10,12,20,.8);border:2px solid #ffd400;border-radius:30px;z-index:7;pointer-events:auto}
+#cheerBar[hidden]{display:none}
+#cheerBar button{width:42px;height:42px;border-radius:50%;background:#1b2238;border:none;font-size:22px;line-height:1;display:grid;place-items:center}
+#cheerBar button:active{transform:scale(.88);background:#ffd400}

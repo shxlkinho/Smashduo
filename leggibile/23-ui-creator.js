@@ -48,16 +48,14 @@ function renderCreate() {
   $("#cOpts").innerHTML = CTABS[CTAB][1]
     .map((k) => {
       const g = CUST[k];
-      if (
-        g.opts.some((o) => o.gift) &&
-        !g.opts.some((o) => o.gift && optOwned(k, o))
-      )
-        return "";
       return `<div class="cgrp"><span>${g.lab}</span><div class="copt">${g.opts
         .map((o, i) => {
           if (o.gift && !optOwned(k, o)) return "";
           const sw = !o.n;
           const own = optOwned(k, o);
+          const pv = PREVK.includes(k)
+            ? `<img class="cpv" alt="" src="${optPreview(k, o.v)}">`
+            : "";
           const pr = own
             ? o.gift
               ? '<span class="pr gift">★</span>'
@@ -65,7 +63,7 @@ function renderCreate() {
             : o.pass
               ? '<span class="pr">PASS</span>'
               : `<span class="pr">${o.g ? GEM : COIN}${o.g || o.p}</span>`;
-          return `<button class="${sw ? "sw " : ""}${CR[k] === o.v ? "on " : ""}${own ? "" : "lock"}" data-k="${k}" data-i="${i}" ${sw ? `style="background:${o.v}"` : ""} aria-label="${g.lab} ${o.n || o.v}">${o.n || ""}${pr}</button>`;
+          return `<button class="${sw ? "sw " : ""}${CR[k] === o.v ? "on " : ""}${own ? "" : "lock"}" data-k="${k}" data-i="${i}" ${sw ? `style="background:${o.v}"` : ""} aria-label="${g.lab} ${o.n || o.v}">${pv}${o.n || ""}${pr}</button>`;
         })
         .join("")}</div></div>`;
     })
@@ -144,3 +142,37 @@ $("#cSave").onclick = () => {
   });
   show("menu");
 };
+
+/* anteprima piccola su ogni pulsante (taglio, accessori, petto, completo, posa, fisico, barba) */
+const PREVK = ["hs", "acc", "chest", "fit", "pose", "b", "beard"];
+const PVC = new Map();
+function optPreview(k, v) {
+  const m = Object.assign({}, CR, { [k]: v });
+  if (k === "acc" && v !== "none" && (!m.accC || m.accC === m.hair))
+    m.accC = "#ffffff";
+  const key = JSON.stringify(m) + k;
+  if (PVC.has(key)) return PVC.get(key);
+  const ch = buildMe(m);
+  let u = "";
+  try {
+    const sp = sprite(ch, ch.skins[0], k === "pose" ? v : "idle", 0);
+    /* ritaglio sulla parte che cambia: testa per taglio/accessori/barba, busto per il petto, tutto il corpo per il resto */
+    const head =
+        k === "hs" ||
+        k === "beard" ||
+        (k === "acc" && v !== "wings" && v !== "tail"),
+      chest = k === "chest";
+    const r = head ? [3, 0, 14, 13] : chest ? [5, 9, 11, 11] : [0, 0, SW, SH];
+    const S3 = 4,
+      cv = document.createElement("canvas");
+    cv.width = r[2] * S3;
+    cv.height = r[3] * S3;
+    const c = cv.getContext("2d");
+    c.imageSmoothingEnabled = false;
+    c.drawImage(sp, r[0], r[1], r[2], r[3], 0, 0, cv.width, cv.height);
+    u = cv.toDataURL();
+  } catch (e) {}
+  if (PVC.size > 400) PVC.clear();
+  PVC.set(key, u);
+  return u;
+}

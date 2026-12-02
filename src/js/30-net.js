@@ -50,7 +50,7 @@ function autoStartCheck(){if(!NET.host||NET.st!=='wait')return;const n=humansIn(
 const teamsOk=()=>(!!(NET.slots[0]||NET.slots[1])&&!!(NET.slots[2]||NET.slots[3]))||(NET.quick&&humansIn(NET.slots)>=2&&performance.now()-NET.t0>45000);
 function lobbyMove(to){if(NET.host){const me=NET.slots.findIndex(c=>c&&c.id===myNetId);if(me<0||NET.slots[to])return;NET.slots[to]=NET.slots[me];NET.slots[me]=null;lobbyBroadcast();renderLobby()}else netSend({k:'move',to})}
 function lobbyLeave(){if(NET.st==='lobby'||NET.st==='join')netSend({k:'leave'});if(NET.mm2&&ON.sb)ON.sb.rpc(NET.host?'mm2_close':'mm2_leave',{p_room:NET.room}).then(()=>{},()=>{});if(NET.mm&&ON.sb)ON.sb.rpc('mm_cancel').then(()=>{},()=>{});netReset();openOnline()}
-function netRx(m,src){if(typeof m==='string')m=JSON.parse(m);if(!m)return;NET.lastRx=performance.now();if(NET.spec){specRx(m);return}
+function netRx(m,src){if(typeof m==='string')m=JSON.parse(m);if(!m)return;if(m.k==='ch'){if(typeof cheerShow==='function')cheerShow(m.e,m.n);return}NET.lastRx=performance.now();if(NET.spec){specRx(m);return}
  if(m.k==='rtc'){if(typeof p2pRx==='function')p2pRx(m);return}
  if(m.f&&NET.seen)NET.seen[m.f]=performance.now();
  if(NET.st==='play'&&m.f&&NET.slotOf&&NET.slotOf[m.f]!==undefined)NET.lastRxS[NET.slotOf[m.f]]=performance.now();

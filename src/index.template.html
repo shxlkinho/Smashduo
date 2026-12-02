@@ -167,6 +167,7 @@
 </section>
 
 <div id="hud" hidden>
+  <div id="cheerFx"></div><div id="cheerBar" hidden><button data-e="🔥">🔥</button><button data-e="👏">👏</button><button data-e="😂">😂</button><button data-e="😱">😱</button><button data-e="💪">💪</button><button data-e="🏐">🏐</button><button data-e="❤️">❤️</button></div>
   <div id="specBar" hidden><b>👁 Stai guardando</b><span id="specName"></span><button class="btn sm dark" id="specExit">Esci</button></div>
   <div class="sb">
     <span class="tn ta"><span class="srv" id="srvA"></span><span id="nmA"></span></span><span class="sc sa" id="scA">0</span>
@@ -226,7 +227,7 @@
   <div class="chatRow"><input id="chatIn" maxlength="140" placeholder="Scrivi un messaggio…" autocomplete="off" enterkeyhint="send"><button class="btn sm" id="chatSend">Invia</button></div>
   <small class="chatNote">Solo testo. I messaggi non vengono salvati: spariscono dopo 30 minuti o quando chiudi il gioco.</small></div></div>
 <div class="ov" id="giftOv"><div class="box giftBox"><small class="welTag">DONO</small><h2 class="giftT">Hai ricevuto un dono</h2>
-  <div class="giftStage"><div class="gRays"></div><div class="gPack"><canvas id="gLid" class="px"></canvas><canvas id="gBody" class="px"></canvas></div><canvas id="gStar" class="px"></canvas><i class="gSp s1"></i><i class="gSp s2"></i><i class="gSp s3"></i><i class="gSp s4"></i></div>
+  <div class="giftStage"><div class="gRays"></div><div class="gPack"><canvas id="gLid" class="px"></canvas><canvas id="gBody" class="px"></canvas></div><canvas id="gStar" class="px"></canvas><img id="gItem" alt="" hidden><i class="gSp s1"></i><i class="gSp s2"></i><i class="gSp s3"></i><i class="gSp s4"></i></div>
   <p class="gMsg" id="gMsg"></p>
   <div class="row" id="gRow1"><button class="btn" id="gOpen">Apri</button></div>
   <div class="row" id="gRow2" hidden><button class="btn" id="gEquip">Equipaggia</button><button class="btn dark" id="gClose">Chiudi</button></div></div></div>

@@ -732,6 +732,23 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 .cRing circle{stroke-width:3}
 #supBtn{bottom:54px}
 
+/* anteprime dei cosmetici */
+.copt button .cpv{width:34px;height:34px;object-fit:contain;image-rendering:pixelated;margin:-4px 0 -4px -5px;flex:none}
+.copt button:has(.cpv){min-height:42px;padding-left:6px}
+
+#gItem{position:absolute;height:calc(var(--vh)*30);image-rendering:pixelated;opacity:0;transform:scale(.2);z-index:3;filter:drop-shadow(0 0 16px rgba(255,212,0,.6))}
+#giftOv.opened #gItem{transition:transform .7s .25s cubic-bezier(.2,1.6,.4,1),opacity .3s .25s;opacity:1;transform:scale(1)}
+
+/* tifo spettatori */
+#cheerFx{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.chFx{position:absolute;bottom:18%;display:flex;flex-direction:column;align-items:center;animation:chUp 2.6s ease-out forwards}
+.chFx span{font-size:34px;line-height:1;filter:drop-shadow(2px 3px 0 rgba(0,0,0,.4))}.chFx small{font:800 10px/1 var(--fp);color:#fff;text-shadow:1px 1px 0 #000;margin-top:2px}
+@keyframes chUp{0%{transform:translate(0,0) scale(.4);opacity:0}12%{transform:translate(0,-20px) scale(1.15);opacity:1}100%{transform:translate(var(--dx),-55vh) scale(.9);opacity:0}}
+#cheerBar{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);display:flex;gap:6px;padding:6px 8px;background:rgba(10,12,20,.8);border:2px solid #ffd400;border-radius:30px;z-index:7;pointer-events:auto}
+#cheerBar[hidden]{display:none}
+#cheerBar button{width:42px;height:42px;border-radius:50%;background:#1b2238;border:none;font-size:22px;line-height:1;display:grid;place-items:center}
+#cheerBar button:active{transform:scale(.88);background:#ffd400}
+
 </style>
 </head>
 <body>
@@ -882,6 +899,7 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 </section>
 
 <div id="hud" hidden>
+  <div id="cheerFx"></div><div id="cheerBar" hidden><button data-e="🔥">🔥</button><button data-e="👏">👏</button><button data-e="😂">😂</button><button data-e="😱">😱</button><button data-e="💪">💪</button><button data-e="🏐">🏐</button><button data-e="❤️">❤️</button></div>
   <div id="specBar" hidden><b>👁 Stai guardando</b><span id="specName"></span><button class="btn sm dark" id="specExit">Esci</button></div>
   <div class="sb">
     <span class="tn ta"><span class="srv" id="srvA"></span><span id="nmA"></span></span><span class="sc sa" id="scA">0</span>
@@ -941,7 +959,7 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
   <div class="chatRow"><input id="chatIn" maxlength="140" placeholder="Scrivi un messaggio…" autocomplete="off" enterkeyhint="send"><button class="btn sm" id="chatSend">Invia</button></div>
   <small class="chatNote">Solo testo. I messaggi non vengono salvati: spariscono dopo 30 minuti o quando chiudi il gioco.</small></div></div>
 <div class="ov" id="giftOv"><div class="box giftBox"><small class="welTag">DONO</small><h2 class="giftT">Hai ricevuto un dono</h2>
-  <div class="giftStage"><div class="gRays"></div><div class="gPack"><canvas id="gLid" class="px"></canvas><canvas id="gBody" class="px"></canvas></div><canvas id="gStar" class="px"></canvas><i class="gSp s1"></i><i class="gSp s2"></i><i class="gSp s3"></i><i class="gSp s4"></i></div>
+  <div class="giftStage"><div class="gRays"></div><div class="gPack"><canvas id="gLid" class="px"></canvas><canvas id="gBody" class="px"></canvas></div><canvas id="gStar" class="px"></canvas><img id="gItem" alt="" hidden><i class="gSp s1"></i><i class="gSp s2"></i><i class="gSp s3"></i><i class="gSp s4"></i></div>
   <p class="gMsg" id="gMsg"></p>
   <div class="row" id="gRow1"><button class="btn" id="gOpen">Apri</button></div>
   <div class="row" id="gRow2" hidden><button class="btn" id="gEquip">Equipaggia</button><button class="btn dark" id="gClose">Chiudi</button></div></div></div>
@@ -1138,6 +1156,12 @@ LANGS.en={
 'Ricerca a gruppi non ancora attiva sul server: lobby privata':'Party search not active on the server yet: private lobby','Lobby del gruppo':'Party lobby','Cerco una stanza…':'Looking for a room…','Aspetto il tuo amico…':'Waiting for your friend…','Aspetto altri giocatori…':'Waiting for more players…','Stanza trovata!':'Room found!','Partita trovata!':'Match found!','Preparo la ricerca…':'Getting ready…','SFIDA TRA AMICI · {}':'FRIENDLY CHALLENGE · {}','ONLINE · {}':'ONLINE · {}',
 'Online nel menu':'Online in menu','Ancora nessun amico. Aggiungili dalla schermata Amici con il codice amico.':'No friends yet. Add them from the Friends screen with their friend code.','Sciogli il gruppo':'Disband party','Gruppo sciolto':'Party disbanded','Sei uscito dal gruppo':'You left the party','Nessuna chat: apri un amico dalla lista':'No chat: open a friend from the list','Scrivi il primo messaggio a {}':'Write the first message to {}','Scegli una chat in alto.':'Choose a chat at the top.',
 'Piano, un messaggio alla volta 🙂':'Easy, one message at a time 🙂','Non sei in un gruppo':'You\'re not in a party','Aspetta il capogruppo':'Wait for the party leader','Fischi in Spiaggia':'Beach Whistles','Sfida in Do minore':'Challenge in C minor','Salto nel Sole':'Leap into the Sun','Al chiaro di luna':'By Moonlight',
+/* --- cosmetici v1.7 --- */
+'Completo':'Outfit','Hawaiana':'Hawaiian','Tuta':'Tracksuit','Ninja':'Ninja','Astronauta':'Astronaut','Tunica':'Robe','Diavolo':'Devil','Tux':'Tux','Cuffie':'Headphones','Bandana':'Bandana','Occhialini':'Goggles','Ali':'Wings','Coda da diavolo':'Devil tail','Cuore':'Heart','Medaglia':'Medal','Completo {}':'Outfit {}',
+'Un completo elegante nero con il papillon, pantaloni compresi. Grazie per aver giocato e testato Smash Duo fin dall\'inizio!':'An elegant black suit with a bow tie, trousers included. Thanks for playing and testing Smash Duo from the very beginning!',
+'Grazie per essere stato un <b>Game Tester</b> di Smash Duo! Le tue partite e i tuoi consigli hanno reso il gioco migliore. Questa stella da mettere sul petto è solo per chi l\'ha aiutato a crescere.':'Thanks for being a <b>Game Tester</b> for Smash Duo! Your matches and feedback made the game better. This chest star is only for those who helped it grow.',
+'{} equipaggiato!':'{} equipped!','Il dono resta tuo: lo trovi nel creatore, in {}':'The gift is yours: find it in the creator, under {}','Crea il tuo giocatore: il dono lo trovi nel creatore, in {}':'Create your player: you\'ll find the gift in the creator, under {}',
+'Servono per tutti i cosmetici e il pass Premium. Si guadagnano con missioni, pass e vittorie.':'Used for all cosmetics and the Premium pass. Earn them from missions, the pass and wins.','+{} gemme!':'+{} gems!','Acquisto annullato':'Purchase cancelled',
 /* --- pochi altri --- */
 'Accessorio {}':'Accessory {}','Colore accessorio {}':'Accessory color {}','Colore {}':'Color {}','Dettagli {}':'Trim {}','Maglia {}':'Shirt {}','Pantaloncini {}':'Shorts {}','Pelle {}':'Skin {}','Barba {}':'Beard {}','Fisico {}':'Build {}','Classe {}':'Class {}','Taglio {}':'Haircut {}','Posa {}':'Pose {}','Petto {}':'Chest {}','Sabbia {}':'Sand {}','Bronzo {}':'Bronze {}','Argento {}':'Silver {}','Oro {}':'Gold {}','Diamante {}':'Diamond {}','Leggenda {}':'Legend {}','Tramonto':'Sunset','Alba':'Dawn','Giorno':'Day','Notte':'Night','Classica':'Classic','Gratis!':'Free!'
 };
@@ -1241,23 +1265,24 @@ const CUST={
  b:{lab:'Fisico',opts:[{v:'normal',n:'Normale'},{v:'slim',n:'Snello'},{v:'big',n:'Robusto'}]},
  skin:{lab:'Pelle',opts:['#f6d2b8','#f1c6a0','#e2a877','#c98d5e','#7a4a2a','#5e3a22'].map(col)},
  beard:{lab:'Barba',opts:[{v:0,n:'No'},{v:1,n:'Sì'}]},
- hs:{lab:'Taglio',opts:[{v:'buzz',n:'Rasati'},{v:'fade',n:'Sfumati'},{v:'bob',n:'Caschetto'},{v:'pony',n:'Coda'},{v:'braid',n:'Treccia'},{v:'spiky',n:'Punte',p:200},{v:'puffs',n:'Puffs',p:200},{v:'mohawk',n:'Cresta',p:300}]},
- hair:{lab:'Colore',opts:[...['#151515','#3b1f12','#7a3b1c','#f2d873','#8d8d99'].map(col),{v:'#ff3fa4',p:150},{v:'#2ff3ff',p:150},{v:'#e8e8e8',p:150},{v:'#ff5a1f',g:40},{v:'#ffd400',pass:1}]},
- shirt:{lab:'Maglia',opts:[...['#e63b2e','#2a7bff','#ffc21a','#00b3a1','#ffffff','#141414','#b25cff','#ff7a1a'].map(col),{v:'#d4a62a',p:400},{v:'#39ff14',p:300},{v:'#ff9ad5',p:300},{v:'#ff2d55',pass:1}]},
+ hs:{lab:'Taglio',opts:[{v:'buzz',n:'Rasati'},{v:'fade',n:'Sfumati'},{v:'bob',n:'Caschetto'},{v:'pony',n:'Coda'},{v:'braid',n:'Treccia'},{v:'spiky',n:'Punte',g:20},{v:'puffs',n:'Puffs',g:20},{v:'mohawk',n:'Cresta',g:30}]},
+ hair:{lab:'Colore',opts:[...['#151515','#3b1f12','#7a3b1c','#f2d873','#8d8d99'].map(col),{v:'#ff3fa4',g:15},{v:'#2ff3ff',g:15},{v:'#e8e8e8',g:15},{v:'#ff5a1f',g:40},{v:'#ffd400',pass:1}]},
+ shirt:{lab:'Maglia',opts:[...['#e63b2e','#2a7bff','#ffc21a','#00b3a1','#ffffff','#141414','#b25cff','#ff7a1a'].map(col),{v:'#d4a62a',g:40},{v:'#39ff14',g:30},{v:'#ff9ad5',g:30},{v:'#ff2d55',pass:1}]},
  trim:{lab:'Dettagli',opts:['#ffffff','#141414','#ffd400','#e63b2e','#2a7bff'].map(col)},
- shorts:{lab:'Pantaloncini',opts:[...['#1b2440','#ffffff','#141414','#0b6b3a','#d61f3a'].map(col),{v:'#d4a62a',p:200}]},
- acc:{lab:'Accessorio',opts:[{v:'none',n:'Nessuno'},{v:'band',n:'Fascia'},{v:'cap',n:'Cappello'},{v:'visor',n:'Visiera'},{v:'shades',n:'Occhiali',p:300},{v:'halo',n:'Aureola',g:50},{v:'horns',n:'Corna',g:50},{v:'crown',n:'Corona S1',pass:1}]},
- chest:{lab:'Petto',opts:[{v:'none',n:'Nessuno'},{v:'star',n:'Developer Gift',gift:1}]},
+ shorts:{lab:'Pantaloncini',opts:[...['#1b2440','#ffffff','#141414','#0b6b3a','#d61f3a'].map(col),{v:'#d4a62a',g:20}]},
+ acc:{lab:'Accessorio',opts:[{v:'none',n:'Nessuno'},{v:'band',n:'Fascia'},{v:'cap',n:'Cappello'},{v:'visor',n:'Visiera'},{v:'shades',n:'Occhiali',g:30},{v:'halo',n:'Aureola',g:50},{v:'horns',n:'Corna',g:50},{v:'crown',n:'Corona S1',pass:1},{v:'phones',n:'Cuffie',g:40},{v:'bandana',n:'Bandana',g:30},{v:'goggles',n:'Occhialini',g:40},{v:'wings',n:'Ali',g:200},{v:'tail',n:'Coda da diavolo',g:120}]},
+ chest:{lab:'Petto',opts:[{v:'none',n:'Nessuno'},{v:'heart',n:'Cuore',g:30},{v:'bolt',n:'Fulmine',g:40},{v:'medal',n:'Medaglia',g:80},{v:'star',n:'Developer Gift',gift:1}]},
+ fit:{lab:'Completo',opts:[{v:'none',n:'Nessuno'},{v:'hawaii',n:'Hawaiana',g:60},{v:'track',n:'Tuta',g:80},{v:'ninja',n:'Ninja',g:120},{v:'astro',n:'Astronauta',g:150},{v:'robe',n:'Tunica',g:150},{v:'devil',n:'Diavolo',g:150},{v:'tux',n:'Tux',gift:1}]},
  accC:{lab:'Colore accessorio',opts:['#ffffff','#141414','#e63b2e','#2a7bff','#ffd400'].map(col)},
- pose:{lab:'Posa',opts:[{v:'cheer',n:'Esulta'},{v:'point',n:'Indica'},{v:'bump',n:'Bagher'},{v:'set',n:'Alzata'},{v:'flex',n:'Muscoli',p:250},{v:'spike',n:'Schiaccia',p:250},{v:'jump',n:'Salto',p:250},{v:'run',n:'Scatto',p:250}]}};
-const CTABS=[['Classe',['cls','b']],['Aspetto',['skin','beard']],['Capelli',['hs','hair']],['Divisa',['shirt','trim','shorts']],['Extra',['acc','accC','chest']],['Posa',['pose']]];
-const DEFME={name:'',cls:'versatile',b:'normal',skin:'#c98d5e',beard:0,hs:'fade',hair:'#151515',shirt:'#2a7bff',trim:'#ffffff',shorts:'#1b2440',acc:'band',accC:'#ffffff',chest:'none',pose:'cheer'};
+ pose:{lab:'Posa',opts:[{v:'cheer',n:'Esulta'},{v:'point',n:'Indica'},{v:'bump',n:'Bagher'},{v:'set',n:'Alzata'},{v:'flex',n:'Muscoli',g:25},{v:'spike',n:'Schiaccia',g:25},{v:'jump',n:'Salto',g:25},{v:'run',n:'Scatto',g:25}]}};
+const CTABS=[['Classe',['cls','b']],['Aspetto',['skin','beard']],['Capelli',['hs','hair']],['Divisa',['fit','shirt','trim','shorts']],['Extra',['acc','accC','chest']],['Posa',['pose']]];
+const DEFME={name:'',cls:'versatile',b:'normal',skin:'#c98d5e',beard:0,hs:'fade',hair:'#151515',shirt:'#2a7bff',trim:'#ffffff',shorts:'#1b2440',acc:'band',accC:'#ffffff',chest:'none',fit:'none',pose:'cheer'};
 const PASS=[[{c:100},{g:20}],[{c:100},{own:'shirt:#ff2d55',n:'Maglia Rosso S1'}],[{c:150},{c:300}],[{own:'hs:spiky',n:'Capelli a punte'},{g:30}],[{c:150},{own:'hair:#ffd400',n:'Capelli Oro S1'}],[{c:200},{c:400}],[{own:'pose:flex',n:'Posa Muscoli'},{g:40}],[{c:200},{own:'shirt:#d4a62a',n:'Maglia Oro'}],[{c:250},{g:50}],[{g:20},{own:'acc:crown',n:'Corona S1'}],[{c:300},{c:600}],[{own:'acc:shades',n:'Occhiali'},{own:'acc:halo',n:'Aureola'}]];
 const PASSXP=400,PASSPRICE=600;
 const LEAGUES=[[0,'Sabbia','#c9a46a'],[1100,'Bronzo','#cd7f32'],[1250,'Argento','#c0c8d4'],[1400,'Oro','#ffd400'],[1600,'Diamante','#4fd8ff'],[1800,'Leggenda','#ff3d5a']];
 const league=r=>{let l=LEAGUES[0];for(const x of LEAGUES)if(r>=x[0])l=x;return l};
 const hashS=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
-function buildMe(m){return{id:'me'+hashS(JSON.stringify(m)),n:m.name||'Tu',nick:'Il tuo giocatore',cls:m.cls,st:BASEST[m.cls],skin:m.skin,hair:m.hair,hs:m.hs,b:m.b,h:1.85,beard:m.beard,bio:'Il giocatore che hai creato tu: valido in Open Match e Ranked.',pose:m.pose,me:1,skins:[{id:'me',n:'Mia',shirt:m.shirt,shorts:m.shorts,trim:m.trim,acc:m.acc,accC:m.accC,chest:m.chest||'none',price:0,cur:'c',r:'g'}]}}
+function buildMe(m){return{id:'me'+hashS(JSON.stringify(m)),n:m.name||'Tu',nick:'Il tuo giocatore',cls:m.cls,st:BASEST[m.cls],skin:m.skin,hair:m.hair,hs:m.hs,b:m.b,h:1.85,beard:m.beard,bio:'Il giocatore che hai creato tu: valido in Open Match e Ranked.',pose:m.pose,me:1,skins:[{id:'me',n:'Mia',shirt:m.shirt,shorts:m.shorts,trim:m.trim,acc:m.acc,accC:m.accC,chest:m.chest||'none',fit:m.fit||'none',price:0,cur:'c',r:'g'}]}}
 function myChar(){if(!S.me)return null;const k=JSON.stringify(S.me);if(myChar.k!==k){myChar.k=k;myChar.c=buildMe(S.me)}return myChar.c}
 const charOf=id=>id==='me'?myChar():CHM[id];
 const sigOf=ch=>ch.me?[ch.pose,0]:SIG[ch.id]||['cheer',0];
@@ -1363,9 +1388,20 @@ function pell(c,x,y,rx,ry,col){c.fillStyle=col;x=Math.round(x);y=Math.round(y);f
 /* ===== 07-sprites.js ===== */
 /* ============ SPRITE PIXEL ============ */
 const SPR={};const SW=20,SH=28;
+/* completi (v1.7): j giacca, p pantaloni lunghi, sl maniche lunghe, sh scarpe, d dettagli sul busto */
+const FITS={
+ tux:{j:'#16161c',p:'#16161c',sl:1,sh:'#0b0b0f',d:(px,a,b,u)=>{px(9,11+u,'#ffffff',3,4);px(10,11+u,'#e8e8ee',1,4);px(9,11+u,'#c41a2a',3,1);px(10,12+u,'#16161c');px(8,12+u,'#2a2a33',1,5);px(12,12+u,'#2a2a33',1,5)}},
+ hawaii:{j:'#19b7a6',p:null,sl:0,sh:null,d:(px,a,b,u)=>{for(const [x,y,c] of [[a+1,12,'#ff5a7a'],[a+4,13,'#ffd400'],[a+2,15,'#ff5a7a'],[a+4,17,'#ffffff'],[a+1,17,'#ffd400'],[a+3,11,'#ffffff']])px(x,y+u,c);px(10,11+u,'#ffffff',1,1)}},
+ track:{j:'#2a2f8a',p:'#2a2f8a',sl:1,sh:'#ffffff',d:(px,a,b,u)=>{px(a,12+u,'#ffffff',1,6);px(b,12+u,'#ffffff',1,6);px(10,11+u,'#d8dcff',1,7)}},
+ ninja:{j:'#121218',p:'#121218',sl:1,sh:'#121218',d:(px,a,b,u)=>{px(a,17+u,'#d62a2a',b-a+1,1);px(b-1,18+u,'#d62a2a',1,2)}},
+ astro:{j:'#e9edf5',p:'#e9edf5',sl:1,sh:'#9aa3b5',d:(px,a,b,u)=>{px(9,12+u,'#3a7bd5',3,2);px(9,14+u,'#ff3d5a',1,1);px(11,14+u,'#3ddc84',1,1);px(a,16+u,'#9aa3b5',b-a+1,1)}},
+ robe:{j:'#ffffff',p:'#f3f0ff',sl:1,sh:'#e0b23a',d:(px,a,b,u)=>{px(a,17+u,'#e0b23a',b-a+1,1);px(10,11+u,'#f6e7b8',1,6)}},
+ devil:{j:'#a51616',p:'#5c0a0a',sl:0,sh:'#1a0505',d:(px,a,b,u)=>{px(9,12+u,'#1a0505',1,1);px(11,12+u,'#1a0505',1,1);px(10,14+u,'#ff6a1a',1,2)}}
+};
 function sprite(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose+'|'+fr+'|'+flip;if(SPR[key])return SPR[key];
  const cv2=document.createElement('canvas');cv2.width=SW;cv2.height=SH;const c=cv2.getContext('2d',{willReadFrequently:true});const px=(x,y,col,w=1,h=1)=>{c.fillStyle=col;c.fillRect(x,y,w,h)};
  const skin=ch.skin,dsk=shade(skin,-.25),hair=ch.hair,sh=skn.shirt,dsh=shade(sh,-.22),shorts=skn.shorts,trim=skn.trim;
+ const FIT=FITS[skn.fit]||null;const jk=FIT?FIT.j:null,pants=FIT&&FIT.p;
  const big=ch.b==='big',slim=ch.b==='slim';const u=pose==='bump'?1:pose==='sad'?1:pose==='idle'&&fr===1?1:0;const air=pose==='jump'||pose==='spike'||pose==='knock';
  const tx0=big?6:7,tx1=slim?11:12;
  // gambe
@@ -1391,11 +1427,11 @@ function sprite(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose
   case'point':aF=[[13,12],[14,12],[15,12],[16,12],[17,11]];aB=col(sx0,sy,sy+4);break;
   case'knock':aF=[[13,11],[14,10],[15,11],[16,10]];aB=[[6,11],[5,10],[4,11],[3,10]];break;
   default:aB=col(sx0,sy,sy+4);aF=col(sx1,sy,sy+4)}
- aB.forEach(([x,y])=>px(x,y,dsk));
- leg(back,dsk);px(shB[0],shB[1],'#bfc6d2',3,1);leg(front,skin);px(shF[0],shF[1],'#f4f6fa',3,1);
+ aB.forEach(([x,y],i)=>px(x,y,FIT&&FIT.sl&&i<aB.length-1?shade(jk,-.25):dsk));
+ const shoe=FIT&&FIT.sh;leg(back,pants?shade(pants,-.25):dsk);px(shB[0],shB[1],shoe||'#bfc6d2',3,1);leg(front,pants||skin);px(shF[0],shF[1],shoe?shade(shoe,.15):'#f4f6fa',3,1);
  // pantaloncini e maglia
- px(tx0,18+u,shorts,tx1-tx0+1,3);px(tx0,18+u,shade(shorts,-.2),1,3);
- px(tx0,11+u,sh,tx1-tx0+1,8);px(tx0,11+u,dsh,1,8);px(tx1-1,12+u,trim,1,6);px(tx0+2,11+u,trim,2,1);
+ const SHc=jk||sh,SOc=pants||shorts;px(tx0,18+u,SOc,tx1-tx0+1,3);px(tx0,18+u,shade(SOc,-.2),1,3);
+ px(tx0,11+u,SHc,tx1-tx0+1,8);px(tx0,11+u,shade(SHc,-.22),1,8);if(FIT)FIT.d(px,tx0,tx1,u);else{px(tx1-1,12+u,trim,1,6);px(tx0+2,11+u,trim,2,1)}
  // testa
  const hy=4+u;px(9,10+u,skin,2,1);px(7,hy,skin,6,6);px(7,hy+5,'transparent');c.clearRect(7,hy+5,1,1);c.clearRect(12,hy+5,1,1);px(13,hy+3,skin);px(7,hy+3,dsk);
  px(11,hy+2,'#14141c');
@@ -1416,8 +1452,16 @@ function sprite(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose
  if(A==='crown'){px(7,hy-1,X,6,1);px(7,hy-2,X);px(9,hy-2,X);px(12,hy-2,X)}
  if(A==='horns'){px(6,hy-2,X,1,2);px(13,hy-2,X,1,2)}
  if(A==='halo')px(8,hy-3,X,4,1);
+ if(A==='phones'){px(7,hy-1,X,6,1);px(6,hy+1,X,1,3);px(13,hy+1,X,1,3);px(6,hy+2,shade(X,-.3),1,1)}
+ if(A==='bandana'){px(7,hy,X,6,2);px(5,hy+1,X,2,1);px(5,hy+2,X,1,1)}
+ if(A==='goggles'){px(7,hy+2,'#2a2f3a',6,1);px(9,hy+2,X,2,1);px(11,hy+2,X,2,1)}
+ if(A==='wings'){const w='#ffffff',e='#d6dcea';px(3,11+u,w,3,1);px(2,12+u,w,4,1);px(2,13+u,e,3,1);px(14,11+u,w,3,1);px(14,12+u,w,4,1);px(15,13+u,e,3,1)}
+ if(A==='tail'){px(13,19+u,'#c41a1a',1,1);px(14,20+u,'#c41a1a',1,2);px(15,22+u,'#c41a1a',1,1);px(15,21+u,'#ff3d3d',2,1)}
+ if(skn.chest==='medal'){px(9,11+u,'#2f7bff',1,2);px(11,11+u,'#ff3d5a',1,2);px(9,13+u,'#ffd400',3,2);px(10,13+u,'#fff3a0')}
+ if(skn.chest==='heart'){px(8,13+u,'#ff3d5a',2,1);px(11,13+u,'#ff3d5a',2,1);px(8,14+u,'#ff3d5a',5,1);px(9,15+u,'#ff3d5a',3,1);px(10,16+u,'#ff3d5a');px(8,13+u,'#ff9aa8')}
+ if(skn.chest==='bolt'){px(10,12+u,'#ffd400',2,1);px(9,13+u,'#ffd400',2,1);px(9,14+u,'#ffd400',3,1);px(10,15+u,'#ffd400',2,1);px(10,16+u,'#ffd400')}
  if(skn.chest==='star'){const g='#ffd400',l='#fff3a0',o='#c98a00';px(10,12+u,l);px(8,13+u,g,5,1);px(10,13+u,l);px(9,14+u,g,3,1);px(11,14+u,o);px(9,15+u,g);px(11,15+u,o)}
- aF.forEach(([x,y])=>px(x,y,skin));const hF=aF[aF.length-1];if(hF)px(hF[0],hF[1],shade(skin,.12));
+ aF.forEach(([x,y],i)=>px(x,y,FIT&&FIT.sl&&i<aF.length-1?jk:skin));const hF=aF[aF.length-1];if(hF)px(hF[0],hF[1],shade(skin,.12));
  // contorno
  const im=c.getImageData(0,0,SW,SH),d=im.data,out=new Uint8ClampedArray(d);const op=(x,y)=>x>=0&&y>=0&&x<SW&&y<SH&&d[(y*SW+x)*4+3]>0;
  for(let y=0;y<SH;y++)for(let x=0;x<SW;x++){if(op(x,y))continue;if(op(x-1,y)||op(x+1,y)||op(x,y-1)||op(x,y+1)){const i=(y*SW+x)*4;out[i]=16;out[i+1]=16;out[i+2]=24;out[i+3]=255}}
@@ -2170,12 +2214,21 @@ $('#cName').addEventListener('input',e=>{CR.name=e.target.value.slice(0,12);draw
 function drawCPrev(){const ch=buildMe(CR);$('#cPrev').innerHTML=cardHTML(ch,ch.skins[0],{rating:S.prof.rating,name:CR.name||'Tu',sub:CLS[ch.cls].n,pose:CR.pose})}
 function lockedSel(){const l=[];for(const k in CUST){const o=CUST[k].opts.find(x=>x.v===CR[k]);if(o&&!optOwned(k,o))l.push([k,o])}return l}
 function renderCreate(){$('#cTabs').innerHTML=CTABS.map((t,i)=>`<button class="${i===CTAB?'on':''}" data-i="${i}">${t[0]}</button>`).join('');$$('#cTabs button').forEach(b=>b.onclick=()=>{SFX.click();CTAB=+b.dataset.i;renderCreate()});
- $('#cOpts').innerHTML=CTABS[CTAB][1].map(k=>{const g=CUST[k];if(g.opts.some(o=>o.gift)&&!g.opts.some(o=>o.gift&&optOwned(k,o)))return'';return`<div class="cgrp"><span>${g.lab}</span><div class="copt">${g.opts.map((o,i)=>{if(o.gift&&!optOwned(k,o))return'';const sw=!o.n;const own=optOwned(k,o);const pr=own?(o.gift?'<span class="pr gift">★</span>':''):o.pass?'<span class="pr">PASS</span>':`<span class="pr">${o.g?GEM:COIN}${o.g||o.p}</span>`;return`<button class="${sw?'sw ':''}${CR[k]===o.v?'on ':''}${own?'':'lock'}" data-k="${k}" data-i="${i}" ${sw?`style="background:${o.v}"`:''} aria-label="${g.lab} ${o.n||o.v}">${o.n||''}${pr}</button>`}).join('')}</div></div>`}).join('');
+ $('#cOpts').innerHTML=CTABS[CTAB][1].map(k=>{const g=CUST[k];return`<div class="cgrp"><span>${g.lab}</span><div class="copt">${g.opts.map((o,i)=>{if(o.gift&&!optOwned(k,o))return'';const sw=!o.n;const own=optOwned(k,o);const pv=PREVK.includes(k)?`<img class="cpv" alt="" src="${optPreview(k,o.v)}">`:'';const pr=own?(o.gift?'<span class="pr gift">★</span>':''):o.pass?'<span class="pr">PASS</span>':`<span class="pr">${o.g?GEM:COIN}${o.g||o.p}</span>`;return`<button class="${sw?'sw ':''}${CR[k]===o.v?'on ':''}${own?'':'lock'}" data-k="${k}" data-i="${i}" ${sw?`style="background:${o.v}"`:''} aria-label="${g.lab} ${o.n||o.v}">${pv}${o.n||''}${pr}</button>`}).join('')}</div></div>`}).join('');
  if(CTAB===0){$('#cOpts').insertAdjacentHTML('beforeend',`<div class="cSup"><p class="special" style="--sc:${CLS[CR.cls].c}">${superHTML(CR.cls)}</p><div class="cVidW"><canvas id="cVid" class="px"></canvas><small>${SVHINT[CR.cls]}</small></div></div>`);requestAnimationFrame(()=>superVid($('#cVid'),CR.cls))}
  $$('#cOpts button').forEach(b=>b.onclick=()=>{SFX.click();const k=b.dataset.k,o=CUST[k].opts[+b.dataset.i];CR[k]=o.v;renderCreate()});
  const lk=lockedSel();const buy=$('#cBuy');if(lk.length){const [k,o]=lk[0];const name=(o.n||CUST[k].lab);if(o.gift){$('#cMsg').textContent=`${name}: è un dono, non si compra.`;buy.hidden=true}else if(o.pass){$('#cMsg').textContent=`${name}: si sblocca solo col Pass Stagione 1.`;buy.hidden=true}else{$('#cMsg').textContent=`Stai provando: ${name}. Compralo per salvarlo.`;buy.hidden=false;buy.innerHTML=`Compra ${o.g?GEM:COIN}${o.g||o.p}`;buy.onclick=()=>{const have=o.g?S.gems:S.coins,price=o.g||o.p;if(have<price){toast(o.g?'Gemme insufficienti.':'Monete insufficienti.');return}if(o.g)S.gems-=price;else S.coins-=price;S.own[ownKey(k,o.v)]=1;save();SFX.coin();toast(name+' sbloccato!');refreshWallets();renderCreate()}}}else{$('#cMsg').textContent='Le opzioni con il prezzo si provano gratis: si comprano per salvarle.';buy.hidden=true}
  drawCPrev()}
 $('#cSave').onclick=()=>{const lk=lockedSel();if(lk.length){toast('Prima sblocca: '+lk.map(([k,o])=>o.n||CUST[k].lab).join(', '));return}CR.name=(CR.name||'').trim()||'Giocatore';S.me=Object.assign({},CR);save();SFX.coin();toast('Giocatore salvato: lo trovi in Open Match e Ranked.');Object.keys(SPR).forEach(k=>{if(k.startsWith('me'))delete SPR[k]});show('menu')};
+
+/* anteprima piccola su ogni pulsante (taglio, accessori, petto, completo, posa, fisico, barba) */
+const PREVK=['hs','acc','chest','fit','pose','b','beard'];const PVC=new Map();
+function optPreview(k,v){const m=Object.assign({},CR,{[k]:v});if(k==='acc'&&v!=='none'&&(!m.accC||m.accC===m.hair))m.accC='#ffffff';const key=JSON.stringify(m)+k;if(PVC.has(key))return PVC.get(key);
+ const ch=buildMe(m);let u='';try{const sp=sprite(ch,ch.skins[0],k==='pose'?v:'idle',0);
+  /* ritaglio sulla parte che cambia: testa per taglio/accessori/barba, busto per il petto, tutto il corpo per il resto */
+  const head=k==='hs'||k==='beard'||(k==='acc'&&v!=='wings'&&v!=='tail'),chest=k==='chest';const r=head?[3,0,14,13]:chest?[5,9,11,11]:[0,0,SW,SH];
+  const S3=4,cv=document.createElement('canvas');cv.width=r[2]*S3;cv.height=r[3]*S3;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;c.drawImage(sp,r[0],r[1],r[2],r[3],0,0,cv.width,cv.height);u=cv.toDataURL()}catch(e){}
+ if(PVC.size>400)PVC.clear();PVC.set(key,u);return u}
 
 /* ===== 24-ui-profile.js ===== */
 /* --- profilo --- */
@@ -2205,7 +2258,7 @@ function renderShop(){$$('#shopTabs button').forEach(b=>b.classList.toggle('on',
  if(shopTab==='skin'){CH.forEach(c=>c.skins.forEach(s=>{if(s.id==='base')return;const o=owns(c.id,s.id),eq=(S.equip[c.id]||'base')===s.id;h+=`<div class="item pcard${rar(s)}" style="color:#111"><canvas class="px" data-c="${c.id}" data-s="${s.id}"></canvas><div class="it" style="background:#111;color:#fff"><b>${s.n}</b><small>${c.n}</small><button class="buy${eq?' eq':o?' owned':''}" data-c="${c.id}" data-s="${s.id}">${eq?'In uso':o?'Usa':(s.cur==='g'?GEM:COIN)+s.price}</button></div></div>`}))}
  else if(shopTab==='campi'){COURTS.forEach(ct=>{const o=S.courts.includes(ct.id);h+=`<div class="item" style="flex-basis:calc(var(--vw)*30)"><canvas data-ct="${ct.id}"></canvas><div class="it"><b>${ct.n}</b><small>${ct.sub}</small><button class="buy${o?' owned':''}" data-ct="${ct.id}">${o?'Sbloccato':COIN+ct.price}</button></div></div>`})}
  else if(shopTab==='emote'){EMOTES.forEach(e=>{const o=emOwned(e.id),eq=S.emote===e.id;h+=`<div class="item pcard" style="color:#111"><canvas class="px" data-em="${e.id}"></canvas><div class="it" style="background:#111;color:#fff"><b>${e.n}</b><small>${e.d}</small><button class="buy${eq?' eq':o?' owned':''}" data-emb="${e.id}">${eq?'In uso':o?'Usa':(e.cur==='g'?GEM:COIN)+e.price}</button></div></div>`})}
- else if(shopTab==='gemme'){[[80,'0,99 €'],[450,'4,99 €'],[1000,'9,99 €'],[2200,'19,99 €']].forEach(([g,p])=>{h+=`<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${GEM.replace(/<\/?svg[^>]*>/g,'')}</svg><b>${g}</b><small>${p}</small><button class="buy dis" disabled>In arrivo</button></div>`});h+=`<div class="item pack" style="text-align:left;flex-basis:calc(var(--vw)*26)"><b style="font-size:16px">Gemme</b><small style="text-transform:none">Servono per le skin leggendarie e il pass Premium. Per ora si guadagnano con missioni, pass e vittorie.</small></div>`}
+ else if(shopTab==='gemme'){[[80,'0,99 €'],[450,'4,99 €'],[1000,'9,99 €'],[2200,'19,99 €']].forEach(([g,p])=>{h+=`<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${GEM.replace(/<\/?svg[^>]*>/g,'')}</svg><b>${g}</b><small>${p}</small>${iapOk()?`<button class="buy" data-gp="${g}">${p}</button>`:'<button class="buy dis" disabled>In arrivo</button>'}</div>`});h+=`<div class="item pack" style="text-align:left;flex-basis:calc(var(--vw)*26)"><b style="font-size:16px">Gemme</b><small style="text-transform:none">Servono per tutti i cosmetici e il pass Premium. Si guadagnano con missioni, pass e vittorie.</small></div>`}
  else{const today=new Date().toISOString().slice(0,10),done=S.daily===today;h+=`<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${COIN.replace(/<\/?svg[^>]*>/g,'')}</svg><b>Bonus</b><small>150 monete al giorno</small><button class="buy${done?' owned':''}" id="dailyBtn">${done?'Domani':'Riscatta'}</button></div><div class="item pack"><b>Video</b><small>Uno spot: +50 monete</small><button class="buy${CG.ok?'':' dis'}" id="adBtn"${CG.ok?'':' disabled'}>${CG.ok?'Guarda':'In arrivo'}</button></div><div class="item pack"><b>Pass</b><small>Skin esclusive e premi Ranked</small><button class="buy dis" disabled>Stagione 1</button></div>`}
  row.innerHTML=h;row.scrollLeft=0;
  $$('#shopRow .buy[data-s]').forEach(b=>b.onclick=()=>{const c=CHM[b.dataset.c],s=c.skins.find(x=>x.id===b.dataset.s);if(owns(c.id,s.id)){S.equip[c.id]=s.id;save();SFX.click();renderShop();return}if(b.dataset.ask){const have=s.cur==='g'?S.gems:S.coins;if(have<s.price){toast(s.cur==='g'?'Gemme insufficienti.':'Monete insufficienti.');renderShop();return}if(s.cur==='g')S.gems-=s.price;else S.coins-=s.price;(S.owned[c.id]=S.owned[c.id]||[]).push(s.id);S.equip[c.id]=s.id;save();SFX.coin();toast('Skin '+s.n+' sbloccata!');refreshWallets();renderShop()}else{b.dataset.ask=1;b.textContent='Conferma';SFX.click()}});
@@ -2213,6 +2266,12 @@ function renderShop(){$$('#shopTabs button').forEach(b=>b.classList.toggle('on',
  $$('#shopRow .buy[data-emb]').forEach(b=>b.onclick=()=>{const e=EMM[b.dataset.emb];if(emOwned(e.id)){S.emote=e.id;save();SFX.click();renderShop();return}if(!b.dataset.ask){b.dataset.ask=1;b.textContent='Conferma';SFX.click();return}const have=e.cur==='g'?S.gems:S.coins;if(have<e.price){toast(e.cur==='g'?'Gemme insufficienti.':'Monete insufficienti: gioca per guadagnarne.');renderShop();return}if(e.cur==='g')S.gems-=e.price;else S.coins-=e.price;(S.emotes=S.emotes||['palleggio']).push(e.id);S.emote=e.id;save();SFX.coin();toast('Emote '+e.n+' sbloccata!');refreshWallets();renderShop()});
  const ab=$('#adBtn');if(ab&&CG.ok)ab.onclick=()=>cgRewarded(()=>{S.coins+=50;save();SFX.coin();toast('+50 monete!');refreshWallets()});const db=$('#dailyBtn');if(db)db.onclick=()=>{const today=new Date().toISOString().slice(0,10);if(S.daily===today)return;S.daily=today;S.coins+=150;save();SFX.coin();toast('+150 monete!');refreshWallets();renderShop()};
  requestAnimationFrame(()=>{$$('#shopRow canvas[data-c]').forEach(cv2=>{const c=CHM[cv2.dataset.c];drawPortrait(cv2,c,c.skins.find(x=>x.id===cv2.dataset.s),null,'cheer',0)});$$('#shopRow canvas[data-ct]').forEach(cv2=>courtPreview(cv2,CTM[cv2.dataset.ct]));$$('#shopRow canvas[data-em]').forEach(cv2=>{const e=EMM[cv2.dataset.em],a=e.at(.35),me=lobbyMe();drawPortrait(cv2,me.ch,me.sk,null,a.pose,a.fr||0)})})}
+
+/* acquisti con soldi veri: attivi solo dove c'è un negozio collegato (CrazyGames con acquisti in-game abilitati, giocatore registrato).
+   Gli id dei pacchetti nel catalogo Xsolla devono essere gems_80, gems_450, gems_1000, gems_2200 */
+function iapOk(){try{return !!(CG.ok&&window.CrazyGames&&CrazyGames.SDK&&CrazyGames.SDK.store&&CG.user)}catch(e){return false}}
+async function buyGemPack(g){if(!iapOk())return;try{const r=await CrazyGames.SDK.store.buyItem('gems_'+g);if(r&&r.itemId){S.gems+=g;save();SFX.super();toast('+'+g+' gemme!');if(typeof renderShop==='function')renderShop();if(typeof refreshWallets==='function')refreshWallets()}}catch(e){toast('Acquisto annullato')}}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gp]');if(b)buyGemPack(+b.dataset.gp)});
 
 /* ===== 27-ui-options.js ===== */
 /* --- opzioni --- */
@@ -2405,7 +2464,7 @@ function autoStartCheck(){if(!NET.host||NET.st!=='wait')return;const n=humansIn(
 const teamsOk=()=>(!!(NET.slots[0]||NET.slots[1])&&!!(NET.slots[2]||NET.slots[3]))||(NET.quick&&humansIn(NET.slots)>=2&&performance.now()-NET.t0>45000);
 function lobbyMove(to){if(NET.host){const me=NET.slots.findIndex(c=>c&&c.id===myNetId);if(me<0||NET.slots[to])return;NET.slots[to]=NET.slots[me];NET.slots[me]=null;lobbyBroadcast();renderLobby()}else netSend({k:'move',to})}
 function lobbyLeave(){if(NET.st==='lobby'||NET.st==='join')netSend({k:'leave'});if(NET.mm2&&ON.sb)ON.sb.rpc(NET.host?'mm2_close':'mm2_leave',{p_room:NET.room}).then(()=>{},()=>{});if(NET.mm&&ON.sb)ON.sb.rpc('mm_cancel').then(()=>{},()=>{});netReset();openOnline()}
-function netRx(m,src){if(typeof m==='string')m=JSON.parse(m);if(!m)return;NET.lastRx=performance.now();if(NET.spec){specRx(m);return}
+function netRx(m,src){if(typeof m==='string')m=JSON.parse(m);if(!m)return;if(m.k==='ch'){if(typeof cheerShow==='function')cheerShow(m.e,m.n);return}NET.lastRx=performance.now();if(NET.spec){specRx(m);return}
  if(m.k==='rtc'){if(typeof p2pRx==='function')p2pRx(m);return}
  if(m.f&&NET.seen)NET.seen[m.f]=performance.now();
  if(NET.st==='play'&&m.f&&NET.slotOf&&NET.slotOf[m.f]!==undefined)NET.lastRxS[NET.slotOf[m.f]]=performance.now();
@@ -3488,10 +3547,16 @@ $('#ngIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'
 setInterval(async()=>{if(!S.nickPend||ON.state!=='on'||!S.nick)return;const err=await setNick(S.nick);if(!err){S.nickPend=0;save()}else if(err==='Nome già preso'){S.nickPend=0;S.nickOk=0;save();nickOpen();$('#ngMsg').textContent='"'+S.nick+'" è già preso: scegline un altro';$('#ngMsg').className='err'}},4000);
 
 /* ===== 44-gift.js ===== */
-/* ============ DONI: Developer Gift (stella sul petto) per i Game Tester ============ */
-/* chi lo riceve: id dell'account Supabase oppure nome utente (i nomi sono unici sul server) */
-const GIFT_DEV={uids:['e4ebcc75-ea7a-47da-8447-f5a8169b710a','308b1f52-a4dd-49eb-9030-f8f6d1bcb031','b3afa788-ab8d-4436-a9d9-21e2909347ca'],nicks:['christian0577','samuel','kefas_tidio']};
-function giftDevOk(){if(ON.state!=='on'||!ON.user)return false;if(GIFT_DEV.uids.includes(ON.user.id))return true;const n=((ON.prof&&ON.prof.nickname)||'').toLowerCase();return GIFT_DEV.nicks.includes(n)}
+/* ============ DONI ai Game Tester ============
+   Ogni dono: chi lo riceve (id dell'account Supabase o nome utente: i nomi sono unici sul server), cosa sblocca, il messaggio.
+   Si mostrano uno alla volta, una volta sola, quando il giocatore è nel menu. */
+const GIFTS=[
+ {id:'dev',k:'chest',v:'star',name:'Developer Gift',where:'Extra',uids:['e4ebcc75-ea7a-47da-8447-f5a8169b710a','308b1f52-a4dd-49eb-9030-f8f6d1bcb031','b3afa788-ab8d-4436-a9d9-21e2909347ca'],nicks:['christian0577','samuel','kefas_tidio'],
+  msg:'Grazie per essere stato un <b>Game Tester</b> di Smash Duo! Le tue partite e i tuoi consigli hanno reso il gioco migliore. Questa stella da mettere sul petto è solo per chi l\'ha aiutato a crescere.'},
+ {id:'tux',k:'fit',v:'tux',name:'Tux',where:'Divisa',uids:['308b1f52-a4dd-49eb-9030-f8f6d1bcb031','5b75be58-4a29-4052-bcdd-e845d594d73f','e4ebcc75-ea7a-47da-8447-f5a8169b710a'],nicks:['samuel','izo','christian0577'],
+  msg:'Un completo elegante nero con il papillon, pantaloni compresi. Grazie per aver giocato e testato Smash Duo fin dall\'inizio!'}];
+function giftFor(g){if(ON.state!=='on'||!ON.user)return false;if(g.uids.includes(ON.user.id))return true;const n=((ON.prof&&ON.prof.nickname)||'').toLowerCase();return g.nicks.includes(n)}
+const giftDevOk=()=>giftFor(GIFTS[0]);
 /* pixel art: pacco (coperchio + scatola) e stella grande */
 const GIFT_LID=['....YYY..YYY....','...Y...YY...Y...','...Y...YY...Y...','....YYYYYYYY....','LLLLLLLYYLLLLLLL','LLLLLLLYYLLLLLLL'];
 const GIFT_BODY=['DDDDDDDYYDDDDDDD','.HBBBBBYYBBBBBB.','.HBBBBBYYBBBBBB.','.HBBBBBYYBBBBBB.','.HBBBBBYYBBBBBB.','.HBBBBBYYBBBBBB.','.HBBBBBYYBBBBBB.','.HBBBBBYYBBBBBB.','.DDDDDDYYDDDDDD.'];
@@ -3500,21 +3565,33 @@ const GIFT_COL={Y:'#ffd400',L:'#ff5566',B:'#e0283c',D:'#a3142a',H:'#ff7f8c'};
 function pxArt(cv,rows,colOf){const w=rows[0].length+2,h=rows.length+2;cv.width=w;cv.height=h;const c=cv.getContext('2d');c.clearRect(0,0,w,h);
  const on=(x,y)=>y>=0&&y<rows.length&&x>=0&&x<rows[0].length&&rows[y][x]!=='.';
  for(let y=-1;y<=rows.length;y++)for(let x=-1;x<=rows[0].length;x++){if(on(x,y)){c.fillStyle=colOf(rows[y][x],x,y);c.fillRect(x+1,y+1,1,1)}else if(on(x-1,y)||on(x+1,y)||on(x,y-1)||on(x,y+1)){c.fillStyle='#10101a';c.fillRect(x+1,y+1,1,1)}}}
-function drawGift(){pxArt($('#gLid'),GIFT_LID,k=>GIFT_COL[k]);pxArt($('#gBody'),GIFT_BODY,k=>GIFT_COL[k]);
- pxArt($('#gStar'),GIFT_STAR,(k,x,y)=>(x===6&&y<5)||(x===5&&y>=1&&y<=3)?'#fff7c2':x<6?'#ffe14d':x>6?'#f0ad00':'#ffd400')}
-/* mostra il dono una volta, quando non c'è altro sopra (nome, benvenuto, creatore) */
+let GCUR=null;
+function drawGift(){pxArt($('#gLid'),GIFT_LID,k=>GIFT_COL[k]);pxArt($('#gBody'),GIFT_BODY,k=>GIFT_COL[k]);const st=$('#gStar'),it=$('#gItem');
+ if(GCUR&&GCUR.id!=='dev'){st.hidden=true;it.hidden=false;const m=Object.assign({},S.me||DEFME,{[GCUR.k]:GCUR.v});const ch=buildMe(m);it.src=spriteURL(ch,ch.skins[0],'flex',0)}
+ else{st.hidden=false;it.hidden=true;pxArt(st,GIFT_STAR,(k,x,y)=>(x===6&&y<5)||(x===5&&y>=1&&y<=3)?'#fff7c2':x<6?'#ffe14d':x>6?'#f0ad00':'#ffd400')}}
 function giftBusy(){return screen!=='menu'||['#nickOv','#welOv','#acctOv','#mmOv','#chatOv','#ptInvOv'].some(s=>{const e=$(s);return e&&e.classList.contains('on')})}
-function giftCheck(){S.gifts=S.gifts||{};if(!giftDevOk())return;if(!S.own['chest:star']){S.own['chest:star']=1;save()}if(S.gifts.dev||$('#giftOv').classList.contains('on')||giftBusy())return;giftOpenOv()}
-function giftOpenOv(){const ov=$('#giftOv');ov.classList.remove('opened','opening');$('#gMsg').innerHTML='';$('#gRow1').hidden=false;$('#gRow2').hidden=true;drawGift();ov.classList.add('on');SFX.beep&&SFX.beep()}
+function giftCheck(){S.gifts=S.gifts||{};let next=null;for(const g of GIFTS){if(!giftFor(g))continue;const key=g.k+':'+g.v;if(!S.own[key]){S.own[key]=1;save()}if(!S.gifts[g.id]&&!next)next=g}
+ if(!next||$('#giftOv').classList.contains('on')||giftBusy())return;GCUR=next;giftOpenOv()}
+function giftOpenOv(){if(!GCUR)GCUR=GIFTS[0];const ov=$('#giftOv');ov.classList.remove('opened','opening');$('#gMsg').innerHTML='';$('#gRow1').hidden=false;$('#gRow2').hidden=true;drawGift();ov.classList.add('on');SFX.beep&&SFX.beep()}
 function giftOpen(){const ov=$('#giftOv');if(ov.classList.contains('opening'))return;ov.classList.add('opening');$('#gRow1').hidden=true;SFX.click();
  setTimeout(()=>{SFX.super&&SFX.super();ov.classList.add('opened')},700);
- setTimeout(()=>{SFX.coin();$('#gMsg').innerHTML='<b>Developer Gift</b><span>Grazie per essere stato un <b>Game Tester</b> di Smash Duo! Le tue partite e i tuoi consigli hanno reso il gioco migliore. Questa stella da mettere sul petto è solo per chi l\'ha aiutato a crescere.</span>';$('#gRow2').hidden=false;$('#gEquip').hidden=false;S.gifts.dev=1;save()},1250)}
-function giftEquip(){SFX.coin();if(!S.me){toast('Crea il tuo giocatore: la stella la trovi nel creatore, in Extra');giftClose();if(typeof openWelcome==='function')openWelcome(true);return}
- S.me=Object.assign({},S.me,{chest:'star'});save();Object.keys(SPR).forEach(k=>{if(k.startsWith('me'))delete SPR[k]});if(typeof lobbyRefresh==='function')lobbyRefresh();toast('Stella equipaggiata sul petto!');giftClose()}
-function giftClose(){S.gifts.dev=1;save();$('#giftOv').classList.remove('on','opening','opened')}
-$('#gOpen').onclick=giftOpen;$('#gEquip').onclick=giftEquip;$('#gClose').onclick=()=>{SFX.click();giftClose();toast('La stella resta tua: la trovi nel creatore, in Extra')};
+ setTimeout(()=>{SFX.coin();$('#gMsg').innerHTML='<b>'+GCUR.name+'</b><span>'+GCUR.msg+'</span>';$('#gRow2').hidden=false;$('#gEquip').hidden=false;S.gifts[GCUR.id]=1;save()},1250)}
+function giftEquip(){SFX.coin();if(!S.me){toast('Crea il tuo giocatore: il dono lo trovi nel creatore, in '+GCUR.where);giftClose();if(typeof openWelcome==='function')openWelcome(true);return}
+ S.me=Object.assign({},S.me,{[GCUR.k]:GCUR.v});save();Object.keys(SPR).forEach(k=>{if(k.startsWith('me'))delete SPR[k]});if(typeof lobbyRefresh==='function')lobbyRefresh();toast(GCUR.name+' equipaggiato!');giftClose()}
+function giftClose(){if(GCUR)S.gifts[GCUR.id]=1;save();$('#giftOv').classList.remove('on','opening','opened');GCUR=null}
+$('#gOpen').onclick=giftOpen;$('#gEquip').onclick=giftEquip;$('#gClose').onclick=()=>{SFX.click();const w=GCUR?GCUR.where:'Extra';giftClose();toast('Il dono resta tuo: lo trovi nel creatore, in '+w)};
 setInterval(()=>{try{giftCheck()}catch(e){}},1500);
 setInterval(()=>{if(S.refundMsg&&typeof screen!=='undefined'&&screen==='menu'){toast('Campi rinnovati: ti abbiamo restituito '+S.refundMsg+' monete dei campi tolti');delete S.refundMsg;save();if(typeof refreshWallets==='function')refreshWallets()}},2000);
+
+/* ===== 45-cheer.js ===== */
+/* ============ TIFO DEGLI SPETTATORI ============
+   Chi guarda una partita online manda emoji: compaiono a schermo a tutti (giocatori e altri spettatori). Massimo una ogni 1,2 s. */
+const CHEER_OK=['🔥','👏','😂','😱','💪','🏐','❤️'];let cheerLast=0;
+function cheerShow(e,n){if(!CHEER_OK.includes(e))return;const box=$('#cheerFx');if(!box||box.childElementCount>24)return;const d=document.createElement('div');d.className='chFx notr';
+ d.style.left=(8+Math.random()*84)+'%';d.style.setProperty('--dx',(Math.random()*60-30)+'px');d.innerHTML='<span></span><small></small>';d.firstChild.textContent=e;d.lastChild.textContent=(n||'').slice(0,16);box.appendChild(d);setTimeout(()=>d.remove(),2600)}
+function cheerSend(e){const t=performance.now();if(t-cheerLast<1200||!NET.spec)return;cheerLast=t;const n=(ON.prof&&ON.prof.nickname)||S.nick||'';try{netSendCh({k:'ch',e,n})}catch(x){}cheerShow(e,n);SFX.click()}
+$$('#cheerBar button').forEach(b=>b.addEventListener('pointerdown',ev=>{ev.preventDefault();ev.stopPropagation();cheerSend(b.dataset.e)}));
+setInterval(()=>{const on=!!(typeof NET!=='undefined'&&NET.spec&&!$('#specBar').hidden);$('#cheerBar').hidden=!on},500);
 
 /* ===== 99-main.js ===== */
 /* ============ CICLO ============ */

@@ -185,6 +185,17 @@ Finché non è applicato, un gruppo che preme PRONTO in 2v2 finisce in una lobby
 | Tasti con anello più sottile, tasto Super un po' più in alto | `style.css` |
 | Versione online `NETV` 7 | `30-net.js` |
 
+### v1.7 · aggiornamento cosmetici e tifo (versione invariata)
+
+| Novità | Dove |
+| --- | --- |
+| Cosmetici nuovi: **Completi** (Hawaiana, Tuta, Ninja, Astronauta, Tunica, Diavolo, Tux), accessori (Cuffie, Bandana, Occhialini, Ali, Coda da diavolo), petto (Cuore, Fulmine, Medaglia) | `07-sprites.js` (`FITS`), `02-data.js` (`CUST`) |
+| Tutti i cosmetici si comprano solo con le **gemme** (prezzi vecchi in monete ÷ 10) | `02-data.js` |
+| Ogni pulsante del creatore ha una **piccola anteprima** ritagliata sulla parte che cambia | `23-ui-creator.js` (`optPreview`) |
+| Doni generalizzati: Developer Gift (Christian0577, Samuel) e **Tux** (Samuel, izo, Christian0577) | `44-gift.js` (`GIFTS`) |
+| **Tifo degli spettatori**: chi guarda manda emoji che compaiono a tutti | `45-cheer.js`, `30-net.js` (messaggio `ch`) |
+| Pacchetti gemme con soldi veri: pronti per il negozio CrazyGames (Xsolla, id `gems_80`, `gems_450`, `gems_1000`, `gems_2200`), restano "In arrivo" finché non viene attivato | `26-ui-shop.js` (`iapOk`, `buyGemPack`) |
+
 ## Dashboard
 
 `dashboard.html` (online su `/Smashduo/dashboard.html`): giocatori online in tempo reale (presenza del canale `sd-lobby`, divisi tra menu, partita online, contro la CPU e spettatori), grafico dell'ultima ora, giocatori totali/nuovi/attivi, partite al giorno, orari di gioco, modalità, leghe e classifica.

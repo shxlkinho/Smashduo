@@ -46,9 +46,9 @@ function renderShop() {
       [1000, "9,99 €"],
       [2200, "19,99 €"],
     ].forEach(([g, p]) => {
-      h += `<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${GEM.replace(/<\/?svg[^>]*>/g, "")}</svg><b>${g}</b><small>${p}</small><button class="buy dis" disabled>In arrivo</button></div>`;
+      h += `<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${GEM.replace(/<\/?svg[^>]*>/g, "")}</svg><b>${g}</b><small>${p}</small>${iapOk() ? `<button class="buy" data-gp="${g}">${p}</button>` : '<button class="buy dis" disabled>In arrivo</button>'}</div>`;
     });
-    h += `<div class="item pack" style="text-align:left;flex-basis:calc(var(--vw)*26)"><b style="font-size:16px">Gemme</b><small style="text-transform:none">Servono per le skin leggendarie e il pass Premium. Per ora si guadagnano con missioni, pass e vittorie.</small></div>`;
+    h += `<div class="item pack" style="text-align:left;flex-basis:calc(var(--vw)*26)"><b style="font-size:16px">Gemme</b><small style="text-transform:none">Servono per tutti i cosmetici e il pass Premium. Si guadagnano con missioni, pass e vittorie.</small></div>`;
   } else {
     const today = new Date().toISOString().slice(0, 10),
       done = S.daily === today;
@@ -200,3 +200,39 @@ function renderShop() {
     });
   });
 }
+
+/* acquisti con soldi veri: attivi solo dove c'è un negozio collegato (CrazyGames con acquisti in-game abilitati, giocatore registrato).
+   Gli id dei pacchetti nel catalogo Xsolla devono essere gems_80, gems_450, gems_1000, gems_2200 */
+function iapOk() {
+  try {
+    return !!(
+      CG.ok &&
+      window.CrazyGames &&
+      CrazyGames.SDK &&
+      CrazyGames.SDK.store &&
+      CG.user
+    );
+  } catch (e) {
+    return false;
+  }
+}
+async function buyGemPack(g) {
+  if (!iapOk()) return;
+  try {
+    const r = await CrazyGames.SDK.store.buyItem("gems_" + g);
+    if (r && r.itemId) {
+      S.gems += g;
+      save();
+      SFX.super();
+      toast("+" + g + " gemme!");
+      if (typeof renderShop === "function") renderShop();
+      if (typeof refreshWallets === "function") refreshWallets();
+    }
+  } catch (e) {
+    toast("Acquisto annullato");
+  }
+}
+document.addEventListener("click", (e) => {
+  const b = e.target.closest && e.target.closest("[data-gp]");
+  if (b) buyGemPack(+b.dataset.gp);
+});

@@ -28,3 +28,4 @@ Il gioco vero si modifica in `src/js` e si ricostruisce con `node tools/build.mj
 20. `44-gift.js` – doni ai Game Tester: Developer Gift (stella sul petto) e schermata HAI RICEVUTO UN DONO
 21. `00-i18n.js`, `00-lang-en.js`, `00zz-i18n-go.js` – lingue: traduttore automatico, dizionario inglese, avvio
 22. `08b-courts.js` – i 7 campi della v1.7: sfondi, terreno, animazioni e cori
+23. `45-cheer.js` – tifo degli spettatori con le emoji
