@@ -4,8 +4,9 @@ const GIFT_DEV = {
   uids: [
     "e4ebcc75-ea7a-47da-8447-f5a8169b710a",
     "308b1f52-a4dd-49eb-9030-f8f6d1bcb031",
+    "b3afa788-ab8d-4436-a9d9-21e2909347ca",
   ],
-  nicks: ["christian0577", "samuel"],
+  nicks: ["christian0577", "samuel", "kefas_tidio"],
 };
 function giftDevOk() {
   if (ON.state !== "on" || !ON.user) return false;
