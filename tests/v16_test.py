@@ -14,8 +14,15 @@ async def main():
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
         pg = await b.new_page(viewport={'width': 844, 'height': 390}); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
-        await pg.goto(URL); await pg.wait_for_timeout(500); await pg.click('#startBtn', force=True); await pg.wait_for_timeout(700)
-        check(await pg.evaluate("()=>document.querySelector('#welOv').classList.contains('on')"), 'al primo avvio compare il messaggio di benvenuto')
+        await pg.goto(URL); await pg.wait_for_timeout(500); await pg.click('#startBtn', force=True); await pg.wait_for_timeout(1500)
+        n0 = await pg.evaluate("()=>[document.querySelector('#nickOv').classList.contains('on'),document.querySelector('#welOv').classList.contains('on')]")
+        check(n0 == [True, False], f'al primo avvio va scelto il nome utente, prima di tutto {n0}')
+        await pg.screenshot(path=os.path.join(SH, 'nome.png'))
+        await pg.fill('#ngIn', 'a!'); await pg.click('#ngGo', force=True); await pg.wait_for_timeout(200)
+        check(await pg.evaluate("()=>document.querySelector('#ngMsg').className==='err'&&document.querySelector('#nickOv').classList.contains('on')"), 'nome non valido: errore e non si va avanti')
+        await pg.fill('#ngIn', 'Mawu_99'); await pg.click('#ngGo', force=True); await pg.wait_for_timeout(500)
+        check(await E(pg, "()=>S.nick==='Mawu_99'&&S.nickOk===1&&!document.querySelector('#nickOv').classList.contains('on')"), 'nome valido: salvato')
+        check(await pg.evaluate("()=>document.querySelector('#welOv').classList.contains('on')"), 'dopo il nome compare il messaggio di benvenuto')
         for k in ['forza', 'abilita', 'velocita', 'versatile', 'tattica']:
             await pg.click(f'#welCls [data-k="{k}"]', force=True); await pg.wait_for_timeout(900 if k == 'forza' else 300)
             if k in ('forza', 'tattica'): await pg.screenshot(path=os.path.join(SH, f'benvenuto_{k}.png'))
@@ -40,7 +47,7 @@ async def main():
         await E(pg, "()=>toMenu()")
         # al riavvio non ricompare
         await pg.reload(); await pg.wait_for_timeout(500); await pg.click('#startBtn', force=True); await pg.wait_for_timeout(500)
-        check(not await pg.evaluate("()=>document.querySelector('#welOv').classList.contains('on')"), 'il benvenuto compare una volta sola')
+        check(not await pg.evaluate("()=>document.querySelector('#welOv').classList.contains('on')||document.querySelector('#nickOv').classList.contains('on')"), 'nome e benvenuto compaiono una volta sola')
         check(await pg.evaluate("()=>!document.querySelector('#shopTabs [data-t=skin]')"), 'nel negozio niente più skin dei personaggi')
         check(not errs, f'nessun errore {errs[:3]}')
         await b.close()

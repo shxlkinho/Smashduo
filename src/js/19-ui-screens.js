@@ -26,7 +26,7 @@ function goFull(){if(window.CG_BUILD)return;const d=document.documentElement,rq=
 function toggleFull(){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else goFull()}
 const IOS=/iP(hone|od)/.test(navigator.userAgent)&&!window.MSStream,STANDALONE=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
 $('#fsBtn').onclick=()=>{SFX.click();if(IOS&&!STANDALONE){toast('Su iPhone: tocca Condividi → Aggiungi a schermata Home, poi apri il gioco da lì');return}toggleFull()};
-$('#startBtn').onclick=()=>{initAudio();goFull();SFX.click();show('menu');playMusic('menu');autoJoinFromLink();openWelcome()};
+$('#startBtn').onclick=()=>{initAudio();goFull();SFX.click();show('menu');playMusic('menu');nickGate(()=>{openWelcome();autoJoinFromLink()})};
 $('#title').addEventListener('click',e=>{if(e.target.id!=='startBtn')$('#startBtn').click()});
 $$('[data-back]').forEach(b=>b.onclick=()=>{SFX.click();show(b.dataset.back)});
 $$('[data-go]').forEach(t=>t.onclick=()=>{SFX.click();const g=t.dataset.go;if(g==='play'){lobbySelect('libera','2v2');lobbyReady()}else if(g==='ranked')startRanked();else if(g==='chars')openCreate();else if(g==='shop')openShop('campi');else if(g==='opts')openOpts();else if(g==='pass')openPass();else if(g==='me')openCreate();else if(g==='profile')openProfile();else if(g==='missions')openMis();else if(g==='online')openOnline();else if(g==='acct')openAcct();else if(g==='board')openBoard('pl');else if(g==='friends')openFriends();else if(g==='train')openTrain();else if(g==='team')openTeam()});

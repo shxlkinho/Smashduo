@@ -630,6 +630,10 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 #cVid{width:auto;height:calc(var(--vh)*27);max-width:100%;align-self:center}
 .cSup{grid-template-columns:1fr auto;gap:8px}.cSup .special{font-size:11px;padding:5px 8px;margin:0;line-height:1.3}.cSup .cVidW small{font-size:10.5px}
 .btn[hidden],button[hidden]{display:none!important}
+#nickOv{z-index:8;background:radial-gradient(120% 100% at 50% 0%,#20305e,#0c0e13 70%)}
+.nickBox{width:min(calc(var(--vw)*70),560px);text-align:left}.nickBox h2{margin:8px 0 6px}.nickBox p{margin:0 0 12px;color:#c9d2e4;font-size:14px}
+.ngRow{display:flex;gap:8px}.ngRow input{flex:1;font:800 18px Nunito,system-ui,sans-serif;background:var(--p1);border:2px solid var(--line);color:var(--txt);padding:10px 12px}
+#ngMsg{display:block;margin-top:8px;color:var(--mut);font-size:12px}#ngMsg.err{color:#ff6b7f}
 
 </style>
 </head>
@@ -842,6 +846,10 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
    <div class="welCls" id="welCls"></div><p class="special" id="welSup"></p></div>
   <div class="welR"><canvas id="welVid" class="px"></canvas><small id="welHint"></small>
    <div class="row"><button class="btn dark" id="welEdit" hidden>Modifica giocatore</button><button class="btn" id="welGo">Crea il mio giocatore</button></div></div></div></div>
+<div class="ov" id="nickOv"><div class="box acctBox nickBox"><small class="welTag">BENVENUTO</small><h2>Scegli il tuo nome</h2>
+  <p>Questo è il nome che vedranno gli avversari online, i tuoi amici e la classifica.</p>
+  <div class="ngRow"><input id="ngIn" maxlength="16" placeholder="Il tuo nome utente" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="done"><button class="btn" id="ngGo">Conferma</button></div>
+  <small id="ngMsg"></small></div></div>
 <div id="toast"></div>
 </div>
 <script>
@@ -1644,7 +1652,7 @@ function goFull(){if(window.CG_BUILD)return;const d=document.documentElement,rq=
 function toggleFull(){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else goFull()}
 const IOS=/iP(hone|od)/.test(navigator.userAgent)&&!window.MSStream,STANDALONE=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
 $('#fsBtn').onclick=()=>{SFX.click();if(IOS&&!STANDALONE){toast('Su iPhone: tocca Condividi → Aggiungi a schermata Home, poi apri il gioco da lì');return}toggleFull()};
-$('#startBtn').onclick=()=>{initAudio();goFull();SFX.click();show('menu');playMusic('menu');autoJoinFromLink();openWelcome()};
+$('#startBtn').onclick=()=>{initAudio();goFull();SFX.click();show('menu');playMusic('menu');nickGate(()=>{openWelcome();autoJoinFromLink()})};
 $('#title').addEventListener('click',e=>{if(e.target.id!=='startBtn')$('#startBtn').click()});
 $$('[data-back]').forEach(b=>b.onclick=()=>{SFX.click();show(b.dataset.back)});
 $$('[data-go]').forEach(t=>t.onclick=()=>{SFX.click();const g=t.dataset.go;if(g==='play'){lobbySelect('libera','2v2');lobbyReady()}else if(g==='ranked')startRanked();else if(g==='chars')openCreate();else if(g==='shop')openShop('campi');else if(g==='opts')openOpts();else if(g==='pass')openPass();else if(g==='me')openCreate();else if(g==='profile')openProfile();else if(g==='missions')openMis();else if(g==='online')openOnline();else if(g==='acct')openAcct();else if(g==='board')openBoard('pl');else if(g==='friends')openFriends();else if(g==='train')openTrain();else if(g==='team')openTeam()});
@@ -1946,7 +1954,7 @@ function netSend(m){m.f=myNetId;if(NET.st==='play'&&NET.peerIds&&typeof p2pSendT
 const livePeers=()=>NET.cards?NET.cards.map((c,s)=>c&&s!==NET.meS&&NET.dropAt[s]===undefined?c.id:null).filter(Boolean):[];
 /* chi sono io per gli altri: personaggio (creato o scelto), skin, assist, team */
 function myNetCard(){const meC=S.me?{me:S.me}:{id:(S.last&&S.last[0]&&S.last[0]!=='me'&&S.last[0])||'kossi'};if(meC.id)meC.sk=skinOf(meC.id).id;
- const tm=typeof TEAM!=='undefined'&&TEAM.mine;return{v:NETV,id:myNetId,uid:ON.user?ON.user.id:null,nick:(ON.prof&&ON.prof.nickname)||'Giocatore',rating:S.prof.rating,c:meC,assist:S.set.assist,tag:tm?tm.tag:'',crest:tm?tm.crest:null}}
+ const tm=typeof TEAM!=='undefined'&&TEAM.mine;return{v:NETV,id:myNetId,uid:ON.user?ON.user.id:null,nick:(ON.prof&&ON.prof.nickname)||S.nick||'Giocatore',rating:S.prof.rating,c:meC,assist:S.set.assist,tag:tm?tm.tag:'',crest:tm?tm.crest:null}}
 function cardChar(c,tag){if(c.me){const ch=buildMe(c.me);ch.id=tag+ch.id;return[ch,ch.skins[0]]}const ch=CHM[c.id]||CH[0];return[ch,ch.skins.find(k=>k.id===c.sk)||ch.skins[0]]}
 const humansIn=sl=>sl.filter(Boolean).length;
 /* ---------------- LOBBY ---------------- */
@@ -2831,7 +2839,7 @@ function renderEndStage(){const el=$('#endStage');if(!el)return;const star=starP
      non vengono salvati da nessuna parte, spariscono dopo 30 minuti o quando chiudi il gioco.
    Trasporto: canale Supabase Realtime "sd-pt-<id del capogruppo>" (pochi messaggi: uno ogni 3 secondi a testa). */
 var PT={id:null,lead:false,ch:null,tx:null,members:[],last:{},hbT:0,mode:null};
-const PT_MAX=4,myNick=()=>(typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname)||'Giocatore',myUid=()=>typeof ON!=='undefined'&&ON.user?ON.user.id:null;
+const PT_MAX=4,myNick=()=>(typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname)||S.nick||'Giocatore',myUid=()=>typeof ON!=='undefined'&&ON.user?ON.user.id:null;
 function ptMe(){return{uid:myUid(),nick:myNick(),card:myNetCard()}}
 async function ptOpen(id){ptClose(true);PT.id=id;
  if(window.__ptMock){PT.tx={send:m=>window.__ptMock(JSON.stringify(m))};return}
@@ -3031,6 +3039,27 @@ $('#welGo').onclick=()=>{SFX.click();S.v16=1;save();$('#welOv').classList.remove
 $('#welEdit').onclick=()=>{SFX.click();S.v16=1;save();$('#welOv').classList.remove('on');openCreate()};
 /* serve il proprio giocatore per giocare qualsiasi modalità */
 function needMe(){if(S.me)return false;toast('Prima crea il tuo giocatore');openWelcome(true);return true}
+
+/* ===== 43-nick.js ===== */
+/* ============ NOME UTENTE OBBLIGATORIO (v1.6) ============
+   Al primo avvio ognuno sceglie il suo nome utente: lo vedono avversari, amici e classifica.
+   Chi ha già un nome scelto da sé (non "PlayerXXXXXX") non vede niente. Senza rete il nome si tiene sul telefono
+   e si salva sul server appena il gioco si collega. */
+const defNick=n=>!n||/^Player[0-9a-f]{4,}$/i.test(n)||n==='Giocatore';
+function nickGate(cb){if(S.nickOk){cb&&cb();return}let n=0;
+ const go=()=>{if(S.nickOk){cb&&cb();return}const pr=ON.prof;if(ON.state==='on'&&pr&&!defNick(pr.nickname)){S.nickOk=1;save();cb&&cb();return}
+  if(ON.state==='conn'&&++n<24){setTimeout(go,250);return}nickOpen(cb)};go()}
+function nickOpen(cb){nickOpen.cb=cb;const ov=$('#nickOv');$('#ngIn').value=S.nick||'';$('#ngMsg').textContent='Da 3 a 16 caratteri: lettere, numeri o _. Lo vedono avversari, amici e classifica.';$('#ngMsg').className='';ov.classList.add('on');setTimeout(()=>$('#ngIn').focus(),80)}
+async function nickConfirm(){const v=$('#ngIn').value.trim(),m=$('#ngMsg');if(!/^[A-Za-z0-9_]{3,16}$/.test(v)){m.textContent='Da 3 a 16 caratteri: solo lettere, numeri o _';m.className='err';return}
+ if(defNick(v)){m.textContent='Scegli un nome tuo';m.className='err';return}
+ const b=$('#ngGo');b.disabled=true;m.textContent='Controllo…';m.className='';
+ if(ON.state==='on'){const err=await setNick(v);b.disabled=false;if(err){m.textContent=err==='Nome già preso'?'Questo nome è già preso: provane un altro':err;m.className='err';return}}
+ else{b.disabled=false;S.nickPend=1}
+ S.nick=v;S.nickOk=1;save();SFX.coin();$('#nickOv').classList.remove('on');if(typeof acctChip==='function')acctChip();if(typeof lobbyRefresh==='function')lobbyRefresh();toast('Ciao '+v+'!');const cb=nickOpen.cb;nickOpen.cb=null;cb&&cb()}
+$('#ngGo').onclick=()=>{SFX.click();nickConfirm()};
+$('#ngIn').addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter')nickConfirm()});
+/* nome scelto senza rete: lo salvo appena c'è la connessione (se è già preso lo richiedo) */
+setInterval(async()=>{if(!S.nickPend||ON.state!=='on'||!S.nick)return;const err=await setNick(S.nick);if(!err){S.nickPend=0;save()}else if(err==='Nome già preso'){S.nickPend=0;S.nickOk=0;save();nickOpen();$('#ngMsg').textContent='"'+S.nick+'" è già preso: scegline un altro';$('#ngMsg').className='err'}},4000);
 
 /* ===== 99-main.js ===== */
 /* ============ CICLO ============ */

@@ -35,7 +35,7 @@ async def scenario(b, p2p, loss=0.0, kill_host=False, label=''):
         await pg.expose_function('__relay', lambda msg, i=i: asyncio.ensure_future(relay(i, msg)))
         await pg.add_init_script("window.__netMock=m=>window.__relay(m)" + ("" if p2p else ";window.__noP2P=1"))
         await pg.goto(URL); await pg.wait_for_timeout(500)
-        await pg.click('#startBtn', force=True); await pg.wait_for_timeout(150); await pg.evaluate("()=>__smash.ev('(()=>{S.v16=1;if(!S.me)S.me=Object.assign({},DEFME,{name:\\'Test\\'});save();document.querySelector(\\'#welOv\\').classList.remove(\\'on\\')})')()"); await pg.wait_for_timeout(150)
+        await pg.click('#startBtn', force=True); await pg.wait_for_timeout(150); await pg.evaluate("()=>__smash.ev('(()=>{S.v16=1;S.nickOk=1;if(!S.me)S.me=Object.assign({},DEFME,{name:\\'Test\\'});save();document.querySelector(\\'#welOv\\').classList.remove(\\'on\\');document.querySelector(\\'#nickOv\\').classList.remove(\\'on\\')})')()"); await pg.wait_for_timeout(150)
         await pg.evaluate("()=>{__smash.lobby.sel('online','2v2');__smash.lobby.ready()}")
     await pages[0].evaluate("()=>__smash.net.host('t5','', '2v2')")
     for pg in pages[1:]:

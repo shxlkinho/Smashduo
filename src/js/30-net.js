@@ -25,7 +25,7 @@ function netSend(m){m.f=myNetId;if(NET.st==='play'&&NET.peerIds&&typeof p2pSendT
 const livePeers=()=>NET.cards?NET.cards.map((c,s)=>c&&s!==NET.meS&&NET.dropAt[s]===undefined?c.id:null).filter(Boolean):[];
 /* chi sono io per gli altri: personaggio (creato o scelto), skin, assist, team */
 function myNetCard(){const meC=S.me?{me:S.me}:{id:(S.last&&S.last[0]&&S.last[0]!=='me'&&S.last[0])||'kossi'};if(meC.id)meC.sk=skinOf(meC.id).id;
- const tm=typeof TEAM!=='undefined'&&TEAM.mine;return{v:NETV,id:myNetId,uid:ON.user?ON.user.id:null,nick:(ON.prof&&ON.prof.nickname)||'Giocatore',rating:S.prof.rating,c:meC,assist:S.set.assist,tag:tm?tm.tag:'',crest:tm?tm.crest:null}}
+ const tm=typeof TEAM!=='undefined'&&TEAM.mine;return{v:NETV,id:myNetId,uid:ON.user?ON.user.id:null,nick:(ON.prof&&ON.prof.nickname)||S.nick||'Giocatore',rating:S.prof.rating,c:meC,assist:S.set.assist,tag:tm?tm.tag:'',crest:tm?tm.crest:null}}
 function cardChar(c,tag){if(c.me){const ch=buildMe(c.me);ch.id=tag+ch.id;return[ch,ch.skins[0]]}const ch=CHM[c.id]||CH[0];return[ch,ch.skins.find(k=>k.id===c.sk)||ch.skins[0]]}
 const humansIn=sl=>sl.filter(Boolean).length;
 /* ---------------- LOBBY ---------------- */

@@ -22,7 +22,7 @@ async def page(b, vp, hash=''):
 async def menus(b, vp, name):
     print(f'[menu {name}]')
     pg, errs = await page(b, vp)
-    await pg.click('#startBtn', force=True); await pg.wait_for_timeout(150); await pg.evaluate("()=>__smash.ev('(()=>{S.v16=1;if(!S.me)S.me=Object.assign({},DEFME,{name:\\'Test\\'});save();document.querySelector(\\'#welOv\\').classList.remove(\\'on\\')})')()")
+    await pg.click('#startBtn', force=True); await pg.wait_for_timeout(150); await pg.evaluate("()=>__smash.ev('(()=>{S.v16=1;S.nickOk=1;if(!S.me)S.me=Object.assign({},DEFME,{name:\\'Test\\'});save();document.querySelector(\\'#welOv\\').classList.remove(\\'on\\');document.querySelector(\\'#nickOv\\').classList.remove(\\'on\\')})')()")
     for go, scr in [('team', 'team'), ('friends', 'friends'), ('shop', 'shop'), ('pass', 'pass'), ('me', 'create'), ('profile', 'profile'), ('missions', 'missions'), ('opts', 'opts')]:
         await pg.evaluate("()=>document.querySelector('#menu').classList.contains('on')||document.querySelector('.screen.on [data-back]').click()")
         await pg.evaluate("()=>{const b=[...document.querySelectorAll('.screen.on [data-back]')];if(b[0])b[0].click()}")
@@ -63,7 +63,7 @@ async def full_match(b):
 async def determinism(b):
     print('[determinismo e replay]')
     pg, errs = await page(b, {'width': 844, 'height': 390})
-    await pg.click('#startBtn', force=True); await pg.wait_for_timeout(150); await pg.evaluate("()=>__smash.ev('(()=>{S.v16=1;if(!S.me)S.me=Object.assign({},DEFME,{name:\\'Test\\'});save();document.querySelector(\\'#welOv\\').classList.remove(\\'on\\')})')()"); await pg.evaluate("()=>__smash.lobby.sel('libera','2v2')"); await pg.click('#lReady', force=True)
+    await pg.click('#startBtn', force=True); await pg.wait_for_timeout(150); await pg.evaluate("()=>__smash.ev('(()=>{S.v16=1;S.nickOk=1;if(!S.me)S.me=Object.assign({},DEFME,{name:\\'Test\\'});save();document.querySelector(\\'#welOv\\').classList.remove(\\'on\\');document.querySelector(\\'#nickOv\\').classList.remove(\\'on\\')})')()"); await pg.evaluate("()=>__smash.lobby.sel('libera','2v2')"); await pg.click('#lReady', force=True)
     await pg.evaluate("()=>{S_tut=1}")
     await pg.click('#goMatch', force=True); await pg.wait_for_timeout(200)
     await pg.evaluate("()=>{const a=document.querySelector('#askSkip');if(a&&a.offsetParent)a.click()}")

@@ -7,7 +7,7 @@
      non vengono salvati da nessuna parte, spariscono dopo 30 minuti o quando chiudi il gioco.
    Trasporto: canale Supabase Realtime "sd-pt-<id del capogruppo>" (pochi messaggi: uno ogni 3 secondi a testa). */
 var PT={id:null,lead:false,ch:null,tx:null,members:[],last:{},hbT:0,mode:null};
-const PT_MAX=4,myNick=()=>(typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname)||'Giocatore',myUid=()=>typeof ON!=='undefined'&&ON.user?ON.user.id:null;
+const PT_MAX=4,myNick=()=>(typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname)||S.nick||'Giocatore',myUid=()=>typeof ON!=='undefined'&&ON.user?ON.user.id:null;
 function ptMe(){return{uid:myUid(),nick:myNick(),card:myNetCard()}}
 async function ptOpen(id){ptClose(true);PT.id=id;
  if(window.__ptMock){PT.tx={send:m=>window.__ptMock(JSON.stringify(m))};return}
