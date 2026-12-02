@@ -1,7 +1,7 @@
 /* ============ SCHERMATE ============ */
 let screen='title';function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));screen=id;const inGame=id==='game';hud.hidden=!inGame;ctr.hidden=!inGame;if(id==='menu'){menuInfo();misBadge();if(typeof FR!=='undefined'&&FR)frSetStatus('menu')}refreshWallets();requestAnimationFrame(refreshCanvases)}
 function menuInfo(){const P=S.prof,lg=league(P.rating),me=myChar();$('#pname').textContent=me&&me.n?me.n:'Giocatore';$('#rec').textContent=`${P.rating} · ${P.w} V / ${P.m-P.w} S`;
- const b=$('#lgBadge');b.textContent=lg[1];b.style.background=lg[2];$('#rkTag').textContent=lg[1]+' · '+P.rating;$('#rkSub').textContent=S.me?'Contro la CPU':'Crea prima il tuo giocatore';
+ const b=$('#lgBadge');b.textContent=lg[1];b.style.background=lg[2];$('#rkTag').textContent=lg[1]+' · '+P.rating;$('#rkSub').textContent=S.me?'Contro giocatori veri':'Crea prima il tuo giocatore';
  $('#psTag').textContent=S.pass.prem?'':('Lv '+passLv());$('#meBtn').textContent=S.me?'Personalizza':'Crea';acctChip();if(typeof lobbyRefresh==='function')lobbyRefresh()}
 /* account: ospite o collegato con Google/Apple */
 function acctChip(){const c=$('#acctChip');if(!c)return;const u=typeof ON!=='undefined'&&ON.user,real=u&&!u.is_anonymous;c.classList.toggle('on',!!real);

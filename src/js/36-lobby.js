@@ -5,7 +5,7 @@
    Sfondo in pixel art disegnato a bassa risoluzione: cielo al tramonto, mare, palme e una partitella con la palla
    che fa la "colombella" da un campo all'altro. Se non tocchi niente per un po', il cielo passa da tramonto a notte,
    alba e giorno, a intervalli fissi. Tutto è solo grafica: non tocca la logica della partita. */
-const LMODES={online:{n:'Online',art:'online',f:['1v1','2v2']},ranked:{n:'Ranked',art:'ranked',f:['2v2']},libera:{n:'Partita libera',art:'play',f:['2v2','3v3']},train:{n:'Allenamento',art:'train',f:['solo']}};
+const LMODES={online:{n:'Online',art:'online',f:['1v1','2v2']},ranked:{n:'Ranked',art:'ranked',f:['1v1','2v2']},libera:{n:'Partita libera',art:'play',f:['2v2','3v3']},train:{n:'Allenamento',art:'train',f:['solo']}};
 const FMTN={'1v1':'1 VS 1','2v2':'2 VS 2','3v3':'3 VS 3',solo:'DA SOLO'};
 const LIDLE=10000,LHOLD=14,LTRANS=7;
 /* momenti del giorno: colori del cielo (dall'alto all'orizzonte), mare, sabbia, palme, sole/luna, stelle */
@@ -53,7 +53,7 @@ function lobbyEmote(id){if(!emOwned(id))return;LB.emote={id,t0:LB.t};LB.act=perf
 /* PRONTO: parte la modalità scelta */
 function lobbyReady(){if(needMe())return;const L=lobbyMode();SFX.coin();vib(20);
  if(L.m==='online'){if(PT.id&&!PT.lead){toast('Solo il capogruppo può avviare la partita');return}if(ON.state!=='on'){openOnline();onTab(L.f);openOnline();return}if(PT.id&&PT.members.length>1){partyStart(L.f);return}ONTAB=L.f;L.f==='2v2'?quick2():quick1()}
- else if(L.m==='ranked')startRanked();
+ else if(L.m==='ranked')startRanked(L.f);
  else if(L.m==='libera'){const n=L.f==='3v3'?3:2;SEL.n=n;S.mode=n;if(SEL.slots.length!==n*2||SEL.slots[0]!=='me')SEL.slots=botSlots(n);if(n===3)S.last3=SEL.slots.slice();else S.last=SEL.slots.slice();save();CM='select';openCourts()}
  else openTrain()}
 $('#lReady').onclick=e=>{e.stopPropagation();lobbyReady()};

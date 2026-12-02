@@ -802,7 +802,7 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
     <div class="lsh-handle"></div><h3>Scegli la modalità</h3>
     <div class="lsh-grid" id="modes">
       <div class="mode main" data-mode="online"><span class="tagl y">1v1 · 2v2</span><canvas class="px" data-art="online"></canvas><span class="mi"><b>Gioca online</b><small>Contro giocatori veri · 3 minuti</small></span><span class="fchips"><button data-mode="online" data-f="1v1">1 vs 1</button><button data-mode="online" data-f="2v2">2 vs 2</button></span></div>
-      <div class="mode" data-mode="ranked"><span class="tagl" id="rkTag">Sabbia</span><canvas class="px" data-art="ranked"></canvas><span class="mi"><b>Ranked</b><small id="rkSub">Contro la CPU</small></span><span class="fchips"><button data-mode="ranked" data-f="2v2">2 vs 2</button></span></div>
+      <div class="mode" data-mode="ranked"><span class="tagl" id="rkTag">Sabbia</span><canvas class="px" data-art="ranked"></canvas><span class="mi"><b>Ranked</b><small id="rkSub">Contro giocatori veri</small></span><span class="fchips"><button data-mode="ranked" data-f="1v1">1 vs 1</button><button data-mode="ranked" data-f="2v2">2 vs 2</button></span></div>
       <div class="mode" data-mode="libera"><span class="tagl">Scegli tu</span><canvas class="px" data-art="play"></canvas><span class="mi"><b>Partita libera</b><small>Squadra, campo e punti</small></span><span class="fchips"><button data-mode="libera" data-f="2v2">2 vs 2</button><button data-mode="libera" data-f="3v3">3 vs 3</button></span></div>
       <div class="mode" data-mode="train"><span class="tagl g">Nuovo</span><canvas class="px" data-art="train"></canvas><span class="mi"><b>Allenamento</b><small>Tutorial e prove libere</small></span><span class="fchips"><button data-mode="train" data-f="solo">Da solo</button></span></div>
     </div>
@@ -1030,7 +1030,7 @@ LANGS.en={
 /* --- inizio, menu, generale --- */
 'Beach volley arcade · 2 contro 2':'Arcade beach volleyball · 2 vs 2','Tocca per iniziare':'Tap to start','v1.7 · 7 campi nuovi':'v1.7 · 7 new courts',
 'Salva i progressi':'Save your progress','Stagione 1':'Season 1','Livello {}':'Level {}','Livello':'Level','Modalità':'Mode','▲ Scorri in su per cambiare modalità':'▲ Swipe up to change mode','Scegli la modalità':'Choose a mode',
-'Gioca online':'Play online','Contro giocatori veri · 3 minuti':'Against real players · 3 minutes','Contro la CPU':'Against the CPU','Scegli tu':'Your choice','Partita libera':'Free match','Squadra, campo e punti':'Team, court and points',
+'Gioca online':'Play online','Contro giocatori veri · 3 minuti':'Against real players · 3 minutes','Contro la CPU':'Against the CPU','Contro giocatori veri':'Against real players','Scegli tu':'Your choice','Partita libera':'Free match','Squadra, campo e punti':'Team, court and points',
 'Tutorial e prove libere':'Tutorial and free practice','Da solo':'Solo','DA SOLO':'SOLO','Negozio emote':'Emote shop','Il tuo nickname':'Your nickname','Lo vedono gli avversari online, gli amici e la classifica.':'Online opponents, friends and the leaderboard will see it.',
 'Accedi per non perdere monete, skin, pass e classifica, e per giocare con gli stessi progressi su qualsiasi telefono.':'Sign in to keep your coins, skins, pass and ranking, and play with the same progress on any phone.',
 'Continua con Google':'Continue with Google','Serve avere almeno 14 anni. Il gioco resta giocabile anche come ospite.':'You must be at least 14. You can still play as a guest.','Gioca ▶':'Play ▶','Il mio giocatore':'My player',
@@ -2099,7 +2099,7 @@ function dragScroll(el,axis='x'){let st=null,vel=0,raf=0;
 /* ============ SCHERMATE ============ */
 let screen='title';function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));screen=id;const inGame=id==='game';hud.hidden=!inGame;ctr.hidden=!inGame;if(id==='menu'){menuInfo();misBadge();if(typeof FR!=='undefined'&&FR)frSetStatus('menu')}refreshWallets();requestAnimationFrame(refreshCanvases)}
 function menuInfo(){const P=S.prof,lg=league(P.rating),me=myChar();$('#pname').textContent=me&&me.n?me.n:'Giocatore';$('#rec').textContent=`${P.rating} · ${P.w} V / ${P.m-P.w} S`;
- const b=$('#lgBadge');b.textContent=lg[1];b.style.background=lg[2];$('#rkTag').textContent=lg[1]+' · '+P.rating;$('#rkSub').textContent=S.me?'Contro la CPU':'Crea prima il tuo giocatore';
+ const b=$('#lgBadge');b.textContent=lg[1];b.style.background=lg[2];$('#rkTag').textContent=lg[1]+' · '+P.rating;$('#rkSub').textContent=S.me?'Contro giocatori veri':'Crea prima il tuo giocatore';
  $('#psTag').textContent=S.pass.prem?'':('Lv '+passLv());$('#meBtn').textContent=S.me?'Personalizza':'Crea';acctChip();if(typeof lobbyRefresh==='function')lobbyRefresh()}
 /* account: ospite o collegato con Google/Apple */
 function acctChip(){const c=$('#acctChip');if(!c)return;const u=typeof ON!=='undefined'&&ON.user,real=u&&!u.is_anonymous;c.classList.toggle('on',!!real);
@@ -2188,7 +2188,7 @@ function withTut(fn){if(S.tut){fn();return}const o=$('#tutAsk');o.classList.add(
 let lastStart=null;
 function beginMatch(ids,court,pts,diff,n,ranked){lastStart=[ids,court,pts,diff,n,ranked];cgGame(true);if(typeof FR!=='undefined'&&FR)frSetStatus('match');newMatch('play',ids.map(charOf),ids.map(skinOf),court,pts,diff,n,ranked);$('#trBar').hidden=true;show('game');lastLbl='';lastMeter=-1;$('#pauseOv').classList.remove('on');$('#endOv').classList.remove('on');showPop(null);playMusic('match');SFX.whistle();bigTxt(ranked?'RANKED':court.n.toUpperCase(),ranked?league(S.prof.rating)[2]:'#ffffff',1.6)}
 function startMatch(){beginMatch(SEL.slots.slice(),CTM[S.court],S.set.pts,S.set.diff,SEL.n,false)}
-function startRanked(){if(!S.me){toast('Per le Ranked serve il tuo giocatore: crealo adesso.');openCreate();return}if(ON.state!=='on'||!ON.user||!ON.sb){toast('Le Ranked si giocano online contro altri giocatori: collegati a internet e riprova.');return}if(NET.st!=='idle'&&NET.st!=='done'){toast('Prima esci dalla stanza');return}withTut(()=>quickR())}
+function startRanked(f='2v2'){if(!S.me){toast('Per le Ranked serve il tuo giocatore: crealo adesso.');openCreate();return}if(ON.state!=='on'||!ON.user||!ON.sb){toast('Le Ranked si giocano online contro altri giocatori: collegati a internet e riprova.');return}if(NET.st!=='idle'&&NET.st!=='done'){toast('Prima esci dalla stanza');return}/* 1v1: due giocatori veri, ognuno con un compagno CPU (stessa coda dell'Online 1v1); 2v2: solo giocatori veri */withTut(()=>{if(f==='1v1'){ONTAB='1v1';quick1()}else quickR()})}
 function showTut(cb){const o=$('#tutOv');o.classList.add('on');const close=()=>{SFX.click();o.classList.remove('on');o.onclick=null;cb&&cb()};$('#tutOk').onclick=e=>{e.stopPropagation();close()};o.onclick=e=>{if(e.target===o)close()}}
 
 /* ===== 22-match-session.js ===== */
@@ -2973,7 +2973,7 @@ $('#emoteOv').addEventListener('click',e=>{if(e.target.id==='emoteOv')$('#emoteO
    Sfondo in pixel art disegnato a bassa risoluzione: cielo al tramonto, mare, palme e una partitella con la palla
    che fa la "colombella" da un campo all'altro. Se non tocchi niente per un po', il cielo passa da tramonto a notte,
    alba e giorno, a intervalli fissi. Tutto è solo grafica: non tocca la logica della partita. */
-const LMODES={online:{n:'Online',art:'online',f:['1v1','2v2']},ranked:{n:'Ranked',art:'ranked',f:['2v2']},libera:{n:'Partita libera',art:'play',f:['2v2','3v3']},train:{n:'Allenamento',art:'train',f:['solo']}};
+const LMODES={online:{n:'Online',art:'online',f:['1v1','2v2']},ranked:{n:'Ranked',art:'ranked',f:['1v1','2v2']},libera:{n:'Partita libera',art:'play',f:['2v2','3v3']},train:{n:'Allenamento',art:'train',f:['solo']}};
 const FMTN={'1v1':'1 VS 1','2v2':'2 VS 2','3v3':'3 VS 3',solo:'DA SOLO'};
 const LIDLE=10000,LHOLD=14,LTRANS=7;
 /* momenti del giorno: colori del cielo (dall'alto all'orizzonte), mare, sabbia, palme, sole/luna, stelle */
@@ -3021,7 +3021,7 @@ function lobbyEmote(id){if(!emOwned(id))return;LB.emote={id,t0:LB.t};LB.act=perf
 /* PRONTO: parte la modalità scelta */
 function lobbyReady(){if(needMe())return;const L=lobbyMode();SFX.coin();vib(20);
  if(L.m==='online'){if(PT.id&&!PT.lead){toast('Solo il capogruppo può avviare la partita');return}if(ON.state!=='on'){openOnline();onTab(L.f);openOnline();return}if(PT.id&&PT.members.length>1){partyStart(L.f);return}ONTAB=L.f;L.f==='2v2'?quick2():quick1()}
- else if(L.m==='ranked')startRanked();
+ else if(L.m==='ranked')startRanked(L.f);
  else if(L.m==='libera'){const n=L.f==='3v3'?3:2;SEL.n=n;S.mode=n;if(SEL.slots.length!==n*2||SEL.slots[0]!=='me')SEL.slots=botSlots(n);if(n===3)S.last3=SEL.slots.slice();else S.last=SEL.slots.slice();save();CM='select';openCourts()}
  else openTrain()}
 $('#lReady').onclick=e=>{e.stopPropagation();lobbyReady()};
