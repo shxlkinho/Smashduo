@@ -1,4 +1,4 @@
-# Smash Duo · v1.6
+# Smash Duo · v1.8
 
 Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (font Nunito da Google Fonts; il font pixel Jersey 10 è incluso nel file).
 

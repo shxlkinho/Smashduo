@@ -1,7 +1,7 @@
 /* ============ ENGLISH ============ chiave = testo italiano del gioco, valore = traduzione. {} = parte variabile */
 LANGS.en={
 /* --- inizio, menu, generale --- */
-'Beach volley arcade · 2 contro 2':'Arcade beach volleyball · 2 vs 2','Tocca per iniziare':'Tap to start','v1.7 · 7 campi nuovi':'v1.7 · 7 new courts',
+'Beach volley arcade · 2 contro 2':'Arcade beach volleyball · 2 vs 2','Tocca per iniziare':'Tap to start',
 'Salva i progressi':'Save your progress','Stagione 1':'Season 1','Livello {}':'Level {}','Livello':'Level','Modalità':'Mode','▲ Scorri in su per cambiare modalità':'▲ Swipe up to change mode','Scegli la modalità':'Choose a mode',
 'Gioca online':'Play online','Contro giocatori veri · 3 minuti':'Against real players · 3 minutes','Contro la CPU':'Against the CPU','Contro giocatori veri':'Against real players','SCELTA DEL CAMPO':'COURT PICK','Neve':'Snow','Stadio innevato, nevicata e luci della sera':'Snowy stadium, snowfall and evening lights','SI GIOCA A':'PLAYING AT','FORZA MAX!':'MAX POWER!','Scegli tu':'Your choice','Partita libera':'Free match','Squadra, campo e punti':'Team, court and points',
 'Tutorial e prove libere':'Tutorial and free practice','Da solo':'Solo','DA SOLO':'SOLO','Negozio emote':'Emote shop','Il tuo nickname':'Your nickname','Lo vedono gli avversari online, gli amici e la classifica.':'Online opponents, friends and the leaderboard will see it.',
