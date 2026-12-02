@@ -3,7 +3,7 @@ LANGS.en = {
   /* --- inizio, menu, generale --- */
   "Beach volley arcade · 2 contro 2": "Arcade beach volleyball · 2 vs 2",
   "Tocca per iniziare": "Tap to start",
-  "v1.6.3 · Gioca col tuo giocatore": "v1.6.3 · Play as your own player",
+  "v1.6.4 · Gioca col tuo giocatore": "v1.6.4 · Play as your own player",
   "Salva i progressi": "Save your progress",
   "Stagione 1": "Season 1",
   "Livello {}": "Level {}",
@@ -43,7 +43,7 @@ LANGS.en = {
   "Il tuo codice amico": "Your friend code",
   "Classifica globale": "Global leaderboard",
   "Pass Stagione 1": "Season 1 Pass",
-  "Smash Duo v1.6.3": "Smash Duo v1.6.3",
+  "Smash Duo v1.6.4": "Smash Duo v1.6.4",
   "👁 Stai guardando": "👁 Spectating",
   "Cambia squadra": "Change team",
   Ospite: "Guest",

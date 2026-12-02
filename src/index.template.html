@@ -27,7 +27,7 @@
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v1.6.3 · Gioca col tuo giocatore</span>
+  <span class="ver">v1.6.4 · Gioca col tuo giocatore</span>
   <img class="tBall" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAyCAYAAAAjrenXAAADgklEQVR4XtWYv2sUQRTHZ6NiBBGLbHcnBNKIQS1FTExhJ9oogpW9f0AaS7HJf2ApCIJlxD6eoqZT8bA5NJi12itEFCMiK29yb33z5s3szO6t2XzguNyPZD/zve+83Vyi/jNzc73Cd8jxOEtClILe1BRJNt/IjD+brvSsw/gW0bo4leaySLJoetDfccm3Ju4VXpjTzsnsuDz+z53fVoX6vflycXwBrYiL0hPZMuWJtCRMccnPNO2vj7IaKH04V3ALlQa2s0/iIaaWON+AhjQIA79SpUbjstNVaUvJY2VaSdxKmkgjMdI0eQzoYGtVofUY2h/skdlDSaw8ZeqJWyNPkC7eK+9JyAXte3uJj8ZOAQDkk5qpQ12mnngMdZMHpiKOG8Z1ZvQBXY9ZLNalUVVAOD85r9RgoNK0r8dcbIoxG3Rz83W5xuaJDwZKLS/HhKaBRZ59JO9R+BT4J0GlgUaJ5/l2bekzdwptfe7ursLbe4lVGZTfePbcWmFt8aIoCqiHrsoEqE6ymFXWBaUp0nPSYq5fu9lscyaJnRDCL1MpvtcoP7JXauHWS+e8r93xcmNOyFcP6J8wOUkwRBqE4UZZubhk1AiuV6KrwoU1Vz6Xx/lyv6/l4WMOEeUp+8CaQE2jxUOhncWuSj0GeMIc3Jx4ZQgtrV0VifzFaf00pE4B4brSCKaNTFUccMlzpC674NJAc3HSbw5PHqmqBjJ6cD5xfZ0RLU7ntks633pYHpzKx6TMpT9ujdS37zt6PMJ98AVOsbRkz1RM++opM+ze6u7jbE2lF96Vrx2//NhZB8rXpzeMx7ApQfbY0VntGyxeNQINcSKNUHmEL4LLUqTvVtoZh9nav+OuD8uTE5Cu/dH3LlFJUqKeuGtDQtpMmqPPsE9OWM+nH+SvIVzEi3Np2m8qzQmQDU0bCBI3JkkI60PzXQ7pGFGOcxwWb27rKeKaoxo+TUA4QBpoIu1NPL20Lk8TCS4LCCkjsX1uvjlpvzHtAGku2jTtyo5XniUDpachygnanBaQNpX21KINacB5yjdO8Z4LqaoutyUuJu6dJBSWdBtddiGKV3a7hbkcizXHK9PugHTlVPHVAsBqtNVjH1ZVxJp0JGWKIS7WRNiAe5EwxxiH4n85BKhGF6SNOe6SpiOuK9LezdlVYUR3nHd7L6dFKFocJ8l+EEZmMO39JK2pPFN2lL/sANvwJ7ekbwAAAABJRU5ErkJggg==">
   <div class="tLang" id="tLang"><button data-l="it">Italiano</button><button data-l="en">English</button></div>
 </section>
@@ -36,17 +36,17 @@
   <canvas id="lobbyCv"></canvas>
   <header class="ltop">
     <button class="acct" id="acctChip" data-go="acct"><i id="acctDot"></i><span><b id="acctName">Ospite</b><small id="acctSub">Salva i progressi</small></span></button>
-    <nav class="tabbar ltabs"><button class="on lt-lobby" id="ltLobby"><span>Lobby</span></button>
-    <button data-go="missions"><svg viewBox="0 0 16 16"><path d="M3 1h10v14H3z" fill="#e8dcc0"/><path d="M5 4h2v2H5zM5 8h2v2H5zM8 4h4v1H8zM8 8h4v1H8zM5 12h7v1H5z" fill="#3ddc84"/></svg><span>Missioni</span><em id="misTag"></em></button>
-    <button data-go="pass"><svg viewBox="0 0 16 16"><path d="M2 12h3v3H2zM6 9h3v6H6zM10 5h3v10h-3z" fill="#ffd400"/><path d="M11 1h2v2h-2z" fill="#fff"/></svg><span>Pass</span><em id="psTag"></em></button>
-    <button data-go="shop"><svg viewBox="0 0 16 16"><path d="M2 5h12l-1 10H3z" fill="#ff8a1f"/><path d="M5 5V3h6v2h-2V4H7v1z" fill="#fff"/></svg><span>Negozio</span></button>
-    <button data-go="team"><svg viewBox="0 0 16 16"><path d="M2 1h12v7l-2 4-4 3-4-3-2-4z" fill="#3ddc84"/><path d="M5 4h6v2H9v5H7V6H5z" fill="#0b2a1f"/></svg><span>Team</span></button>
-    <button data-go="friends"><svg viewBox="0 0 16 16"><path d="M3 2h4v4H3zM9 3h4v4H9zM1 8h8v6H1zM9 9h6v5H9z" fill="#4fd8ff"/></svg><span>Amici</span><em id="frTag"></em></button>
-    <button data-go="profile"><svg viewBox="0 0 16 16"><path d="M5 1h6v6H5zM2 9h12v6H2z" fill="#b25cff"/></svg><span>Profilo</span></button>
+    <nav class="tabbar ltabs"><button class="on lt-lobby" id="ltLobby"><svg viewBox="0 0 24 24" class="ti" style="--ic:#ffd400" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="var(--icf)"/><path d="M12 3c-2.5 3-3 6-1 9M21 12c-3.5-1.5-7-1-9 0M6.5 19c1-3.5 3-6 5.5-7"/></svg><span>Lobby</span></button>
+    <button data-go="missions"><svg viewBox="0 0 24 24" class="ti" style="--ic:#3ddc84" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="4" width="14" height="17" rx="2" fill="var(--icf)"/><path d="M9 4V3h6v1M8.5 12l2 2 4-4M9 17h6"/></svg><span>Missioni</span><em id="misTag"></em></button>
+    <button data-go="pass"><svg viewBox="0 0 24 24" class="ti" style="--ic:#ffb020" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7a2 2 0 0 0 2-2h12a2 2 0 0 0 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 0-2 2H6a2 2 0 0 0-2-2v-3a2 2 0 0 0 0-4z" fill="var(--icf)"/><path d="m12 8.5 1.1 2.2 2.4.3-1.8 1.6.5 2.4-2.2-1.2-2.2 1.2.5-2.4-1.8-1.6 2.4-.3z"/></svg><span>Pass</span><em id="psTag"></em></button>
+    <button data-go="shop"><svg viewBox="0 0 24 24" class="ti" style="--ic:#ff8a1f" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6z" fill="var(--icf)"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></svg><span>Negozio</span></button>
+    <button data-go="team"><svg viewBox="0 0 24 24" class="ti" style="--ic:#2fe39b" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 4 6v6c0 4.5 3.4 7.8 8 9 4.6-1.2 8-4.5 8-9V6z" fill="var(--icf)"/><path d="m9 12 2 2 4-4"/></svg><span>Team</span></button>
+    <button data-go="friends"><svg viewBox="0 0 24 24" class="ti" style="--ic:#4fd8ff" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.2" fill="var(--icf)"/><path d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.2 0 3.7 1.3 4.2 3.5"/></svg><span>Amici</span><em id="frTag"></em></button>
+    <button data-go="profile"><svg viewBox="0 0 24 24" class="ti" style="--ic:#c27bff" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9" fill="var(--icf)"/><circle cx="12" cy="10" r="3"/><path d="M6.5 18.3c1.2-2 3.1-3 5.5-3s4.3 1 5.5 3"/></svg><span>Profilo</span></button>
   </nav>
     <div class="wallet"></div>
-    <button class="icbtn" id="fsBtn" aria-label="Schermo intero"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M1 1h5v2H3v3H1zM10 1h5v5h-2V3h-3zM1 10h2v3h3v2H1zM13 10h2v5h-5v-2h3z"/></svg></button>
-    <button class="icbtn" data-go="opts" aria-label="Opzioni"><svg viewBox="0 0 16 16" fill="#f2f4f8"><path d="M7 1h2v2h2v2h2v2h2v2h-2v2h-2v2H9v2H7v-2H5v-2H3V9H1V7h2V5h2V3h2zM6 6v4h4V6z"/></svg></button>
+    <button class="icbtn" id="fsBtn" aria-label="Schermo intero"><svg viewBox="0 0 24 24" fill="none" stroke="#f2f4f8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/></svg></button>
+    <button class="icbtn" data-go="opts" aria-label="Opzioni"><svg viewBox="0 0 24 24" fill="none" stroke="#f2f4f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
   <div class="lseason">
     <div class="lsrow"><span class="lg" id="lgBadge">Sabbia</span><b>Stagione 1</b></div>
@@ -163,7 +163,7 @@
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v1.6.3</div>
+  <div class="verl" id="ver">Smash Duo v1.6.4</div>
 </section>
 
 <div id="hud" hidden>

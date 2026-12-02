@@ -168,6 +168,12 @@ Finché non è applicato, un gruppo che preme PRONTO in 2v2 finisce in una lobby
 | **Tasto Super** accanto al mirino: si carica lungo il cerchio, ha l'icona del tipo di super. Toccalo o trascinalo per mirare e fai la super; col tasto mirino fai schiacciate normali anche se la super è carica | `17-input.js` (`bindPad`, `RAW.arm` 2 = attiva, 3 = togli), `16-hud.js` (`supFrame`, `SUPICO`) |
 | Colonna sonora per ogni campo: metti l'mp3 in `music/` e scrivilo in `COURT_OST` (es. `lido:'music/lido.mp3'`) | `04-audio.js` |
 
+## Novità v1.6.4
+
+| Novità | Dove |
+| --- | --- |
+| Barra in alto del menu: icone nuove (stesso stile, colorate) e sempre visibili. Prima, su alcuni telefoni (larghezza tra 640 e 920 pixel) sparivano sia le icone sia i nomi | `index.template.html` (`.ltabs .ti`), `style.css` |
+
 ## Dashboard
 
 `dashboard.html` (online su `/Smashduo/dashboard.html`): giocatori online in tempo reale (presenza del canale `sd-lobby`, divisi tra menu, partita online, contro la CPU e spettatori), grafico dell'ultima ora, giocatori totali/nuovi/attivi, partite al giorno, orari di gioco, modalità, leghe e classifica.

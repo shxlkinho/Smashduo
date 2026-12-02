@@ -471,11 +471,11 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 .emo{display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px;background:var(--p2);border:2px solid var(--line)}
 .emo canvas{width:42px;height:52px}.emo b{font:700 11px/1.1 var(--fp);text-transform:uppercase}.emo small{font-size:10px;color:var(--mut);display:flex;align-items:center;gap:2px}.emo small svg{width:10px;height:10px}
 .emo.on{border-color:#ffd400}.emo.lock{opacity:.6}
-@media (max-width:760px){.ltabs button span{display:none}.ltop .acct span{display:none}}
+
 @media (max-height:340px){.lseason{display:none}}
 .lhint{left:calc(var(--vw)*1.6);bottom:calc(var(--vh)*24 + 8px);transform:none}
-@media (max-width:920px){.ltabs svg{display:none}.ltabs button{font-size:10px !important;letter-spacing:0}}
-@media (max-width:640px){.ltabs button span{display:inline}.ltabs svg{display:block}.ltabs button span{display:none}}
+
+
 /* scheda super */
 .special{display:flex;flex-direction:column;gap:4px;background:rgba(255,255,255,.05);border-left:3px solid var(--sc,#ffd400);padding:7px 9px;border-radius:6px;font-size:12.5px;line-height:1.35}
 .special .supT{font:900 13px/1 Nunito,system-ui,sans-serif;color:var(--sc,#ffd400);text-transform:uppercase;letter-spacing:.04em}
@@ -685,3 +685,12 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 #actBtn.hot .rb{stroke:#ff3d5a}
 .cg #supBtn,.spec #supBtn{}
 #meter{display:none!important}
+
+/* v1.6.4: barra in alto del menu, icone sempre visibili (sotto c'è il nome se c'è spazio) */
+.ltabs button{flex-direction:column;gap:2px !important;min-height:44px !important;padding:4px 2px !important;border-radius:10px;color:#e9edf5}
+.ltabs .ti{display:block !important;width:20px !important;height:20px !important;color:var(--ic);--icf:color-mix(in srgb,var(--ic) 28%,transparent);flex:none}
+.ltabs button span{font-size:10px;line-height:1;letter-spacing:.02em;max-width:100%}
+.ltabs button.on{border-radius:10px}.ltabs button.on .ti{color:#14141c;--icf:rgba(0,0,0,.12)}
+.ltop .icbtn{border-radius:10px}.ltop .icbtn svg{width:20px;height:20px}
+@media (max-width:790px){.ltabs button span{display:none}.ltabs button{min-height:40px !important}.ltop .acct span{display:none}}
+@media (max-height:340px){.ltabs button span{display:none}}

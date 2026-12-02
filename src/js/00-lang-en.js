@@ -1,7 +1,7 @@
 /* ============ ENGLISH ============ chiave = testo italiano del gioco, valore = traduzione. {} = parte variabile */
 LANGS.en={
 /* --- inizio, menu, generale --- */
-'Beach volley arcade · 2 contro 2':'Arcade beach volleyball · 2 vs 2','Tocca per iniziare':'Tap to start','v1.6.3 · Gioca col tuo giocatore':'v1.6.3 · Play as your own player',
+'Beach volley arcade · 2 contro 2':'Arcade beach volleyball · 2 vs 2','Tocca per iniziare':'Tap to start','v1.6.4 · Gioca col tuo giocatore':'v1.6.4 · Play as your own player',
 'Salva i progressi':'Save your progress','Stagione 1':'Season 1','Livello {}':'Level {}','Livello':'Level','Modalità':'Mode','▲ Scorri in su per cambiare modalità':'▲ Swipe up to change mode','Scegli la modalità':'Choose a mode',
 'Gioca online':'Play online','Contro giocatori veri · 3 minuti':'Against real players · 3 minutes','Contro la CPU':'Against the CPU','Scegli tu':'Your choice','Partita libera':'Free match','Squadra, campo e punti':'Team, court and points',
 'Tutorial e prove libere':'Tutorial and free practice','Da solo':'Solo','DA SOLO':'SOLO','Negozio emote':'Emote shop','Il tuo nickname':'Your nickname','Lo vedono gli avversari online, gli amici e la classifica.':'Online opponents, friends and the leaderboard will see it.',
@@ -9,7 +9,7 @@ LANGS.en={
 'Continua con Google':'Continue with Google','Serve avere almeno 14 anni. Il gioco resta giocabile anche come ospite.':'You must be at least 14. You can still play as a guest.','Gioca ▶':'Play ▶','Il mio giocatore':'My player',
 'Le opzioni con il prezzo si provano gratis: si comprano per salvarle.':'Items with a price can be tried for free: buy them to save them.','Partita rapida':'Quick match','Crea stanza':'Create room','Invita (link)':'Invite (link)','Entra con codice':'Join with code',
 'Partita rapida 2v2':'Quick match 2v2','Crea lobby con amici':'Create lobby with friends','Entra in una lobby':'Join a lobby','Il tuo codice amico':'Your friend code','Classifica globale':'Global leaderboard','Pass Stagione 1':'Season 1 Pass',
-'Smash Duo v1.6.3':'Smash Duo v1.6.3','👁 Stai guardando':'👁 Spectating','Cambia squadra':'Change team','Ospite':'Guest','Lobby':'Lobby','Missioni':'Missions','Pass':'Pass','Negozio':'Shop','Team':'Team','Amici':'Friends','Profilo':'Profile',
+'Smash Duo v1.6.4':'Smash Duo v1.6.4','👁 Stai guardando':'👁 Spectating','Cambia squadra':'Change team','Ospite':'Guest','Lobby':'Lobby','Missioni':'Missions','Pass':'Pass','Negozio':'Shop','Team':'Team','Amici':'Friends','Profilo':'Profile',
 'Giocatore':'Player','Personalizza':'Customize','Gruppo':'Party','Chat':'Chat','Emote':'Emote','Online':'Online','PRONTO':'READY','Pronto':'Ready','Ranked':'Ranked','Nuovo':'New','Allenamento':'Practice','ALLENAMENTO':'PRACTICE','Chiudi':'Close','Salva':'Save','Privacy':'Privacy',
 'Esci':'Exit','Squadra':'Team','Campo':'Court','CAMPO':'COURT','Compra':'Buy','Annulla':'Cancel','Classifica':'Leaderboard','Copia':'Copy','Aggiungi':'Add','Giocatori':'Players','Premium':'Premium','Campi':'Courts','Gemme':'Gems','Bonus':'Bonus','Opzioni':'Options',
 'Tocca':'Tap','Pausa':'Pause','Riprendi':'Resume','Ricomincia':'Restart','Comandi':'Controls','Vittoria':'Victory','Sconfitta':'Defeat','VITTORIA':'VICTORY','SCONFITTA':'DEFEAT','Rivincita':'Rematch','Menu':'Menu','Muoviti':'Move','Tempismo':'Timing','Mira':'Aim','Spazio':'Space',
