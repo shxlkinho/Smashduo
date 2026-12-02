@@ -16,7 +16,8 @@ python3 tests/p2p_test.py     # collegamento diretto WebRTC, traffico Supabase, 
 python3 tests/party_test.py   # gruppo di amici, chat, ricerca partita in gruppo
 python3 tests/visual_test.py  # VS, ping, Star Player, super parabili, blocco orizzontale
 python3 tests/v16_test.py
-python3 tests/v161_test.py     # benvenuto con video della super, solo il proprio giocatore, Partita libera
+python3 tests/v161_test.py
+python3 tests/lang_test.py     # benvenuto con video della super, solo il proprio giocatore, Partita libera
 ```
 
 `dist/index.html` è il file unico da pubblicare: va bene per il browser, per l'artifact e come `www/index.html` in Capacitor.
@@ -149,6 +150,15 @@ Finché non è applicato, un gruppo che preme PRONTO in 2v2 finisce in una lobby
 | Tolto del tutto l'aiuto "Assistita" che faceva correre da soli verso la palla | `13-human.js`, `27-ui-options.js`, `03-save.js` |
 | **Developer Gift**: stella da mettere sul petto, solo per i Game Tester (Christian0577, Samuel). Al primo avvio compare HAI RICEVUTO UN DONO → Apri → stella e ringraziamento → Equipaggia/Chiudi. Poi si trova nel creatore, scheda Extra, gruppo Petto | `44-gift.js`, `02-data.js` (`CUST.chest`), `07-sprites.js` |
 | Versione online `NETV` 6: chi ha la v1.6 deve riaprire il gioco per giocare online con la v1.6.1 | `30-net.js` |
+
+## Novità v1.6.2
+
+| Novità | Dove |
+| --- | --- |
+| **Lingue**: italiano e inglese. Al primo avvio la lingua è quella del telefono (italiano se il telefono è in italiano, altrimenti inglese); si cambia dalla schermata iniziale e dalle Opzioni | `00-i18n.js` (`tr`, `setLang`), `00zz-i18n-go.js`, `27-ui-options.js` |
+| Le traduzioni sono un dizionario "frase italiana → traduzione": la pagina, i testi che cambiano e le scritte disegnate nel campo si traducono da soli. `{}` = parte variabile | `00-lang-en.js` |
+| **Aggiungere una lingua** (francese, turco, portoghese…): copia `00-lang-en.js` in `00-lang-xx.js`, cambia `LANGS.en` in `LANGS.xx` e traduci i valori (le chiavi restano in italiano), poi aggiungi `['xx','Nome']` a `LANG_LIST` in `00-i18n.js` | `src/js/` |
+| Schermata iniziale: palla infuocata dell'icona (senza sfondo) a destra, sopra il gioco dietro | `index.template.html` (`.tBall`) |
 
 ## Dashboard
 

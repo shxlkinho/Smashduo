@@ -654,3 +654,10 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 @keyframes gSpin{to{transform:scale(1) rotate(360deg)}}
 @keyframes gTw{0%,100%{opacity:0;transform:scale(.4) rotate(45deg)}50%{opacity:1;transform:scale(1.2) rotate(45deg)}}
 .opt.wide{grid-column:1/-1}.opt>p{flex:1;min-width:0}
+
+/* v1.6.2: palla infuocata nella schermata iniziale e scelta lingua */
+.tBall{position:absolute;right:calc(var(--vw)*6);top:50%;height:calc(var(--vh)*62);transform:translateY(-50%) rotate(-4deg);image-rendering:pixelated;filter:drop-shadow(8px 8px 0 rgba(0,0,0,.45));animation:tBall 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes tBall{0%,100%{transform:translateY(-50%) rotate(-4deg)}50%{transform:translateY(-56%) rotate(2deg)}}
+.tLang{position:absolute;left:calc(var(--vw)*7);top:calc(var(--vh)*5);display:flex;gap:6px}
+.tLang button{background:rgba(0,0,0,.55);border:2px solid #fff3;color:#fff;font:800 13px/1 var(--fp);padding:8px 12px;text-transform:uppercase;letter-spacing:.06em}
+.tLang button.on{background:#ffd400;color:#111;border-color:#000}

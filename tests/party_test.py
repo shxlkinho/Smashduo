@@ -15,7 +15,7 @@ FAKE = """([uid,nick,friend,fnick,rpcMode])=>{ON.user={id:uid};ON.prof={nickname
 async def run(rpcMode):
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-        ctx = [await b.new_context(viewport={'width': 844, 'height': 390}) for _ in range(2)]
+        ctx = [await b.new_context(locale='it-IT', viewport={'width': 844, 'height': 390}) for _ in range(2)]
         pg = [await c.new_page() for c in ctx]; errs = []
         uids = ['uA', 'uB']
         async def deliver(dst, fn, msg):
