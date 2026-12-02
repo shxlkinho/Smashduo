@@ -138,3 +138,8 @@ Finché non è applicato, un gruppo che preme PRONTO in 2v2 finisce in una lobby
 | **Messaggio di benvenuto** una sola volta: spiega la novità, fa scegliere il tipo di personaggio e mostra a destra il **video della super** di quel tipo | `42-supervid.js` (`openWelcome`, `superVid`) |
 | Il video della super c'è anche nel creatore, scheda Classe | `23-ui-creator.js` |
 | Tolte dal negozio le skin dei vecchi personaggi | `26-ui-shop.js` |
+
+## Dashboard
+
+`dashboard.html` (online su `/Smashduo/dashboard.html`): giocatori online in tempo reale (presenza del canale `sd-lobby`, divisi tra menu, partita online, contro la CPU e spettatori), grafico dell'ultima ora, giocatori totali/nuovi/attivi, partite al giorno, orari di gioco, modalità, leghe e classifica.
+I numeri dal database arrivano dalla funzione `dash_stats()`: va applicato `supabase/004_dashboard.sql` (solo conteggi, nessun dato personale).

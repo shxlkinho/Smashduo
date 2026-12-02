@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Smash Duo · Dashboard</title>
+<style>
+:root{--bg:#0c0e13;--surface:#151922;--surface2:#1c2230;--line:#2c3549;--grid:#232a3a;--text:#efefef;--text2:#9ca4b6;--s1:#338ced;--s2:#e76624;--good:#0aac23;--warn:#d28e05;--crit:#e5484d;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:500 14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:12px 16px;background:rgba(12,14,19,.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+header h1{margin:0;font-size:18px;font-weight:800;letter-spacing:.01em}
+header h1 span{color:#ffd400}
+.live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text2)}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--text2)}
+.live.on i{background:var(--good);box-shadow:0 0 0 0 rgba(10,172,35,.6);animation:pulse 1.6s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px rgba(10,172,35,0)}100%{box-shadow:0 0 0 0 rgba(10,172,35,0)}}
+.sp{flex:1}
+button{font:inherit;color:var(--text);background:var(--surface2);border:1px solid var(--line);border-radius:8px;padding:6px 12px;cursor:pointer}
+button:hover{border-color:#4a5672}
+main{max-width:1180px;margin:0 auto;padding:16px;display:grid;gap:16px}
+h2{margin:6px 0 0;font-size:13px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.08em}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.kpi small{display:block;color:var(--text2);font-size:12px;font-weight:600}
+.kpi b{display:block;font-size:28px;font-weight:800;line-height:1.1;margin-top:4px;font-variant-numeric:tabular-nums}
+.kpi em{font-style:normal;font-size:12px;color:var(--text2)}
+.kpi.hero{grid-column:span 2;background:linear-gradient(135deg,#17305e,#151922 70%)}
+.kpi.hero b{font-size:52px}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 14px 10px;min-width:0}
+.card h3{margin:0;font-size:15px;font-weight:700}
+.card p.sub{margin:2px 0 8px;color:var(--text2);font-size:12px}
+.legend{display:flex;gap:14px;font-size:12px;color:var(--text2);margin:0 0 6px}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:5px;vertical-align:-1px}
+.chart{position:relative}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.chart text{fill:var(--text2);font-size:11px}
+.tip{position:absolute;pointer-events:none;background:#0b0e16;border:1px solid var(--line);border-radius:8px;padding:6px 9px;font-size:12px;white-space:nowrap;transform:translate(-50%,-110%);opacity:0;transition:opacity .1s;z-index:3}
+.tip b{color:var(--text)}.tip span{color:var(--text2)}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{text-align:left;padding:7px 6px;border-bottom:1px solid var(--grid)}
+th{color:var(--text2);font-weight:600;font-size:12px}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+.note{background:#2a1f08;border:1px solid #5a4210;color:#f2d38a;border-radius:10px;padding:10px 12px;font-size:13px}
+.note code{background:rgba(0,0,0,.3);padding:1px 5px;border-radius:4px}
+.status{display:inline-flex;align-items:center;gap:6px}
+footer{color:var(--text2);font-size:12px;text-align:center;padding:4px 0 20px}
+@media (max-width:520px){.kpi.hero{grid-column:span 2}.cards{grid-template-columns:1fr}.kpi b{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Smash Duo <span>·</span> Dashboard</h1>
+  <span class="live" id="live"><i></i><span id="liveTxt">Collegamento…</span></span>
+  <span class="sp"></span>
+  <span class="live" id="upd"></span>
+  <button id="refresh">Aggiorna</button>
+</header>
+<main>
+  <h2>Adesso</h2>
+  <div class="kpis">
+    <div class="kpi hero"><small>Giocatori online ora</small><b id="kOnline">–</b><em id="kOnlineSub">in tempo reale</em></div>
+    <div class="kpi"><small>In partita online</small><b id="kPlay">–</b></div>
+    <div class="kpi"><small>Contro la CPU</small><b id="kCpu">–</b></div>
+    <div class="kpi"><small>Nel menu</small><b id="kMenu">–</b></div>
+    <div class="kpi"><small>In ricerca partita</small><b id="kSearch">–</b></div>
+    <div class="kpi"><small>Spettatori</small><b id="kSpec">–</b></div>
+  </div>
+  <div class="card"><h3>Giocatori online</h3><p class="sub">Ultimi 60 minuti, un punto ogni 15 secondi (registrati mentre questa pagina è aperta)</p><div class="chart" id="cOnline"></div></div>
+
+  <h2>Giocatori e partite</h2>
+  <div id="noStats" class="note" hidden>Per i numeri dal database serve applicare <code>supabase/004_dashboard.sql</code> su Supabase (SQL Editor → incolla → Run). I giocatori online qui sopra funzionano già.</div>
+  <div class="kpis">
+    <div class="kpi"><small>Giocatori totali</small><b id="kTot">–</b><em id="kNew7">–</em></div>
+    <div class="kpi"><small>Nuovi oggi</small><b id="kNewT">–</b></div>
+    <div class="kpi"><small>Attivi oggi</small><b id="kActT">–</b><em id="kAct7">–</em></div>
+    <div class="kpi"><small>Partite oggi</small><b id="kMatT">–</b><em id="kMat7">–</em></div>
+    <div class="kpi"><small>Partite totali</small><b id="kMatTot">–</b></div>
+    <div class="kpi"><small>Amicizie · Team</small><b id="kSoc">–</b></div>
+  </div>
+  <div class="cards">
+    <div class="card"><h3>Partite al giorno</h3><p class="sub">Ultimi 14 giorni</p><div class="chart" id="cDays"></div></div>
+    <div class="card"><h3>Giocatori al giorno</h3><p class="sub">Attivi (hanno giocato) e nuovi iscritti, ultimi 14 giorni</p>
+      <div class="legend"><span><i style="background:var(--s1)"></i>Attivi</span><span><i style="background:var(--s2)"></i>Nuovi</span></div><div class="chart" id="cPlayers"></div></div>
+    <div class="card"><h3>Quando si gioca</h3><p class="sub">Partite per ora del giorno, ultimi 7 giorni (ora italiana)</p><div class="chart" id="cHours"></div></div>
+    <div class="card"><h3>Modalità</h3><p class="sub">Partite per modalità, ultimi 7 giorni</p><div class="chart" id="cModes"></div></div>
+    <div class="card"><h3>Leghe</h3><p class="sub">Giocatori che hanno giocato almeno una partita, per lega</p><div class="chart" id="cLeagues"></div></div>
+    <div class="card"><h3>Classifica</h3><p class="sub">I primi 10</p><div id="top"></div></div>
+  </div>
+  <footer>Solo numeri aggregati e la classifica pubblica: nessun dato personale. Questa pagina non crea account e non conta come giocatore online.</footer>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js"></script>
+<script>
+const SB_URL='https://kjrzwmhghvrbevpeeisx.supabase.co',SB_KEY='sb_publishable_PA3HMP0lZamKciPDo8gW3Q_8kmJnTqZ';
+const $=s=>document.querySelector(s),fmt=n=>n==null?'–':Number(n).toLocaleString('it-IT');
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const MODES={online2:'Online',ranked2:'Ranked',open2:'Partita libera 2v2',open3:'Partita libera 3v3',online1:'Online 1v1'};
+let sb=null,lobby=null,stats=null,hist=[];
+try{hist=JSON.parse(localStorage.getItem('sd_dash_hist')||'[]')}catch(e){hist=[]}
+/* ---------------- grafici in SVG (barre, linee, tooltip) ---------------- */
+function tip(el){let t=el.querySelector('.tip');if(!t){t=document.createElement('div');t.className='tip';el.appendChild(t)}return t}
+function niceMax(v){if(v<=4)return 4;const p=Math.pow(10,Math.floor(Math.log10(v))),m=v/p;return(m<=2?2:m<=5?5:10)*p}
+function axisY(W,H,L,T,B,max,ticks=max%4===0?4:5){let s='';for(let i=0;i<=ticks;i++){const v=max*i/ticks,y=H-B-(H-B-T)*i/ticks;s+=`<line x1="${L}" x2="${W-6}" y1="${y}" y2="${y}" stroke="var(--grid)" stroke-width="1"/><text x="${L-6}" y="${y+4}" text-anchor="end">${fmt(Math.round(v))}</text>`}return s}
+/* barre verticali: una sola misura */
+function bars(el,labels,vals,{color='var(--s1)',name='Partite',every=1}={}){const W=Math.max(260,el.clientWidth||560),H=220;every=Math.max(every,Math.ceil(vals.length*34/W));const L=36,T=10,B=26,n=vals.length,max=niceMax(Math.max(1,...vals)),bw=(W-L-6)/n,gap=2;
+ let s=axisY(W,H,L,T,B,max);vals.forEach((v,i)=>{const h=(H-B-T)*v/max,x=L+i*bw+gap/2,w=Math.max(1,bw-gap),y=H-B-h,r=Math.min(4,w/2,h);
+  s+=v>0?`<path d="M${x},${H-B} V${y+r} Q${x},${y} ${x+r},${y} H${x+w-r} Q${x+w},${y} ${x+w},${y+r} V${H-B} Z" fill="${color}"/>`:'';
+  s+=`<rect class="hit" data-i="${i}" x="${L+i*bw}" y="${T}" width="${bw}" height="${H-B-T}" fill="transparent"/>`;
+  if(i%every===0)s+=`<text x="${L+i*bw+bw/2}" y="${H-8}" text-anchor="middle">${esc(labels[i])}</text>`});
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${esc(name)}">${s}</svg>`;const t=tip(el);
+ el.querySelectorAll('.hit').forEach(r=>{r.onmouseenter=r.ontouchstart=()=>{const i=+r.dataset.i,b=r.getBoundingClientRect(),e=el.getBoundingClientRect();t.innerHTML=`<span>${esc(labels[i])}</span><br><b>${fmt(vals[i])}</b> <span>${esc(name)}</span>`;t.style.left=(b.left-e.left+b.width/2)+'px';t.style.top=(b.top-e.top+12)+'px';t.style.opacity=1;r.setAttribute('fill','rgba(255,255,255,.05)')};r.onmouseleave=()=>{t.style.opacity=0;r.setAttribute('fill','transparent')}})}
+/* barre orizzontali con etichetta */
+function hbars(el,rows,{color='var(--s1)',name=''}={}){const max=Math.max(1,...rows.map(r=>r[1]));el.innerHTML=rows.length?rows.map(([l,v])=>`<div style="display:grid;grid-template-columns:130px 1fr 44px;align-items:center;gap:8px;margin:7px 0" title="${esc(l)}: ${fmt(v)} ${esc(name)}"><span style="color:var(--text2);font-size:12px">${esc(l)}</span><span style="height:16px;background:var(--grid);border-radius:4px;overflow:hidden"><span style="display:block;height:100%;width:${v/max*100}%;background:${color};border-radius:0 4px 4px 0"></span></span><b style="text-align:right;font-variant-numeric:tabular-nums">${fmt(v)}</b></div>`).join(''):'<p class="sub">Ancora nessun dato</p>'}
+/* linee con crosshair */
+function lines(el,labels,series,{area=false,every=1}={}){const W=Math.max(260,el.clientWidth||560),H=220;every=Math.max(every,Math.ceil(labels.length*44/W));const L=36,T=10,B=26,n=labels.length,max=niceMax(Math.max(1,...series.flatMap(s=>s.v))),X=i=>L+(n<2?0:(W-L-12)*i/(n-1)),Y=v=>H-B-(H-B-T)*v/max;
+ let s=axisY(W,H,L,T,B,max);labels.forEach((lb,i)=>{if(i%every===0)s+=`<text x="${X(i)}" y="${H-8}" text-anchor="middle">${esc(lb)}</text>`});
+ series.forEach(se=>{const d=se.v.map((v,i)=>(i?'L':'M')+X(i).toFixed(1)+','+Y(v).toFixed(1)).join(' ');if(area&&n)s+=`<path d="${d} L${X(n-1)},${H-B} L${X(0)},${H-B} Z" fill="${se.c}" opacity=".16"/>`;s+=`<path d="${d}" fill="none" stroke="${se.c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`});
+ s+=`<line class="xh" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="#5b6478" stroke-dasharray="3 3" opacity="0"/>`+series.map((se,k)=>`<circle class="dot${k}" r="4.5" fill="${se.c}" stroke="var(--surface)" stroke-width="2" opacity="0"/>`).join('');
+ s+=`<rect class="ov" x="${L}" y="${T}" width="${W-L}" height="${H-B-T}" fill="transparent"/>`;
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img">${s}</svg>`;if(!n)return;const svg=el.querySelector('svg'),t=tip(el),xh=svg.querySelector('.xh');
+ const move=ev=>{const p=ev.touches?ev.touches[0]:ev,r=svg.getBoundingClientRect(),x=(p.clientX-r.left)/r.width*W;const i=Math.max(0,Math.min(n-1,Math.round((x-L)/((W-L-12)/Math.max(1,n-1)))));
+  xh.setAttribute('x1',X(i));xh.setAttribute('x2',X(i));xh.setAttribute('opacity',1);series.forEach((se,k)=>{const c=svg.querySelector('.dot'+k);c.setAttribute('cx',X(i));c.setAttribute('cy',Y(se.v[i]));c.setAttribute('opacity',1)});
+  t.innerHTML=`<span>${esc(labels[i])}</span><br>`+series.map(se=>`<b>${fmt(se.v[i])}</b> <span>${esc(se.n)}</span>`).join('<br>');const e=el.getBoundingClientRect();t.style.left=(X(i)/W*r.width+r.left-e.left)+'px';t.style.top=(Y(Math.max(...series.map(se=>se.v[i])))/H*r.height+r.top-e.top)+'px';t.style.opacity=1};
+ const out=()=>{t.style.opacity=0;xh.setAttribute('opacity',0);series.forEach((se,k)=>svg.querySelector('.dot'+k).setAttribute('opacity',0))};
+ const ov=svg.querySelector('.ov');ov.onmousemove=move;ov.ontouchmove=move;ov.ontouchstart=move;ov.onmouseleave=out;ov.ontouchend=()=>setTimeout(out,1200)}
+/* ---------------- online in tempo reale (presenza del canale della lobby) ---------------- */
+function presenceCounts(){const st=lobby?lobby.presenceState():{},c={tot:0,online:0,match:0,menu:0,spec:0};for(const k in st){const p=st[k][st[k].length-1]||{};c.tot++;c[p.s]=(c[p.s]||0)+1}return c}
+function renderNow(){const c=presenceCounts();$('#kOnline').textContent=fmt(c.tot);$('#kPlay').textContent=fmt(c.online);$('#kCpu').textContent=fmt(c.match);$('#kMenu').textContent=fmt(c.menu);$('#kSpec').textContent=fmt(c.spec);
+ $('#kSearch').textContent=stats?fmt(stats.searching):'–';const peak=Math.max(0,...hist.map(h=>h[1]));$('#kOnlineSub').textContent='in tempo reale · picco ultima ora '+fmt(Math.max(peak,c.tot))}
+function sample(){const c=presenceCounts(),now=Date.now();hist.push([now,c.tot]);hist=hist.filter(h=>now-h[0]<3600e3);try{localStorage.setItem('sd_dash_hist',JSON.stringify(hist))}catch(e){}
+ const lab=hist.map(h=>new Date(h[0]).toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'}));lines($('#cOnline'),lab,[{n:'online',c:'var(--s1)',v:hist.map(h=>h[1])}],{area:true,every:Math.max(1,Math.ceil(hist.length/8))});renderNow()}
+function connectLive(){lobby=sb.channel('sd-lobby');lobby.on('presence',{event:'sync'},renderNow);lobby.subscribe(st=>{const on=st==='SUBSCRIBED';$('#live').classList.toggle('on',on);$('#liveTxt').textContent=on?'In diretta':'Riconnessione…';if(on)setTimeout(sample,1500)})}
+/* ---------------- numeri dal database ---------------- */
+async function loadStats(){const {data,error}=await sb.rpc('dash_stats');if(error){$('#noStats').hidden=false;return}$('#noStats').hidden=true;stats=data;const s=data;
+ $('#kTot').textContent=fmt(s.players_total);$('#kNew7').textContent='+'+fmt(s.new_7d)+' negli ultimi 7 giorni';$('#kNewT').textContent=fmt(s.new_today);$('#kActT').textContent=fmt(s.active_today);$('#kAct7').textContent=fmt(s.active_7d)+' negli ultimi 7 giorni';
+ $('#kMatT').textContent=fmt(s.matches_today);$('#kMat7').textContent=fmt(s.matches_7d)+' negli ultimi 7 giorni';$('#kMatTot').textContent=fmt(s.matches_total);$('#kSoc').textContent=fmt(s.friendships)+' · '+fmt(s.teams_total);
+ const days=s.days||[],dl=days.map(d=>{const x=new Date(d.day+'T12:00:00');return x.toLocaleDateString('it-IT',{day:'numeric',month:'short'})});
+ bars($('#cDays'),dl,days.map(d=>d.matches),{name:'partite',every:2});
+ lines($('#cPlayers'),dl,[{n:'attivi',c:'var(--s1)',v:days.map(d=>d.active)},{n:'nuovi',c:'var(--s2)',v:days.map(d=>d.new_players)}],{every:2});
+ const hrs=s.hours||[];bars($('#cHours'),hrs.map(h=>String(h.hour).padStart(2,'0')),hrs.map(h=>h.matches),{name:'partite',every:3});
+ hbars($('#cModes'),Object.entries(s.modes||{}).sort((a,b)=>b[1]-a[1]).map(([k,v])=>[MODES[k]||k,v]),{name:'partite'});
+ hbars($('#cLeagues'),Object.entries(s.leagues||{}),{name:'giocatori'});
+ $('#top').innerHTML=(s.top||[]).length?`<table><thead><tr><th>#</th><th>Giocatore</th><th class="n">Punti</th><th class="n">Vinte</th><th class="n">Partite</th></tr></thead><tbody>${s.top.map(r=>`<tr><td>${r.pos}</td><td>${r.tag?'['+esc(r.tag)+'] ':''}${esc(r.nickname)}</td><td class="n">${fmt(r.rating)}</td><td class="n">${fmt(r.wins)}</td><td class="n">${fmt(r.matches)}</td></tr>`).join('')}</tbody></table>`:'<p class="sub">Ancora nessuno in classifica</p>';
+ renderNow();$('#upd').textContent='Aggiornato alle '+new Date().toLocaleTimeString('it-IT',{hour:'2-digit',minute:'2-digit'})}
+function start(){if(!window.supabase){$('#liveTxt').textContent='Libreria non caricata';return}
+ sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{persistSession:false,autoRefreshToken:false}});connectLive();loadStats();setInterval(sample,15000);setInterval(loadStats,60000)}
+$('#refresh').onclick=()=>{loadStats();sample()};
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{if(stats)loadStats();sample()},250)});
+start();
+</script>
+</body>
+</html>
