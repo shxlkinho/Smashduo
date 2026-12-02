@@ -1759,7 +1759,7 @@ function renderShop(){$$('#shopTabs button').forEach(b=>b.classList.toggle('on',
 /* --- opzioni --- */
 function openOpts(){renderOpts();show('opts')}
 function renderOpts(){const T=(k,n,d)=>`<div class="opt"><p>${n}<small>${d}</small></p><button class="tog${S.set[k]?' on':''}" data-k="${k}" aria-label="${n}"></button></div>`;
- $('#optsBody').innerHTML=T('sfx','Effetti sonori','Colpi, fischio, tifo')+T('music','Musica','Lobby: Fischi in Spiaggia · Partita: Beethoven in 8 bit')+T('vib','Vibrazione','Sulle schiacciate, se il telefono la supporta')+`<div class="opt"><p>Orientamento<small>Il gioco resta sempre in orizzontale. Se col telefono girato lo vedi capovolto, scegli "Capovolto"</small></p><div class="seg" id="segFl"></div></div><div class="opt"><p>Aiuto<small>Assistita: se non tocchi il joystick corri da solo verso la palla</small></p><div class="seg" id="segAs"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div>`;
+ $('#optsBody').innerHTML=T('sfx','Effetti sonori','Colpi, fischio, tifo')+T('music','Musica','Lobby: Fischi in Spiaggia · Partita: Sfida in Do minore e Salto nel Sole, alternati')+T('vib','Vibrazione','Sulle schiacciate, se il telefono la supporta')+`<div class="opt"><p>Orientamento<small>Il gioco resta sempre in orizzontale. Se col telefono girato lo vedi capovolto, scegli "Capovolto"</small></p><div class="seg" id="segFl"></div></div><div class="opt"><p>Aiuto<small>Assistita: se non tocchi il joystick corri da solo verso la palla</small></p><div class="seg" id="segAs"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div>`;
  $$('#optsBody .tog').forEach(b=>b.onclick=()=>{S.set[b.dataset.k]=S.set[b.dataset.k]?0:1;save();SFX.click();if(b.dataset.k==='music')playMusic(screen==='game'?'match':'menu');renderOpts()});
  seg($('#segFl'),'',[0,1,2],['Auto','Normale','Capovolto'],()=>S.set.flip|0,v=>{S.set.flip=v;save();layout();setTimeout(renderOpts)});
  seg($('#segAs'),'',[0,1],['Manuale','Assistita'],()=>S.set.assist,v=>{S.set.assist=v;setTimeout(renderOpts)});
@@ -2623,7 +2623,7 @@ function chipBar(ac,out,lead,k,sec,i,t0){const T=TRACKS[k],NS=T.steps||16,st=60/
   if(T.pizz&&T.pizz[j])ch.forEach((m,q)=>iPizz(ac,out,t+q*.006,mtof(m+12),.07));
   if(T.arp)iTone(ac,out,t,mtof(ch[j%3]+24),st*.8,'square',.03,3200);
   const n=bar[j];if(n!==N_&&n>0){let len=1;while(j+len<NS&&bar[j+len]===-1)len++;const d=len*st*.95,f=mtof(n);
-   if(T.voice==='whistle')iWhistle(ac,lead,t,f,d);else if(T.voice==='marimba')iMarimba(ac,lead,t,f,d);else if(T.voice==='epiano')iEP(ac,lead,t,f,d);else if(T.voice==='brass')iBrass(ac,lead,t,f,d,.075,true);
+   if(T.voice==='whistle')iWhistle(ac,lead,t,f,d);else if(T.voice==='marimba')iMarimba(ac,lead,t,f,d);else if(T.voice==='epiano')iEP(ac,lead,t,f,d);else if(T.voice==='brass')iBrass(ac,lead,t,f,d,.075,true);else if(T.voice==='supersaw')iSupersaw(ac,lead,t,f,d);
    else{iTone(ac,lead,t,f,d,'square',.07,3600);iTone(ac,lead,t,f*1.005,d,'square',.03,2400)}}}
  return NS*st}
 /* rete: volume musica + eco sulla melodia */
@@ -2652,9 +2652,25 @@ TRACKS.beethoven={bpm:168,swing:0,
   form:[['A','B'],['A','B'],['C','C'],['A','B']],
   bass:[0,0,12,0,0,0,12,0,0,0,12,0,0,7,12,7],bassWave:'square',bassV:.13,bassCut:900,bassLen:.9,
   kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],clap:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],hat:[1,1,2,1,1,1,2,1,1,1,2,1,1,1,2,1],crash:1,voice:'square'};
-const MATCH_TRACKS=['beethoven'];
+/* "Salto nel Sole": pezzo originale in stile electro house melodica (quella dei canali di musica libera per video),
+   128 BPM, Do maggiore (La min - Fa - Do - Sol), lead "supersaw" a tre oscillatori, basso in levare, accordi pizzicati.
+   Melodia e arrangiamento sono nuovi, non copiati da nessun brano. */
+TRACKS.sole={bpm:128,swing:0,
+  chords:{A:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]],B:[[57,60,64],[53,57,60],[48,52,55],[55,59,62]]},
+  lead:{A:[[76,-1,N_,76,N_,74,N_,72,-1,-1,74,-1,76,-1,79,-1],[77,-1,N_,76,N_,74,N_,72,-1,-1,69,-1,72,-1,-1,-1],[72,-1,N_,74,N_,76,N_,79,-1,-1,76,-1,74,-1,72,-1],[74,-1,-1,-1,71,-1,74,-1,79,-1,-1,-1,N_,N_,N_,N_]],
+        A2:[[76,-1,N_,76,N_,74,N_,72,-1,-1,74,-1,76,-1,79,-1],[77,-1,N_,76,N_,74,N_,72,-1,-1,69,-1,72,-1,-1,-1],[72,-1,N_,74,N_,76,N_,79,-1,-1,76,-1,74,-1,72,-1],[74,-1,76,-1,79,-1,83,-1,86,-1,-1,-1,N_,N_,N_,N_]],
+        B:[[81,N_,81,N_,79,N_,76,-1,N_,76,79,-1,81,-1,84,-1],[84,N_,84,N_,81,N_,77,-1,N_,77,81,-1,84,-1,86,-1],[88,-1,86,-1,84,-1,79,-1,N_,79,81,-1,84,-1,-1,-1],[83,-1,81,-1,79,-1,74,-1,79,-1,83,-1,86,-1,-1,-1]]},
+  form:[['A','A2'],['B','B'],['A','A2'],['B','B']],
+  bass:[N_,N_,0,N_,N_,N_,0,N_,N_,N_,0,N_,N_,N_,0,12],bassWave:'sawtooth',bassV:.15,bassCut:800,bassLen:1.6,
+  kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],clap:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],hat:[0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,1],
+  pluck:[0,0,1,0,0,0,1,0,0,0,1,0,0,1,0,0],crash:1,voice:'supersaw'};
+const MATCH_TRACKS=['beethoven','sole'];
+/* a ogni partita nuova si alternano i due brani (lo stesso brano resta se la musica riparte durante la partita) */
 const MROT={seed:null,k:null};
-function matchTrack(){return'beethoven'}
+function matchTrack(){const seed=GM&&GM.seed;if(MROT.k&&MROT.seed===seed)return MROT.k;MROT.seed=seed;const i=((S.mrot|0)+1)%MATCH_TRACKS.length;S.mrot=i;try{save()}catch(e){}return MROT.k=MATCH_TRACKS[i]}
+function iSupersaw(ac,out,t,f,d,v=.045){const fl=ac.createBiquadFilter(),g=ac.createGain();fl.type='lowpass';fl.Q.value=.8;fl.frequency.setValueAtTime(1800,t);fl.frequency.exponentialRampToValueAtTime(4200,t+.02);fl.frequency.exponentialRampToValueAtTime(2400,t+Math.max(.05,d));
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.setValueAtTime(v*.8,t+Math.max(.02,d-.04));g.gain.exponentialRampToValueAtTime(.0001,t+d+.12);
+ [-14,0,14,1200].forEach(dt=>{const o=ac.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f,t);o.detune.value=dt;o.connect(fl);o.start(t);o.stop(t+d+.15)});fl.connect(g);g.connect(out)}
 /* --- strumenti nuovi --- */
 function iMarimba(ac,out,t,f,d,v=.16){const L=Math.min(.55,d+.15);[[1,v],[4.01,v*.22],[2.01,v*.12]].forEach(([m,a],q)=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f*m,t);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+(q?L*.35:L));o.connect(g);g.connect(out);o.start(t);o.stop(t+L+.02)});
  if(d>.3){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f,t+.09);g.gain.setValueAtTime(.0001,t+.09);g.gain.exponentialRampToValueAtTime(v*.4,t+.1);g.gain.exponentialRampToValueAtTime(.0001,t+.09+Math.min(.45,d));o.connect(g);g.connect(out);o.start(t+.09);o.stop(t+.6)}}

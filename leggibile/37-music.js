@@ -277,6 +277,7 @@ function chipBar(ac, out, lead, k, sec, i, t0) {
       else if (T.voice === "marimba") iMarimba(ac, lead, t, f, d);
       else if (T.voice === "epiano") iEP(ac, lead, t, f, d);
       else if (T.voice === "brass") iBrass(ac, lead, t, f, d, 0.075, true);
+      else if (T.voice === "supersaw") iSupersaw(ac, lead, t, f, d);
       else {
         iTone(ac, lead, t, f, d, "square", 0.07, 3600);
         iTone(ac, lead, t, f * 1.005, d, "square", 0.03, 2400);
@@ -451,10 +452,101 @@ TRACKS.beethoven = {
   crash: 1,
   voice: "square",
 };
-const MATCH_TRACKS = ["beethoven"];
+/* "Salto nel Sole": pezzo originale in stile electro house melodica (quella dei canali di musica libera per video),
+   128 BPM, Do maggiore (La min - Fa - Do - Sol), lead "supersaw" a tre oscillatori, basso in levare, accordi pizzicati.
+   Melodia e arrangiamento sono nuovi, non copiati da nessun brano. */
+TRACKS.sole = {
+  bpm: 128,
+  swing: 0,
+  chords: {
+    A: [
+      [57, 60, 64],
+      [53, 57, 60],
+      [48, 52, 55],
+      [55, 59, 62],
+    ],
+    B: [
+      [57, 60, 64],
+      [53, 57, 60],
+      [48, 52, 55],
+      [55, 59, 62],
+    ],
+  },
+  lead: {
+    A: [
+      [76, -1, N_, 76, N_, 74, N_, 72, -1, -1, 74, -1, 76, -1, 79, -1],
+      [77, -1, N_, 76, N_, 74, N_, 72, -1, -1, 69, -1, 72, -1, -1, -1],
+      [72, -1, N_, 74, N_, 76, N_, 79, -1, -1, 76, -1, 74, -1, 72, -1],
+      [74, -1, -1, -1, 71, -1, 74, -1, 79, -1, -1, -1, N_, N_, N_, N_],
+    ],
+    A2: [
+      [76, -1, N_, 76, N_, 74, N_, 72, -1, -1, 74, -1, 76, -1, 79, -1],
+      [77, -1, N_, 76, N_, 74, N_, 72, -1, -1, 69, -1, 72, -1, -1, -1],
+      [72, -1, N_, 74, N_, 76, N_, 79, -1, -1, 76, -1, 74, -1, 72, -1],
+      [74, -1, 76, -1, 79, -1, 83, -1, 86, -1, -1, -1, N_, N_, N_, N_],
+    ],
+    B: [
+      [81, N_, 81, N_, 79, N_, 76, -1, N_, 76, 79, -1, 81, -1, 84, -1],
+      [84, N_, 84, N_, 81, N_, 77, -1, N_, 77, 81, -1, 84, -1, 86, -1],
+      [88, -1, 86, -1, 84, -1, 79, -1, N_, 79, 81, -1, 84, -1, -1, -1],
+      [83, -1, 81, -1, 79, -1, 74, -1, 79, -1, 83, -1, 86, -1, -1, -1],
+    ],
+  },
+  form: [
+    ["A", "A2"],
+    ["B", "B"],
+    ["A", "A2"],
+    ["B", "B"],
+  ],
+  bass: [N_, N_, 0, N_, N_, N_, 0, N_, N_, N_, 0, N_, N_, N_, 0, 12],
+  bassWave: "sawtooth",
+  bassV: 0.15,
+  bassCut: 800,
+  bassLen: 1.6,
+  kick: [1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0],
+  clap: [0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0],
+  hat: [0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0, 2, 1],
+  pluck: [0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0],
+  crash: 1,
+  voice: "supersaw",
+};
+const MATCH_TRACKS = ["beethoven", "sole"];
+/* a ogni partita nuova si alternano i due brani (lo stesso brano resta se la musica riparte durante la partita) */
 const MROT = { seed: null, k: null };
 function matchTrack() {
-  return "beethoven";
+  const seed = GM && GM.seed;
+  if (MROT.k && MROT.seed === seed) return MROT.k;
+  MROT.seed = seed;
+  const i = ((S.mrot | 0) + 1) % MATCH_TRACKS.length;
+  S.mrot = i;
+  try {
+    save();
+  } catch (e) {}
+  return (MROT.k = MATCH_TRACKS[i]);
+}
+function iSupersaw(ac, out, t, f, d, v = 0.045) {
+  const fl = ac.createBiquadFilter(),
+    g = ac.createGain();
+  fl.type = "lowpass";
+  fl.Q.value = 0.8;
+  fl.frequency.setValueAtTime(1800, t);
+  fl.frequency.exponentialRampToValueAtTime(4200, t + 0.02);
+  fl.frequency.exponentialRampToValueAtTime(2400, t + Math.max(0.05, d));
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.exponentialRampToValueAtTime(v, t + 0.008);
+  g.gain.setValueAtTime(v * 0.8, t + Math.max(0.02, d - 0.04));
+  g.gain.exponentialRampToValueAtTime(0.0001, t + d + 0.12);
+  [-14, 0, 14, 1200].forEach((dt) => {
+    const o = ac.createOscillator();
+    o.type = "sawtooth";
+    o.frequency.setValueAtTime(f, t);
+    o.detune.value = dt;
+    o.connect(fl);
+    o.start(t);
+    o.stop(t + d + 0.15);
+  });
+  fl.connect(g);
+  g.connect(out);
 }
 /* --- strumenti nuovi --- */
 function iMarimba(ac, out, t, f, d, v = 0.16) {
