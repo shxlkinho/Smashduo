@@ -4,12 +4,9 @@ function openProfile() {
     lg = league(P.rating);
   const me = myChar();
   $("#pCard").innerHTML = me
-    ? `<div class="shield me"><span class="sh-c" style="background:${CLS[me.cls].c}">${CLS[me.cls].k}</span><span class="sh-r">${P.rating}<small>${lg[1]}</small></span><canvas class="px"></canvas><span class="sh-n">${me.n}</span></div>`
+    ? cardHTML(me, me.skins[0], { rating: P.rating, sub: CLS[me.cls].n })
     : `<button class="add" style="height:80%" id="pCreate">+ Crea il tuo giocatore</button>`;
-  if (me) {
-    const [ps, pf] = sigOf(me);
-    drawPortrait($("#pCard canvas"), me, me.skins[0], null, ps, pf);
-  } else $("#pCreate").onclick = () => openCreate();
+  if (!me) $("#pCreate").onclick = () => openCreate();
   const nx = LEAGUES.find((l) => l[0] > P.rating),
     pv = lg[0];
   const pct = nx ? Math.round(((P.rating - pv) / (nx[0] - pv)) * 100) : 100;

@@ -1,39 +1,50 @@
 /* ============ DATI ============ */
+/* super di ogni classe: cosa fa (how) e come si para (para). Tutte si possono parare, nessuna è facile */
 const CLS = {
   forza: {
     n: "Forza",
     k: "FOR",
     c: "#ff5a4e",
-    sp: "Bolide",
-    sd: "schiacciata infuocata a velocità folle",
+    sp: "Meteora",
+    sd: "schiacciata pesante a velocità folle",
+    how: "Una schiacciata velocissima e pesante: chi la prende male viene travolto e finisce KO.",
+    para: "Prima del colpo sul campo compare un mirino rosso: la palla cade lì. Mettiti sul mirino e fai un bagher buono o perfetto. Anche un muro perfetto può fermarla.",
   },
   abilita: {
     n: "Abilità",
     k: "ABI",
     c: "#b25cff",
     sp: "Fantasma",
-    sd: "la palla curva e svanisce a tratti",
+    sd: "curva e diventa invisibile",
+    how: "Il tiro curva di lato e a metà volo la palla diventa invisibile.",
+    para: "L'ombra sulla sabbia resta sempre visibile, con un alone viola: seguila e fai un bagher buono o perfetto quando la palla ricompare.",
   },
   velocita: {
     n: "Velocità",
     k: "VEL",
     c: "#19c3ff",
     sp: "Picchiata",
-    sd: "tiro radente che spiazza i riflessi",
+    sd: "vola dritta e poi cade a piombo",
+    how: "La palla parte dritta e alta oltre la rete, poi cambia di colpo e scende a piombo.",
+    para: "Al momento della picchiata senti un sibilo e compare il punto d'impatto azzurro: corri lì e fai un bagher buono, oppure tuffati con buon tempismo.",
   },
   versatile: {
     n: "Versatile",
     k: "VER",
     c: "#ffd400",
     sp: "Arcobaleno",
-    sd: "a metà volo cambia direzione",
+    sd: "a metà volo può cambiare direzione",
+    how: "A metà volo la palla può cambiare direzione all'improvviso (non sempre!).",
+    para: "Appena parte compaiono due cerchi arcobaleno: la palla cadrà su uno dei due. Mettiti in mezzo, guarda se curva e para con un bagher buono o perfetto.",
   },
   tattica: {
     n: "Tattica",
     k: "TAT",
     c: "#3ddc84",
     sp: "Gemelli",
-    sd: "la palla si sdoppia: solo una è vera",
+    sd: "si sdoppia: solo una è vera",
+    how: "A metà volo la palla si sdoppia: una è vera, l'altra è un'illusione che svanisce.",
+    para: "Solo la palla vera ha l'ombra a terra: segui l'ombra e prendila con un bagher normale.",
   },
 };
 const sk = (id, n, shirt, shorts, trim, acc, accC, price, cur, r) => ({
@@ -744,13 +755,8 @@ const BASEST = {
   versatile: { pot: 3, vel: 3, sal: 3, tec: 3 },
   tattica: { pot: 3, vel: 3, sal: 2, tec: 4 },
 };
-const SP = {
-  forza: "Bolide: palla velocissima, chi non preme in tempo vola via",
-  abilita: "Fantasma: la palla sparisce e ricompare",
-  velocita: "Picchiata: la palla va dritta e poi cade a piombo",
-  versatile: "Arcobaleno: a metà volo cambia direzione",
-  tattica: "Gemelli: la palla si sdoppia a metà volo, solo una è vera",
-};
+const SP = {};
+Object.keys(CLS).forEach((k) => (SP[k] = CLS[k].sp + ": " + CLS[k].sd));
 const col = (v) => ({ v });
 const CUST = {
   cls: {
@@ -971,3 +977,8 @@ function myChar() {
 }
 const charOf = (id) => (id === "me" ? myChar() : CHM[id]);
 const sigOf = (ch) => (ch.me ? [ch.pose, 0] : SIG[ch.id] || ["cheer", 0]);
+/* scheda della super: nome, cosa fa, come si para (usata in Squadra, creatore e lobby) */
+function superHTML(cls) {
+  const c = CLS[cls];
+  return `<span class="supT" style="--sc:${c.c}">Super · ${c.sp}</span><span class="supD">${c.how}</span><span class="supP"><b>Come pararla:</b> ${c.para}</span>`;
+}

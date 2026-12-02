@@ -81,7 +81,8 @@ function frBadge() {
   const on = FR.list.filter(
     (f) => f.status === "accepted" && frPres(f.id),
   ).length;
-  t.textContent = req ? String(req) : on ? on + "●" : "";
+  const un = typeof chatUnreadAll === "function" ? chatUnreadAll() : 0;
+  t.textContent = req ? String(req) : un ? "💬" + un : on ? on + "●" : "";
 }
 function openFriends() {
   show("friends");
@@ -130,13 +131,18 @@ function renderFriends() {
     .map((f) => {
       const p = frPres(f.id),
         [cl, lb] = stLbl(p);
-      const act = !p
-        ? ""
-        : p.s === "online" && p.r
-          ? `<button class="btn sm dark" data-watch="${f.id}">Guarda</button>`
-          : p.s === "menu"
-            ? `<button class="btn sm" data-ch="${f.id}">${NET.host && NET.fmt === "2v2" && NET.st === "wait" ? "Invita in lobby" : "Sfida"}</button>`
-            : "";
+      const inP = PT.members.some((x) => x.uid === f.id);
+      const act =
+        (!p
+          ? ""
+          : p.s === "online" && p.r
+            ? `<button class="btn sm dark" data-watch="${f.id}">Guarda</button>`
+            : p.s === "menu"
+              ? inP
+                ? '<span class="inP">Nel gruppo</span>'
+                : `<button class="btn sm" data-pinv="${f.id}">Invita nel gruppo</button><button class="btn sm dark" data-ch="${f.id}">${NET.host && NET.fmt === "2v2" && NET.st === "wait" ? "Invita in lobby" : "Sfida"}</button>`
+              : "") +
+        `<button class="btn sm dark" data-chat="${f.id}" aria-label="Chat">💬${CHAT.unread[f.id] ? "<em>" + CHAT.unread[f.id] + "</em>" : ""}</button>`;
       return `<div class="frow"><i class="dot ${cl}"></i><span class="fn"><b>${frEsc(f.nickname)}</b><small>${lb} · ${f.rating} · ${f.wins}/${f.matches} V</small></span>${act}<button class="xbtn" data-rm="${f.id}" aria-label="Rimuovi">×</button></div>`;
     })
     .join("");
@@ -197,6 +203,22 @@ function renderFriends() {
         challenge(b.dataset.ch);
       }),
   );
+  el.querySelectorAll("[data-pinv]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        SFX.click();
+        b.disabled = true;
+        b.textContent = "Inviato";
+        ptInvite(b.dataset.pinv);
+      }),
+  );
+  el.querySelectorAll("[data-chat]").forEach(
+    (b) =>
+      (b.onclick = () => {
+        SFX.click();
+        openChat(b.dataset.chat);
+      }),
+  );
   el.querySelectorAll("[data-watch]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -250,27 +272,43 @@ $("#frCopy").onclick = async () => {
   }
 };
 /* --- sfide tra amici --- */
+/* canali verso gli amici: tenuti aperti 2 minuti dopo l'ultimo messaggio (la chat non deve aspettare 4 s a ogni riga) */
+const FROUT = {};
 async function frSendTo(uid, msg) {
-  const ch = ON.sb.channel("sd-u-" + uid, {
-    config: { broadcast: { self: false } },
-  });
-  await new Promise((res) => {
-    const to = setTimeout(res, 4000);
-    ch.subscribe((st) => {
-      if (st === "SUBSCRIBED") {
-        clearTimeout(to);
-        res();
-      }
+  if (window.__frMock) {
+    window.__frMock(uid, JSON.stringify(msg));
+    return;
+  }
+  if (!ON.sb) return;
+  let o = FROUT[uid];
+  if (!o) {
+    const ch = ON.sb.channel("sd-u-" + uid, {
+      config: { broadcast: { self: false } },
     });
-  });
+    o = FROUT[uid] = {
+      ch,
+      ready: new Promise((res) => {
+        const to = setTimeout(res, 4000);
+        ch.subscribe((st) => {
+          if (st === "SUBSCRIBED") {
+            clearTimeout(to);
+            res();
+          }
+        });
+      }),
+    };
+  }
+  await o.ready;
   try {
-    await ch.send({ type: "broadcast", event: "m", payload: msg });
+    await o.ch.send({ type: "broadcast", event: "m", payload: msg });
   } catch (e) {}
-  setTimeout(() => {
+  clearTimeout(o.t);
+  o.t = setTimeout(() => {
     try {
-      ON.sb.removeChannel(ch);
+      ON.sb.removeChannel(o.ch);
     } catch (e) {}
-  }, 1500);
+    delete FROUT[uid];
+  }, 120000);
 }
 async function challenge(fid) {
   const f = FR.list.find((x) => x.id === fid);
@@ -311,9 +349,39 @@ async function challenge(fid) {
   }
 }
 function frRx(m) {
+  if (typeof m === "string") m = JSON.parse(m);
   if (!m || !m.from) return;
   const f = FR.list.find((x) => x.id === m.from && x.status === "accepted");
   if (!f) return;
+  if (m.k === "dm") {
+    chatAdd(m.from, {
+      nick: f.nickname,
+      txt: chatClean(m.txt),
+      ts: Date.now(),
+    });
+    return;
+  }
+  if (m.k === "pinv") {
+    const busy = (GM.mode === "play" && screen === "game") || NET.st === "play";
+    if (busy) {
+      toast(f.nickname + " ti ha invitato nel gruppo, ma sei in partita");
+      return;
+    }
+    FR.inv = m;
+    $("#invTitle").textContent = "Invito nel gruppo";
+    $("#invName").textContent = f.nickname;
+    $("#invWhat").textContent =
+      "ti invita nel suo gruppo: giocherete insieme, la partita la avvia il capogruppo.";
+    $("#invOv").classList.add("on");
+    SFX.coin();
+    vib(80);
+    clearTimeout(FR.invT);
+    FR.invT = setTimeout(() => {
+      $("#invOv").classList.remove("on");
+      FR.inv = null;
+    }, 30000);
+    return;
+  }
   if (m.k === "inv") {
     const busy =
       (GM.mode === "play" && screen === "game") ||
@@ -325,6 +393,7 @@ function frRx(m) {
       return;
     }
     FR.inv = m;
+    $("#invTitle").textContent = "Sfida!";
     $("#invName").textContent = f.nickname;
     $("#invWhat").textContent =
       m.fmt === "2v2"
@@ -356,6 +425,10 @@ $("#invYes").onclick = () => {
   $("#invOv").classList.remove("on");
   FR.inv = null;
   if (!m) return;
+  if (m.k === "pinv") {
+    ptJoin(m.party);
+    return;
+  }
   show("online");
   netJoin(m.room).catch((e) => onlineMsg("Errore: " + (e.message || e), true));
 };
@@ -364,6 +437,6 @@ $("#invNo").onclick = () => {
   const m = FR.inv;
   $("#invOv").classList.remove("on");
   FR.inv = null;
-  if (m) frSendTo(m.from, { k: "inv-no", from: ON.user.id });
+  if (m && m.k !== "pinv") frSendTo(m.from, { k: "inv-no", from: ON.user.id });
 };
 dragScroll($("#frBody"), "y");

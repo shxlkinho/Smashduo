@@ -5,7 +5,17 @@ function drawNet(c,cm){const top=NET_H,bot=NET_H-1,zf=-4.5,zn=4.5;
  for(let z=zf+.2;z<=zn-.2;z+=.5)wline(c,cm,[0,top,z],[0,bot,z],'rgba(20,22,30,.45)');
  wline(c,cm,[0,top,zf+.2],[0,top,zn-.2],'#ffffff',HDK);const a=P(cm,0,top,zf+.2),b=P(cm,0,top,zn-.2);pline(c,a.x,a.y+HDK,b.x,b.y+HDK,'#c9cfdb',HDK);
  for(const z of [-4,4]){const p0=P(cm,0,top,z),p1=P(cm,0,top+.8,z);const n=Math.max(2,Math.round(Math.abs(p1.y-p0.y)));for(let i=0;i<n;i++){c.fillStyle=(i>>2)%2?'#fff':'#ff3b2e';c.fillRect(Math.round(lerp(p0.x,p1.x,i/n)),Math.round(lerp(p0.y,p1.y,i/n)),HDK,1)}}}
-function ballHidden(){const f=GM.ball&&GM.ball.fx;if(!f||f.type!=='abilita')return false;const k=f.t/f.T;return k>.22&&k<.8||(k>.14&&k<.88&&Math.sin(GM.t*40)>0)}
+function ballHidden(){const f=GM.ball&&GM.ball.fx;if(!f||f.type!=='abilita')return false;const k=f.t/f.T;return k>.26&&k<.72||(k>.18&&k<.8&&Math.sin(GM.t*40)>0)}
+/* indizi delle super: mirino della Meteora, punto d'impatto della Picchiata, i due cerchi dell'Arcobaleno */
+function crossMark(c,cm,x,z,col,k){const K=HDK,pu=1+Math.sin(GM.t*14)*.12;pring(c,cm,x,z,.55*pu,col,32,K);pring(c,cm,x,z,.25*pu,col,16,K);c.globalAlpha=clamp(k,0,1);wline(c,cm,[x-.9,0,z],[x-.35,0,z],col,K);wline(c,cm,[x+.35,0,z],[x+.9,0,z],col,K);wline(c,cm,[x,0,z-.75],[x,0,z-.3],col,K);wline(c,cm,[x,0,z+.3],[x,0,z+.75],col,K);c.globalAlpha=1}
+function rainbowMark(c,cm,x,z,r){const K=HDK;['#ff3d3d','#ff8a1f','#ffd400','#3ddc84','#2f7bff','#b25cff'].forEach((col,i)=>pring(c,cm,x,z,r-i*.06,col,28,K))}
+function drawSuperTells(c,cm){const b=GM.ball,cn=GM.cine;
+ if(cn&&cn.p.ch.cls==='forza'&&cn.tg&&cn.dur-cn.t<1)crossMark(c,cm,cn.tg.x,cn.tg.z,'#ff3d3d',1-(cn.dur-cn.t));
+ const f=b.fx;if(!f||!f.tg||GM.state!=='rally'||b.dead)return;
+ if(f.type==='forza')crossMark(c,cm,f.tg.x,f.tg.z,'#ff3d3d',1);
+ else if(f.type==='velocita'&&f.dived)crossMark(c,cm,f.tg.x,f.tg.z,'#7fe7ff',1);
+ else if(f.type==='versatile'){const pu=.5+Math.sin(GM.t*10)*.05;if(!f.done){rainbowMark(c,cm,f.tg.x,f.tg.z,pu);rainbowMark(c,cm,f.alt.x,f.alt.z,pu)}else rainbowMark(c,cm,f.tg.x,f.tg.z,pu)}
+ else if(f.type==='abilita'&&ballHidden()){const q=P(cm,b.x,0,b.z);if(q.d>1.5)pring(c,cm,b.x,b.z,.45+Math.sin(GM.t*16)*.06,'#b25cff',20,HDK)}}
 function drawBallPx(c,cm,b){const q=P(cm,b.x,b.y,b.z);if(q.d<1.5)return;const fx=b.fx,K=HDK;
  const qc=b.q===2?'#ff3d3d':b.q===1?'#3f8cff':null;for(let i=0;i<b.trail.length;i++){const t=b.trail[i],p=P(cm,t.x,t.y,t.z),k=i/b.trail.length;let col=qc?qc:'#ffffff';if(fx)col=fx.type==='forza'?(i%2?'#ffd400':'#ff5a1f'):fx.type==='velocita'?'#7fe7ff':fx.type==='abilita'?'#b25cff':fx.type==='tattica'?(i%2?'#3ddc84':'#ffffff'):`hsl(${(i*40+GM.t*500)%360},95%,60%)`;c.globalAlpha=(qc||fx)?k:k*.7;c.fillStyle=col;const s=Math.max(1,Math.round(k*4))*(K>1?1:1);c.fillRect(Math.round(p.x-s/2),Math.round(p.y-s/2),s,s)}c.globalAlpha=1;
  if(ballHidden())return;
@@ -19,9 +29,9 @@ function render(){const c=bx,cm=GM.camHD||GM.cam,K=HDK;if(!GM.teams||!GM.bg)retu
  if(GM.court.id==='lido'||GM.court.id==='laguna'){const sy2=Math.round(GM.back*(GM.court.id==='lido'?.45:.4));c.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<8;i++){const x=((i*97+GM.t*(8+i%3*5))%(LW+20))-10;c.fillRect(Math.round(x)*K,(sy2+4+((i*13)%Math.max(1,GM.back-sy2-24)))*K,5*K,K)}}
  const b=GM.ball,all=[...GM.teams[0].p,...GM.teams[1].p];
  for(const p of all){const q=P(cm,p.x,0,p.z);pell(c,q.x,q.y,10,2,'rgba(10,12,20,.35)');c.fillStyle=pcol(p);c.fillRect(Math.round(q.x)-8,Math.round(q.y)+4,17,2);c.fillRect(Math.round(q.x)-10,Math.round(q.y)+2,2,2);c.fillRect(Math.round(q.x)+9,Math.round(q.y)+2,2,2)}
- if(!ballHidden()){const q=P(cm,b.x,0,b.z);if(q.d>1.5)pell(c,q.x,q.y,(clamp(3-b.y*.15,1,3)|0)*K,K,'rgba(10,12,20,.4)')}
- const dc=GM.decoy;if(dc){const q=P(cm,dc.x,0,dc.z);if(q.d>1.5)pell(c,q.x,q.y,(clamp(3-dc.y*.15,1,3)|0)*K,K,'rgba(10,12,20,.4)')}
- drawSpkFx(c,cm);
+ {const q=P(cm,b.x,0,b.z);if(q.d>1.5)pell(c,q.x,q.y,(clamp(3-b.y*.15,1,3)|0)*K,K,ballHidden()?'rgba(40,10,60,.6)':'rgba(10,12,20,.4)')}
+ const dc=GM.decoy; /* la palla finta dei Gemelli non ha ombra: è l'indizio per riconoscerla */
+ drawSpkFx(c,cm);drawSuperTells(c,cm);
  if(GM.state==='rally'&&!b.dead){for(const tm of GM.teams){if(GM.cine&&tm===GM.teams[GM.cine.p.t])continue;if(b.fx&&b.lastTeam!==GM.teams.indexOf(tm))continue;if(tm.des&&(tm.plan==='receive'||tm.plan==='set'||tm.plan==='attack')){const pu=.5+Math.sin(GM.t*9)*.1,cc=pcol(tm.des);pring(c,cm,tm.dp.x,tm.dp.z,pu,cc,32,K);pring(c,cm,tm.dp.x,tm.dp.z,pu*.4,cc,16,K)}}}
  const HL=GM.ctrl&&GM.ctrl.in&&GM.ctrl.in.hold;if(GM.mode==='play'&&HL&&HL.L>.2){const tg=aimPreview(GM.ctrl,HL.ax,HL.ay);const col='#ff3d5a';pring(c,cm,tg.x,tg.z,.45,col,32,K);wline(c,cm,[tg.x-.7,0,tg.z],[tg.x+.7,0,tg.z],col,K);wline(c,cm,[tg.x,0,tg.z-.6],[tg.x,0,tg.z+.6],col,K)}
  if(GM.lastLand&&GM.t>=GM.lastLand.t&&GM.t-GM.lastLand.t<1.4){const k=(GM.t-GM.lastLand.t)/1.4;pring(c,cm,GM.lastLand.x,GM.lastLand.z,.3+k*.7,GM.lastLand.inb?'#ffffff':'#ff3d5a',32,K)}

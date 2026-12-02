@@ -22,7 +22,7 @@ function refreshWallets(){$$('.wallet').forEach(w=>w.innerHTML=`<span class="pil
 function startDemo(){const n=Math.random()<.3?3:2;const ids=[...CH].sort(()=>Math.random()-.5).slice(0,n*2);const ct=COURTS[Math.floor(Math.random()*COURTS.length)];newMatch('demo',ids,ids.map(c=>c.skins[Math.floor(Math.random()*2)]),ct,99,1,n)}
 /* schermo intero: va chiesto durante un tocco (regola dei browser). Su Android blocca anche l'orizzontale */
 function goFull(){if(window.CG_BUILD)return;const d=document.documentElement,rq=d.requestFullscreen||d.webkitRequestFullscreen;if(document.fullscreenElement||document.webkitFullscreenElement||!rq)return;
- try{const p=rq.call(d,{navigationUI:'hide'});const lock=()=>{try{screen.orientation&&screen.orientation.lock&&screen.orientation.lock('landscape').catch(()=>{})}catch(e){}};p&&p.then?p.then(lock,()=>{}):lock()}catch(e){}}
+ try{const p=rq.call(d,{navigationUI:'hide'});p&&p.then?p.then(()=>{lockLandscape();relayoutSoon()},()=>{}):lockLandscape()}catch(e){}}
 function toggleFull(){if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document)}else goFull()}
 const IOS=/iP(hone|od)/.test(navigator.userAgent)&&!window.MSStream,STANDALONE=matchMedia('(display-mode: fullscreen), (display-mode: standalone)').matches||navigator.standalone;
 $('#fsBtn').onclick=()=>{SFX.click();if(IOS&&!STANDALONE){toast('Su iPhone: tocca Condividi → Aggiungi a schermata Home, poi apri il gioco da lì');return}toggleFull()};

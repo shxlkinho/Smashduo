@@ -146,6 +146,7 @@ function doPass(p, q = 1) {
   if (p.pose !== "dive") setPose(p, "bump", 0.35);
   SFX.bump();
   qFb(p, q);
+  scoreEv(p, "pass", q);
   afterHit(p, "pass", tg, setter);
   if (p === GM.ctrl) trEv("pass", q);
 }
@@ -168,6 +169,7 @@ function doSet(p, q = 1) {
   setPose(p, "set", 0.35);
   SFX.set();
   qFb(p, q);
+  scoreEv(p, "set", q);
   afterHit(p, "set", tg, att);
   if (p === GM.ctrl) trEv("set", q);
 }
@@ -226,16 +228,17 @@ function doSpike(p, aim, q = 1) {
     p.meter = 0;
     if (isHuman(p)) p.in.armed = false;
     const ty = p.ch.cls;
-    fx = { type: ty, t: 0 };
+    fx = { type: ty, t: 0, tg: { x: tg.x, z: tg.z } };
     if (p === GM.ctrl && GM.ms) GM.ms.sup++;
-    if (ty === "forza") speed *= 1.55;
+    if (ty === "forza") speed *= 1.35;
     if (ty === "velocita") speed *= 1.1;
-    if (ty === "abilita") speed *= 1.1;
+    if (ty === "abilita") speed *= 1.05;
     if (ty === "versatile") {
-      speed *= 1.2;
-      fx.sw = 0.6;
+      speed *= 1.12;
+      fx.sw = 0.55;
+      fx.go = R() < 0.65;
     }
-    if (ty === "tattica") speed *= 1.15;
+    if (ty === "tattica") speed *= 1.1;
     GM.shake = 0.4;
     bigTxt(CLS[ty].sp.toUpperCase() + "!", CLS[ty].c);
   }
@@ -247,8 +250,12 @@ function doSpike(p, aim, q = 1) {
   qFb(p, q);
   if (fx) {
     fx.T = T;
-    if (fx.sw) fx.alt = clamp(-tg.z + sgn(-tg.z || 1) * 1.2, -4, 4);
+    if (fx.sw) fx.alt = rainbowAlt(tg);
     if (fx.type === "tattica") fx.alt = decoyTarget(tg);
+    if (fx.type === "abilita") {
+      const az = (tg.z > 0 ? -1 : 1) * rr(5, 7);
+      launch(b, tg, T, az);
+    }
     if (fx.type === "velocita") {
       const wp = {
         x: lerp(b.x, tg.x, 0.62),
@@ -362,6 +369,14 @@ function superIn(p) {
     b.fx.type !== "tattica"
   );
 }
+/* Arcobaleno: secondo punto possibile, sempre nella stessa metà campo e raggiungibile (2,6-3,4 m di lato) */
+function rainbowAlt(tg) {
+  const s = sgn(tg.x);
+  return {
+    x: s * clamp(Math.abs(tg.x) + rr(-1.2, 1.2), 1.6, 7.6),
+    z: clamp(tg.z + (tg.z > 0 ? -1 : 1) * rr(2.6, 3.4), -3.9, 3.9),
+  };
+}
 function deflect(p, txt = "Respinta!") {
   const b = GM.ball,
     tm = GM.teams[p.t];
@@ -380,13 +395,15 @@ function deflect(p, txt = "Respinta!") {
   tm.des = null;
   setPose(p, "bump", 0.4);
 }
+/* parare una super: bagher buono = salvata (palla alta per i compagni), perfetto = rimandata bene; scarso = respinta */
 function superRecv(p, q) {
-  if (q === 2 || (q === 1 && R() < 0.35)) {
-    doPass(p, 0);
-    floatTxt("PARATA!", p, "#3ddc84");
+  if (q >= 1) {
+    doPass(p, q === 2 ? 1 : 0);
+    floatTxt(q === 2 ? "PARATA PERFETTA!" : "PARATA!", p, "#3ddc84");
+    scoreEv(p, "parata");
     return;
   }
-  deflect(p);
+  deflect(p, "Troppo forte!");
 }
 function jumpP(p) {
   if (p.jumping) return;
@@ -412,10 +429,11 @@ function doDive(p, q, hit = true) {
   if (p === GM.ctrl && GM.mode === "play" && GM.ms) GM.ms.dive++;
   floatTxt("Tuffo!", p, "#fff");
   if (p === GM.ctrl) trEv("dive");
+  scoreEv(p, "dive");
   doPass(p, q);
 }
 function blockHit(p, q) {
-  if (GM.ball.fx && !(q === 2 && R() < 0.4)) {
+  if (GM.ball.fx && !(q === 2 && R() < 0.45)) {
     const b = GM.ball,
       s = GM.teams[p.t].side;
     p.block = false;
@@ -449,6 +467,7 @@ function blockHit(p, q) {
     b.kind = "block";
     b.q = 2;
     floatTxt("MURO!", p, "#ff3d3d");
+    scoreEv(p, "muro");
     SFX.spike();
     GM.shake = 0.25;
     afterHit(p, "block", { x: -s * 3, z: b.z, y: 0 });
@@ -473,6 +492,7 @@ function blockHit(p, q) {
     tm.touches = 0;
     b.lastTeam = -1;
     floatTxt("Toccata!", p, "#4a9bff");
+    scoreEv(p, "tocco");
     SFX.set();
     const pr = simulate(b, 1);
     tm.plan = "receive";
@@ -498,7 +518,7 @@ function knockBack(p) {
 /* quanto lontano si arriva senza tuffo: su una schiacciata devi essere quasi sotto la palla */
 function recvM(p, b, tt) {
   if (tt !== "receive") return 1.6;
-  if (b.fx) return 0.75;
+  if (b.fx) return 0.92;
   return b.kind === "spike" ? 0.72 : b.serve ? 1.05 : 1.4;
 }
 function reachOK(p, b, h0, h1, m = 1) {

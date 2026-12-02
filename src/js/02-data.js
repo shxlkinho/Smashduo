@@ -1,10 +1,21 @@
 /* ============ DATI ============ */
+/* super di ogni classe: cosa fa (how) e come si para (para). Tutte si possono parare, nessuna è facile */
 const CLS={
- forza:{n:'Forza',k:'FOR',c:'#ff5a4e',sp:'Bolide',sd:'schiacciata infuocata a velocità folle'},
- abilita:{n:'Abilità',k:'ABI',c:'#b25cff',sp:'Fantasma',sd:'la palla curva e svanisce a tratti'},
- velocita:{n:'Velocità',k:'VEL',c:'#19c3ff',sp:'Picchiata',sd:'tiro radente che spiazza i riflessi'},
- versatile:{n:'Versatile',k:'VER',c:'#ffd400',sp:'Arcobaleno',sd:'a metà volo cambia direzione'},
- tattica:{n:'Tattica',k:'TAT',c:'#3ddc84',sp:'Gemelli',sd:'la palla si sdoppia: solo una è vera'}};
+ forza:{n:'Forza',k:'FOR',c:'#ff5a4e',sp:'Meteora',sd:'schiacciata pesante a velocità folle',
+  how:'Una schiacciata velocissima e pesante: chi la prende male viene travolto e finisce KO.',
+  para:'Prima del colpo sul campo compare un mirino rosso: la palla cade lì. Mettiti sul mirino e fai un bagher buono o perfetto. Anche un muro perfetto può fermarla.'},
+ abilita:{n:'Abilità',k:'ABI',c:'#b25cff',sp:'Fantasma',sd:'curva e diventa invisibile',
+  how:'Il tiro curva di lato e a metà volo la palla diventa invisibile.',
+  para:"L'ombra sulla sabbia resta sempre visibile, con un alone viola: seguila e fai un bagher buono o perfetto quando la palla ricompare."},
+ velocita:{n:'Velocità',k:'VEL',c:'#19c3ff',sp:'Picchiata',sd:'vola dritta e poi cade a piombo',
+  how:'La palla parte dritta e alta oltre la rete, poi cambia di colpo e scende a piombo.',
+  para:"Al momento della picchiata senti un sibilo e compare il punto d'impatto azzurro: corri lì e fai un bagher buono, oppure tuffati con buon tempismo."},
+ versatile:{n:'Versatile',k:'VER',c:'#ffd400',sp:'Arcobaleno',sd:'a metà volo può cambiare direzione',
+  how:'A metà volo la palla può cambiare direzione all\'improvviso (non sempre!).',
+  para:'Appena parte compaiono due cerchi arcobaleno: la palla cadrà su uno dei due. Mettiti in mezzo, guarda se curva e para con un bagher buono o perfetto.'},
+ tattica:{n:'Tattica',k:'TAT',c:'#3ddc84',sp:'Gemelli',sd:'si sdoppia: solo una è vera',
+  how:'A metà volo la palla si sdoppia: una è vera, l\'altra è un\'illusione che svanisce.',
+  para:"Solo la palla vera ha l'ombra a terra: segui l'ombra e prendila con un bagher normale."}};
 const sk=(id,n,shirt,shorts,trim,acc,accC,price,cur,r)=>({id,n,shirt,shorts,trim,acc,accC,price,cur,r});
 const CH=[
  {id:'rocco',n:'Rocco Mazza',nick:'Il Martello',cls:'forza',ovr:84,st:{pot:5,vel:2,sal:3,tec:2},skin:'#e2a877',hair:'#2a1b12',hs:'buzz',beard:1,b:'big',h:1.95,
@@ -56,7 +67,7 @@ const DIFF=[{n:'Facile',react:.42,spd:.8,err:1.1,pow:.8,serveErr:.12},{n:'Normal
 const TEAMC=['#2f7bff','#ff3d5a'];
 const SIG={rocco:['flex',0],ingrid:['spike',0],kenji:['set',0],lumi:['point',0],zuri:['run',0],dash:['jump',0],kossi:['cheer',0],bea:['bump',0],ama:['point',0]};
 const BASEST={forza:{pot:5,vel:2,sal:3,tec:2},abilita:{pot:2,vel:3,sal:2,tec:5},velocita:{pot:2,vel:5,sal:3,tec:2},versatile:{pot:3,vel:3,sal:3,tec:3},tattica:{pot:3,vel:3,sal:2,tec:4}};
-const SP={forza:'Bolide: palla velocissima, chi non preme in tempo vola via',abilita:'Fantasma: la palla sparisce e ricompare',velocita:'Picchiata: la palla va dritta e poi cade a piombo',versatile:'Arcobaleno: a metà volo cambia direzione',tattica:'Gemelli: la palla si sdoppia a metà volo, solo una è vera'};
+const SP={};Object.keys(CLS).forEach(k=>SP[k]=CLS[k].sp+': '+CLS[k].sd);
 const col=v=>({v});
 const CUST={
  cls:{lab:'Classe',opts:Object.keys(CLS).map(k=>({v:k,n:CLS[k].n}))},
@@ -82,3 +93,5 @@ function buildMe(m){return{id:'me'+hashS(JSON.stringify(m)),n:m.name||'Tu',nick:
 function myChar(){if(!S.me)return null;const k=JSON.stringify(S.me);if(myChar.k!==k){myChar.k=k;myChar.c=buildMe(S.me)}return myChar.c}
 const charOf=id=>id==='me'?myChar():CHM[id];
 const sigOf=ch=>ch.me?[ch.pose,0]:SIG[ch.id]||['cheer',0];
+/* scheda della super: nome, cosa fa, come si para (usata in Squadra, creatore e lobby) */
+function superHTML(cls){const c=CLS[cls];return`<span class="supT" style="--sc:${c.c}">Super · ${c.sp}</span><span class="supD">${c.how}</span><span class="supP"><b>Come pararla:</b> ${c.para}</span>`}

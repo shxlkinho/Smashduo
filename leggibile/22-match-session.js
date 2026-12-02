@@ -29,6 +29,7 @@ $("#howBtn2").onclick = () => {
 };
 function toMenu() {
   netQuit();
+  hideVS();
   $("#trBar").hidden = true;
   GM.paused = false;
   cgGame(false);
@@ -108,6 +109,7 @@ function endMatch() {
   const mdone = misProgress(ev);
   save();
   submitMatch(ev);
+  renderEndStage();
   $("#endTitle").textContent = win ? "Vittoria" : "Sconfitta";
   $("#endTitle").style.color = win ? "#ffd400" : "#ff3d5a";
   $("#endScore").textContent = A.score + " - " + B.score;

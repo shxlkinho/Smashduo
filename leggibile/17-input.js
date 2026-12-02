@@ -15,7 +15,10 @@ joyZ.addEventListener("pointerdown", (e) => {
   joyZ.setPointerCapture(e.pointerId);
   const [x, y] = toApp(e.clientX, e.clientY);
   const zr = joyZ.getBoundingClientRect();
-  const o = toApp(ROT ? zr.right : zr.left, zr.top);
+  const o = toApp(
+    ROT ? (FLIP ? zr.left : zr.right) : zr.left,
+    ROT && FLIP ? zr.bottom : zr.top,
+  );
   joyC = [x, y];
   joyB.style.left = x - o[0] + "px";
   joyB.style.top = y - o[1] + "px";

@@ -184,6 +184,14 @@ function skyNow() {
 }
 /* ---------- chi c'è nella lobby ---------- */
 function lobbyMode() {
+  if (
+    typeof PT !== "undefined" &&
+    PT.id &&
+    !PT.lead &&
+    PT.mode &&
+    LMODES[PT.mode.m]
+  )
+    return PT.mode;
   const L = S.lobby || (S.lobby = { m: "online", f: "1v1" });
   if (!LMODES[L.m]) L.m = "online";
   if (!LMODES[L.m].f.includes(L.f)) L.f = LMODES[L.m].f[0];
@@ -209,6 +217,17 @@ function lobbySlots() {
   const L = lobbyMode(),
     me = lobbyMe(),
     out = [{ kind: "me", ...me }];
+  /* gruppo di amici: tutti accanto a te, il capogruppo con la corona */
+  if (typeof inParty === "function" && inParty()) {
+    PT.members.forEach((x) => {
+      if (x.uid === myUid() || !x.card) return;
+      const [ch, sk] = cardChar(x.card.c, "pt" + x.uid.slice(0, 6));
+      out.push({ kind: "mate", ch, sk, nick: x.nick, lead: x.uid === PT.id });
+    });
+    if (PT.lead && L.m === "online" && out.length < 4)
+      out.push({ kind: "add" });
+    return out.slice(0, 4);
+  }
   if (L.m === "libera") {
     const n = L.f === "3v3" ? 3 : 2;
     if (SEL.n !== n || SEL.slots.length !== n * 2) {
@@ -229,6 +248,13 @@ function lobbySlots() {
 }
 /* posizioni sullo schermo (px dell'app): io al centro, i compagni ai lati un po' più indietro */
 function slotPos(n, i) {
+  if (n === 4)
+    return [
+      { x: W * 0.5, foot: H * 0.87, sc: 1, face: 1 },
+      { x: W * 0.35, foot: H * 0.83, sc: 0.88, face: 1 },
+      { x: W * 0.65, foot: H * 0.83, sc: 0.88, face: -1 },
+      { x: W * 0.22, foot: H * 0.79, sc: 0.78, face: 1 },
+    ][i];
   if (n === 1) return { x: W * 0.5, foot: H * 0.87, sc: 1, face: 1 };
   if (n === 2)
     return i === 0
@@ -269,6 +295,7 @@ function lobbyRefresh() {
     (lv >= PASS.length ? 100 : clamp((xpIn / PASSXP) * 100, 0, 100)) + "%";
   LB.slots = lobbySlots();
   lobbyNames();
+  if (typeof readyBtn === "function") readyBtn();
 }
 function lobbyNames() {
   const el = $("#lNames");
@@ -287,15 +314,19 @@ function lobbyNames() {
       const nm =
         s.kind === "me"
           ? nick || s.ch.n.split(" ")[0]
-          : s.kind === "mystery"
-            ? "???"
-            : s.ch.n.split(" ")[0];
+          : s.kind === "mate"
+            ? s.nick
+            : s.kind === "mystery"
+              ? "???"
+              : s.ch.n.split(" ")[0];
       const tag =
         s.kind === "me"
-          ? "<small>Tu</small>"
-          : s.kind === "mystery"
-            ? '<small class="cpu">CPU a sorpresa</small>'
-            : '<small class="cpu">CPU · cambia</small>';
+          ? `<small>${typeof inParty === "function" && inParty() && PT.lead ? "👑 Tu · capogruppo" : "Tu"}</small>`
+          : s.kind === "mate"
+            ? `<small class="mate">${s.lead ? "👑 Capogruppo" : "Nel gruppo"}</small>`
+            : s.kind === "mystery"
+              ? '<small class="cpu">CPU a sorpresa</small>'
+              : '<small class="cpu">CPU · cambia</small>';
       return `<div class="lname" data-li="${i}" style="left:${(p.x / W) * 100}%;top:${(top / H) * 100}%"><b>${esc(nm)}</b>${tag}</div>`;
     })
     .join("");
@@ -305,7 +336,8 @@ function lobbyNames() {
         e.stopPropagation();
         const s = LB.slots[+b.dataset.li];
         SFX.click();
-        if (s.kind === "add") openFriends();
+        if (s.kind === "add") openInvite();
+        else if (s.kind === "mate") openChat("party");
         else if (s.kind === "cpu") {
           SEL.act = s.si;
           DET = SEL.slots[s.si];
@@ -315,12 +347,22 @@ function lobbyNames() {
   );
 }
 function lobbySelect(m, f) {
+  if (PT.id && !PT.lead) {
+    toast("La modalità la sceglie il capogruppo");
+    lobbySheet(false);
+    return;
+  }
+  if (inParty() && m !== "online") {
+    toast("In gruppo si gioca online: esci dal gruppo per le altre modalità");
+    return;
+  }
   const L = lobbyMode();
   L.m = m;
   L.f = LMODES[m].f.includes(f) ? f : LMODES[m].f[0];
   save();
   lobbySheet(false);
   lobbyRefresh();
+  if (PT.lead) ptState();
 }
 function lobbySheet(on) {
   LB.sheet = on;
@@ -339,14 +381,22 @@ function lobbyReady() {
   SFX.coin();
   vib(20);
   if (L.m === "online") {
-    openOnline();
-    onTab(L.f);
-    openOnline();
-    if (ON.state === "on")
-      setTimeout(() => {
-        if (screen === "online" && NET.st === "idle")
-          (L.f === "2v2" ? $("#onQuick2") : $("#onQuick")).click();
-      }, 150);
+    if (PT.id && !PT.lead) {
+      toast("Solo il capogruppo può avviare la partita");
+      return;
+    }
+    if (ON.state !== "on") {
+      openOnline();
+      onTab(L.f);
+      openOnline();
+      return;
+    }
+    if (PT.id && PT.members.length > 1) {
+      partyStart(L.f);
+      return;
+    }
+    ONTAB = L.f;
+    L.f === "2v2" ? quick2() : quick1();
   } else if (L.m === "ranked") startRanked();
   else if (L.m === "libera") {
     const n = L.f === "3v3" ? 3 : 2;

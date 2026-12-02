@@ -17,9 +17,11 @@ $("#cName").addEventListener("input", (e) => {
 });
 function drawCPrev() {
   const ch = buildMe(CR);
-  $("#cPrev").innerHTML =
-    `<div class="shield me"><span class="sh-c" style="background:${CLS[ch.cls].c}">${CLS[ch.cls].k}</span><span class="sh-r">${S.prof.rating}<small>${league(S.prof.rating)[1]}</small></span><canvas class="px"></canvas><span class="sh-n">${CR.name || "Tu"}</span></div>`;
-  drawPortrait($("#cPrev canvas"), ch, ch.skins[0], null, CR.pose, 0);
+  $("#cPrev").innerHTML = cardHTML(ch, ch.skins[0], {
+    rating: S.prof.rating,
+    name: CR.name || "Tu",
+    sub: CLS[ch.cls].n,
+  });
 }
 function lockedSel() {
   const l = [];
@@ -59,6 +61,11 @@ function renderCreate() {
         .join("")}</div></div>`;
     })
     .join("");
+  if (CTAB === 0)
+    $("#cOpts").insertAdjacentHTML(
+      "beforeend",
+      `<p class="special" style="--sc:${CLS[CR.cls].c}">${superHTML(CR.cls)}</p>`,
+    );
   $$("#cOpts button").forEach(
     (b) =>
       (b.onclick = () => {

@@ -38,8 +38,58 @@ function ballHidden() {
   if (!f || f.type !== "abilita") return false;
   const k = f.t / f.T;
   return (
-    (k > 0.22 && k < 0.8) || (k > 0.14 && k < 0.88 && Math.sin(GM.t * 40) > 0)
+    (k > 0.26 && k < 0.72) || (k > 0.18 && k < 0.8 && Math.sin(GM.t * 40) > 0)
   );
+}
+/* indizi delle super: mirino della Meteora, punto d'impatto della Picchiata, i due cerchi dell'Arcobaleno */
+function crossMark(c, cm, x, z, col, k) {
+  const K = HDK,
+    pu = 1 + Math.sin(GM.t * 14) * 0.12;
+  pring(c, cm, x, z, 0.55 * pu, col, 32, K);
+  pring(c, cm, x, z, 0.25 * pu, col, 16, K);
+  c.globalAlpha = clamp(k, 0, 1);
+  wline(c, cm, [x - 0.9, 0, z], [x - 0.35, 0, z], col, K);
+  wline(c, cm, [x + 0.35, 0, z], [x + 0.9, 0, z], col, K);
+  wline(c, cm, [x, 0, z - 0.75], [x, 0, z - 0.3], col, K);
+  wline(c, cm, [x, 0, z + 0.3], [x, 0, z + 0.75], col, K);
+  c.globalAlpha = 1;
+}
+function rainbowMark(c, cm, x, z, r) {
+  const K = HDK;
+  ["#ff3d3d", "#ff8a1f", "#ffd400", "#3ddc84", "#2f7bff", "#b25cff"].forEach(
+    (col, i) => pring(c, cm, x, z, r - i * 0.06, col, 28, K),
+  );
+}
+function drawSuperTells(c, cm) {
+  const b = GM.ball,
+    cn = GM.cine;
+  if (cn && cn.p.ch.cls === "forza" && cn.tg && cn.dur - cn.t < 1)
+    crossMark(c, cm, cn.tg.x, cn.tg.z, "#ff3d3d", 1 - (cn.dur - cn.t));
+  const f = b.fx;
+  if (!f || !f.tg || GM.state !== "rally" || b.dead) return;
+  if (f.type === "forza") crossMark(c, cm, f.tg.x, f.tg.z, "#ff3d3d", 1);
+  else if (f.type === "velocita" && f.dived)
+    crossMark(c, cm, f.tg.x, f.tg.z, "#7fe7ff", 1);
+  else if (f.type === "versatile") {
+    const pu = 0.5 + Math.sin(GM.t * 10) * 0.05;
+    if (!f.done) {
+      rainbowMark(c, cm, f.tg.x, f.tg.z, pu);
+      rainbowMark(c, cm, f.alt.x, f.alt.z, pu);
+    } else rainbowMark(c, cm, f.tg.x, f.tg.z, pu);
+  } else if (f.type === "abilita" && ballHidden()) {
+    const q = P(cm, b.x, 0, b.z);
+    if (q.d > 1.5)
+      pring(
+        c,
+        cm,
+        b.x,
+        b.z,
+        0.45 + Math.sin(GM.t * 16) * 0.06,
+        "#b25cff",
+        20,
+        HDK,
+      );
+  }
 }
 function drawBallPx(c, cm, b) {
   const q = P(cm, b.x, b.y, b.z);
@@ -171,7 +221,7 @@ function render() {
     c.fillRect(Math.round(q.x) - 10, Math.round(q.y) + 2, 2, 2);
     c.fillRect(Math.round(q.x) + 9, Math.round(q.y) + 2, 2, 2);
   }
-  if (!ballHidden()) {
+  {
     const q = P(cm, b.x, 0, b.z);
     if (q.d > 1.5)
       pell(
@@ -180,23 +230,13 @@ function render() {
         q.y,
         (clamp(3 - b.y * 0.15, 1, 3) | 0) * K,
         K,
-        "rgba(10,12,20,.4)",
+        ballHidden() ? "rgba(40,10,60,.6)" : "rgba(10,12,20,.4)",
       );
   }
-  const dc = GM.decoy;
-  if (dc) {
-    const q = P(cm, dc.x, 0, dc.z);
-    if (q.d > 1.5)
-      pell(
-        c,
-        q.x,
-        q.y,
-        (clamp(3 - dc.y * 0.15, 1, 3) | 0) * K,
-        K,
-        "rgba(10,12,20,.4)",
-      );
-  }
+  const dc =
+    GM.decoy; /* la palla finta dei Gemelli non ha ombra: è l'indizio per riconoscerla */
   drawSpkFx(c, cm);
+  drawSuperTells(c, cm);
   if (GM.state === "rally" && !b.dead) {
     for (const tm of GM.teams) {
       if (GM.cine && tm === GM.teams[GM.cine.p.t]) continue;

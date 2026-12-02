@@ -35,7 +35,7 @@ async def main():
                 asyncio.ensure_future(go())
         for i, pg in enumerate(pages):
             await pg.expose_function('__relay', lambda msg, i=i: asyncio.ensure_future(relay(i, msg)))
-            await pg.add_init_script("window.__netMock=m=>window.__relay(m)")
+            await pg.add_init_script("window.__netMock=m=>window.__relay(m);window.__noP2P=1")
             await pg.goto(URL); await pg.wait_for_timeout(600)
             await pg.click('#startBtn', force=True)
             await pg.wait_for_timeout(200); await pg.evaluate("f=>{__smash.lobby.sel('online',f);__smash.lobby.ready()}", FMT)

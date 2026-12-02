@@ -26,5 +26,5 @@ const SFX={
  tick(){tone(1800,.03,'square',.06)}};
 function playMusic(k){try{const src=MUSIC[k];if(musicEl&&(!src||musicEl.dataset.k!==k)){musicEl.pause();musicEl=null}if(!S.set.music){if(typeof chipStop==='function')chipStop();return}
  if(src){if(typeof chipStop==='function')chipStop();if(musicEl)return;musicEl=new Audio(src);musicEl.dataset.k=k;musicEl.loop=true;musicEl.volume=.5;musicEl.play().catch(()=>{});return}
- if(CHIP.k!==k)chipPlay(k)}catch(e){}}
+ if(k==='match')k=matchTrack();if(CHIP.k!==k)chipPlay(k)}catch(e){}}
 function vib(ms){if(!S.set.vib)return;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}

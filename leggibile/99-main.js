@@ -11,7 +11,24 @@ function refreshCanvases() {
 const STEP = 1 / 60;
 let last = performance.now(),
   acc = 0;
+/* il ciclo non deve mai fermarsi: un errore in un fotogramma (disegno, rete, HUD) prima bloccava tutto il gioco */
+let frameErrs = 0;
 function frame(now) {
+  requestAnimationFrame(frame);
+  try {
+    frameBody(now);
+  } catch (e) {
+    if (++frameErrs < 6) console.error("frame", e);
+    if (
+      GM.net &&
+      !GM.net.spec &&
+      frameErrs > 200 &&
+      typeof netEnd === "function"
+    )
+      netEnd("Errore del gioco: partita interrotta.", false);
+  }
+}
+function frameBody(now) {
   const dt = Math.min(0.25, (now - last) / 1000);
   last = now;
   if (GM.teams && !GM.paused && !(GM.mode === "play" && GM.state === "end")) {
@@ -60,7 +77,6 @@ function frame(now) {
       );
     }
   }
-  requestAnimationFrame(frame);
 }
 addEventListener("resize", () => {
   clearTimeout(layout.h);
@@ -162,3 +178,4 @@ Object.assign(window.__smash, {
     st: () => LB,
   },
 });
+window.__smash.ev = (src) => eval(src);

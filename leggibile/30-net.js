@@ -6,12 +6,13 @@
    si aspetta. Ogni 2 secondi si confronta un hash dello stato per scoprire subito eventuali desync.
    Chi esce durante la partita viene sostituito dalla CPU in un passo concordato da tutti.
    Prima della partita c'è la lobby, gestita dall'host. Trasporto: Supabase Realtime (broadcast). */
-const NETV = 4,
+const NETV = 5,
   NETD = 10,
   NETB = 4,
   NET_TIMEOUT = 7000,
   DROP_MS = 5000,
-  HIST_KEEP = 900;
+  HIST_KEEP = 900,
+  HASH_EVERY = 240;
 var NET = { st: "idle" };
 const myNetId = (() => {
   try {
@@ -32,6 +33,7 @@ function netReset() {
     try {
       ON.sb.removeChannel(NET.ch);
     } catch (e) {}
+  if (typeof p2pReset === "function") p2pReset();
   clearInterval(NET.hiT);
   clearInterval(NET.pingT);
   clearInterval(NET.lbT);
@@ -66,13 +68,40 @@ function netOpen(room) {
     });
   });
 }
-function netSend(m) {
+/* solo Supabase (presentazioni WebRTC, lobby) */
+function netSendCh(m) {
   m.f = myNetId;
   if (NET.tx)
     try {
       NET.tx.send(m);
     } catch (e) {}
+  NET.lastTx = performance.now();
 }
+/* in partita prima il collegamento diretto; Supabase solo per chi non è collegato in diretta (o per gli spettatori) */
+function netSend(m) {
+  m.f = myNetId;
+  if (NET.st === "play" && NET.peerIds && typeof p2pSendTo === "function") {
+    const tg = m.to && m.to !== "*" ? [m.to] : NET.peerIds;
+    const s = JSON.stringify(m);
+    let all = true;
+    for (const id of tg) if (!p2pSendTo(id, s)) all = false;
+    NET.lastTx = performance.now();
+    if (
+      all &&
+      !(NET.specOn && (m.k === "in" || m.k === "bye" || m.k === "drop"))
+    )
+      return;
+  }
+  netSendCh(m);
+}
+const livePeers = () =>
+  NET.cards
+    ? NET.cards
+        .map((c, s) =>
+          c && s !== NET.meS && NET.dropAt[s] === undefined ? c.id : null,
+        )
+        .filter(Boolean)
+    : [];
 /* chi sono io per gli altri: personaggio (creato o scelto), skin, assist, team */
 function myNetCard() {
   const meC = S.me
@@ -133,15 +162,21 @@ async function netHost(room, label, fmt = "1v1", opt = {}) {
   lobbyBroadcast();
   renderLobby();
 }
-async function netJoin(room) {
+async function netJoin(room, opt = {}) {
   netReset();
-  NET = { st: "join", room, host: false, t0: performance.now() };
+  NET = {
+    st: "join",
+    room,
+    host: false,
+    t0: performance.now(),
+    pref: opt.pref,
+  };
   onlineMsg("Mi collego alla stanza…");
   await netOpen(room);
   onlineMsg(
     "Stanza trovata, aspetto l'host… (deve avere il gioco aperto: se è uscito per mandarti il codice, digli di rientrare)",
   );
-  const hi = () => netSend({ k: "hi", card: myNetCard() });
+  const hi = () => netSend({ k: "hi", card: myNetCard(), pref: NET.pref });
   hi();
   NET.hiT = setInterval(() => {
     if (NET.st === "join" || NET.st === "lobby") hi();
@@ -166,6 +201,8 @@ function lobbyBroadcast() {
     code: NET.code,
     quick: NET.quick,
   });
+  if (typeof p2pSync === "function")
+    p2pSync(NET.slots.filter(Boolean).map((c) => c.id));
 }
 /* ogni 1,5 s: l'host toglie chi non risponde più e ripete lo stato; i client controllano che l'host ci sia */
 function lobbyTick() {
@@ -202,11 +239,28 @@ function freeSlot(pref) {
 function autoStartCheck() {
   if (!NET.host || NET.st !== "wait") return;
   const n = humansIn(NET.slots);
-  if (NET.fmt === "1v1" && n === 2 && !NET.autoT)
-    NET.autoT = setTimeout(() => {
+  // 1v1: parto appena siamo collegati in diretta (al massimo dopo 2,5 s, altrimenti si va su Supabase)
+  if (NET.fmt === "1v1" && n === 2 && !NET.autoT) {
+    const t0 = performance.now(),
+      opp = () => {
+        const c = NET.slots.find((c) => c && c.id !== myNetId);
+        return c && c.id;
+      };
+    const go = () => {
       NET.autoT = 0;
-      if (NET.st === "wait" && humansIn(NET.slots) === 2) netStartGame();
-    }, 600);
+      if (NET.st !== "wait" || humansIn(NET.slots) !== 2) return;
+      if (
+        performance.now() - t0 < 2500 &&
+        !(typeof p2pOpen === "function" && p2pOpen(opp())) &&
+        p2pOk()
+      ) {
+        NET.autoT = setTimeout(go, 200);
+        return;
+      }
+      netStartGame();
+    };
+    NET.autoT = setTimeout(go, 600);
+  }
   if (
     NET.fmt === "2v2" &&
     NET.quick &&
@@ -221,8 +275,10 @@ function autoStartCheck() {
       n === 4 ? 1500 : 300,
     );
 }
+/* almeno un giocatore vero per squadra; nella rapida, dopo 45 s, va bene anche un gruppo di amici contro la CPU */
 const teamsOk = () =>
-  !!(NET.slots[0] || NET.slots[1]) && !!(NET.slots[2] || NET.slots[3]);
+  (!!(NET.slots[0] || NET.slots[1]) && !!(NET.slots[2] || NET.slots[3])) ||
+  (NET.quick && humansIn(NET.slots) >= 2 && performance.now() - NET.t0 > 45000);
 function lobbyMove(to) {
   if (NET.host) {
     const me = NET.slots.findIndex((c) => c && c.id === myNetId);
@@ -248,11 +304,16 @@ function lobbyLeave() {
   netReset();
   openOnline();
 }
-function netRx(m) {
+function netRx(m, src) {
   if (typeof m === "string") m = JSON.parse(m);
+  if (!m) return;
   NET.lastRx = performance.now();
   if (NET.spec) {
     specRx(m);
+    return;
+  }
+  if (m.k === "rtc") {
+    if (typeof p2pRx === "function") p2pRx(m);
     return;
   }
   if (m.f && NET.seen) NET.seen[m.f] = performance.now();
@@ -284,7 +345,7 @@ function netRx(m) {
       if (NET.st !== "wait") return;
       let s = NET.slots.findIndex((c) => c && c.id === m.f);
       if (s < 0) {
-        s = freeSlot();
+        s = freeSlot(m.pref);
         if (s === undefined) {
           netSend({ k: "full", to: m.f });
           return;
@@ -324,6 +385,8 @@ function netRx(m) {
     }
     if (m.k === "po" && NET.st === "ping" && m.to === myNetId) {
       NET.rtt[m.f] = performance.now() - m.t;
+      (NET.p2 = NET.p2 || {})[m.f] = m.p2 || [];
+      if (m.pi != null) NET.rtt[m.f] = Math.min(NET.rtt[m.f], m.pi + 40);
       if (
         NET.slots.every(
           (c) => !c || c.id === myNetId || NET.rtt[c.id] !== undefined,
@@ -333,9 +396,15 @@ function netRx(m) {
       return;
     }
     if (m.k === "spec" && NET.st === "play") {
+      NET.specOn = true;
       specSend();
       return;
     }
+    /* c'è uno spettatore: inoltro su Supabase gli input che mi arrivano in diretta, così può seguire la partita */
+    if (NET.specOn && src && m.k === "in" && NET.tx)
+      try {
+        NET.tx.send(m);
+      } catch (e) {}
   }
   /* --- lato client, prima della partita --- */
   if (
@@ -349,6 +418,8 @@ function netRx(m) {
     NET.code = m.code;
     NET.quick = m.quick;
     if (m.slots.some((c) => c && c.id === myNetId)) {
+      if (typeof p2pSync === "function")
+        p2pSync(m.slots.filter(Boolean).map((c) => c.id));
       NET.st = "lobby";
       if (was !== "lobby") {
         SFX.coin();
@@ -372,8 +443,17 @@ function netRx(m) {
     onlineMsg("La stanza è piena o la partita è già iniziata.", true);
     return;
   }
-  if (m.k === "pg" && m.to === myNetId) {
-    netSend({ k: "po", t: m.t, to: m.f });
+  if (m.k === "pg" && (m.to === myNetId || m.to === "*")) {
+    netSend({
+      k: "po",
+      t: m.t,
+      to: m.f,
+      pi: NET.myPing != null ? Math.round(NET.myPing) : null,
+      p2:
+        typeof P2P !== "undefined"
+          ? Object.keys(P2P.peers).filter(p2pOpen)
+          : [],
+    });
     return;
   }
   if (m.k === "go" && !NET.host && (NET.st === "join" || NET.st === "lobby")) {
@@ -385,6 +465,11 @@ function netRx(m) {
   /* --- durante la partita --- */
   if (m.k === "in") {
     if (m.s === NET.meS) return;
+    if (NET.st === "play") {
+      if (m.h) netHashRx(m.h[0], m.h[1]);
+      if (m.pi != null && NET.slotOf[m.f] !== undefined)
+        NET.pings[NET.slotOf[m.f]] = m.pi;
+    }
     if (NET.st !== "play") {
       NET.pre = NET.pre || {};
       NET.pre[m.s] = NET.pre[m.s] || {};
@@ -400,11 +485,31 @@ function netRx(m) {
     return;
   }
   if (NET.st !== "play") return;
-  if (m.k === "h") {
-    const mine = NET.hash[m.t];
-    if (mine !== undefined && mine !== m.h) netDesync(m.t);
-    else NET.rhash[m.t] = m.h;
-  } else if (
+  if (m.k === "po" && m.to === myNetId) {
+    const r = performance.now() - m.t,
+      o = NET.rtts[m.f];
+    NET.rtts[m.f] = o == null ? r : o * 0.6 + r * 0.4;
+    const L = livePeers()
+      .map((id) => NET.rtts[id])
+      .filter((v) => v != null);
+    if (L.length) {
+      NET.myPing = L.reduce((a, b) => a + b, 0) / L.length;
+      NET.pings[NET.meS] = NET.myPing;
+    }
+    if (m.pi != null && NET.slotOf[m.f] !== undefined)
+      NET.pings[NET.slotOf[m.f]] = m.pi;
+    return;
+  }
+  /* un pacchetto di input è andato perso: chi lo aveva lo rimanda (prima la partita restava bloccata per sempre) */
+  if (m.k === "nd" && m.to === myNetId) {
+    const a = Math.max(0, m.t),
+      b = Math.min(NET.gen - 1, a + 180);
+    if (b >= a)
+      netSend({ k: "in", s: NET.meS, t: a, d: histRange(NET.meS, a, b) });
+    return;
+  }
+  if (m.k === "h") netHashRx(m.t, m.h);
+  else if (
     m.k === "bye" &&
     typeof m.s === "number" &&
     NET.human[m.s] &&
@@ -413,11 +518,47 @@ function netRx(m) {
     applyDrop(m.s, m.last + 1, null, m.s === NET.hostS);
   } else if (
     m.k === "drop" &&
-    m.f === NET.hostId &&
+    (m.f === NET.hostId || (m.s === NET.hostS && m.f === succId())) &&
     NET.dropAt[m.s] === undefined
   ) {
     applyDrop(m.s, m.from, m.fill, false);
   }
+}
+function netHashRx(t, h) {
+  const mine = NET.hash[t];
+  if (mine !== undefined && mine !== h) netDesync(t);
+  else NET.rhash[t] = h;
+}
+/* ricostruisce gli input del posto s dai passi a..b (dallo storico dei cambi) */
+function histRange(s, a, b) {
+  const H = NET.hist[s],
+    out = [];
+  if (!H) return out;
+  let k = 0,
+    cur = H.ev[0][1];
+  while (k < H.ev.length && H.ev[k][0] <= a) {
+    cur = H.ev[k][1];
+    k++;
+  }
+  for (let t = a; t <= b; t++) {
+    while (k < H.ev.length && H.ev[k][0] <= t) {
+      cur = H.ev[k][1];
+      k++;
+    }
+    out.push(cur);
+  }
+  return out;
+}
+/* chi diventa host se l'host esce: il giocatore vero col posto più basso */
+function succId() {
+  const s = succS();
+  return s >= 0 && NET.cards[s] ? NET.cards[s].id : null;
+}
+function succS() {
+  for (let s = 0; s < 4; s++)
+    if (NET.human[s] && s !== NET.hostS && NET.dropAt[s] === undefined)
+      return s;
+  return -1;
 }
 /* ---------------- AVVIO PARTITA ---------------- */
 /* l'host misura il ping di tutti e sceglie il ritardo degli input in base al più lento */
@@ -472,6 +613,26 @@ function netSetup() {
   const rtt = Math.max(0, ...Object.values(NET.rtt));
   const hum = NET.slots.map(Boolean),
     even = hum[0] + hum[1] === hum[2] + hum[3];
+  /* 3-4 giocatori veri senza collegamento diretto tra tutti: pacchetti più grandi e meno frequenti (metà messaggi su Supabase) */
+  const ids = NET.slots.filter(Boolean).map((c) => c.id),
+    P2 = NET.p2 || {},
+    pairOk = (a, b) =>
+      a === myNetId
+        ? p2pOpen(b)
+        : b === myNetId
+          ? p2pOpen(a)
+          : (P2[a] || []).includes(b);
+  let mesh = true;
+  for (let i = 0; i < ids.length; i++)
+    for (let j = i + 1; j < ids.length; j++)
+      if (!pairOk(ids[i], ids[j])) mesh = false;
+  const slow = ids.length >= 3 && !mesh;
+  const rt = {};
+  for (const id in NET.rtt) rt[id] = Math.round(NET.rtt[id]);
+  const rv = Object.values(rt);
+  rt[myNetId] = rv.length
+    ? Math.round(rv.reduce((a, b) => a + b, 0) / rv.length)
+    : null;
   NET.go = {
     k: "go",
     v: NETV,
@@ -480,8 +641,10 @@ function netSetup() {
     fmt: NET.fmt,
     slots: NET.slots,
     cpu,
-    d: clamp(Math.round(rtt / 2 / 16.67) + 5, 6, 20),
+    d: clamp(Math.round(rtt / 2 / 16.67) + 5 + (slow ? 4 : 0), 6, 24),
+    b: slow ? 8 : NETB,
     rtt: Math.round(rtt),
+    rt,
     ranked: even,
     host: myNetId,
   };
@@ -520,12 +683,24 @@ function netStart(g) {
     gen: D,
     buf: [],
     bufT: D,
+    prevBuf: null,
+    batch: g.b || NETB,
     lastFlush: 0,
     lastRx: performance.now(),
     lastRxS: {},
     dropAt: {},
     slotOf: {},
     hostId: g.host,
+    rtts: {},
+    pings: [0, 1, 2, 3].map((s) =>
+      g.slots[s] && g.rt ? g.rt[g.slots[s].id] : null,
+    ),
+    myPing: g.rt ? g.rt[myNetId] : null,
+    lastPing: 0,
+    waitT: 0,
+    lastNd: 0,
+    pendH: null,
+    specOn: false,
     hostS: g.slots.findIndex((c) => c && c.id === g.host),
     fmt: g.fmt,
     cards: g.slots,
@@ -553,8 +728,15 @@ function netStart(g) {
   });
   for (let t = 0; t < D; t++) NET.loc[t] = neutral;
   NET.pre = null;
+  NET.peerIds = g.slots.filter((c, s) => c && s !== meS).map((c) => c.id);
+  if (typeof p2pSync === "function") p2pSync(NET.peerIds);
   GM.netPending = Object.assign(
-    { meS, human, assist: g.slots.map((c) => (c ? c.assist : 0)) },
+    {
+      meS,
+      human,
+      cards: g.slots,
+      assist: g.slots.map((c) => (c ? c.assist : 0)),
+    },
     netRatingInfo(),
   );
   clearInterval(NET.pingT);
@@ -571,6 +753,10 @@ function netStart(g) {
     g.ranked,
     g.seed,
   );
+  if (typeof mmHide === "function") mmHide();
+  $$(".ov.on").forEach((o) => {
+    if (o.id !== "endOv") o.classList.remove("on");
+  });
   frSetStatus("online", NET.room);
   cgGame(true);
   $("#trBar").hidden = true;
@@ -582,16 +768,7 @@ function netStart(g) {
   showPop(null);
   playMusic("match");
   SFX.whistle();
-  const opp = g.slots
-    .filter((c, s) => c && slotTeam(s) !== slotTeam(meS))
-    .map((c) => c.nick);
-  bigTxt(
-    opp.length
-      ? ("VS " + opp.join(" + ")).toUpperCase().slice(0, 22)
-      : "2 VS 2",
-    "#ffd400",
-    1.6,
-  );
+  showVS(g);
 }
 /* ---------------- PASSO LOGICO ---------------- */
 /* genera l'input locale (per il futuro) e controlla che ci siano quelli degli altri giocatori veri */
@@ -604,7 +781,7 @@ function netReady() {
     NET.buf.push(e);
     NET.gen++;
   }
-  if (NET.buf.length >= NETB) netFlush();
+  if (NET.buf.length >= NET.batch) netFlush();
   const t = GM.tick;
   let ok = true;
   for (let s = 0; s < 4; s++) {
@@ -616,11 +793,49 @@ function netReady() {
     }
   }
   if (!ok && NET.buf.length) netFlush();
+  // aspetto da troppo: chiedo di rimandare gli input mancanti
+  const now = performance.now();
+  if (ok) NET.waitT = 0;
+  else {
+    if (!NET.waitT) NET.waitT = now;
+    else if (now - NET.waitT > 220 && now - NET.lastNd > 250) {
+      NET.lastNd = now;
+      for (let s = 0; s < 4; s++) {
+        if (
+          !NET.human[s] ||
+          s === NET.meS ||
+          (NET.dropAt[s] !== undefined && t >= NET.dropAt[s]) ||
+          NET.rem[s][t]
+        )
+          continue;
+        const c = NET.cards[s];
+        if (c) netSend({ k: "nd", t, to: c.id });
+      }
+    }
+  }
   return ok;
 }
+/* ogni pacchetto ripete anche il precedente: se uno si perde, il successivo lo copre senza dover aspettare */
 function netFlush() {
   if (!NET.buf.length) return;
-  netSend({ k: "in", s: NET.meS, t: NET.bufT, d: NET.buf });
+  const pv = NET.prevBuf || [];
+  const m = {
+    k: "in",
+    s: NET.meS,
+    t: NET.bufT - pv.length,
+    d: pv.concat(NET.buf),
+  };
+  NET.prevBuf = NET.buf.length <= 8 ? NET.buf : NET.buf.slice(-8);
+  if (NET.pendH) {
+    m.h = NET.pendH;
+    NET.pendH = null;
+  }
+  const now = performance.now();
+  if (now - (NET.lastPiTx || 0) > 1500 && NET.myPing != null) {
+    m.pi = Math.round(NET.myPing);
+    NET.lastPiTx = now;
+  }
+  netSend(m);
   NET.bufT += NET.buf.length;
   NET.buf = [];
   NET.lastFlush = performance.now();
@@ -642,20 +857,23 @@ function netInputStep() {
   }
   delete NET.loc[t - 2];
   for (const s in NET.rem) delete NET.rem[s][t - HIST_KEEP];
-  if (t % 120 === 0 && t > 0) {
+  if (t % HASH_EVERY === 0 && t > 0) {
     const h = stateHash();
     NET.hash[t] = h;
-    netSend({ k: "h", t, h, s: NET.meS });
+    NET.pendH = [t, h];
     if (NET.rhash[t] !== undefined && NET.rhash[t] !== h) netDesync(t);
-    delete NET.hash[t - 1200];
-    delete NET.rhash[t - 1200];
+    delete NET.hash[t - HASH_EVERY * 10];
+    delete NET.rhash[t - HASH_EVERY * 10];
   }
 }
 /* un giocatore è uscito: dal passo "from" lo guida la CPU. Chi ha già superato quel passo non è più sincronizzato */
 function applyDrop(s, from, fill, hostGone) {
   if (GM.over || GM.state === "end") return;
-  if (hostGone) {
-    netEnd("L'host è uscito: partita annullata.", false);
+  if (s === NET.meS) {
+    netEnd(
+      "Sei rimasto senza connessione troppo a lungo: la CPU ha preso il tuo posto.",
+      false,
+    );
     return;
   }
   if (fill) {
@@ -674,9 +892,19 @@ function applyDrop(s, from, fill, hostGone) {
     netDesync(GM.tick);
     return;
   }
+  const wasHost = s === NET.hostS;
   NET.dropAt[s] = from;
   const c = NET.cards[s];
   toast((c ? c.nick : "Un giocatore") + " è uscito: lo sostituisce la CPU");
+  // se è uscito l'host, il suo ruolo passa al giocatore vero col posto più basso: la partita continua
+  if (wasHost) {
+    const ns = succS();
+    if (ns >= 0) {
+      NET.hostS = ns;
+      NET.hostId = NET.cards[ns].id;
+    }
+  }
+  NET.peerIds = livePeers();
   const oppHumans = [0, 1, 2, 3].filter(
     (x) =>
       NET.human[x] &&
@@ -691,15 +919,52 @@ function applyDrop(s, from, fill, hostGone) {
 }
 function netFrame(now) {
   if (NET.st !== "play") return;
-  if (NET.buf.length && now - NET.lastFlush > 70) netFlush();
-  if (now - (NET.lastHb || 0) > 1000) {
-    NET.lastHb = now;
+  if (NET.buf.length && now - NET.lastFlush > (NET.batch > NETB ? 130 : 70))
+    netFlush();
+  if (now - (NET.lastTx || 0) > 900) {
     netSend({ k: "hb" });
   }
+  // ping: ogni 2,5 s se siamo in diretta, ogni 6 s se passiamo da Supabase
+  if (
+    now - NET.lastPing >
+      (NET.peerIds && NET.peerIds.every(p2pOpen) ? 2500 : 6000) &&
+    NET.peerIds &&
+    NET.peerIds.length
+  ) {
+    NET.lastPing = now;
+    netSend({ k: "pg", t: now, to: "*" });
+  }
   if (GM.state === "end") return;
-  const hostSilent =
-    NET.meS !== NET.hostS && now - (NET.lastRxS[NET.hostS] || 0) > NET_TIMEOUT;
-  if (hostSilent) {
+  // l'host non risponde: il prossimo in fila lo dichiara uscito e prende il suo posto da host
+  const hostQuiet =
+    NET.meS !== NET.hostS ? now - (NET.lastRxS[NET.hostS] || 0) : 0;
+  if (
+    hostQuiet > DROP_MS &&
+    succS() === NET.meS &&
+    NET.dropAt[NET.hostS] === undefined
+  ) {
+    const s = NET.hostS,
+      R2 = NET.rem[s];
+    let last = GM.tick - 1;
+    while (R2[last + 1]) last++;
+    const from = Math.max(GM.tick, last + 1);
+    const a = Math.max(0, from - HIST_KEEP + 10),
+      ev = [];
+    let prev = "";
+    for (let t = a; t < from; t++) {
+      const e = R2[t];
+      if (!e) continue;
+      const js = JSON.stringify(e);
+      if (js !== prev) {
+        ev.push([t, e]);
+        prev = js;
+      }
+    }
+    netSend({ k: "drop", s, from, fill: { a, ev } });
+    applyDrop(s, from, null, false);
+    return;
+  }
+  if (hostQuiet > NET_TIMEOUT + 3000) {
     netEnd("Connessione con l'host persa: partita annullata.", false);
     return;
   }
@@ -807,6 +1072,10 @@ function netRatingInfo() {
 /* ---------------- SCHERMATA ONLINE ---------------- */
 let ONTAB = "1v1";
 function onlineMsg(t, err) {
+  if (err && typeof MM !== "undefined" && MM.on) {
+    mmHide();
+    show("online");
+  }
   const e = $("#onMsg");
   if (e) {
     e.textContent = t;
@@ -875,8 +1144,12 @@ const newCode = () => {
     c += CODE_CH[Math.floor(Math.random() * CODE_CH.length)];
   return c;
 };
-$("#onQuick").onclick = async () => {
+$("#onQuick").onclick = () => {
   SFX.click();
+  quick1();
+};
+async function quick1() {
+  mmShow("1v1");
   try {
     netReset();
     NET.st = "mm";
@@ -903,9 +1176,9 @@ $("#onQuick").onclick = async () => {
     } else await netJoin(data.room);
   } catch (e) {
     netReset();
-    onlineMsg("Errore: " + (e.message || e), true);
+    mmFail("Errore: " + (e.message || e));
   }
-};
+}
 $("#onCreate").onclick = async () => {
   SFX.click();
   const code = newCode();
@@ -964,8 +1237,12 @@ $("#onLobby").onclick = async () => {
     onlineMsg("Errore: " + (e.message || e), true);
   }
 };
-$("#onQuick2").onclick = async () => {
+$("#onQuick2").onclick = () => {
   SFX.click();
+  quick2();
+};
+async function quick2() {
+  mmShow("2v2");
   try {
     netReset();
     NET.st = "mm";
@@ -1001,14 +1278,13 @@ $("#onQuick2").onclick = async () => {
     netReset();
     const old =
       e && (e.code === "PGRST202" || /Could not find/i.test(e.message || ""));
-    onlineMsg(
+    mmFail(
       old
         ? "La partita rapida 2v2 non è ancora attiva sul server: intanto crea una lobby e invita gli amici col codice."
         : "Errore: " + (e.message || e),
-      true,
     );
   }
-};
+}
 /* lobby: due squadre da due posti. Tocchi un posto vuoto per spostarti */
 function renderLobby() {
   const el = $("#lobby");
@@ -1200,7 +1476,7 @@ function specSend() {
   const CHK = 300,
     n = Math.max(1, Math.ceil(Math.max(...H.map((h) => h.ev.length)) / CHK));
   for (let i = 0; i < n; i++)
-    netSend({
+    netSendCh({
       k: "sg",
       i,
       n,
@@ -1307,6 +1583,7 @@ function specStart(g) {
   GM.netPending = {
     spec: true,
     human: NET.human,
+    cards: g.slots,
     assist: g.slots.map((c) => (c ? c.assist : 0)),
   };
   newMatch(

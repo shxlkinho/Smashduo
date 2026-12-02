@@ -152,14 +152,15 @@ function goFull() {
     return;
   try {
     const p = rq.call(d, { navigationUI: "hide" });
-    const lock = () => {
-      try {
-        screen.orientation &&
-          screen.orientation.lock &&
-          screen.orientation.lock("landscape").catch(() => {});
-      } catch (e) {}
-    };
-    p && p.then ? p.then(lock, () => {}) : lock();
+    p && p.then
+      ? p.then(
+          () => {
+            lockLandscape();
+            relayoutSoon();
+          },
+          () => {},
+        )
+      : lockLandscape();
   } catch (e) {}
 }
 function toggleFull() {

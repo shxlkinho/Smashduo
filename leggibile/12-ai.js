@@ -105,7 +105,7 @@ function aiTouch(p) {
     b.lastTeam === p.t
       ? 1.1
       : b.fx
-        ? 0.75
+        ? 0.92
         : b.kind === "spike"
           ? 0.8
           : b.serve
@@ -115,12 +115,16 @@ function aiTouch(p) {
   if (tm.plan === "receive") {
     if (b.vy < 0 && reachOK(p, b, 0.15, 1.9, m)) {
       if (forzaIn(p)) {
-        if (R() < (p.t === 1 ? [0.15, 0.25, 0.38][GM.diff] : 0.3)) doPass(p, 0);
-        else knockBack(p);
+        if (R() < (p.t === 1 ? [0.3, 0.42, 0.55][GM.diff] : 0.42)) {
+          doPass(p, 0);
+          floatTxt("PRESA!", p, "#3ddc84");
+          scoreEv(p, "parata");
+        } else knockBack(p);
       } else if (superIn(p)) {
-        if (R() < (p.t === 1 ? [0.25, 0.35, 0.48][GM.diff] : 0.38)) {
+        if (R() < (p.t === 1 ? [0.35, 0.45, 0.58][GM.diff] : 0.45)) {
           doPass(p, 0);
           floatTxt("PARATA!", p, "#3ddc84");
+          scoreEv(p, "parata");
         } else deflect(p);
       } else
         doPass(p, b.kind === "spike" && b.q === 2 && R() < 0.45 ? 0 : aiQ(p));

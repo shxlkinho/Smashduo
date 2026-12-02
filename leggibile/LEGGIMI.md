@@ -19,3 +19,7 @@ Il gioco vero si modifica in `src/js` e si ricostruisce con `node tools/build.mj
 11. `35-emotes.js` – emote (pose animate + effetti)
 12. `36-lobby.js` – lobby: cielo che cambia, partitella sullo sfondo, PRONTO e menu modalità
 13. `37-music.js` – colonna sonora 8-bit: note, strumenti e sequencer
+14. `38-portrait.js` – ritratti vettoriali (SVG) e carte dei giocatori, icona del ping
+15. `39-match-fx.js` – punteggio stile Rocket League, schermata VS, Star Player a fine partita
+16. `40-party.js` – gruppo di amici, inviti, chat temporanea, schermata di ricerca partita
+17. `41-p2p.js` – collegamento diretto tra telefoni (WebRTC) per non sforare i limiti di Supabase

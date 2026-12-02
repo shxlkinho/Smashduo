@@ -176,6 +176,7 @@ function playMusic(k) {
       musicEl.play().catch(() => {});
       return;
     }
+    if (k === "match") k = matchTrack();
     if (CHIP.k !== k) chipPlay(k);
   } catch (e) {}
 }

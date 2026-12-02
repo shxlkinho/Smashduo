@@ -210,6 +210,11 @@ function newMatch(
     GM.state = "count";
     GM.timer = 0;
   }
+  GM.cd0 = GM.net ? 3.6 : 1;
+  {
+    const fd = document.getElementById("feed");
+    if (fd) fd.innerHTML = "";
+  }
   if (mode === "play") updHUD(true);
 }
 const MATCH_SECS = 180;

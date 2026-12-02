@@ -5,7 +5,7 @@ let lastLbl = "",
   lastMeter = -1;
 $("#bars").innerHTML = "<i></i>".repeat(10);
 function shortName(p) {
-  return p.ch.n.split(" ")[0];
+  return GM.net && GM.net.cards ? pName(p) : p.ch.n.split(" ")[0];
 }
 function updHUD(full) {
   const [A, B] = GM.teams;
@@ -26,6 +26,7 @@ function updHUD(full) {
 function hudFrame() {
   if (GM.mode !== "play") return;
   clockFrame();
+  netStripFrame();
   const A = GM.teams[GM.meT || 0],
     IN = GM.ctrl.in || {};
   const m = Math.round(GM.ctrl.meter) + (IN.armed ? 1000 : 0);
@@ -75,9 +76,8 @@ function hudFrame() {
   }
   $("#actBtn").classList.toggle("hot", IN.armed || l === "PREMI!");
 }
-function shieldHTML(ch, label, extra = "") {
-  const cl = CLS[ch.cls];
-  return `<div class="pw${extra}"><span class="pl">${label}</span><div class="shield${ch.me ? " me" : ""}"><span class="sh-c" style="background:${cl.c}">${cl.k}</span><canvas class="px"></canvas><span class="sh-n">${ch.n.split(" ")[0]}</span></div></div>`;
+function shieldHTML(p, label, extra = "") {
+  return `<div class="pw${extra}"><span class="pl">${label}</span>${cardHTML(p.ch, p.sk, { name: pName(p), team: p.t })}</div>`;
 }
 function showPop(scorer, assist) {
   const el = $("#pop");
@@ -86,15 +86,8 @@ function showPop(scorer, assist) {
     return;
   }
   el.innerHTML =
-    shieldHTML(scorer.ch, "Punto") +
-    (assist ? shieldHTML(assist.ch, "Assist", " sm") : "");
-  const cs = el.querySelectorAll("canvas");
-  const [sp, sf] = sigOf(scorer.ch);
-  drawPortrait(cs[0], scorer.ch, scorer.sk, null, sp, sf);
-  if (assist) {
-    const [ap, af] = sigOf(assist.ch);
-    drawPortrait(cs[1], assist.ch, assist.sk, null, ap, af);
-  }
+    shieldHTML(scorer, "Punto") +
+    (assist ? shieldHTML(assist, "Assist", " sm") : "");
   el.classList.add("on");
   clearTimeout(showPop.h);
   showPop.h = setTimeout(() => el.classList.remove("on"), 1600);

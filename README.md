@@ -1,4 +1,4 @@
-# Smash Duo · v1.4
+# Smash Duo · v1.5
 
 Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (solo il font Pixelify Sans da Google Fonts).
 
@@ -12,6 +12,9 @@ python3 tests/net4_test.py 2v2   # 4 telefoni finti: lobby, partita, uno sparisc
 python3 tests/net4_test.py 1v1   # online 1 contro 1
 python3 tests/spec_test.py    # spettatore
 python3 tests/online_mock.py  # Supabase finto: salvataggi, classifiche, team
+python3 tests/p2p_test.py     # collegamento diretto WebRTC, traffico Supabase, host che esce, pacchetti persi
+python3 tests/party_test.py   # gruppo di amici, chat, ricerca partita in gruppo
+python3 tests/visual_test.py  # VS, ping, Star Player, super parabili, blocco orizzontale
 ```
 
 `dist/index.html` è il file unico da pubblicare: va bene per il browser, per l'artifact e come `www/index.html` in Capacitor.
@@ -98,3 +101,27 @@ mentre team, partita rapida 2v2 ed ELO mostrano un messaggio.
 | **Emote**: 8 emote, *Palleggio* gratis per tutti, le altre nel negozio (scheda Emote) | `35-emotes.js`, `26-ui-shop.js` |
 | **10 campi nuovi**: Giardino Sakura, Oasi del Deserto, Cascata nella Giungla, Ghiacciaio Polare, Spiaggia di Lomé, Vulcano, Isola dei Pirati, Game Boy, Arena Notturna, Base Lunare | `08-scenery.js`, `02-data.js` |
 | **Colonna sonora 8-bit originale** generata dal vivo: *Fischi in Spiaggia* (lobby, 104 BPM, melodia fischiata) e *Set Point* (partita, 128 BPM). Se metti i tuoi mp3 in `MUSIC` il gioco usa quelli | `37-music.js`, `04-audio.js` |
+
+## Novità v1.5
+
+| Novità | Dove |
+| --- | --- |
+| **Online stabile**: in partita i telefoni si collegano direttamente (WebRTC). Prima ogni partita 2v2 mandava più di 250 messaggi al secondo a Supabase, che col piano gratuito ne regge 100 per tutto il progetto e scollegava tutti. Ora in partita il traffico su Supabase è circa zero | `41-p2p.js`, `30-net.js` (`netSend`) |
+| Se il collegamento diretto non riesce si resta su Supabase con pacchetti più grandi; ogni pacchetto ripete il precedente e chi perde input li richiede (`nd`): la partita non si blocca più | `30-net.js` (`netFlush`, `histRange`) |
+| Se l'host esce la partita continua: diventa host il giocatore vero col posto più basso | `30-net.js` (`succS`, `applyDrop`) |
+| Il ciclo di gioco non si ferma più per un errore in un fotogramma | `99-main.js` (`frame`) |
+| **Schermata VS** quando si trova la partita: nome vs nome, personaggi, bot compagni, ping | `39-match-fx.js` (`showVS`) |
+| **Icona del ping** per ogni giocatore in tutte le partite online | `38-portrait.js` (`pingIcon`), `39-match-fx.js` (`netStripFrame`) |
+| **Punti stile Rocket League** (ace 100, schiacciata 100, super 150, muro 100, assist 50, parata super 75...) e **Star Player** a fine partita con riflettore, nastro e coriandoli stile Brawl Stars | `39-match-fx.js` |
+| **Gruppo di amici**: inviti, l'amico compare nella lobby accanto a te, solo il capogruppo avvia. Gruppo da 2: ricerca 2v2 insieme (stessa squadra) o sfida 1v1 tra voi; da 3-4: lobby privata | `40-party.js` |
+| **Chat** solo testo con amici e gruppo, mai salvata (sparisce dopo 30 minuti o chiudendo il gioco) | `40-party.js` (`CHAT`) |
+| Nuova **schermata di ricerca partita** con radar, tempo, posti trovati e carte | `40-party.js` (`mmShow`) |
+| **Sempre in orizzontale**: ricalcolo del layout quando iPhone sbaglia le misure, opzione Capovolto, sensore su Android | `05-layout.js`, `27-ui-options.js` |
+| **3 brani nuovi** a rotazione in partita: Onda Olimpica, Ancora al Porto (zouk), Battaglia sulla Sabbia (6/8) | `37-music.js` |
+| **Carte giocatore nuove**, non in pixel: ritratto vettoriale, cornice lucida per rarità, riflesso animato | `38-portrait.js` |
+| **Super rifatte**, tutte parabili con un indizio: Meteora (mirino rosso), Fantasma (ombra viola sempre visibile), Picchiata (punto d'impatto azzurro), Arcobaleno (due cerchi), Gemelli (solo la vera ha l'ombra). Descrizione e "come pararla" nella scheda del personaggio | `02-data.js` (`CLS`), `11-actions.js`, `15-render.js` (`drawSuperTells`) |
+
+**Server:** `supabase/003_party_mm.sql` (ricerca partita per gruppi) va applicato al progetto "Smash Duo" (SQL Editor → incolla → Run).
+Finché non è applicato, un gruppo che preme PRONTO in 2v2 finisce in una lobby privata con la CPU.
+
+**Protocollo online (NETV 5):** `rtc` (presentazione WebRTC), `in` con `h` (hash ogni 4 s) e `pi` (ping) dentro, `nd` (rimanda input), `pg`/`po` con `to:'*'`.

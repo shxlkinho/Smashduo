@@ -27,7 +27,7 @@
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v1.4 · Nuova lobby</span>
+  <span class="ver">v1.5 · Gruppi, chat e online in diretta</span>
 </section>
 
 <section id="menu" class="screen lobby">
@@ -53,6 +53,7 @@
     <div class="lsrow"><b id="pname">Giocatore</b><button class="btn sm dark" data-go="me" id="meBtn">Personalizza</button></div>
   </div>
   <div id="lNames"></div>
+  <div class="lsoc"><button class="lsb" id="lParty"><svg viewBox="0 0 16 16"><path d="M3 2h4v4H3zM9 3h4v4H9zM1 8h8v6H1zM9 9h6v5H9z" fill="#4fd8ff"/></svg><span>Gruppo</span></button><button class="lsb" id="lChat"><svg viewBox="0 0 16 16"><path d="M1 2h14v9H6l-4 3v-3H1z" fill="#ffd400"/><path d="M4 5h8v1H4zM4 7h5v1H4z" fill="#14141c"/></svg><span>Chat</span><em></em></button></div>
   <button class="lemote" id="lEmote" aria-label="Emote"><svg viewBox="0 0 16 16"><path d="M5 1h6v1h2v2h1v8h-1v2h-2v1H5v-1H3v-2H2V4h1V2h2z" fill="#ffd400"/><path d="M5 5h2v2H5zM9 5h2v2H9zM4 9h1v1h6V9h1v2h-1v1H5v-1H4z" fill="#14141c"/></svg><span>Emote</span></button>
   <button class="lmode" id="lMode"><canvas class="px" id="lModeArt" data-art="online"></canvas><span class="lmi"><small>Modalità</small><b id="lModeName">Online</b><em id="lModeSub">1 vs 1</em></span><span class="lmup">▲</span></button>
   <div class="lplay"><button class="lfmt" id="lFmt">1 VS 1</button><button class="lready" id="lReady">PRONTO</button></div>
@@ -160,7 +161,7 @@
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v1.4</div>
+  <div class="verl" id="ver">Smash Duo v1.5</div>
 </section>
 
 <div id="hud" hidden>
@@ -173,6 +174,8 @@
   <button id="pauseBtn" aria-label="Pausa"><svg width="16" height="16" viewBox="0 0 16 16" fill="#fff"><path d="M3 2h4v12H3zM9 2h4v12H9z"/></svg></button>
   <div id="meter"><span id="meterLbl">Super</span><div class="bars" id="bars"></div></div>
   <div id="pop"></div>
+  <div id="feed"></div>
+  <div id="netStrip" hidden></div>
   <div id="trBar" hidden><span id="trStep"></span><p id="trTxt"></p><span id="trBtns"></span></div>
 </div>
 <div id="controls" hidden>
@@ -181,7 +184,8 @@
 </div>
 
 <div class="ov" id="pauseOv"><div class="box"><h2>Pausa</h2><div class="row"><button class="btn" id="resumeBtn">Riprendi</button><button class="btn dark" id="restartBtn">Ricomincia</button><button class="btn dark" id="howBtn2">Comandi</button><button class="btn red" id="quitBtn">Esci</button></div></div></div>
-<div class="ov" id="endOv"><div class="box"><h2 id="endTitle">Vittoria</h2><div class="big" id="endScore">15 - 9</div><div class="reward" id="endReward"></div><div class="row"><button class="btn" id="againBtn">Rivincita</button><button class="btn dark" id="teamBtn">Cambia squadra</button><button class="btn dark" id="menuBtn">Menu</button></div></div></div>
+<div id="vsOv"></div>
+<div class="ov" id="endOv"><div class="box endBox"><div class="endHead"><h2 id="endTitle">Vittoria</h2><div class="big" id="endScore">15 - 9</div></div><div class="endStage" id="endStage"></div><div class="reward" id="endReward"></div><div class="row"><button class="btn" id="againBtn">Rivincita</button><button class="btn dark" id="teamBtn">Cambia squadra</button><button class="btn dark" id="menuBtn">Menu</button></div></div></div>
 <div class="ov" id="tutOv"><div class="box" style="position:relative"><h2>Comandi</h2>
   <div class="tut">
     <div><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z" fill="none" stroke="#8b94a8" stroke-width="1"/><path d="M8 5h3v3H8z" fill="#fff"/></svg><b>Muoviti</b><p>Muovi solo il tuo giocatore. L'anello del tuo colore dice che la palla è tua.</p></div>
@@ -196,7 +200,7 @@
   <p>Codice stanza</p><div class="bigcode" id="linkCode">ABCD</div>
   <p>Hai Smash Duo installato sulla Home? Aprilo dall'icona e vai su <b>Online → Entra con codice</b>: giochi a schermo intero.<br>Se il link si è aperto dentro WhatsApp puoi anche scegliere "Apri in Chrome".</p>
   <div class="row"><button class="btn dark" id="linkCopy">Copia codice</button><button class="btn" id="linkHere">Gioca qui</button></div></div></div>
-<div class="ov" id="invOv"><div class="box acctBox"><h2>Sfida!</h2><p><b id="invName">Un amico</b> <span id="invWhat">ti sfida a una partita online 1 contro 1.</span></p>
+<div class="ov" id="invOv"><div class="box acctBox"><h2 id="invTitle">Sfida!</h2><p><b id="invName">Un amico</b> <span id="invWhat">ti sfida a una partita online 1 contro 1.</span></p>
   <div class="row"><button class="btn dark" id="invNo">Rifiuta</button><button class="btn" id="invYes">Accetta</button></div></div></div>
 <div class="ov" id="trPick"><div class="box acctBox"><h2>Allenamento</h2>
   <p>Il <b>tutorial</b> ti insegna tutti i colpi in 2 minuti, passo per passo. L'<b>allenamento libero</b> è una partita senza fine contro la CPU facile: la battuta arriva sempre verso di te.</p>
@@ -206,6 +210,18 @@
   <div class="row"><button class="btn" id="askTut">Fai il tutorial</button><button class="btn dark" id="askSkip">Gioca subito</button></div></div></div>
 <div class="ov" id="trEnd"><div class="box acctBox"><h2>Tutorial completato!</h2><p id="trEndTxt"></p>
   <div class="row"><button class="btn" id="trEndFree">Allenamento libero</button><button class="btn dark" id="trEndMenu">Menu</button></div></div></div>
+<div class="ov mmOv" id="mmOv"><div class="mmWrap">
+  <div class="mmRadar"><i></i><b>🏐</b></div>
+  <div class="mmHead"><small id="mmMode">ONLINE</small><h2>Ricerca partita</h2><p><span id="mmState">…</span> · <b id="mmTime">0:00</b> · giocatori <b id="mmFound">1/2</b></p></div>
+  <div class="mmCards" id="mmCards"></div>
+  <button class="btn red" id="mmCancel">Annulla</button></div></div>
+<div class="ov" id="ptInvOv"><div class="box acctBox ptBox"><h2>Gruppo</h2><p class="ptNote">Invita un amico online: se accetta entra nella tua lobby. Solo il capogruppo avvia la partita.</p>
+  <div class="frBody ptList" id="ptInvList"></div>
+  <div class="row"><button class="btn dark" id="ptInvFr">Aggiungi amici</button><button class="btn red" id="ptLeave" hidden>Esci dal gruppo</button><button class="btn" id="ptInvClose">Chiudi</button></div></div></div>
+<div class="ov" id="chatOv"><div class="box chatBox"><div class="chatTop"><h2>Chat</h2><div class="chatTabs" id="chatTabs"></div><button class="xbtn" id="chatClose" aria-label="Chiudi">×</button></div>
+  <div class="chatMsgs" id="chatMsgs"></div>
+  <div class="chatRow"><input id="chatIn" maxlength="140" placeholder="Scrivi un messaggio…" autocomplete="off" enterkeyhint="send"><button class="btn sm" id="chatSend">Invia</button></div>
+  <small class="chatNote">Solo testo. I messaggi non vengono salvati: spariscono dopo 30 minuti o quando chiudi il gioco.</small></div></div>
 <div id="toast"></div>
 </div>
 <script>

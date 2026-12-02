@@ -51,7 +51,7 @@ function shieldCell(id) {
   const ch = charOf(id),
     s = skinOf(id);
   const si = CM === "select" ? SEL.slots.indexOf(id) : -1;
-  return `<button class="scell${id === DET ? " sel" : ""}" data-c="${id}"><div class="shield${ch.me ? " me" : rar(s)}"><span class="sh-c" style="background:${CLS[ch.cls].c}">${CLS[ch.cls].k}</span>${si >= 0 ? `<span class="sh-t">${si === 0 ? "TU" : si < SEL.n ? "COMP" : "CPU"}</span>` : ""}<canvas class="px"></canvas><span class="sh-n">${ch.n.split(" ")[0]}</span></div></button>`;
+  return `<button class="scell${id === DET ? " sel" : ""}" data-c="${id}">${cardHTML(ch, s, { tag: si >= 0 ? (si === 0 ? "TU" : si < SEL.n ? "COMP" : "CPU") : "", sub: ch.nick })}</button>`;
 }
 function renderChars() {
   const g = $("#charGrid");
@@ -62,10 +62,7 @@ function renderChars() {
       ? ""
       : `<button class="scell" id="addMe"><span class="add">+ Crea il tuo giocatore</span></button>`);
   $$("#charGrid .scell[data-c]").forEach((b) => {
-    const id = b.dataset.c,
-      ch = charOf(id);
-    const [ps, pf] = sigOf(ch);
-    drawPortrait(b.querySelector("canvas"), ch, skinOf(id), null, ps, pf);
+    const id = b.dataset.c;
     b.onclick = () => {
       SFX.click();
       if (CM === "select") {
@@ -107,7 +104,8 @@ function renderDetail() {
         `<div class="stat"><span>${n}</span><span class="seg5">${[0, 1, 2, 3, 4].map((i) => `<i style="${i < c.st[k] ? "background:" + cl.c : ""}"></i>`).join("")}</span><b></b></div>`,
     )
     .join("");
-  $("#dSpec").innerHTML = `Super: <b>${SP[c.cls]}</b>.`;
+  $("#dSpec").innerHTML = superHTML(c.cls);
+  $("#dSpec").style.setProperty("--sc", cl.c);
   $("#dBio").textContent = c.bio;
   if (c.me) {
     $("#dSkins").innerHTML =

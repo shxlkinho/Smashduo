@@ -110,8 +110,9 @@ function update(dt) {
     }
   if (GM.state === "count") {
     placeHeld();
-    if (GM.timer >= CD_T0) {
-      const k = Math.floor((GM.timer - CD_T0) / 0.75);
+    const c0 = GM.cd0 || CD_T0;
+    if (GM.timer >= c0) {
+      const k = Math.floor((GM.timer - c0) / 0.75);
       if (k !== GM.cdK && k <= 3) {
         GM.cdK = k;
         SFX.beep(k === 3);
@@ -123,7 +124,7 @@ function update(dt) {
         vib(k < 3 ? 15 : 40);
       }
     }
-    if (GM.timer >= CD_T0 + 2.6) {
+    if (GM.timer >= c0 + 2.6) {
       GM.state = "serve";
       GM.timer = 0;
       GM.bounceT = 0;
@@ -191,17 +192,24 @@ function updBall(dt, dead) {
     const f = b.fx;
     f.t += dt;
     if (f.sw && !f.done && f.t > f.T * f.sw) {
-      const Tr = Math.max(0.15, f.T - f.t);
-      b.vz = (f.alt - b.z) / Tr;
       f.done = 1;
-      const op = GM.teams[b.x < 0 ? 0 : 1];
-      if (op.des) op.des.react = Math.max(op.des.react, 0.14);
+      if (f.go) {
+        const Tr = Math.max(0.15, f.T - f.t);
+        b.vx = (f.alt.x - b.x) / Tr;
+        b.vz = (f.alt.z - b.z) / Tr;
+        f.tg = f.alt;
+        SFX.split();
+        const op = GM.teams[b.x < 0 ? 0 : 1];
+        if (op.des) op.des.react = Math.max(op.des.react, 0.14);
+      }
     }
     if (f.type === "tattica" && !f.done && f.t > f.T * 0.4) splitBall(b, f);
     if (f.type === "velocita" && b.ng && f.t >= f.t1) {
+      f.dived = 1;
       const d2 = hyp(f.tg.x - b.x, f.tg.z - b.z, b.y);
       launch(b, f.tg, clamp(d2 / 18, 0.32, 0.55));
       SFX.spike();
+      SFX.split();
       GM.shake = 0.2;
       const op = GM.teams[b.x < 0 ? 0 : 1];
       if (op.des) op.des.react = Math.max(op.des.react, 0.1);
@@ -366,6 +374,7 @@ function point(w, why) {
   }
   SFX.whistle();
   setTimeout(() => SFX.cheer(), 120);
+  scorePoint(w, why);
   const mine = w === (GM.meT || 0);
   if (why) bigTxt(why, mine ? "#ffffff" : "#ff3d5a");
   if (
@@ -485,7 +494,7 @@ function splitBall(b, f) {
     op &&
     op.des &&
     !isHuman(op.des) &&
-    R() < [0.7, 0.55, 0.4][GM.mode === "play" ? GM.diff : 1]
+    R() < [0.85, 0.72, 0.58][GM.mode === "play" ? GM.diff : 1]
   ) {
     f.fool = 1;
     op.dp = { x: f.alt.x, z: f.alt.z };
