@@ -56,6 +56,7 @@ const COURTS=[
  {id:'neon',n:'Neon',sub:'Città di notte e sole al tramonto',price:400,seed:12,sand:0,g1:'#170733',g2:'#1d0a3f',c1:'#2f1563',c2:'#29125a',line:'#3cf2ff'},
  {id:'luna',n:'Spazio',sub:'Stazione spaziale tra i pianeti',price:600,seed:71,sand:0,g1:'#4a5068',g2:'#454b62',c1:'#2a3050',c2:'#262c4a',line:'#7fe7ff'},
  {id:'cielo',n:'Paradiso',sub:'Nuvole, porte d\'oro e tifo angelico',price:800,seed:23,sand:0,g1:'#dfe6ff',g2:'#d4ddfb',c1:'#ffe7a6',c2:'#fbdd92',line:'#b98512'},
+ {id:'neve',n:'Neve',sub:'Stadio innevato, nevicata e luci della sera',price:0,seed:88,sand:0,g1:'#eef4fb',g2:'#e5eef8',c1:'#dce9f6',c2:'#d3e3f3',line:'#d62a46'},
  {id:'inferno',n:'Inferno',sub:'Lava, fuoco e tifo demoniaco',price:800,seed:66,sand:0,g1:'#24090a',g2:'#2c0b0c',c1:'#3d1515',c2:'#361212',line:'#ff6a1a'}];
 /* campi tolti in v1.7: chi li aveva comprati riceve indietro le monete */
 const OLDCOURTS={laguna:600,sakura:400,oasi:400,ghiaccio:500,lome:600,vulcano:700,pirati:700,retro:800,stadio:1000,piazza:0,palazzetto:0};

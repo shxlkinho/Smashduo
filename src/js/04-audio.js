@@ -3,15 +3,20 @@
 const MUSIC={menu:'',match:''};
 /* v1.7: colonna sonora delle partite (stessa per tutti i campi). Suona con Web Audio: intro una volta, poi gira senza stacchi
    tra ls e le (secondi, punti trovati confrontando il suono). Per un campo diverso: COURT_OST.id={src,ls,le}. Senza file: musiche 8-bit */
-const OST_DEF={src:'music/ost.mp3',ls:13.119,le:116.3596};const COURT_OST={};
+const OST_DEF={src:'music/ost.mp3',ls:13.119,le:116.3596};
+/* v1.8: Spiaggia e Neve hanno la loro musica. ls/le trovati confrontando le parti che si ripetono (sezione identica al 98-99%), g = volume pareggiato in LUFS */
+const COURT_OST={lido:{src:'music/beach.mp3',ls:94.2472,le:182.857,g:.38},neve:{src:'music/winter.mp3',ls:25.587,le:110.945,g:.68}};
 const OST={cache:{},node:null,want:null,src:''};
 function ostFor(){const id=typeof GM!=='undefined'&&GM.court&&GM.court.id;return COURT_OST[id]||OST_DEF}
 function ostStop(){OST.want=null;if(OST.node){try{OST.node.stop()}catch(e){}OST.node=null;OST.src=''}}
 function ostStart(o){if(!AC)return;if(OST.node&&OST.src===o.src)return;if(OST.node){try{OST.node.stop()}catch(e){}OST.node=null}
- const s=AC.createBufferSource();s.buffer=OST.cache[o.src];s.loop=true;s.loopStart=o.ls;s.loopEnd=Math.min(o.le,s.buffer.duration);const g=AC.createGain();g.gain.value=.6;s.connect(g);g.connect(AC.destination);s.start();OST.node=s;OST.src=o.src}
+ const s=AC.createBufferSource();s.buffer=OST.cache[o.src];s.loop=true;s.loopStart=o.ls;s.loopEnd=Math.min(o.le,s.buffer.duration);const g=AC.createGain();g.gain.value=o.g||.6;s.connect(g);g.connect(AC.destination);s.start();OST.node=s;OST.src=o.src}
 function ostPlay(){if(location.protocol==='file:')return false;const o=ostFor();OST.want=o;const c=OST.cache[o.src];if(c===false)return false;if(c){ostStart(o);return true}
  if(c===undefined){OST.cache[o.src]=null;fetch(o.src).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,ko)=>AC.decodeAudioData(a,ok,ko))).then(b=>{OST.cache[o.src]=b;if(OST.want&&OST.want.src===o.src&&S.set.music)ostStart(o)}).catch(()=>{OST.cache[o.src]=false;if(OST.want&&S.set.music&&typeof chipPlay==='function')chipPlay(matchTrack())})}
  return true}
+/* v1.8: online la musica del campo parte solo dopo la scelta del campo (così non lo svela prima): intanto si scarica */
+function musicPause(){ostStop();if(musicEl){musicEl.pause();musicEl=null}if(typeof chipStop==='function')chipStop()}
+function ostPreload(){if(!AC||location.protocol==='file:')return;const o=ostFor();if(OST.cache[o.src]!==undefined)return;OST.cache[o.src]=null;fetch(o.src).then(r=>{if(!r.ok)throw 0;return r.arrayBuffer()}).then(a=>new Promise((ok,ko)=>AC.decodeAudioData(a,ok,ko))).then(b=>{OST.cache[o.src]=b;if(OST.want&&OST.want.src===o.src&&S.set.music)ostStart(o)}).catch(()=>{OST.cache[o.src]=false})}
 let AC=null,MG=null,NB=null,musicEl=null;
 function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.6;MG.connect(AC.destination);NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){AC=null}}
 function tone(f,d,type='sine',v=.3,to=0,dl=0){if(!AC||!S.set.sfx)return;const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.03)}

@@ -117,7 +117,7 @@ function netStart(g){const meS=g.slots.findIndex(c=>c&&c.id===myNetId);const cha
  for(let t=0;t<D;t++)NET.loc[t]=neutral;NET.pre=null;NET.peerIds=g.slots.filter((c,s)=>c&&s!==meS).map(c=>c.id);if(typeof p2pSync==='function')p2pSync(NET.peerIds);
  GM.netPending=Object.assign({meS,human,cards:g.slots,assist:g.slots.map(c=>c?c.assist:0)},netRatingInfo());clearInterval(NET.pingT);clearInterval(NET.lbT);clearInterval(NET.hiT);
  newMatch('play',chars,skins,CTM[g.court]||COURTS[0],0,1,2,g.ranked,g.seed);if(typeof mmHide==='function')mmHide();$$('.ov.on').forEach(o=>{if(o.id!=='endOv')o.classList.remove('on')});
- frSetStatus('online',NET.room);cgGame(true);$('#trBar').hidden=true;show('game');lastLbl='';lastMeter=-1;$('#pauseOv').classList.remove('on');$('#endOv').classList.remove('on');showPop(null);playMusic('match');SFX.whistle();
+ frSetStatus('online',NET.room);cgGame(true);$('#trBar').hidden=true;show('game');lastLbl='';lastMeter=-1;$('#pauseOv').classList.remove('on');$('#endOv').classList.remove('on');showPop(null);if(GM.net&&!GM.net.spec){musicPause();ostPreload()}else playMusic('match');SFX.whistle();
  showVS(g)}
 /* ---------------- PASSO LOGICO ---------------- */
 /* genera l'input locale (per il futuro) e controlla che ci siano quelli degli altri giocatori veri */

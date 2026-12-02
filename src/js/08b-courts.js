@@ -7,6 +7,7 @@ function cloud(c,x,y,s,col,sh){x=Math.round(x);y=Math.round(y);pell(c,x,y,7*s,3*
 /* tribune a gradoni con pubblico: tipo di tifosi diverso per ogni campo */
 function stands(c,w,y0,y1,R,o){const rows=Math.floor((y1-y0)/4);c.fillStyle=o.bg;c.fillRect(0,y0,w,y1-y0);
  for(let r=0;r<rows;r++){const y=y0+r*4;c.fillStyle=o.step;c.fillRect(0,y+3,w,1);for(let x=(r%2)*2;x<w;x+=4){if(R()<(o.gap||.08))continue;const body=o.body[Math.floor(R()*o.body.length)];c.fillStyle=body;c.fillRect(x,y+1,3,2);c.fillStyle=o.skin[Math.floor(R()*o.skin.length)];c.fillRect(x+1,y,1,1);
+  if(o.beanie){c.fillStyle=o.beanie[Math.floor(R()*o.beanie.length)];c.fillRect(x,y-1,3,1);c.fillStyle='#ffffff';c.fillRect(x+1,y-2,1,1)}
   if(o.halo&&R()<.8){c.fillStyle='#ffe066';c.fillRect(x,y-1,3,1)}if(o.horns&&R()<.8){c.fillStyle='#1a0505';c.fillRect(x,y-1,1,1);c.fillRect(x+2,y-1,1,1)}if(o.helmet){c.fillStyle='#e8eef8';c.fillRect(x,y-1,3,2);c.fillStyle='#4fd8ff';c.fillRect(x+1,y,1,1)}}}}
 function flagsRow(c,w,y,R,cols){for(let x=6;x<w;x+=18+Math.round(R()*10)){c.fillStyle='#d8dde8';c.fillRect(x,y-9,1,9);const a=cols[Math.floor(R()*cols.length)],b=cols[Math.floor(R()*cols.length)];c.fillStyle=a;c.fillRect(x+1,y-9,6,2);c.fillStyle=b;c.fillRect(x+1,y-7,6,2)}}
 function rays(c,cx,top,b,n,col){c.fillStyle=col;for(let i=0;i<n;i++){const a=-Math.PI/2+(i-(n-1)/2)*.28;for(let r=0;r<b*1.4;r+=1){const x=Math.round(cx+Math.cos(a)*r*1.6),y=Math.round(top-Math.sin(a)*r);if(y>=0&&y<b&&(r>>1)%2)c.fillRect(x,y,2,1)}}}
@@ -82,6 +83,7 @@ const GROUND={
 };
 /* parti animate, disegnate sopra lo sfondo a ogni frame (K = scala HD) */
 function courtAnim(c,K){const id=GM.court.id,t=GM.t,b=GM.back;
+ if(id==='neve'){neveAnim(c,K,t,b);return}
  if(id==='lido'){const sy=Math.round(b*.5);c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<9;i++){const x=((i*97+t*(6+i%3*4))%(LW+20))-10;c.fillRect(Math.round(x)*K,(sy+3+((i*11)%Math.max(1,b-sy-20)))*K,4*K,K)}}
  else if(id==='cielo'){c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<4;i++){const x=((i*131+t*(4+i))%(LW+60))-30,y=b*(.15+i*.07);for(const [dx,rx] of [[0,8],[-7,5],[7,6]])c.fillRect(Math.round(x+dx-rx)*K,Math.round(y)*K,rx*2*K,3*K)}c.fillStyle='#fff6a8';for(let i=0;i<10;i++){if(((t*2+i*.37)%1)<.5)continue;c.fillRect(((i*71)%LW)*K,((i*29)%Math.max(1,b-16))*K,K,K)}}
  else if(id==='inferno'){for(let i=0;i<18;i++){const y=b-((t*18+i*23)%b),x=(i*53+Math.sin(t*2+i)*4)%LW;c.fillStyle=i%3?'#ff8a3d':'#ffd060';c.fillRect(Math.round(x)*K,Math.round(y)*K,K,K)}const vx=Math.round(LW*.7);c.fillStyle='rgba(255,120,30,.8)';for(let i=0;i<4;i++){const k=(t*1.5+i*.25)%1;c.fillRect((vx-1+Math.round(Math.sin(i+t)*3))*K,Math.round(b-42-k*14)*K,2*K,2*K)}}
@@ -95,3 +97,24 @@ function courtAnim(c,K){const id=GM.court.id,t=GM.t,b=GM.back;
 let chantT=0;
 function chantFrame(dt){if(!GM.court||GM.court.id!=='olimpia'||GM.mode!=='play'||!AC||!S.set.sfx)return;chantT-=dt;if(chantT>0)return;chantT=9+Math.random()*7;
  const pat=Math.random()<.5?[0,.42,.84,1.05,1.26]:[0,.3,.6,1.2,1.5,1.8,2.4];pat.forEach(d=>noise(.07,.32,'bandpass',1800,1.2,d));const n=noise;setTimeout(()=>{try{tone(392,.9,'sawtooth',.05,330);tone(494,.9,'sawtooth',.04,415);n(1,.08,'bandpass',700,.9)}catch(e){}},2600)}
+
+/* ============ v1.8: NEVE, stadio innevato ============ */
+function snowPeaks(c,w,base,R,col,cap,hmin,hmax){let x=0,y=base-hmin;while(x<w){const ny=base-hmin-Math.round(R()*(hmax-hmin)),s=Math.max(4,Math.round(R()*12)+4);for(let i=0;i<s;i++){const yy=Math.round(lerp(y,ny,i/s));c.fillStyle=col;c.fillRect(x+i,yy,1,base-yy);c.fillStyle=cap;c.fillRect(x+i,yy,1,Math.max(1,Math.round((base-yy)*.3)))}x+=s;y=ny}}
+function pine(c,x,y,h){x=Math.round(x);y=Math.round(y);c.fillStyle='#4a3424';c.fillRect(x,y-2,1,2);for(let i=0;i<h;i++){const wv=Math.round((h-i)*.45);c.fillStyle=i%3===0?'#f4f8ff':'#2f5a4a';c.fillRect(x-wv,y-2-i,wv*2+1,1)}c.fillStyle='#ffffff';c.fillRect(x,y-2-h,1,1)}
+Object.assign(BACK,{
+ neve(c,w,b,R){grad(c,w,b,[[0,'#121c40'],[.45,'#36508e'],[1,'#a6c0e6']]);stars(c,w,b*.35,R,45,'#e4ecff');
+  pell(c,w*.86,b*.13,6,6,'#f4f7ff');pell(c,w*.86+3,b*.13-2,5,5,'#2a3d72');
+  snowPeaks(c,w,Math.round(b*.44),R,'#6f86b3','#eef4ff',6,20);snowPeaks(c,w,Math.round(b*.5),R,'#566e9e','#dfe9fa',3,12);
+  for(let i=0;i<22;i++)pine(c,R()*w,b*.5+R()*3,5+Math.round(R()*5));
+  const top=Math.round(b*.5)+2;c.fillStyle='#2b3550';c.fillRect(0,top,w,3);c.fillStyle='#f4f8ff';c.fillRect(0,top-1,w,1);
+  for(let x=14;x<w;x+=64){c.fillStyle='#8f9ab2';c.fillRect(x,top-24,2,24);c.fillStyle='#20283c';c.fillRect(x-5,top-28,12,5);c.fillStyle='#fff8d8';for(let k=0;k<5;k++)c.fillRect(x-4+k*2,top-27,1,3);c.fillStyle='rgba(255,248,216,.12)';c.fillRect(x-14,top-23,30,20)}
+  stands(c,w,top+3,b-13,R,{bg:'#3a4a6e',step:'#2a3756',body:['#d62a46','#ffffff','#1f5fd6','#ffd400','#2e8b57','#ff8a1f'],skin:['#e2a877','#7a4a2a','#f1c6a0','#5e3a22','#c98d5e'],beanie:['#d62a46','#1f5fd6','#ffd400','#2e8b57','#ffffff'],gap:.04});
+  c.fillStyle='#f4f8ff';for(let x=0;x<w;x+=2)c.fillRect(x,top+3,2,1+((x*7)%3===0?1:0));
+  const sx=Math.round(w/2);c.fillStyle='#10131c';c.fillRect(sx-31,top-14,62,16);c.fillStyle='#1b2a52';c.fillRect(sx-29,top-12,58,12);pixText(c,'WINTER CUP',sx-pixW('WINTER CUP')/2|0,top-11,'#ffffff');pixText(c,'SMASH DUO',sx-pixW('SMASH DUO')/2|0,top-5,'#7fd0ff');
+  c.fillStyle='#f4f8ff';c.fillRect(0,b-14,w,2);boards(c,w,b-9,R)}});
+GROUND.neve=function(c,cm,R){for(let i=0;i<14;i++){const q=P(cm,(R()<.5?-1:1)*(11+R()*11),0,-6+R()*15);pell(c,q.x,q.y,6+R()*6|0,2+R()*2|0,'#ffffff');pell(c,q.x-1,q.y+1,4,1,'#dbe6f4')}
+ for(let i=0;i<260;i++){const q=P(cm,R()*44-22,0,-6+R()*16);c.fillStyle=R()<.6?'rgba(150,175,210,.35)':'rgba(255,255,255,.9)';c.fillRect(Math.round(q.x),Math.round(q.y),1,1)}
+ for(let k=0;k<6;k++){let x=-20+R()*6,z=-5+R()*14;for(let s=0;s<10;s++){const q=P(cm,x,0,z);c.fillStyle='rgba(140,165,205,.45)';c.fillRect(Math.round(q.x),Math.round(q.y),2,1);x+=.55;z+=(s%2?.18:-.18)}}};
+/* fiocchi di neve che cadono su tutto lo schermo */
+function neveAnim(c,K,t,b){for(let i=0;i<46;i++){const sp=7+(i%5)*3,x=((i*53+t*(2+i%3)+Math.sin(t*1.3+i)*5)%(LW+10)+LW+10)%(LW+10)-5,y=(t*sp+i*37)%(LH+6)-3,big=i%4===0;c.fillStyle=big?'#ffffff':'rgba(255,255,255,.75)';c.fillRect(Math.round(x)*K,Math.round(y)*K,(big?2:1)*K,(big?2:1)*K)}
+ c.fillStyle='rgba(255,248,216,.9)';const top=Math.round(b*.5)+2;for(let x=14;x<LW;x+=64)if(((t*.7+x*.01)%3)<2.9)for(let k=0;k<5;k++)c.fillRect((x-4+k*2)*K,(top-27)*K,K,3*K)}
