@@ -179,3 +179,15 @@ setInterval(() => {
     giftCheck();
   } catch (e) {}
 }, 1500);
+setInterval(() => {
+  if (S.refundMsg && typeof screen !== "undefined" && screen === "menu") {
+    toast(
+      "Campi rinnovati: ti abbiamo restituito " +
+        S.refundMsg +
+        " monete dei campi tolti",
+    );
+    delete S.refundMsg;
+    save();
+    if (typeof refreshWallets === "function") refreshWallets();
+  }
+}, 2000);

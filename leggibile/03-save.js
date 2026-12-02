@@ -33,6 +33,24 @@ S.prof = Object.assign({}, DEF.prof, S.prof || {});
 S.pass = Object.assign({}, DEF.pass, S.pass || {});
 S.own = S.own || {};
 S.set.assist = 0;
+{
+  let back = 0;
+  S.courts = (S.courts || []).filter((id) => {
+    if (id in OLDCOURTS) {
+      back += OLDCOURTS[id];
+      return false;
+    }
+    return true;
+  });
+  if (back) {
+    S.coins += back;
+    S.refundMsg = back;
+  }
+  ["lido", "olimpia"].forEach((id) => {
+    if (!S.courts.includes(id)) S.courts.push(id);
+  });
+  if (!COURTS.some((c) => c.id === S.court)) S.court = "lido";
+}
 function save(noPush) {
   S._t = Date.now();
   try {

@@ -24,3 +24,4 @@ function giftEquip(){SFX.coin();if(!S.me){toast('Crea il tuo giocatore: la stell
 function giftClose(){S.gifts.dev=1;save();$('#giftOv').classList.remove('on','opening','opened')}
 $('#gOpen').onclick=giftOpen;$('#gEquip').onclick=giftEquip;$('#gClose').onclick=()=>{SFX.click();giftClose();toast('La stella resta tua: la trovi nel creatore, in Extra')};
 setInterval(()=>{try{giftCheck()}catch(e){}},1500);
+setInterval(()=>{if(S.refundMsg&&typeof screen!=='undefined'&&screen==='menu'){toast('Campi rinnovati: ti abbiamo restituito '+S.refundMsg+' monete dei campi tolti');delete S.refundMsg;save();if(typeof refreshWallets==='function')refreshWallets()}},2000);

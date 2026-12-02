@@ -174,6 +174,17 @@ Finché non è applicato, un gruppo che preme PRONTO in 2v2 finisce in una lobby
 | --- | --- |
 | Barra in alto del menu: icone nuove (stesso stile, colorate) e sempre visibili. Prima, su alcuni telefoni (larghezza tra 640 e 920 pixel) sparivano sia le icone sia i nomi | `index.template.html` (`.ltabs .ti`), `style.css` |
 
+## Novità v1.7
+
+| Novità | Dove |
+| --- | --- |
+| **7 campi nuovi**, uno diverso dall'altro: Spiaggia (base), Olimpiadi (stadio pieno, ola, fiaccola, cori dagli spalti), Giungla (cascata, rovine, liane, uccelli), Neon (sole synthwave, città, insegne), Spazio (pianeti, stazione, astronauti), Paradiso (porte d'oro, nuvole, tifosi con l'aureola), Inferno (lava, vulcano, tifosi con le corna). Tolti gli altri 11 campi: chi li aveva comprati riceve indietro le monete | `08b-courts.js` (`BACK`, `GROUND`, `courtAnim`, `chantFrame`), `02-data.js` (`COURTS`, `OLDCOURTS`), `03-save.js` |
+| La palla fuori non va più sul pubblico: rimbalza sulle transenne | `14-match-flow.js` (`updBall`) |
+| **Colonna sonora** delle partite (`music/ost.mp3`): intro una volta, poi gira senza stacchi tra 13,119 s e 116,360 s (punti trovati confrontando il suono) | `04-audio.js` (`OST_DEF`, `ostPlay`) |
+| Nuovo tabellone del punteggio in alto al centro, stile diretta TV, con il punteggio che "salta" a ogni punto | `index.template.html` (`.sb`), `16-hud.js` (`updHUD`) |
+| Tasti con anello più sottile, tasto Super un po' più in alto | `style.css` |
+| Versione online `NETV` 7 | `30-net.js` |
+
 ## Dashboard
 
 `dashboard.html` (online su `/Smashduo/dashboard.html`): giocatori online in tempo reale (presenza del canale `sd-lobby`, divisi tra menu, partita online, contro la CPU e spettatori), grafico dell'ultima ora, giocatori totali/nuovi/attivi, partite al giorno, orari di gioco, modalità, leghe e classifica.

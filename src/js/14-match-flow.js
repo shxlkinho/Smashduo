@@ -30,6 +30,8 @@ function updBall(dt,dead){const b=GM.ball;if(!b.ng)b.vy-=G*dt;
   if(f.type==='velocita'&&b.ng&&f.t>=f.t1){f.dived=1;const d2=hyp(f.tg.x-b.x,f.tg.z-b.z,b.y);launch(b,f.tg,clamp(d2/18,.32,.55));SFX.spike();SFX.split();GM.shake=.2;const op=GM.teams[b.x<0?0:1];if(op.des)op.des.react=Math.max(op.des.react,.1)}}
  if(!dead&&!b.dead){const rt=b.vx>0?1:0;if(b.lastTeam!==rt&&Math.abs(b.x)<.6)for(const q of GM.teams[rt].p){if(q.block&&q.jumping&&Math.abs(b.z-q.z)<.9&&b.y>q.y+1.6&&b.y<q.y+3.1){blockHit(q,isHuman(q)?(Math.abs(q.vy)<2.2?2:Math.abs(q.vy)<4.2?1:0):(R()<.45?2:1));break}}}
  b.vz+=(b.az||0)*dt;const px=b.x;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.rot+=b.spin*dt;
+ /* v1.7: la palla fuori non finisce sul pubblico: rimbalza sulle transenne davanti agli spalti */
+ if(b.z<-5.5){b.z=-5.5;if(b.vz<0)b.vz*=-.35;b.vx*=.6}if(b.z>7.6){b.z=7.6;if(b.vz>0)b.vz*=-.35}if(Math.abs(b.x)>13){b.x=Math.sign(b.x)*13;if(b.vx*b.x>0)b.vx*=-.35}
  if(!dead&&px*b.x<0){if(b.y<NET_H+BR&&b.y>-.1&&Math.abs(b.z)<4.7&&!b.dead){b.x=sgn(px)*.22;b.vx=-b.vx*.18;b.vz*=.4;b.vy=Math.min(b.vy,0)*.3;b.dead=true;b.fx=null;b.ng=false;SFX.net();floatTxt('Rete!',null,'#fff')}else{GM.teams[0].touches=GM.teams[1].touches=0}}
  if(b.fx||hyp(b.vx,b.vy,b.vz)>3){b.trail.push({x:b.x,y:b.y,z:b.z});if(b.trail.length>12)b.trail.shift()}else if(b.trail.length)b.trail.shift();
  if(GM.state==='rally'){GM.predT-=dt;GM.stuck+=dt;for(const tm of GM.teams)if(tm.plan==='receive'&&GM.predT<=0&&b.vx*tm.side>0){const pr=b.fx&&b.fx.fool&&GM.decoy&&tm!==GM.teams[b.lastTeam]?GM.decoy.tg:b.fx&&b.fx.type==='velocita'&&b.ng?b.fx.tg:simulate(b,1);tm.dp={x:pr.x,z:pr.z}}if(GM.predT<=0)GM.predT=.1;if(GM.stuck>9)point(b.x<0?1:0,'')}

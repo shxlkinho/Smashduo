@@ -1,8 +1,77 @@
 /* ============ AUDIO (effetti sintetizzati) ============ */
 // Colonna sonora: inserisci qui i file quando pronti, es. {menu:'music/menu.mp3', match:'music/match.mp3'}
 const MUSIC = { menu: "", match: "" };
-/* colonna sonora di ogni campo: metti il file in music/ e scrivi qui il nome, es. lido:'music/lido.mp3'. Senza file si usano le musiche 8-bit del gioco */
+/* v1.7: colonna sonora delle partite (stessa per tutti i campi). Suona con Web Audio: intro una volta, poi gira senza stacchi
+   tra ls e le (secondi, punti trovati confrontando il suono). Per un campo diverso: COURT_OST.id={src,ls,le}. Senza file: musiche 8-bit */
+const OST_DEF = { src: "music/ost.mp3", ls: 13.119, le: 116.3596 };
 const COURT_OST = {};
+const OST = { cache: {}, node: null, want: null, src: "" };
+function ostFor() {
+  const id = typeof GM !== "undefined" && GM.court && GM.court.id;
+  return COURT_OST[id] || OST_DEF;
+}
+function ostStop() {
+  OST.want = null;
+  if (OST.node) {
+    try {
+      OST.node.stop();
+    } catch (e) {}
+    OST.node = null;
+    OST.src = "";
+  }
+}
+function ostStart(o) {
+  if (!AC) return;
+  if (OST.node && OST.src === o.src) return;
+  if (OST.node) {
+    try {
+      OST.node.stop();
+    } catch (e) {}
+    OST.node = null;
+  }
+  const s = AC.createBufferSource();
+  s.buffer = OST.cache[o.src];
+  s.loop = true;
+  s.loopStart = o.ls;
+  s.loopEnd = Math.min(o.le, s.buffer.duration);
+  const g = AC.createGain();
+  g.gain.value = 0.6;
+  s.connect(g);
+  g.connect(AC.destination);
+  s.start();
+  OST.node = s;
+  OST.src = o.src;
+}
+function ostPlay() {
+  if (location.protocol === "file:") return false;
+  const o = ostFor();
+  OST.want = o;
+  const c = OST.cache[o.src];
+  if (c === false) return false;
+  if (c) {
+    ostStart(o);
+    return true;
+  }
+  if (c === undefined) {
+    OST.cache[o.src] = null;
+    fetch(o.src)
+      .then((r) => {
+        if (!r.ok) throw 0;
+        return r.arrayBuffer();
+      })
+      .then((a) => new Promise((ok, ko) => AC.decodeAudioData(a, ok, ko)))
+      .then((b) => {
+        OST.cache[o.src] = b;
+        if (OST.want && OST.want.src === o.src && S.set.music) ostStart(o);
+      })
+      .catch(() => {
+        OST.cache[o.src] = false;
+        if (OST.want && S.set.music && typeof chipPlay === "function")
+          chipPlay(matchTrack());
+      });
+  }
+  return true;
+}
 let AC = null,
   MG = null,
   NB = null,
@@ -159,14 +228,14 @@ const SFX = {
 };
 function playMusic(k) {
   try {
-    if (
-      k === "match" &&
-      typeof GM !== "undefined" &&
-      GM.court &&
-      COURT_OST[GM.court.id]
-    ) {
-      MUSIC["ost_" + GM.court.id] = COURT_OST[GM.court.id];
-      k = "ost_" + GM.court.id;
+    if (k !== "match" || !S.set.music) ostStop();
+    if (k === "match" && S.set.music && AC) {
+      if (musicEl) {
+        musicEl.pause();
+        musicEl = null;
+      }
+      if (typeof chipStop === "function") chipStop();
+      if (ostPlay()) return;
     }
     const src = MUSIC[k];
     if (musicEl && (!src || musicEl.dataset.k !== k)) {

@@ -248,6 +248,20 @@ function updBall(dt, dead) {
   b.y += b.vy * dt;
   b.z += b.vz * dt;
   b.rot += b.spin * dt;
+  /* v1.7: la palla fuori non finisce sul pubblico: rimbalza sulle transenne davanti agli spalti */
+  if (b.z < -5.5) {
+    b.z = -5.5;
+    if (b.vz < 0) b.vz *= -0.35;
+    b.vx *= 0.6;
+  }
+  if (b.z > 7.6) {
+    b.z = 7.6;
+    if (b.vz > 0) b.vz *= -0.35;
+  }
+  if (Math.abs(b.x) > 13) {
+    b.x = Math.sign(b.x) * 13;
+    if (b.vx * b.x > 0) b.vx *= -0.35;
+  }
   if (!dead && px * b.x < 0) {
     if (b.y < NET_H + BR && b.y > -0.1 && Math.abs(b.z) < 4.7 && !b.dead) {
       b.x = sgn(px) * 0.22;

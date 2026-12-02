@@ -198,19 +198,8 @@ function render() {
   }
   c.setTransform(1, 0, 0, 1, sx, sy);
   c.drawImage(GM.bg, 0, 0, LW * K, LH * K);
-  if (GM.court.id === "lido" || GM.court.id === "laguna") {
-    const sy2 = Math.round(GM.back * (GM.court.id === "lido" ? 0.45 : 0.4));
-    c.fillStyle = "rgba(255,255,255,.6)";
-    for (let i = 0; i < 8; i++) {
-      const x = ((i * 97 + GM.t * (8 + (i % 3) * 5)) % (LW + 20)) - 10;
-      c.fillRect(
-        Math.round(x) * K,
-        (sy2 + 4 + ((i * 13) % Math.max(1, GM.back - sy2 - 24))) * K,
-        5 * K,
-        K,
-      );
-    }
-  }
+  if (typeof courtAnim === "function") courtAnim(c, K);
+  if (typeof chantFrame === "function") chantFrame(1 / 60);
   const b = GM.ball,
     all = [...GM.teams[0].p, ...GM.teams[1].p];
   for (const p of all) {

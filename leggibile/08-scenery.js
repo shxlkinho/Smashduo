@@ -201,7 +201,9 @@ function drawBG(c, cm, ct, w, h) {
     for (let z = -6; z < 10; z += 2)
       wline(c, cm, [-24, 0, z], [24, 0, z], "rgba(60,242,255,.18)");
   }
-  BACK[ct.id](c, w, back, R);
+  if (typeof GROUND !== "undefined" && GROUND[ct.id])
+    GROUND[ct.id](c, cm, mulberry(ct.seed + 7));
+  (BACK[ct.id] || BACK.lido)(c, w, back, R);
   // campo
   poly(c, cm, [
     [-8, 0, -4],

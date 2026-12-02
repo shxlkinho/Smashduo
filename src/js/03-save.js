@@ -3,6 +3,7 @@ const DEF={coins:300,gems:0,owned:{},equip:{},courts:['lido','piazza','palazzett
 let S;try{S=JSON.parse(localStorage.getItem('smashduo1')||'null')}catch(e){S=null}
 S=Object.assign(JSON.parse(JSON.stringify(DEF)),S||{});S.set=Object.assign({},DEF.set,S.set||{});S.prof=Object.assign({},DEF.prof,S.prof||{});S.pass=Object.assign({},DEF.pass,S.pass||{});S.own=S.own||{};
 S.set.assist=0;
+{let back=0;S.courts=(S.courts||[]).filter(id=>{if(id in OLDCOURTS){back+=OLDCOURTS[id];return false}return true});if(back){S.coins+=back;S.refundMsg=back}['lido','olimpia'].forEach(id=>{if(!S.courts.includes(id))S.courts.push(id)});if(!COURTS.some(c=>c.id===S.court))S.court='lido'}
 function save(noPush){S._t=Date.now();try{localStorage.setItem('smashduo1',JSON.stringify(S))}catch(e){}if(!noPush)pushSave()}
 const owns=(cid,sid)=>sid==='base'||(S.owned[cid]||[]).includes(sid);
 const skinOf=cid=>{if(cid==='me')return myChar().skins[0];const c=CHM[cid],e=S.equip[cid]||'base';return c.skins.find(s=>s.id===e)||c.skins[0]};

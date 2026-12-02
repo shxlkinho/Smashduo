@@ -9,8 +9,20 @@ function shortName(p) {
 }
 function updHUD(full) {
   const [A, B] = GM.teams;
-  $("#scA").textContent = A.score;
-  $("#scB").textContent = B.score;
+  for (const [id, v] of [
+    ["#scA", A.score],
+    ["#scB", B.score],
+  ]) {
+    const e = $(id);
+    if (e.textContent !== String(v)) {
+      e.textContent = v;
+      if (!full) {
+        e.classList.remove("bump");
+        void e.offsetWidth;
+        e.classList.add("bump");
+      }
+    }
+  }
   if (full) {
     $("#nmA").innerHTML = A.p
       .map((q) => `<span style="color:${pcol(q)}">${shortName(q)}</span>`)

@@ -26,7 +26,7 @@ function drawPlayerPx(c,cm,p){const q=P(cm,p.x,p.y,p.z);if(q.d<1.5)return;if(GM.
  if(GM.mode==='play'&&p===GM.ctrl&&!AUTO){const x=Math.round(q.x/HDK),y=Math.round(q.y/HDK-SH-3+Math.sin(GM.t*7)*1.5);c.save();c.scale(HDK,HDK);c.fillStyle='#14141c';c.fillRect(x-4,y-1,9,1);c.fillRect(x-3,y+3,7,1);c.fillStyle=pcol(p);c.fillRect(x-3,y,7,1);c.fillRect(x-2,y+1,5,1);c.fillRect(x-1,y+2,3,1);c.fillStyle='#14141c';c.fillRect(x,y+3,1,1);c.restore()}}
 function render(){const c=bx,cm=GM.camHD||GM.cam,K=HDK;if(!GM.teams||!GM.bg)return;c.imageSmoothingEnabled=false;let sx=0,sy=0;if(GM.shake>0){sx=Math.round(rnd(-1,1)*GM.shake*6)*K;sy=Math.round(rnd(-1,1)*GM.shake*4)*K}
  c.setTransform(1,0,0,1,sx,sy);c.drawImage(GM.bg,0,0,LW*K,LH*K);
- if(GM.court.id==='lido'||GM.court.id==='laguna'){const sy2=Math.round(GM.back*(GM.court.id==='lido'?.45:.4));c.fillStyle='rgba(255,255,255,.6)';for(let i=0;i<8;i++){const x=((i*97+GM.t*(8+i%3*5))%(LW+20))-10;c.fillRect(Math.round(x)*K,(sy2+4+((i*13)%Math.max(1,GM.back-sy2-24)))*K,5*K,K)}}
+ if(typeof courtAnim==='function')courtAnim(c,K);if(typeof chantFrame==='function')chantFrame(1/60);
  const b=GM.ball,all=[...GM.teams[0].p,...GM.teams[1].p];
  for(const p of all){const q=P(cm,p.x,0,p.z);pell(c,q.x,q.y,10,2,'rgba(10,12,20,.35)');c.fillStyle=pcol(p);c.fillRect(Math.round(q.x)-8,Math.round(q.y)+4,17,2);c.fillRect(Math.round(q.x)-10,Math.round(q.y)+2,2,2);c.fillRect(Math.round(q.x)+9,Math.round(q.y)+2,2,2)}
  {const q=P(cm,b.x,0,b.z);if(q.d>1.5)pell(c,q.x,q.y,(clamp(3-b.y*.15,1,3)|0)*K,K,ballHidden()?'rgba(40,10,60,.6)':'rgba(10,12,20,.4)')}

@@ -5010,3 +5010,136 @@ button[hidden] {
     display: none;
   }
 }
+
+/* v1.7: tabellone punteggio in alto al centro, stile diretta TV */
+#hud .sb {
+  left: 50%;
+  top: 8px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  background: none;
+  border: none;
+  box-shadow: 0 6px 0 rgba(0, 0, 0, 0.35);
+  filter: drop-shadow(0 2px 0 #000);
+}
+#hud .sb .tn {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0 12px;
+  min-height: 38px;
+  font: 800 12px/1 var(--fp);
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background: linear-gradient(180deg, #1b2238, #10152a);
+  white-space: nowrap;
+  max-width: 190px;
+  overflow: hidden;
+}
+#hud .sb .ta {
+  border-left: 5px solid #2f7bff;
+  clip-path: polygon(10px 0, 100% 0, 100% 100%, 0 100%);
+}
+#hud .sb .tb {
+  border-right: 5px solid #ff3d5a;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 100%, 0 100%);
+}
+#hud .sb .tn span span {
+  color: #fff !important;
+}
+#hud .sb .sc {
+  display: grid;
+  place-items: center;
+  min-width: 46px;
+  padding: 0 8px;
+  font:
+    400 30px/1 Anton,
+    var(--fp);
+  text-align: center;
+  color: #fff;
+  text-shadow: 2px 2px 0 rgba(0, 0, 0, 0.35);
+}
+#hud .sb .sa {
+  background: linear-gradient(180deg, #3d8bff, #1f5fd6);
+}
+#hud .sb .sb2 {
+  background: linear-gradient(180deg, #ff5a72, #d62a46);
+}
+#hud .sb .sc.bump {
+  animation: scBump 0.45s cubic-bezier(0.2, 1.8, 0.4, 1);
+}
+@keyframes scBump {
+  0% {
+    transform: scale(1.5);
+    filter: brightness(1.8);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+#hud .sb .info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 3px 10px;
+  border: none;
+  background: #0b0e18;
+  min-width: 74px;
+  font: 800 10px/1 var(--fp);
+  color: #cfd6e6;
+  letter-spacing: 0.05em;
+}
+#hud .sb #toPts {
+  font-size: 11px;
+  color: #ffd400;
+}
+#hud .sb .dots {
+  gap: 3px;
+}
+#hud .sb .dots i {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #2a3249;
+}
+#hud .sb .dots i.on {
+  background: #ffd400;
+  box-shadow: 0 0 4px #ffd400;
+}
+#hud .sb .srv {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #ffd400;
+  box-shadow: 0 0 6px #ffd400;
+  visibility: hidden;
+  flex: none;
+}
+#hud .sb .srv.on {
+  visibility: visible;
+}
+@media (max-width: 760px) {
+  #hud .sb .tn {
+    max-width: 120px;
+    font-size: 10px;
+    padding: 0 8px;
+  }
+  #hud .sb .sc {
+    min-width: 38px;
+    font-size: 24px;
+  }
+}
+#netStrip {
+  top: 58px;
+}
+/* tasti: anello più sottile, super un po' più in alto */
+.cRing circle {
+  stroke-width: 3;
+}
+#supBtn {
+  bottom: 54px;
+}

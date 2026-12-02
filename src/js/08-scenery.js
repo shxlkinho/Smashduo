@@ -20,7 +20,8 @@ function drawBG(c,cm,ct,w,h){const R=mulberry(ct.seed);c.imageSmoothingEnabled=f
  for(let x=-24;x<24;x+=2){if(((x+24)/2)%2)continue;poly(c,cm,[[x,0,BZ],[x+2,0,BZ],[x+2,0,10],[x,0,10]]);c.fillStyle=ct.g2;c.fill()}
  if(ct.id==='piazza'){c.fillStyle='rgba(60,35,20,.18)';for(let z=-6;z<10;z+=1.5)wline(c,cm,[-24,0,z],[24,0,z],'rgba(60,35,20,.22)')}
  if(ct.id==='neon'){for(let x=-24;x<=24;x+=2)wline(c,cm,[x,0,BZ],[x,0,10],'rgba(60,242,255,.18)');for(let z=-6;z<10;z+=2)wline(c,cm,[-24,0,z],[24,0,z],'rgba(60,242,255,.18)')}
- BACK[ct.id](c,w,back,R);
+ if(typeof GROUND!=='undefined'&&GROUND[ct.id])GROUND[ct.id](c,cm,mulberry(ct.seed+7));
+ (BACK[ct.id]||BACK.lido)(c,w,back,R);
  // campo
  poly(c,cm,[[-8,0,-4],[8,0,-4],[8,0,4],[-8,0,4]]);c.fillStyle=ct.c1;c.fill();
  for(let x=-8;x<8;x+=2){if(((x+8)/2)%2)continue;poly(c,cm,[[x,0,-4],[x+2,0,-4],[x+2,0,4],[x,0,4]]);c.fillStyle=ct.c2;c.fill()}
