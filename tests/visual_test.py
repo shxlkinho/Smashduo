@@ -87,6 +87,12 @@ async def main():
         g = await pages[1].evaluate("()=>[document.querySelector('#vsOv').classList.contains('on'),__smash.gm.state,document.querySelectorAll('#netStrip .ping').length]")
         check((not g[0]) and g[1] in ('serve', 'rally', 'point') and g[2] == 2, f'dopo il VS si gioca, ping in alto {g}')
         await pages[1].screenshot(path=os.path.join(SH, 'partita_ping.png'))
+        # v1.8: ognuno si vede a sinistra (visuale specchiata per la squadra di destra), comandi coerenti
+        for k, q in enumerate(pages):
+            v = await E(q, "()=>{const c=GM.ctrl,cam=GM.cam;const me=P(cam,c.x,0,c.z).x,net=P(cam,0,0,0).x;return [GM.meT,VFLIP,me<net,document.querySelector('#scA').textContent===String(GM.teams[GM.meT].score)]}")
+            check(v[2] and v[3] and v[1] == (v[0] == 1), f'telefono {k}: mi vedo a sinistra e il mio punteggio è a sinistra {v}')
+        vt = await E(pages[1], "()=>VFLIP?1:0")
+        await pages[1].screenshot(path=os.path.join(SH, 'partita_specchiata.png'))
         check(not errs, f'nessun errore {errs[:3]}')
         await b.close()
     print('RISULTATO:', 'TUTTO OK' if not fails else f'{len(fails)} ERRORI')

@@ -519,8 +519,8 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 #netStrip .bot,.vsN .bot{font:900 10px/1 Nunito,system-ui,sans-serif;color:#aab2c2;background:#2a3142;padding:2px 5px;border-radius:3px;font-style:normal}
 /* ===== schermata VS ===== */
 #vsOv{position:absolute;inset:0;z-index:6;display:none;align-items:center;justify-content:center;gap:2vw;pointer-events:none;overflow:hidden}
-#vsOv.on{display:flex;animation:vsBg .3s ease-out both}
-#vsOv::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,rgba(23,58,143,.92) 0 49.6%,#fff 49.6% 50.4%,rgba(143,23,48,.92) 50.4%);z-index:-1}
+#vsOv.on{display:flex}
+#vsOv::before{content:'';position:absolute;inset:0;background:linear-gradient(100deg,#173a8f 0 49.6%,#fff 49.6% 50.4%,#8f1730 50.4%);z-index:-1}#vsOv.flip::before{background:linear-gradient(100deg,#8f1730 0 49.6%,#fff 49.6% 50.4%,#173a8f 50.4%)}
 #vsOv.out{animation:vsOut .55s ease-in forwards}
 @keyframes vsBg{from{opacity:0}to{opacity:1}}@keyframes vsOut{to{opacity:0;transform:scale(1.08)}}
 .vsSide{display:flex;gap:1.6vw;align-items:flex-end;height:62%}
@@ -740,4 +740,7 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 #payBtns{background:#fff;border-radius:8px;padding:10px;min-height:60px;margin-bottom:10px}
 
 /* v1.8: scelta del campo con schiacciata a muro */
-#cpOv{position:absolute;inset:0;z-index:7;display:none;pointer-events:none}#cpOv.on{display:block}#cpOv canvas{display:block}
+#cpOv{position:absolute;inset:0;z-index:7;display:none;pointer-events:none;background:#161a26}#cpOv.on{display:block}#cpOv canvas{display:block}
+/* v1.8: visuale specchiata: la squadra rossa è a sinistra, colori del tabellone scambiati */
+#hud.vflip .sb .sa{background:linear-gradient(180deg,#ff5a72,#d62a46)}#hud.vflip .sb .sb2{background:linear-gradient(180deg,#3d8bff,#1f5fd6)}
+#hud.vflip .sb .ta{border-left-color:#ff3d5a}#hud.vflip .sb .tb{border-right-color:#2f7bff}

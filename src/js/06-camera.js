@@ -5,7 +5,9 @@ function makeCam(w,h,o={}){const c={x:-.6,y:12,z:13.5,w,h};const f=nrm([0,.2-c.y
  let a=1e9,b=-1e9,cc=1e9,d=-1e9;for(const p of [[-8.8,0,-4.6],[8.8,0,-4.6],[-9,0,4.8],[9,0,4.8],[0,3.4,-4.6],[-9,2.2,4.6],[9,2.2,4.6]]){const q=projN(c,p[0],p[1],p[2]);a=Math.min(a,q[0]);b=Math.max(b,q[0]);cc=Math.min(cc,q[1]);d=Math.max(d,q[1])}
  const top=o.top??.21,bot=o.bot??.985,side=o.side??.985;c.F=Math.min(w*side/(b-a),h*(bot-top)/(d-cc));c.cx=w/2-c.F*(a+b)/2;c.cy=h*top+c.F*d;return c}
 function projN(c,x,y,z){const dx=x-c.x,dy=y-c.y,dz=z-c.z,zc=dx*c.f[0]+dy*c.f[1]+dz*c.f[2];return[(dx*c.r[0]+dy*c.r[1]+dz*c.r[2])/zc,(dx*c.u[0]+dy*c.u[1]+dz*c.u[2])/zc,zc]}
-function P(c,x,y,z){const q=projN(c,x,y,z);return{x:c.cx+q[0]*c.F,y:c.cy-q[1]*c.F,d:q[2],s:c.F/q[2]}}
+/* v1.8: VFLIP = visuale specchiata per chi gioca nella squadra di destra online (si vede sempre a sinistra). Solo disegno: la partita non cambia */
+let VFLIP=false;
+function P(c,x,y,z){if(VFLIP)x=-x;const q=projN(c,x,y,z);return{x:c.cx+q[0]*c.F,y:c.cy-q[1]*c.F,d:q[2],s:c.F/q[2]}}
 function poly(c,cm,pts){c.beginPath();pts.forEach((p,i)=>{const q=P(cm,p[0],p[1],p[2]);i?c.lineTo(q.x,q.y):c.moveTo(q.x,q.y)});c.closePath()}
 /* linee pixel nitide */
 function pline(c,x0,y0,x1,y1,col,s=1){x0=Math.round(x0);y0=Math.round(y0);x1=Math.round(x1);y1=Math.round(y1);c.fillStyle=col;const dx=Math.abs(x1-x0),dy=-Math.abs(y1-y0),sx=x0<x1?1:-1,sy=y0<y1?1:-1;let e=dx+dy,n=0;while(n++<4000){c.fillRect(x0,y0,s,s);if(x0===x1&&y0===y1)break;const e2=2*e;if(e2>=dy){e+=dy;x0+=sx}if(e2<=dx){e+=dx;y0+=sy}}}
