@@ -14,6 +14,8 @@ function humanThink(p,dt){const tm=GM.teams[p.t],b=GM.ball,I=p.in,me=p.t,op=1-p.
  // muro
  if(I.pbuf&&!p.jumping&&Math.abs(p.x)<1.8&&(b.x*tm.side<0||b.lastTeam===op)&&b.lastTeam!==me){I.pbuf=null;p.block=true;jumpP(p);setPose(p,'block',.6);if(p===GM.ctrl)trEv('block');return}
  if(!onMySide(p)||(b.lastTeam===me&&tm.touches>=3))return;
+ /* v1.8: lo stesso giocatore non tocca due volte di fila (chi alza non schiaccia) */
+ if(b.lastTeam===me&&b.lastP===p&&tm.p.length>1)return;
  const ttype=b.lastTeam!==me?'receive':tm.touches===1?'set':'attack';
  if(ttype==='attack'){if(I.pbuf&&!p.jumping){I.pbuf=null;p.spk=true;jumpP(p)}
   if(p.jumping&&p.spk&&spikeOK(p,b,1.5)){const q=Math.abs(p.vy)<1.8?2:Math.abs(p.vy)<3.8?1:0;p.spk=false;tm.des=p;doSpike(p,aim,q)}

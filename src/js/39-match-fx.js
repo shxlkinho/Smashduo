@@ -22,8 +22,8 @@ const fesc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';
 function showVS(g){const ov=$('#vsOv');if(!ov)return;const side=t=>[0,1].map(i=>{const s=t*2+i,c=g.slots[s],p=GM.teams[t].p[i],me=s===NET.meS;const ms=c?(NET.pings&&NET.pings[s]!=null?NET.pings[s]:g.rt&&g.rt[c.id]):null;
   return`<div class="vsP${me?' me':''}" style="--d:${.15+i*.12}s">${cardHTML(p.ch,p.sk,{team:t,name:c?c.nick:p.ch.n.split(' ')[0],sub:c?(c.tag?'['+c.tag+'] ':'')+c.rating:'BOT'})}<div class="vsN">${c?pingIcon(ms):'<span class="bot">BOT</span>'}</div></div>`}).join('');
  ov.innerHTML=`<div class="vsSide t0">${side(0)}</div><div class="vsMid"><b>VS</b><small>${g.fmt==='2v2'?'2 CONTRO 2':'1 CONTRO 1'} · 3 MINUTI</small></div><div class="vsSide t1">${side(1)}</div>`;
- ov.classList.remove('out');ov.classList.add('on');SFX.super();clearTimeout(showVS.h);showVS.h=setTimeout(()=>ov.classList.add('out'),2900);setTimeout(()=>{ov.classList.remove('on','out')},3500)}
-function hideVS(){const ov=$('#vsOv');if(ov)ov.classList.remove('on','out')}
+ ov.classList.remove('out');ov.classList.add('on');SFX.super();clearTimeout(showVS.h);showVS.h=setTimeout(()=>ov.classList.add('out'),2900);setTimeout(()=>{ov.classList.remove('on','out')},3500);clearTimeout(showVS.c);showVS.c=setTimeout(()=>{if(GM.net&&GM.state==='count')showCourtPick(g.court)},3200)}
+function hideVS(){const ov=$('#vsOv');if(ov)ov.classList.remove('on','out');clearTimeout(showVS.c);if(typeof hideCourtPick==='function')hideCourtPick()}
 /* ---------------- PING IN PARTITA ---------------- */
 let netStripK='';
 function netStripFrame(){const el=$('#netStrip');if(!el)return;const N=GM.net,on=GM.mode==='play'&&N&&!N.spec&&NET.st==='play'&&NET.cards;el.hidden=!on;if(!on)return;

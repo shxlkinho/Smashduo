@@ -148,8 +148,8 @@ function lobbyFrame(now){const cv=$('#lobbyCv');if(!cv)return;const dt=Math.min(
   if(s.kind==='me'&&LB.emote){const e=EMM[LB.emote.id],et=t-LB.emote.t0;if(et>e.len*2)LB.emote=null;else a=e.at(et%e.len)}
   if(!a){const fd=LB.fid[i];if(!fd||t>fd.t0+(fd.k===2?1:1.4)){if(!fd||t>(fd.next||0)){LB.fid[i]={k:Math.floor(Math.random()*4),t0:t,next:t+5+Math.random()*6}}a={pose:'idle',fr:idleFr(t,i*1.7)}}
    else{const ft=t-fd.t0;a=[{pose:'idle',fr:idleFr(t,i),flip:ft<1?1:0},{pose:'set',fr:0,dy:-Math.round(Math.sin(ft/1.4*Math.PI)*1)},{pose:'cheer',fr:Math.floor(ft*6)%2,dy:-Math.round(Math.abs(Math.sin(ft*6))*2)},{pose:'point',fr:0}][fd.k]}}
-  if(s.kind==='mystery'){x2.save();x2.filter='brightness(0) opacity(.75)';drawFig(x2,s.ch,s.sk,p.x,p.foot,f,a,p.face);x2.restore();x2.fillStyle='#fff';x2.font=`700 ${Math.round(f*14)}px "Pixelify Sans",monospace`;x2.textAlign='center';x2.fillText('?',p.x,p.foot-f*22);return}
+  if(s.kind==='mystery'){x2.save();x2.filter='brightness(0) opacity(.75)';drawFig(x2,s.ch,s.sk,p.x,p.foot,f,a,p.face);x2.restore();x2.fillStyle='#fff';x2.font=`700 ${Math.round(f*14)}px "Jersey 10",monospace`;x2.textAlign='center';x2.fillText('?',p.x,p.foot-f*22);return}
   const r=drawFig(x2,s.ch,s.sk,p.x,p.foot,f,a,p.face);if(s.kind==='me'&&LB.emote){const e=EMM[LB.emote.id],et=(t-LB.emote.t0)%e.len;e.fx(x2,et,p.x,r.top,r.u)}});
  // nome del momento del giorno quando cambia
- if(K.k>0&&K.k<1){x2.globalAlpha=Math.sin(K.k*Math.PI);x2.font='700 13px "Pixelify Sans",monospace';x2.textAlign='center';x2.fillStyle='#000';x2.fillText(K.name.toUpperCase(),W/2+1,H*.2+1);x2.fillStyle='#fff';x2.fillText(K.name.toUpperCase(),W/2,H*.2);x2.globalAlpha=1}}
+ if(K.k>0&&K.k<1){x2.globalAlpha=Math.sin(K.k*Math.PI);x2.font='700 13px "Jersey 10",monospace';x2.textAlign='center';x2.fillStyle='#000';x2.fillText(K.name.toUpperCase(),W/2+1,H*.2+1);x2.fillStyle='#fff';x2.fillText(K.name.toUpperCase(),W/2,H*.2);x2.globalAlpha=1}}
 addEventListener('resize',()=>{LB.buf&&setTimeout(()=>{if(screen==='menu')lobbyNames()},200)});

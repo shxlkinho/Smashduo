@@ -1,6 +1,6 @@
 # Smash Duo · v1.6
 
-Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (solo il font Pixelify Sans da Google Fonts).
+Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (font Nunito da Google Fonts; il font pixel Jersey 10 è incluso nel file).
 
 ## Comandi
 
@@ -27,7 +27,7 @@ python3 tests/lang_test.py     # benvenuto con video della super, solo il propri
 | Cartella / file | Cosa contiene |
 | --- | --- |
 | `src/index.template.html` | Markup di tutte le schermate, HUD, overlay |
-| `src/style.css` | Stile dei menu (palette scura, Pixelify Sans, card a scudo) |
+| `src/style.css` | Stile dei menu (palette scura, font Jersey 10, card a scudo) |
 | `src/js/01-util.js` | Utility, font pixel 3x5, **RNG seminato** (`R`, `rr`, `seedRNG`) |
 | `src/js/02-data.js` | Classi, personaggi, skin, campi, personalizzazione, Pass, leghe |
 | `src/js/03-save.js` | Salvataggi in localStorage (`S`) |

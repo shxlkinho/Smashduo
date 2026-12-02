@@ -1,5 +1,7 @@
 /* ---------- tocchi ---------- */
-function registerTouch(p){const tm=GM.teams[p.t],b=GM.ball;if(b.lastTeam===p.t){tm.touches++;b.prevP=b.lastP}else{tm.touches=1;GM.teams[1-p.t].touches=0;b.prevP=null}b.lastTeam=p.t;b.lastP=p;b.serve=false;b.fx=null;b.az=0;b.ng=false;if(GM.mode==='play')p.meter=Math.min(100,p.meter+9);p.cool=.32;GM.stuck=0}
+/* v1.8: la schiacciata ha la forza massima solo se bagher e alzata della squadra sono stati Perfetti (b.chain = 1) */
+const CHAIN=[.78,.9,1];
+function registerTouch(p){const tm=GM.teams[p.t],b=GM.ball;if(b.lastTeam===p.t){tm.touches++;b.prevP=b.lastP}else{tm.touches=1;GM.teams[1-p.t].touches=0;b.prevP=null;b.chain=1}b.lastTeam=p.t;b.lastP=p;b.serve=false;b.fx=null;b.az=0;b.ng=false;if(GM.mode==='play')p.meter=Math.min(100,p.meter+9);p.cool=.32;GM.stuck=0}
 function setPose(p,pose,dur=.32){p.pose=pose;p.poseT=0;p.lock=dur}
 function afterHit(p,kind,tg,to){const b=GM.ball;b.kind=kind;const my=GM.teams[p.t],op=GM.teams[1-p.t];const crossing=tg.x*my.side<0;
  if(!crossing&&kind==='pass'){my.des=to;my.plan='set';my.dp={x:tg.x,z:tg.z};to.react=.05}
@@ -15,13 +17,13 @@ function doPass(p,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p),spd=hyp(b.vx,b.
  const others=tm.p.filter(q=>q!==p&&q.knock<=0);const setter=others.length?nearest(others,tm.side*1.5,0):p;
  let tg={x:tm.side*1.5,z:clamp(setter.z*.45,-2.2,2.2),y:2.2};let e=[1.5,.6,.15][q]+Math.max(0,spd-12)*.03;e*=(1.3-p.ch.st.tec*.09);tg.x+=rr(-e,e)*.7;tg.z+=rr(-e,e);tg.x=tm.side*clamp(Math.abs(tg.x),.5,8);
  if(hot&&R()<.35)tg={x:tm.side*rr(-3,11),z:rr(-6.5,6.5),y:0};
- let T=q?1.3:1.05;if(tg.x*tm.side<0)T=clearNet(b,tg,T,.2);launch(b,tg,T);b.q=q;if(p.pose!=='dive')setPose(p,'bump',.35);SFX.bump();qFb(p,q);scoreEv(p,'pass',q);afterHit(p,'pass',tg,setter);if(p===GM.ctrl)trEv('pass',q)}
-function doSet(p,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p),passer=b.lastTeam===p.t?b.lastP:null;registerTouch(p);const cand=tm.p.filter(q=>q!==p&&q.knock<=0);const att=cand.length?(cand.filter(q=>q!==passer)[0]||cand[0]):p;const e=[1,.35,.08][q];const tg={x:tm.side*clamp(1.05+rr(-e,e),.4,8),z:clamp(att.z,-2.8,2.8)+rr(-e,e),y:2.95};launch(b,tg,1.05);b.q=q;setPose(p,'set',.35);SFX.set();qFb(p,q);scoreEv(p,'set',q);afterHit(p,'set',tg,att);if(p===GM.ctrl)trEv('set',q)}
+ let T=q?1.3:1.05;if(tg.x*tm.side<0)T=clearNet(b,tg,T,.2);launch(b,tg,T);b.q=q;b.chain=(b.chain||1)*CHAIN[q];if(p.pose!=='dive')setPose(p,'bump',.35);SFX.bump();qFb(p,q);scoreEv(p,'pass',q);afterHit(p,'pass',tg,setter);if(p===GM.ctrl)trEv('pass',q)}
+function doSet(p,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p),passer=b.lastTeam===p.t?b.lastP:null;registerTouch(p);const cand=tm.p.filter(q=>q!==p&&q.knock<=0);const att=cand.length?(cand.filter(q=>q!==passer)[0]||cand[0]):p;/* chi alza non può schiacciare: att è sempre un altro giocatore se c'è */const e=[1,.35,.08][q];const tg={x:tm.side*clamp(1.05+rr(-e,e),.4,8),z:clamp(att.z,-2.8,2.8)+rr(-e,e),y:2.95};launch(b,tg,1.05);b.q=q;b.chain=(b.chain||1)*CHAIN[q];setPose(p,'set',.35);SFX.set();qFb(p,q);scoreEv(p,'set',q);afterHit(p,'set',tg,att);if(p===GM.ctrl)trEv('set',q)}
 function doFree(p){const tm=GM.teams[p.t],b=GM.ball;registerTouch(p);const tg={x:-tm.side*rr(3.5,6.5),z:rr(-2.8,2.8),y:0};let T=clearNet(b,tg,1.45,.35);launch(b,tg,T);setPose(p,'set',.35);SFX.set();afterHit(p,'free',tg)}
 function doShot(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball;registerTouch(p);const tg=aim?aimTarget(p,aim.ax,aim.ay):aiTarget(p);const dist=hyp(tg.x-b.x,tg.y-b.y,tg.z-b.z);let T=clearNet(b,tg,dist/(7+q*3),.3);launch(b,tg,T);b.q=q;setPose(p,'spike',.3);SFX.serve();qFb(p,q);afterHit(p,'shot',tg)}
 function doSpike(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p);const sup=GM.mode==='play'&&(GM.cineGo||wantSuper(p));if(sup&&!GM.cineGo){startCine(p,aim,q,d);return}registerTouch(p);
  let tg;if(aim)tg=aimTarget(p,aim.ax,aim.ay);else if(GM.cineTg)tg={...GM.cineTg};else{tg=aiTarget(p);const e=isHuman(p)?p.err*.5:d.err*(1+(6-p.ch.st.tec)*.12);tg.x+=rr(-e,e);tg.z+=rr(-e,e)}tg.y=0;
- let speed=p.pow*[.6,.9,1.25][q]*(isHuman(p)?1:d.pow),fx=null;if(q===0){tg.x+=rr(-1,1);tg.z+=rr(-1,1)}
+ const chain=b.chain==null?1:b.chain;let speed=p.pow*[.6,.9,1.25][q]*(isHuman(p)?1:d.pow)*chain,fx=null;if(q===2&&chain>=1&&isHuman(p)&&!sup)floatTxt('FORZA MAX!',p,'#ffd400');if(q===0){tg.x+=rr(-1,1);tg.z+=rr(-1,1)}
  if(sup){p.meter=0;if(isHuman(p))p.in.armed=false;const ty=p.ch.cls;fx={type:ty,t:0,tg:{x:tg.x,z:tg.z}};if(p===GM.ctrl&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.35;if(ty==='velocita')speed*=1.1;if(ty==='abilita')speed*=1.05;if(ty==='versatile'){speed*=1.12;fx.sw=.55;fx.go=R()<.65}if(ty==='tattica')speed*=1.1;GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
  const dist=hyp(tg.x-b.x,tg.y-b.y,tg.z-b.z);let T=clearNet(b,tg,dist/speed,.32);launch(b,tg,T);b.fx=fx;b.q=q;qFb(p,q);
  if(fx){fx.T=T;if(fx.sw)fx.alt=rainbowAlt(tg);if(fx.type==='tattica')fx.alt=decoyTarget(tg);

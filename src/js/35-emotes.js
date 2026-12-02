@@ -33,7 +33,7 @@ const emOwned=id=>EMM[id]&&(EMM[id].price===0||(S.emotes||[]).includes(id));
 function emBall(c,x,y,u){const r=Math.max(2,u*1.7);c.fillStyle='#14141c';c.beginPath();c.arc(x,y,r+u*.6,0,TAU);c.fill();c.fillStyle='#ffd400';c.beginPath();c.arc(x,y,r,0,TAU);c.fill();c.fillStyle='#2f7bff';c.beginPath();c.arc(x,y,r,0,TAU*.33);c.lineTo(x,y);c.fill();c.fillStyle='#fff';c.fillRect(x-r*.5,y-r*.6,u,u)}
 function emSpark(c,x,y,u,col){c.fillStyle=col;c.fillRect(x,y-u,u,u*3);c.fillRect(x-u,y,u*3,u)}
 function emNote(c,x,y,u,col){c.fillStyle='#14141c';c.fillRect(x-u,y+u*2,u*3,u*3);c.fillStyle=col;c.fillRect(x-u*.5,y+u*2.5,u*2,u*2);c.fillRect(x+u,y-u*2,u*.8,u*5);c.fillRect(x+u,y-u*2,u*2.5,u*.9)}
-function emText(c,t,x,y,u,col){c.save();c.font=`700 ${Math.round(u*6)}px "Pixelify Sans",monospace`;c.textAlign='center';c.fillStyle='#000';c.fillText(t,x+u*.7,y+u*.7);c.fillStyle=col;c.fillText(t,x,y);c.restore()}
+function emText(c,t,x,y,u,col){c.save();c.font=`700 ${Math.round(u*6)}px "Jersey 10",monospace`;c.textAlign='center';c.fillStyle='#000';c.fillText(t,x+u*.7,y+u*.7);c.fillStyle=col;c.fillText(t,x,y);c.restore()}
 /* disegna un personaggio con una posa animata: x = centro, foot = piedi, f = scala dello sprite HD (un pixel HD = f px) */
 function drawFig(c,ch,sk,x,foot,f,a,face=1){a=a||{pose:'idle',fr:0};const flip=(face<0)!==!!a.flip;const s=spriteHD(ch,sk,a.pose,a.fr||0,flip),u=2*f;const w=s.width*f,h=s.height*f;
  c.save();c.imageSmoothingEnabled=false;c.translate(Math.round(x+(a.dx||0)*u),Math.round(foot+(a.dy||0)*u));if(a.rot){c.translate(0,-h*.45);c.rotate(a.rot);c.translate(0,h*.45)}c.drawImage(s,-Math.round(w/2),-h+u,w,h);c.restore();return{top:foot-h+u+(a.dy||0)*u,u}}

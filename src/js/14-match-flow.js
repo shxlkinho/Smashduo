@@ -3,9 +3,9 @@ function update(dt){inputStep();GM.tick++;GM.t+=dt;GM.shake=Math.max(0,GM.shake-
  if(GM.cine){const c=GM.cine,p=c.p,tm=GM.teams[p.t],op=GM.teams[1-p.t];c.t+=dt;
   // il personaggio resta sospeso in aria con la palla, tutti gli altri continuano a muoversi
   p.vy=0;p.jumping=true;p.y+=(c.y1-p.y)*Math.min(1,dt*5);p.pose='spike';p.poseT=0;p.lock=.2;b.x=p.x-tm.side*.2;b.y=p.y+2.55;b.z=p.z;b.vx=b.vy=b.vz=0;b.trail.length=0;
-  if(isHuman(p)&&p.in.hold&&p.in.hold.L>.2)c.tg=aimTarget(p,p.in.hold.ax,p.in.hold.ay);
+  // v1.8: durante la super la direzione è bloccata (scelta al momento dell'attivazione)
   if(op.plan==='receive'&&c.tg&&c.t<.45)op.dp={x:c.tg.x,z:c.tg.z};
-  if(c.t>=c.dur){GM.cine=null;GM.cineGo=true;GM.cineTg=isHuman(p)?null:c.tg;const aim=isHuman(p)&&p.in.hold&&p.in.hold.L>.2?p.in.hold:c.aim;doSpike(p,aim,c.q);GM.cineGo=false;GM.cineTg=null;if(p.in)p.in.press=false}}
+  if(c.t>=c.dur){GM.cine=null;GM.cineGo=true;GM.cineTg=c.tg;doSpike(p,null,c.q);GM.cineGo=false;GM.cineTg=null;if(p.in)p.in.press=false}}
  GM.timer+=dt;
  if(GM.timed&&!GM.golden&&!GM.over&&(GM.state==='rally'||GM.state==='serve')&&!GM.cine){const c0=GM.clock;GM.clock=Math.max(0,c0-dt);if(GM.clock<10&&Math.ceil(GM.clock)!==Math.ceil(c0))SFX.tick();if(c0>30&&GM.clock<=30)floatTxt('Ultimi 30 secondi',null,'#ffd400');if(GM.clock<=0&&GM.state==='serve')timeUp()}
  for(const tm of GM.teams)for(const p of tm.p){p.cool=Math.max(0,p.cool-dt);p.diveCD=Math.max(0,(p.diveCD||0)-dt);if(GM.cine&&p===GM.cine.p)continue;if(p.lock>0){p.lock-=dt;p.poseT+=dt}
