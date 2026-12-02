@@ -11,7 +11,7 @@ function renderOpts() {
     T(
       "music",
       "Musica",
-      "Colonna sonora originale: in partita i brani girano a rotazione",
+      "Lobby: Fischi in Spiaggia · Partita: Beethoven in 8 bit",
     ) +
     T("vib", "Vibrazione", "Sulle schiacciate, se il telefono la supporta") +
     `<div class="opt"><p>Orientamento<small>Il gioco resta sempre in orizzontale. Se col telefono girato lo vedi capovolto, scegli "Capovolto"</small></p><div class="seg" id="segFl"></div></div><div class="opt"><p>Aiuto<small>Assistita: se non tocchi il joystick corri da solo verso la palla</small></p><div class="seg" id="segAs"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div>`;
