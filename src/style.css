@@ -731,3 +731,8 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 #cheerBar[hidden]{display:none}
 #cheerBar button{width:42px;height:42px;border-radius:50%;background:#1b2238;border:none;font-size:22px;line-height:1;display:grid;place-items:center}
 #cheerBar button:active{transform:scale(.88);background:#ffd400}
+
+/* pagamento PayPal */
+#payOv{z-index:10}.payBox{width:min(92vw,420px);max-height:calc(var(--vh)*94);overflow-y:auto;text-align:center;padding:16px}
+.payBox h2{margin:0 0 6px;font:400 26px/1 Anton,var(--fp);color:#ffd400;text-transform:uppercase}.payBox p{font-size:13px;color:#d7ddf0;margin:0 0 10px}
+#payBtns{background:#fff;border-radius:8px;padding:10px;min-height:60px;margin-bottom:10px}

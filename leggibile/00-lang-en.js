@@ -996,6 +996,19 @@ LANGS.en = {
     "Used for all cosmetics and the Premium pass. Earn them from missions, the pass and wins.",
   "+{} gemme!": "+{} gems!",
   "Acquisto annullato": "Purchase cancelled",
+  "{} gemme · {} €": "{} gems · {} €",
+  "Carico PayPal…": "Loading PayPal…",
+  "Paga in modo sicuro con PayPal o con la carta. Le gemme arrivano subito dopo il pagamento.":
+    "Pay securely with PayPal or card. Gems arrive right after payment.",
+  "Confermo il pagamento…": "Confirming payment…",
+  "Pagamento ricevuto ma non ancora confermato: le gemme arriveranno appena possibile. Se non arrivano scrivici.":
+    "Payment received but not confirmed yet: your gems will arrive as soon as possible. If they don't, contact us.",
+  "Pagamento annullato.": "Payment cancelled.",
+  "Qualcosa è andato storto con PayPal: riprova tra poco.":
+    "Something went wrong with PayPal: try again soon.",
+  "PayPal non si carica: controlla la connessione e riprova.":
+    "PayPal won't load: check your connection and try again.",
+  "+{} gemme! Grazie per il supporto": "+{} gems! Thanks for your support",
   /* --- pochi altri --- */
   "Accessorio {}": "Accessory {}",
   "Colore accessorio {}": "Accessory color {}",

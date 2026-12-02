@@ -46,7 +46,7 @@ function renderShop() {
       [1000, "9,99 €"],
       [2200, "19,99 €"],
     ].forEach(([g, p]) => {
-      h += `<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${GEM.replace(/<\/?svg[^>]*>/g, "")}</svg><b>${g}</b><small>${p}</small>${iapOk() ? `<button class="buy" data-gp="${g}">${p}</button>` : '<button class="buy dis" disabled>In arrivo</button>'}</div>`;
+      h += `<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${GEM.replace(/<\/?svg[^>]*>/g, "")}</svg><b>${g}</b><small>${p}</small>${iapOk() || ppOk() ? `<button class="buy" data-gp="${g}">${p}</button>` : '<button class="buy dis" disabled>In arrivo</button>'}</div>`;
     });
     h += `<div class="item pack" style="text-align:left;flex-basis:calc(var(--vw)*26)"><b style="font-size:16px">Gemme</b><small style="text-transform:none">Servono per tutti i cosmetici e il pass Premium. Si guadagnano con missioni, pass e vittorie.</small></div>`;
   } else {
@@ -217,7 +217,10 @@ function iapOk() {
   }
 }
 async function buyGemPack(g) {
-  if (!iapOk()) return;
+  if (!iapOk()) {
+    if (ppOk()) ppOpen(g);
+    return;
+  }
   try {
     const r = await CrazyGames.SDK.store.buyItem("gems_" + g);
     if (r && r.itemId) {
@@ -236,3 +239,117 @@ document.addEventListener("click", (e) => {
   const b = e.target.closest && e.target.closest("[data-gp]");
   if (b) buyGemPack(+b.dataset.gp);
 });
+
+/* ===== PayPal (versione sul sito, non su CrazyGames) =====
+   Il Client ID è pubblico. Il pagamento lo conferma la funzione del server paypal-capture (col Secret), che registra le gemme;
+   il gioco le riceve con claim_gems(), anche se si era chiuso subito dopo aver pagato. */
+const PAYPAL_CID = "";
+const PP_PACKS = { 80: "0.99", 450: "4.99", 1000: "9.99", 2200: "19.99" };
+function ppOk() {
+  return !!PAYPAL_CID && !window.CG_BUILD && ON.state === "on" && !!ON.user;
+}
+let ppSdk = null;
+function ppLoad() {
+  if (ppSdk) return ppSdk;
+  ppSdk = new Promise((ok, ko) => {
+    const s = document.createElement("script");
+    s.src =
+      "https://www.paypal.com/sdk/js?client-id=" +
+      encodeURIComponent(PAYPAL_CID) +
+      "&currency=EUR&intent=capture&components=buttons";
+    s.onload = () => ok(window.paypal);
+    s.onerror = () => {
+      ppSdk = null;
+      ko(new Error("sdk"));
+    };
+    document.head.appendChild(s);
+  });
+  return ppSdk;
+}
+async function ppOpen(g) {
+  const ov = $("#payOv");
+  $("#payT").textContent =
+    g + " gemme · " + PP_PACKS[g].replace(".", ",") + " €";
+  $("#payMsg").textContent = "Carico PayPal…";
+  $("#payBtns").innerHTML = "";
+  ov.classList.add("on");
+  try {
+    const pp = await ppLoad();
+    $("#payMsg").textContent =
+      "Paga in modo sicuro con PayPal o con la carta. Le gemme arrivano subito dopo il pagamento.";
+    pp.Buttons({
+      style: {
+        layout: "vertical",
+        color: "gold",
+        shape: "rect",
+        label: "pay",
+        height: 40,
+      },
+      createOrder: (d, a) =>
+        a.order.create({
+          intent: "CAPTURE",
+          purchase_units: [
+            {
+              amount: { currency_code: "EUR", value: PP_PACKS[g] },
+              custom_id: ON.user.id,
+              description: g + " gemme Smash Duo",
+            },
+          ],
+          application_context: {
+            shipping_preference: "NO_SHIPPING",
+            brand_name: "Smash Duo",
+          },
+        }),
+      onApprove: async (d) => {
+        $("#payMsg").textContent = "Confermo il pagamento…";
+        try {
+          const { data, error } = await ON.sb.functions.invoke(
+            "paypal-capture",
+            { body: { orderID: d.orderID, pack: g } },
+          );
+          if (error || !data || !data.ok)
+            throw new Error((data && data.error) || "errore");
+          await claimGems();
+          ov.classList.remove("on");
+        } catch (e) {
+          $("#payMsg").textContent =
+            "Pagamento ricevuto ma non ancora confermato: le gemme arriveranno appena possibile. Se non arrivano scrivici.";
+          setTimeout(claimGems, 5000);
+        }
+      },
+      onCancel: () => {
+        $("#payMsg").textContent = "Pagamento annullato.";
+      },
+      onError: () => {
+        $("#payMsg").textContent =
+          "Qualcosa è andato storto con PayPal: riprova tra poco.";
+      },
+    }).render("#payBtns");
+  } catch (e) {
+    $("#payMsg").textContent =
+      "PayPal non si carica: controlla la connessione e riprova.";
+  }
+}
+async function claimGems() {
+  if (ON.state !== "on" || !ON.user || !ON.sb) return;
+  try {
+    const { data, error } = await ON.sb.rpc("claim_gems");
+    if (error || !data) return;
+    S.gems += data;
+    save();
+    SFX.super();
+    toast("+" + data + " gemme! Grazie per il supporto");
+    if (typeof renderShop === "function" && screen === "shop") renderShop();
+    if (typeof refreshWallets === "function") refreshWallets();
+  } catch (e) {}
+}
+$("#payClose").onclick = () => {
+  SFX.click();
+  $("#payOv").classList.remove("on");
+};
+setInterval(() => {
+  if (PAYPAL_CID && !window.CG_BUILD) claimGems();
+}, 60000);
+setTimeout(() => {
+  if (PAYPAL_CID && !window.CG_BUILD) claimGems();
+}, 8000);

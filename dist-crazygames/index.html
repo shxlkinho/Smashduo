@@ -749,6 +749,11 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 #cheerBar button{width:42px;height:42px;border-radius:50%;background:#1b2238;border:none;font-size:22px;line-height:1;display:grid;place-items:center}
 #cheerBar button:active{transform:scale(.88);background:#ffd400}
 
+/* pagamento PayPal */
+#payOv{z-index:10}.payBox{width:min(92vw,420px);max-height:calc(var(--vh)*94);overflow-y:auto;text-align:center;padding:16px}
+.payBox h2{margin:0 0 6px;font:400 26px/1 Anton,var(--fp);color:#ffd400;text-transform:uppercase}.payBox p{font-size:13px;color:#d7ddf0;margin:0 0 10px}
+#payBtns{background:#fff;border-radius:8px;padding:10px;min-height:60px;margin-bottom:10px}
+
 </style>
 </head>
 <body>
@@ -958,6 +963,7 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
   <div class="chatMsgs" id="chatMsgs"></div>
   <div class="chatRow"><input id="chatIn" maxlength="140" placeholder="Scrivi un messaggio…" autocomplete="off" enterkeyhint="send"><button class="btn sm" id="chatSend">Invia</button></div>
   <small class="chatNote">Solo testo. I messaggi non vengono salvati: spariscono dopo 30 minuti o quando chiudi il gioco.</small></div></div>
+<div class="ov" id="payOv"><div class="box payBox"><h2 id="payT">Gemme</h2><p id="payMsg"></p><div id="payBtns"></div><div class="row"><button class="btn dark" id="payClose">Chiudi</button></div></div></div>
 <div class="ov" id="giftOv"><div class="box giftBox"><small class="welTag">DONO</small><h2 class="giftT">Hai ricevuto un dono</h2>
   <div class="giftStage"><div class="gRays"></div><div class="gPack"><canvas id="gLid" class="px"></canvas><canvas id="gBody" class="px"></canvas></div><canvas id="gStar" class="px"></canvas><img id="gItem" alt="" hidden><i class="gSp s1"></i><i class="gSp s2"></i><i class="gSp s3"></i><i class="gSp s4"></i></div>
   <p class="gMsg" id="gMsg"></p>
@@ -1162,6 +1168,7 @@ LANGS.en={
 'Grazie per essere stato un <b>Game Tester</b> di Smash Duo! Le tue partite e i tuoi consigli hanno reso il gioco migliore. Questa stella da mettere sul petto è solo per chi l\'ha aiutato a crescere.':'Thanks for being a <b>Game Tester</b> for Smash Duo! Your matches and feedback made the game better. This chest star is only for those who helped it grow.',
 '{} equipaggiato!':'{} equipped!','Il dono resta tuo: lo trovi nel creatore, in {}':'The gift is yours: find it in the creator, under {}','Crea il tuo giocatore: il dono lo trovi nel creatore, in {}':'Create your player: you\'ll find the gift in the creator, under {}',
 'Servono per tutti i cosmetici e il pass Premium. Si guadagnano con missioni, pass e vittorie.':'Used for all cosmetics and the Premium pass. Earn them from missions, the pass and wins.','+{} gemme!':'+{} gems!','Acquisto annullato':'Purchase cancelled',
+'{} gemme · {} €':'{} gems · {} €','Carico PayPal…':'Loading PayPal…','Paga in modo sicuro con PayPal o con la carta. Le gemme arrivano subito dopo il pagamento.':'Pay securely with PayPal or card. Gems arrive right after payment.','Confermo il pagamento…':'Confirming payment…','Pagamento ricevuto ma non ancora confermato: le gemme arriveranno appena possibile. Se non arrivano scrivici.':'Payment received but not confirmed yet: your gems will arrive as soon as possible. If they don\'t, contact us.','Pagamento annullato.':'Payment cancelled.','Qualcosa è andato storto con PayPal: riprova tra poco.':'Something went wrong with PayPal: try again soon.','PayPal non si carica: controlla la connessione e riprova.':'PayPal won\'t load: check your connection and try again.','+{} gemme! Grazie per il supporto':'+{} gems! Thanks for your support',
 /* --- pochi altri --- */
 'Accessorio {}':'Accessory {}','Colore accessorio {}':'Accessory color {}','Colore {}':'Color {}','Dettagli {}':'Trim {}','Maglia {}':'Shirt {}','Pantaloncini {}':'Shorts {}','Pelle {}':'Skin {}','Barba {}':'Beard {}','Fisico {}':'Build {}','Classe {}':'Class {}','Taglio {}':'Haircut {}','Posa {}':'Pose {}','Petto {}':'Chest {}','Sabbia {}':'Sand {}','Bronzo {}':'Bronze {}','Argento {}':'Silver {}','Oro {}':'Gold {}','Diamante {}':'Diamond {}','Leggenda {}':'Legend {}','Tramonto':'Sunset','Alba':'Dawn','Giorno':'Day','Notte':'Night','Classica':'Classic','Gratis!':'Free!'
 };
@@ -2258,7 +2265,7 @@ function renderShop(){$$('#shopTabs button').forEach(b=>b.classList.toggle('on',
  if(shopTab==='skin'){CH.forEach(c=>c.skins.forEach(s=>{if(s.id==='base')return;const o=owns(c.id,s.id),eq=(S.equip[c.id]||'base')===s.id;h+=`<div class="item pcard${rar(s)}" style="color:#111"><canvas class="px" data-c="${c.id}" data-s="${s.id}"></canvas><div class="it" style="background:#111;color:#fff"><b>${s.n}</b><small>${c.n}</small><button class="buy${eq?' eq':o?' owned':''}" data-c="${c.id}" data-s="${s.id}">${eq?'In uso':o?'Usa':(s.cur==='g'?GEM:COIN)+s.price}</button></div></div>`}))}
  else if(shopTab==='campi'){COURTS.forEach(ct=>{const o=S.courts.includes(ct.id);h+=`<div class="item" style="flex-basis:calc(var(--vw)*30)"><canvas data-ct="${ct.id}"></canvas><div class="it"><b>${ct.n}</b><small>${ct.sub}</small><button class="buy${o?' owned':''}" data-ct="${ct.id}">${o?'Sbloccato':COIN+ct.price}</button></div></div>`})}
  else if(shopTab==='emote'){EMOTES.forEach(e=>{const o=emOwned(e.id),eq=S.emote===e.id;h+=`<div class="item pcard" style="color:#111"><canvas class="px" data-em="${e.id}"></canvas><div class="it" style="background:#111;color:#fff"><b>${e.n}</b><small>${e.d}</small><button class="buy${eq?' eq':o?' owned':''}" data-emb="${e.id}">${eq?'In uso':o?'Usa':(e.cur==='g'?GEM:COIN)+e.price}</button></div></div>`})}
- else if(shopTab==='gemme'){[[80,'0,99 €'],[450,'4,99 €'],[1000,'9,99 €'],[2200,'19,99 €']].forEach(([g,p])=>{h+=`<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${GEM.replace(/<\/?svg[^>]*>/g,'')}</svg><b>${g}</b><small>${p}</small>${iapOk()?`<button class="buy" data-gp="${g}">${p}</button>`:'<button class="buy dis" disabled>In arrivo</button>'}</div>`});h+=`<div class="item pack" style="text-align:left;flex-basis:calc(var(--vw)*26)"><b style="font-size:16px">Gemme</b><small style="text-transform:none">Servono per tutti i cosmetici e il pass Premium. Si guadagnano con missioni, pass e vittorie.</small></div>`}
+ else if(shopTab==='gemme'){[[80,'0,99 €'],[450,'4,99 €'],[1000,'9,99 €'],[2200,'19,99 €']].forEach(([g,p])=>{h+=`<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${GEM.replace(/<\/?svg[^>]*>/g,'')}</svg><b>${g}</b><small>${p}</small>${(iapOk()||ppOk())?`<button class="buy" data-gp="${g}">${p}</button>`:'<button class="buy dis" disabled>In arrivo</button>'}</div>`});h+=`<div class="item pack" style="text-align:left;flex-basis:calc(var(--vw)*26)"><b style="font-size:16px">Gemme</b><small style="text-transform:none">Servono per tutti i cosmetici e il pass Premium. Si guadagnano con missioni, pass e vittorie.</small></div>`}
  else{const today=new Date().toISOString().slice(0,10),done=S.daily===today;h+=`<div class="item pack"><svg class="gem" viewBox="0 0 8 8">${COIN.replace(/<\/?svg[^>]*>/g,'')}</svg><b>Bonus</b><small>150 monete al giorno</small><button class="buy${done?' owned':''}" id="dailyBtn">${done?'Domani':'Riscatta'}</button></div><div class="item pack"><b>Video</b><small>Uno spot: +50 monete</small><button class="buy${CG.ok?'':' dis'}" id="adBtn"${CG.ok?'':' disabled'}>${CG.ok?'Guarda':'In arrivo'}</button></div><div class="item pack"><b>Pass</b><small>Skin esclusive e premi Ranked</small><button class="buy dis" disabled>Stagione 1</button></div>`}
  row.innerHTML=h;row.scrollLeft=0;
  $$('#shopRow .buy[data-s]').forEach(b=>b.onclick=()=>{const c=CHM[b.dataset.c],s=c.skins.find(x=>x.id===b.dataset.s);if(owns(c.id,s.id)){S.equip[c.id]=s.id;save();SFX.click();renderShop();return}if(b.dataset.ask){const have=s.cur==='g'?S.gems:S.coins;if(have<s.price){toast(s.cur==='g'?'Gemme insufficienti.':'Monete insufficienti.');renderShop();return}if(s.cur==='g')S.gems-=s.price;else S.coins-=s.price;(S.owned[c.id]=S.owned[c.id]||[]).push(s.id);S.equip[c.id]=s.id;save();SFX.coin();toast('Skin '+s.n+' sbloccata!');refreshWallets();renderShop()}else{b.dataset.ask=1;b.textContent='Conferma';SFX.click()}});
@@ -2270,8 +2277,28 @@ function renderShop(){$$('#shopTabs button').forEach(b=>b.classList.toggle('on',
 /* acquisti con soldi veri: attivi solo dove c'è un negozio collegato (CrazyGames con acquisti in-game abilitati, giocatore registrato).
    Gli id dei pacchetti nel catalogo Xsolla devono essere gems_80, gems_450, gems_1000, gems_2200 */
 function iapOk(){try{return !!(CG.ok&&window.CrazyGames&&CrazyGames.SDK&&CrazyGames.SDK.store&&CG.user)}catch(e){return false}}
-async function buyGemPack(g){if(!iapOk())return;try{const r=await CrazyGames.SDK.store.buyItem('gems_'+g);if(r&&r.itemId){S.gems+=g;save();SFX.super();toast('+'+g+' gemme!');if(typeof renderShop==='function')renderShop();if(typeof refreshWallets==='function')refreshWallets()}}catch(e){toast('Acquisto annullato')}}
+async function buyGemPack(g){if(!iapOk()){if(ppOk())ppOpen(g);return}try{const r=await CrazyGames.SDK.store.buyItem('gems_'+g);if(r&&r.itemId){S.gems+=g;save();SFX.super();toast('+'+g+' gemme!');if(typeof renderShop==='function')renderShop();if(typeof refreshWallets==='function')refreshWallets()}}catch(e){toast('Acquisto annullato')}}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-gp]');if(b)buyGemPack(+b.dataset.gp)});
+
+/* ===== PayPal (versione sul sito, non su CrazyGames) =====
+   Il Client ID è pubblico. Il pagamento lo conferma la funzione del server paypal-capture (col Secret), che registra le gemme;
+   il gioco le riceve con claim_gems(), anche se si era chiuso subito dopo aver pagato. */
+const PAYPAL_CID='';
+const PP_PACKS={80:'0.99',450:'4.99',1000:'9.99',2200:'19.99'};
+function ppOk(){return !!PAYPAL_CID&&!window.CG_BUILD&&ON.state==='on'&&!!ON.user}
+let ppSdk=null;
+function ppLoad(){if(ppSdk)return ppSdk;ppSdk=new Promise((ok,ko)=>{const s=document.createElement('script');s.src='https://www.paypal.com/sdk/js?client-id='+encodeURIComponent(PAYPAL_CID)+'&currency=EUR&intent=capture&components=buttons';s.onload=()=>ok(window.paypal);s.onerror=()=>{ppSdk=null;ko(new Error('sdk'))};document.head.appendChild(s)});return ppSdk}
+async function ppOpen(g){const ov=$('#payOv');$('#payT').textContent=g+' gemme · '+PP_PACKS[g].replace('.',',')+' €';$('#payMsg').textContent='Carico PayPal…';$('#payBtns').innerHTML='';ov.classList.add('on');
+ try{const pp=await ppLoad();$('#payMsg').textContent='Paga in modo sicuro con PayPal o con la carta. Le gemme arrivano subito dopo il pagamento.';
+  pp.Buttons({style:{layout:'vertical',color:'gold',shape:'rect',label:'pay',height:40},
+   createOrder:(d,a)=>a.order.create({intent:'CAPTURE',purchase_units:[{amount:{currency_code:'EUR',value:PP_PACKS[g]},custom_id:ON.user.id,description:g+' gemme Smash Duo'}],application_context:{shipping_preference:'NO_SHIPPING',brand_name:'Smash Duo'}}),
+   onApprove:async d=>{$('#payMsg').textContent='Confermo il pagamento…';try{const {data,error}=await ON.sb.functions.invoke('paypal-capture',{body:{orderID:d.orderID,pack:g}});if(error||!data||!data.ok)throw new Error((data&&data.error)||'errore');await claimGems();ov.classList.remove('on')}catch(e){$('#payMsg').textContent='Pagamento ricevuto ma non ancora confermato: le gemme arriveranno appena possibile. Se non arrivano scrivici.';setTimeout(claimGems,5000)}},
+   onCancel:()=>{$('#payMsg').textContent='Pagamento annullato.'},
+   onError:()=>{$('#payMsg').textContent='Qualcosa è andato storto con PayPal: riprova tra poco.'}}).render('#payBtns')}
+ catch(e){$('#payMsg').textContent='PayPal non si carica: controlla la connessione e riprova.'}}
+async function claimGems(){if(ON.state!=='on'||!ON.user||!ON.sb)return;try{const {data,error}=await ON.sb.rpc('claim_gems');if(error||!data)return;S.gems+=data;save();SFX.super();toast('+'+data+' gemme! Grazie per il supporto');if(typeof renderShop==='function'&&screen==='shop')renderShop();if(typeof refreshWallets==='function')refreshWallets()}catch(e){}}
+$('#payClose').onclick=()=>{SFX.click();$('#payOv').classList.remove('on')};
+setInterval(()=>{if(PAYPAL_CID&&!window.CG_BUILD)claimGems()},60000);setTimeout(()=>{if(PAYPAL_CID&&!window.CG_BUILD)claimGems()},8000);
 
 /* ===== 27-ui-options.js ===== */
 /* --- opzioni --- */
