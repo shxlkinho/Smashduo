@@ -1,6 +1,8 @@
 /* ============ AUDIO (effetti sintetizzati) ============ */
 // Colonna sonora: inserisci qui i file quando pronti, es. {menu:'music/menu.mp3', match:'music/match.mp3'}
 const MUSIC = { menu: "", match: "" };
+/* colonna sonora di ogni campo: metti il file in music/ e scrivi qui il nome, es. lido:'music/lido.mp3'. Senza file si usano le musiche 8-bit del gioco */
+const COURT_OST = {};
 let AC = null,
   MG = null,
   NB = null,
@@ -157,6 +159,15 @@ const SFX = {
 };
 function playMusic(k) {
   try {
+    if (
+      k === "match" &&
+      typeof GM !== "undefined" &&
+      GM.court &&
+      COURT_OST[GM.court.id]
+    ) {
+      MUSIC["ost_" + GM.court.id] = COURT_OST[GM.court.id];
+      k = "ost_" + GM.court.id;
+    }
     const src = MUSIC[k];
     if (musicEl && (!src || musicEl.dataset.k !== k)) {
       musicEl.pause();

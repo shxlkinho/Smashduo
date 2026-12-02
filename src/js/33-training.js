@@ -10,7 +10,7 @@ const TSTEPS=[
  {k:'set',t:'Ora la battuta va al compagno: quando ti passa la palla premi per l\'alzata.'},
  {k:'block',t:'Muro: quando l\'avversario salta per schiacciare, corri sotto rete e premi.'},
  {k:'dive',t:'Tuffo: la palla arriva lontana. Non correre: premi quando scende e ti tuffi.'},
- {k:'super',t:'Super: la barra è carica e il tuo giocatore brilla. Tocca la barra SUPER (da PC: E), poi schiaccia.'},
+ {k:'super',t:'Super: il cerchio SUPER è pieno e il tuo giocatore brilla. Usa il tasto SUPER (accanto al mirino) per schiacciare: tocca o trascina per mirare (da PC: E, poi schiaccia).'},
  {k:'serve',t:'Battuta: premi per lanciare la palla in alto e ripremi quando è al punto più alto. Trascina per mirare.'}];
 const TREW=300;
 function trEv(k,q){const T=GM.train;if(!T||GM.mode!=='play')return;if(T.kind!=='tut'||T.wait)return;const cur=TSTEPS[T.step];if(!cur)return;

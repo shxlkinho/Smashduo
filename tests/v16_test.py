@@ -26,7 +26,7 @@ async def main():
         for k in ['forza', 'abilita', 'velocita', 'versatile', 'tattica']:
             await pg.click(f'#welCls [data-k="{k}"]', force=True); await pg.wait_for_timeout(900 if k == 'forza' else 300)
             if k in ('forza', 'tattica'): await pg.screenshot(path=os.path.join(SH, f'benvenuto_{k}.png'))
-        moving = await pg.evaluate("async()=>{const c=document.querySelector('#welVid'),a=c.toDataURL();await new Promise(r=>setTimeout(r,400));return a!==c.toDataURL()}")
+        moving = await pg.evaluate("async()=>{const c=document.querySelector('#welVid'),s=new Set();for(let i=0;i<6;i++){s.add(c.toDataURL());await new Promise(r=>setTimeout(r,250))}return s.size>1}")
         check(moving, 'il video della super si muove')
         await pg.click('#welGo', force=True); await pg.wait_for_timeout(300)
         cr = await E(pg, "()=>[document.querySelector('#create').classList.contains('on'),CR.cls]")

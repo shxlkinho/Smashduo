@@ -3,7 +3,7 @@ LANGS.en = {
   /* --- inizio, menu, generale --- */
   "Beach volley arcade · 2 contro 2": "Arcade beach volleyball · 2 vs 2",
   "Tocca per iniziare": "Tap to start",
-  "v1.6.2 · Gioca col tuo giocatore": "v1.6.2 · Play as your own player",
+  "v1.6.3 · Gioca col tuo giocatore": "v1.6.3 · Play as your own player",
   "Salva i progressi": "Save your progress",
   "Stagione 1": "Season 1",
   "Livello {}": "Level {}",
@@ -43,7 +43,7 @@ LANGS.en = {
   "Il tuo codice amico": "Your friend code",
   "Classifica globale": "Global leaderboard",
   "Pass Stagione 1": "Season 1 Pass",
-  "Smash Duo v1.6.2": "Smash Duo v1.6.2",
+  "Smash Duo v1.6.3": "Smash Duo v1.6.3",
   "👁 Stai guardando": "👁 Spectating",
   "Cambia squadra": "Change team",
   Ospite: "Guest",
@@ -201,8 +201,8 @@ LANGS.en = {
   "Muro e tuffo": "Block and dive",
   "Sotto rete premi per il muro. Palla lontana: premi e ti tuffi.":
     "At the net, press to block. Ball far away: press to dive.",
-  "Quando brilli, tocca la barra Super: la prossima schiacciata è super. Facoltativa.":
-    "When you glow, tap the Super bar: your next spike is a super. Optional.",
+  "Quando il cerchio SUPER è pieno, schiaccia con il tasto SUPER (tocca o trascina per mirare). Col tasto normale fai schiacciate normali.":
+    "When the SUPER circle is full, spike with the SUPER button (tap or drag to aim). The normal button does normal spikes.",
   "Da PC:": "On PC:",
   "o frecce per muoverti ·": "or arrows to move ·",
   "per l'azione ·": "for action ·",
@@ -235,8 +235,8 @@ LANGS.en = {
     "Block: when the opponent jumps to spike, run to the net and press.",
   "Tuffo: la palla arriva lontana. Non correre: premi quando scende e ti tuffi.":
     "Dive: the ball lands far away. Don't run: press as it drops and you dive.",
-  "Super: la barra è carica e il tuo giocatore brilla. Tocca la barra SUPER (da PC: E), poi schiaccia.":
-    "Super: the bar is full and your player glows. Tap the SUPER bar (PC: E), then spike.",
+  "Super: il cerchio SUPER è pieno e il tuo giocatore brilla. Usa il tasto SUPER (accanto al mirino) per schiacciare: tocca o trascina per mirare (da PC: E, poi schiaccia).":
+    "Super: the SUPER circle is full and your player glows. Use the SUPER button (next to the crosshair) to spike: tap or drag to aim (PC: E, then spike).",
   "Battuta: premi per lanciare la palla in alto e ripremi quando è al punto più alto. Trascina per mirare.":
     "Serve: press to toss the ball up and press again at the highest point. Drag to aim.",
   "Ottimo! Passo successivo…": "Great! Next step…",

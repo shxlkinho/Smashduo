@@ -160,6 +160,14 @@ Finché non è applicato, un gruppo che preme PRONTO in 2v2 finisce in una lobby
 | **Aggiungere una lingua** (francese, turco, portoghese…): copia `00-lang-en.js` in `00-lang-xx.js`, cambia `LANGS.en` in `LANGS.xx` e traduci i valori (le chiavi restano in italiano), poi aggiungi `['xx','Nome']` a `LANG_LIST` in `00-i18n.js` | `src/js/` |
 | Schermata iniziale: palla infuocata dell'icona (senza sfondo) a destra, sopra il gioco dietro | `index.template.html` (`.tBall`) |
 
+## Novità v1.6.3
+
+| Novità | Dove |
+| --- | --- |
+| Tasti nuovi: anello colorato con dentro un cerchio pieno; il tasto azione ha il mirino | `index.template.html` (`#actBtn`), `style.css` (`.cbtn`) |
+| **Tasto Super** accanto al mirino: si carica lungo il cerchio, ha l'icona del tipo di super. Toccalo o trascinalo per mirare e fai la super; col tasto mirino fai schiacciate normali anche se la super è carica | `17-input.js` (`bindPad`, `RAW.arm` 2 = attiva, 3 = togli), `16-hud.js` (`supFrame`, `SUPICO`) |
+| Colonna sonora per ogni campo: metti l'mp3 in `music/` e scrivilo in `COURT_OST` (es. `lido:'music/lido.mp3'`) | `04-audio.js` |
+
 ## Dashboard
 
 `dashboard.html` (online su `/Smashduo/dashboard.html`): giocatori online in tempo reale (presenza del canale `sd-lobby`, divisi tra menu, partita online, contro la CPU e spettatori), grafico dell'ultima ora, giocatori totali/nuovi/attivi, partite al giorno, orari di gioco, modalità, leghe e classifica.

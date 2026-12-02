@@ -33,7 +33,7 @@ const TSTEPS = [
   },
   {
     k: "super",
-    t: "Super: la barra è carica e il tuo giocatore brilla. Tocca la barra SUPER (da PC: E), poi schiaccia.",
+    t: "Super: il cerchio SUPER è pieno e il tuo giocatore brilla. Usa il tasto SUPER (accanto al mirino) per schiacciare: tocca o trascina per mirare (da PC: E, poi schiaccia).",
   },
   {
     k: "serve",

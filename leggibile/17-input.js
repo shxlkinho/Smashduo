@@ -48,48 +48,63 @@ const joyEnd = (e) => {
 };
 joyZ.addEventListener("pointerup", joyEnd);
 joyZ.addEventListener("pointercancel", joyEnd);
-act.addEventListener("pointerdown", (e) => {
-  e.preventDefault();
-  initAudio();
-  actId = e.pointerId;
-  act.setPointerCapture(e.pointerId);
-  const r = act.getBoundingClientRect();
-  actC = toApp(r.left + r.width / 2, r.top + r.height / 2);
-  RAW.hold = { ax: 0, ay: 0, L: 0 };
-  RAW.press++;
-  act.classList.add("down");
-  actK.style.transform = "";
-});
-act.addEventListener("pointermove", (e) => {
-  if (e.pointerId !== actId || !RAW.hold) return;
-  const [x, y] = toApp(e.clientX, e.clientY);
-  let dx = x - actC[0],
-    dy = y - actC[1];
-  const R = 80,
-    L = Math.hypot(dx, dy);
-  const k = L > R ? R / L : 1;
-  dx *= k;
-  dy *= k;
-  actK.style.transform = `translate(${dx * 0.6}px,${dy * 0.6}px)`;
-  RAW.hold = { ax: dx / R, ay: dy / R, L: Math.min(1, L / R) };
-});
-const actEnd = (e) => {
-  if (e.pointerId !== actId) return;
-  actId = null;
-  act.classList.remove("down");
-  actK.style.transform = "";
-  const h = RAW.hold || { L: 0, ax: 0, ay: 0 };
-  RAW.hold = null;
-  RAW.rel = {
-    type: h.L > 0.2 && e.type !== "pointercancel" ? "aim" : "tap",
-    ax: h.ax,
-    ay: h.ay,
-    L: h.L,
-    c: e.type === "pointercancel",
+/* tasto azione (mirino) e tasto super: stessi gesti (tocca o trascina per mirare). Il super attiva la super, il normale la toglie */
+const supB = $("#supBtn"),
+  supK = $("#supKnob");
+let actEl = null;
+function bindPad(el, knob, isSup) {
+  el.addEventListener("pointerdown", (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    initAudio();
+    if (actId !== null) return;
+    const IN = GM.ctrl && GM.ctrl.in;
+    if (isSup && !(GM.ctrl && GM.ctrl.meter >= 100)) return;
+    if (GM.mode === "play") RAW.arm = isSup ? 2 : IN && IN.armed ? 3 : 0;
+    actId = e.pointerId;
+    actEl = el;
+    el.setPointerCapture(e.pointerId);
+    const r = el.getBoundingClientRect();
+    actC = toApp(r.left + r.width / 2, r.top + r.height / 2);
+    RAW.hold = { ax: 0, ay: 0, L: 0 };
+    RAW.press++;
+    el.classList.add("down");
+    knob.style.transform = "";
+  });
+  el.addEventListener("pointermove", (e) => {
+    if (e.pointerId !== actId || actEl !== el || !RAW.hold) return;
+    const [x, y] = toApp(e.clientX, e.clientY);
+    let dx = x - actC[0],
+      dy = y - actC[1];
+    const R = 80,
+      L = Math.hypot(dx, dy);
+    const k = L > R ? R / L : 1;
+    dx *= k;
+    dy *= k;
+    knob.style.transform = `translate(${dx * 0.45}px,${dy * 0.45}px)`;
+    RAW.hold = { ax: dx / R, ay: dy / R, L: Math.min(1, L / R) };
+  });
+  const end = (e) => {
+    if (e.pointerId !== actId || actEl !== el) return;
+    actId = null;
+    actEl = null;
+    el.classList.remove("down");
+    knob.style.transform = "";
+    const h = RAW.hold || { L: 0, ax: 0, ay: 0 };
+    RAW.hold = null;
+    RAW.rel = {
+      type: h.L > 0.2 && e.type !== "pointercancel" ? "aim" : "tap",
+      ax: h.ax,
+      ay: h.ay,
+      L: h.L,
+      c: e.type === "pointercancel",
+    };
   };
-};
-act.addEventListener("pointerup", actEnd);
-act.addEventListener("pointercancel", actEnd);
+  el.addEventListener("pointerup", end);
+  el.addEventListener("pointercancel", end);
+}
+bindPad(act, actK, false);
+bindPad(supB, supK, true);
 /* tastiera (PC): WASD o frecce per muoversi, Spazio per l'azione, Spazio + direzione per mirare, E per la super, Esc pausa */
 const KEYS = {};
 const GAMEKEYS = [
@@ -194,7 +209,7 @@ function inputStep() {
       p: RAW.press ? 1 : 0,
       r: RAW.rel,
       h: RAW.hold ? [q2(RAW.hold.ax), q2(RAW.hold.ay), q2(RAW.hold.L)] : null,
-      a: RAW.arm ? 1 : 0,
+      a: RAW.arm | 0,
     };
     RAW.press = 0;
     RAW.rel = null;
@@ -215,7 +230,7 @@ function inputStep() {
       )
         l.push(
           e.a
-            ? [GM.tick, e.jx, e.jy, e.p, e.r, e.h, 1]
+            ? [GM.tick, e.jx, e.jy, e.p, e.r, e.h, e.a]
             : [GM.tick, e.jx, e.jy, e.p, e.r, e.h],
         );
     }
@@ -228,7 +243,10 @@ function applyIn(p, e) {
   I.jx = e.jx;
   I.jy = e.jy;
   I.hold = e.h ? { ax: e.h[0], ay: e.h[1], L: e.h[2] } : null;
-  if (e.a && p.meter >= 100 && !GM.cine) I.armed = !I.armed;
+  if (e.a === 2) {
+    if (p.meter >= 100 && !GM.cine) I.armed = true;
+  } else if (e.a === 3) I.armed = false;
+  else if (e.a && p.meter >= 100 && !GM.cine) I.armed = !I.armed;
   I.press = !!e.p;
   I.rel = !!e.r;
   if (e.p) I.pressT = GM.t;
@@ -245,7 +263,7 @@ function sampleLocal() {
     p: RAW.press ? 1 : 0,
     r: RAW.rel,
     h: RAW.hold ? [q2(RAW.hold.ax), q2(RAW.hold.ay), q2(RAW.hold.L)] : null,
-    a: RAW.arm ? 1 : 0,
+    a: RAW.arm | 0,
   };
   RAW.press = 0;
   RAW.rel = null;

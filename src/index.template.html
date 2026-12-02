@@ -27,7 +27,7 @@
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v1.6.2 · Gioca col tuo giocatore</span>
+  <span class="ver">v1.6.3 · Gioca col tuo giocatore</span>
   <img class="tBall" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAyCAYAAAAjrenXAAADgklEQVR4XtWYv2sUQRTHZ6NiBBGLbHcnBNKIQS1FTExhJ9oogpW9f0AaS7HJf2ApCIJlxD6eoqZT8bA5NJi12itEFCMiK29yb33z5s3szO6t2XzguNyPZD/zve+83Vyi/jNzc73Cd8jxOEtClILe1BRJNt/IjD+brvSsw/gW0bo4leaySLJoetDfccm3Ju4VXpjTzsnsuDz+z53fVoX6vflycXwBrYiL0hPZMuWJtCRMccnPNO2vj7IaKH04V3ALlQa2s0/iIaaWON+AhjQIA79SpUbjstNVaUvJY2VaSdxKmkgjMdI0eQzoYGtVofUY2h/skdlDSaw8ZeqJWyNPkC7eK+9JyAXte3uJj8ZOAQDkk5qpQ12mnngMdZMHpiKOG8Z1ZvQBXY9ZLNalUVVAOD85r9RgoNK0r8dcbIoxG3Rz83W5xuaJDwZKLS/HhKaBRZ59JO9R+BT4J0GlgUaJ5/l2bekzdwptfe7ursLbe4lVGZTfePbcWmFt8aIoCqiHrsoEqE6ymFXWBaUp0nPSYq5fu9lscyaJnRDCL1MpvtcoP7JXauHWS+e8r93xcmNOyFcP6J8wOUkwRBqE4UZZubhk1AiuV6KrwoU1Vz6Xx/lyv6/l4WMOEeUp+8CaQE2jxUOhncWuSj0GeMIc3Jx4ZQgtrV0VifzFaf00pE4B4brSCKaNTFUccMlzpC674NJAc3HSbw5PHqmqBjJ6cD5xfZ0RLU7ntks633pYHpzKx6TMpT9ujdS37zt6PMJ98AVOsbRkz1RM++opM+ze6u7jbE2lF96Vrx2//NhZB8rXpzeMx7ApQfbY0VntGyxeNQINcSKNUHmEL4LLUqTvVtoZh9nav+OuD8uTE5Cu/dH3LlFJUqKeuGtDQtpMmqPPsE9OWM+nH+SvIVzEi3Np2m8qzQmQDU0bCBI3JkkI60PzXQ7pGFGOcxwWb27rKeKaoxo+TUA4QBpoIu1NPL20Lk8TCS4LCCkjsX1uvjlpvzHtAGku2jTtyo5XniUDpachygnanBaQNpX21KINacB5yjdO8Z4LqaoutyUuJu6dJBSWdBtddiGKV3a7hbkcizXHK9PugHTlVPHVAsBqtNVjH1ZVxJp0JGWKIS7WRNiAe5EwxxiH4n85BKhGF6SNOe6SpiOuK9LezdlVYUR3nHd7L6dFKFocJ8l+EEZmMO39JK2pPFN2lL/sANvwJ7ekbwAAAABJRU5ErkJggg==">
   <div class="tLang" id="tLang"><button data-l="it">Italiano</button><button data-l="en">English</button></div>
 </section>
@@ -163,7 +163,7 @@
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v1.6.2</div>
+  <div class="verl" id="ver">Smash Duo v1.6.3</div>
 </section>
 
 <div id="hud" hidden>
@@ -182,7 +182,8 @@
 </div>
 <div id="controls" hidden>
   <div id="joyZone"><div id="joyBase"><div id="joyKnob"></div></div></div>
-  <div id="actBtn"><div id="actKnob"></div><span id="actLbl">Tocca</span></div>
+  <div id="supBtn" class="cbtn"><svg class="cRing" viewBox="0 0 100 100"><circle class="rb" cx="50" cy="50" r="46"/><circle class="rf" id="supArc" cx="50" cy="50" r="46" pathLength="100"/></svg><div class="cIn" id="supKnob"><svg viewBox="0 0 24 24" id="supIco"></svg></div><span class="cLbl" id="supLbl">Super</span></div>
+  <div id="actBtn" class="cbtn"><svg class="cRing" viewBox="0 0 100 100"><circle class="rb" cx="50" cy="50" r="46"/></svg><div class="cIn" id="actKnob"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="#111" stroke-width="2.4"/><circle cx="12" cy="12" r="2.2" fill="#111"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg></div><span class="cLbl" id="actLbl">Tocca</span></div>
 </div>
 
 <div class="ov" id="pauseOv"><div class="box"><h2>Pausa</h2><div class="row"><button class="btn" id="resumeBtn">Riprendi</button><button class="btn dark" id="restartBtn">Ricomincia</button><button class="btn dark" id="howBtn2">Comandi</button><button class="btn red" id="quitBtn">Esci</button></div></div></div>
@@ -194,7 +195,7 @@
     <div><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z" fill="#ffd400"/></svg><b>Tempismo</b><p>Premi il tasto destro per battuta, bagher, alzata e schiacciata. Perfetto = alone rosso, buono = blu.</p></div>
     <div><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z" fill="#ffd400"/><path d="M7 9h2V7h2V5h2v2h-2v2H9v2H7z" fill="#111"/></svg><b>Mira</b><p>Tieni premuto e trascina: la schiacciata va dove miri, senza lasciare.</p></div>
     <div><svg viewBox="0 0 16 16"><path d="M1 6h14v4H1z" fill="#2a3142"/><path d="M2 7h9v2H2z" fill="#ff3d5a"/></svg><b>Muro e tuffo</b><p>Sotto rete premi per il muro. Palla lontana: premi e ti tuffi.</p></div>
-    <div><svg viewBox="0 0 16 16"><path d="M7 1h2v4h4v2H9v8H7V7H3V5h4z" fill="#ff3d5a"/></svg><b>Super</b><p>Quando brilli, tocca la barra Super: la prossima schiacciata è super. Facoltativa.</p></div>
+    <div><svg viewBox="0 0 16 16"><path d="M7 1h2v4h4v2H9v8H7V7H3V5h4z" fill="#ff3d5a"/></svg><b>Super</b><p>Quando il cerchio SUPER è pieno, schiaccia con il tasto SUPER (tocca o trascina per mirare). Col tasto normale fai schiacciate normali.</p></div>
   </div>
   <p class="pckeys">Da PC: <b>WASD</b> o frecce per muoverti · <b>Spazio</b> per l'azione · <b>Spazio + direzione</b> per mirare · <b>E</b> super · <b>Esc</b> pausa</p>
   <div class="row"><button class="btn" id="tutOk">Ho capito ▶</button></div></div></div>

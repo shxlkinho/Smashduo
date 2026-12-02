@@ -1,6 +1,8 @@
 /* ============ AUDIO (effetti sintetizzati) ============ */
 // Colonna sonora: inserisci qui i file quando pronti, es. {menu:'music/menu.mp3', match:'music/match.mp3'}
 const MUSIC={menu:'',match:''};
+/* colonna sonora di ogni campo: metti il file in music/ e scrivi qui il nome, es. lido:'music/lido.mp3'. Senza file si usano le musiche 8-bit del gioco */
+const COURT_OST={};
 let AC=null,MG=null,NB=null,musicEl=null;
 function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.6;MG.connect(AC.destination);NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){AC=null}}
 function tone(f,d,type='sine',v=.3,to=0,dl=0){if(!AC||!S.set.sfx)return;const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.03)}
@@ -24,7 +26,7 @@ const SFX={
  dribble(){tone(140,.07,'sine',.35,70);noise(.05,.18,'lowpass',500)},
  split(){tone(700,.18,'square',.14,1400);tone(1050,.18,'square',.1,520,.04);noise(.2,.2,'highpass',3500)},
  tick(){tone(1800,.03,'square',.06)}};
-function playMusic(k){try{const src=MUSIC[k];if(musicEl&&(!src||musicEl.dataset.k!==k)){musicEl.pause();musicEl=null}if(!S.set.music){if(typeof chipStop==='function')chipStop();return}
+function playMusic(k){try{if(k==='match'&&typeof GM!=='undefined'&&GM.court&&COURT_OST[GM.court.id]){MUSIC['ost_'+GM.court.id]=COURT_OST[GM.court.id];k='ost_'+GM.court.id}const src=MUSIC[k];if(musicEl&&(!src||musicEl.dataset.k!==k)){musicEl.pause();musicEl=null}if(!S.set.music){if(typeof chipStop==='function')chipStop();return}
  if(src){if(typeof chipStop==='function')chipStop();if(musicEl)return;musicEl=new Audio(src);musicEl.dataset.k=k;musicEl.loop=true;musicEl.volume=.5;musicEl.play().catch(()=>{});return}
  if(k==='match')k=matchTrack();if(CHIP.k!==k)chipPlay(k)}catch(e){}}
 function vib(ms){if(!S.set.vib)return;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}

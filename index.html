@@ -680,6 +680,30 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 .tLang button{background:rgba(0,0,0,.55);border:2px solid #fff3;color:#fff;font:800 13px/1 var(--fp);padding:8px 12px;text-transform:uppercase;letter-spacing:.06em}
 .tLang button.on{background:#ffd400;color:#111;border-color:#000}
 
+/* v1.6.3: tasti tondi (anello colorato + cerchio pieno con icona), super con carica lungo il cerchio */
+#actBtn,#supBtn{position:absolute;border-radius:50%;pointer-events:auto;touch-action:none;background:radial-gradient(circle,rgba(0,0,0,.18),rgba(0,0,0,.32));border:none;box-shadow:none;display:block;color:#fff}
+#actBtn{right:22px;bottom:24px;width:124px;height:124px}
+#supBtn{right:162px;bottom:30px;width:96px;height:96px;opacity:.85}
+.cRing{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg);overflow:visible}
+.cRing circle{fill:none;stroke-width:5}
+#actBtn .rb{stroke:#ffd400}
+#supBtn .rb{stroke:rgba(255,255,255,.22)}
+#supBtn .rf{stroke:var(--sc,#ffd400);stroke-dasharray:0 100;stroke-linecap:round;transition:stroke-dasharray .25s}
+#actBtn .cIn,#supBtn .cIn{position:absolute;left:50%;top:50%;width:56%;height:56%;margin:-28% 0 0 -28%;border-radius:50%;background:#ffd400;box-shadow:0 4px 0 rgba(0,0,0,.35),inset 0 -5px 0 rgba(0,0,0,.18);display:grid;place-items:center;transition:transform .05s;opacity:1!important}
+.cIn svg{width:64%;height:64%}
+#supBtn .cIn{background:#4a5266;filter:saturate(.3)}
+#supBtn.full{opacity:1}#supBtn.full .cIn{background:var(--sc,#ffd400);filter:none;animation:supPulse 1s ease-in-out infinite}
+#supBtn.full .rf{filter:drop-shadow(0 0 6px var(--sc,#ffd400))}
+#supBtn.armed .cIn{box-shadow:0 0 0 4px #fff,0 0 22px var(--sc,#ffd400)}
+@keyframes supPulse{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 0 0 var(--sc)}50%{box-shadow:0 4px 0 rgba(0,0,0,.35),0 0 18px 4px var(--sc)}}
+.cLbl{position:absolute;left:50%;top:100%;transform:translate(-50%,2px);white-space:nowrap;font:700 12px/1 var(--fpx,var(--fp));letter-spacing:.06em;text-transform:uppercase;text-shadow:2px 2px 0 #000;pointer-events:none}
+#actBtn .cLbl{top:auto;bottom:100%;transform:translate(-50%,-4px);font-size:14px}
+#actBtn.down .cIn,#supBtn.down .cIn{filter:brightness(1.1)}
+#actBtn.hot,#actBtn.down{background:radial-gradient(circle,rgba(0,0,0,.18),rgba(0,0,0,.32));box-shadow:none}
+#actBtn.hot .rb{stroke:#ff3d5a}
+.cg #supBtn,.spec #supBtn{}
+#meter{display:none!important}
+
 </style>
 </head>
 <body>
@@ -690,7 +714,7 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v1.6.2 · Gioca col tuo giocatore</span>
+  <span class="ver">v1.6.3 · Gioca col tuo giocatore</span>
   <img class="tBall" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAyCAYAAAAjrenXAAADgklEQVR4XtWYv2sUQRTHZ6NiBBGLbHcnBNKIQS1FTExhJ9oogpW9f0AaS7HJf2ApCIJlxD6eoqZT8bA5NJi12itEFCMiK29yb33z5s3szO6t2XzguNyPZD/zve+83Vyi/jNzc73Cd8jxOEtClILe1BRJNt/IjD+brvSsw/gW0bo4leaySLJoetDfccm3Ju4VXpjTzsnsuDz+z53fVoX6vflycXwBrYiL0hPZMuWJtCRMccnPNO2vj7IaKH04V3ALlQa2s0/iIaaWON+AhjQIA79SpUbjstNVaUvJY2VaSdxKmkgjMdI0eQzoYGtVofUY2h/skdlDSaw8ZeqJWyNPkC7eK+9JyAXte3uJj8ZOAQDkk5qpQ12mnngMdZMHpiKOG8Z1ZvQBXY9ZLNalUVVAOD85r9RgoNK0r8dcbIoxG3Rz83W5xuaJDwZKLS/HhKaBRZ59JO9R+BT4J0GlgUaJ5/l2bekzdwptfe7ursLbe4lVGZTfePbcWmFt8aIoCqiHrsoEqE6ymFXWBaUp0nPSYq5fu9lscyaJnRDCL1MpvtcoP7JXauHWS+e8r93xcmNOyFcP6J8wOUkwRBqE4UZZubhk1AiuV6KrwoU1Vz6Xx/lyv6/l4WMOEeUp+8CaQE2jxUOhncWuSj0GeMIc3Jx4ZQgtrV0VifzFaf00pE4B4brSCKaNTFUccMlzpC674NJAc3HSbw5PHqmqBjJ6cD5xfZ0RLU7ntks633pYHpzKx6TMpT9ujdS37zt6PMJ98AVOsbRkz1RM++opM+ze6u7jbE2lF96Vrx2//NhZB8rXpzeMx7ApQfbY0VntGyxeNQINcSKNUHmEL4LLUqTvVtoZh9nav+OuD8uTE5Cu/dH3LlFJUqKeuGtDQtpMmqPPsE9OWM+nH+SvIVzEi3Np2m8qzQmQDU0bCBI3JkkI60PzXQ7pGFGOcxwWb27rKeKaoxo+TUA4QBpoIu1NPL20Lk8TCS4LCCkjsX1uvjlpvzHtAGku2jTtyo5XniUDpachygnanBaQNpX21KINacB5yjdO8Z4LqaoutyUuJu6dJBSWdBtddiGKV3a7hbkcizXHK9PugHTlVPHVAsBqtNVjH1ZVxJp0JGWKIS7WRNiAe5EwxxiH4n85BKhGF6SNOe6SpiOuK9LezdlVYUR3nHd7L6dFKFocJ8l+EEZmMO39JK2pPFN2lL/sANvwJ7ekbwAAAABJRU5ErkJggg==">
   <div class="tLang" id="tLang"><button data-l="it">Italiano</button><button data-l="en">English</button></div>
 </section>
@@ -826,7 +850,7 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v1.6.2</div>
+  <div class="verl" id="ver">Smash Duo v1.6.3</div>
 </section>
 
 <div id="hud" hidden>
@@ -845,7 +869,8 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 </div>
 <div id="controls" hidden>
   <div id="joyZone"><div id="joyBase"><div id="joyKnob"></div></div></div>
-  <div id="actBtn"><div id="actKnob"></div><span id="actLbl">Tocca</span></div>
+  <div id="supBtn" class="cbtn"><svg class="cRing" viewBox="0 0 100 100"><circle class="rb" cx="50" cy="50" r="46"/><circle class="rf" id="supArc" cx="50" cy="50" r="46" pathLength="100"/></svg><div class="cIn" id="supKnob"><svg viewBox="0 0 24 24" id="supIco"></svg></div><span class="cLbl" id="supLbl">Super</span></div>
+  <div id="actBtn" class="cbtn"><svg class="cRing" viewBox="0 0 100 100"><circle class="rb" cx="50" cy="50" r="46"/></svg><div class="cIn" id="actKnob"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5" fill="none" stroke="#111" stroke-width="2.4"/><circle cx="12" cy="12" r="2.2" fill="#111"/><path d="M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5" stroke="#111" stroke-width="2.4" stroke-linecap="round"/></svg></div><span class="cLbl" id="actLbl">Tocca</span></div>
 </div>
 
 <div class="ov" id="pauseOv"><div class="box"><h2>Pausa</h2><div class="row"><button class="btn" id="resumeBtn">Riprendi</button><button class="btn dark" id="restartBtn">Ricomincia</button><button class="btn dark" id="howBtn2">Comandi</button><button class="btn red" id="quitBtn">Esci</button></div></div></div>
@@ -857,7 +882,7 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
     <div><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z" fill="#ffd400"/></svg><b>Tempismo</b><p>Premi il tasto destro per battuta, bagher, alzata e schiacciata. Perfetto = alone rosso, buono = blu.</p></div>
     <div><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z" fill="#ffd400"/><path d="M7 9h2V7h2V5h2v2h-2v2H9v2H7z" fill="#111"/></svg><b>Mira</b><p>Tieni premuto e trascina: la schiacciata va dove miri, senza lasciare.</p></div>
     <div><svg viewBox="0 0 16 16"><path d="M1 6h14v4H1z" fill="#2a3142"/><path d="M2 7h9v2H2z" fill="#ff3d5a"/></svg><b>Muro e tuffo</b><p>Sotto rete premi per il muro. Palla lontana: premi e ti tuffi.</p></div>
-    <div><svg viewBox="0 0 16 16"><path d="M7 1h2v4h4v2H9v8H7V7H3V5h4z" fill="#ff3d5a"/></svg><b>Super</b><p>Quando brilli, tocca la barra Super: la prossima schiacciata è super. Facoltativa.</p></div>
+    <div><svg viewBox="0 0 16 16"><path d="M7 1h2v4h4v2H9v8H7V7H3V5h4z" fill="#ff3d5a"/></svg><b>Super</b><p>Quando il cerchio SUPER è pieno, schiaccia con il tasto SUPER (tocca o trascina per mirare). Col tasto normale fai schiacciate normali.</p></div>
   </div>
   <p class="pckeys">Da PC: <b>WASD</b> o frecce per muoverti · <b>Spazio</b> per l'azione · <b>Spazio + direzione</b> per mirare · <b>E</b> super · <b>Esc</b> pausa</p>
   <div class="row"><button class="btn" id="tutOk">Ho capito ▶</button></div></div></div>
@@ -950,7 +975,7 @@ function setLang(l){if(l===LANG)return;try{if(typeof S!=='undefined'&&S&&S.set){
 /* ============ ENGLISH ============ chiave = testo italiano del gioco, valore = traduzione. {} = parte variabile */
 LANGS.en={
 /* --- inizio, menu, generale --- */
-'Beach volley arcade · 2 contro 2':'Arcade beach volleyball · 2 vs 2','Tocca per iniziare':'Tap to start','v1.6.2 · Gioca col tuo giocatore':'v1.6.2 · Play as your own player',
+'Beach volley arcade · 2 contro 2':'Arcade beach volleyball · 2 vs 2','Tocca per iniziare':'Tap to start','v1.6.3 · Gioca col tuo giocatore':'v1.6.3 · Play as your own player',
 'Salva i progressi':'Save your progress','Stagione 1':'Season 1','Livello {}':'Level {}','Livello':'Level','Modalità':'Mode','▲ Scorri in su per cambiare modalità':'▲ Swipe up to change mode','Scegli la modalità':'Choose a mode',
 'Gioca online':'Play online','Contro giocatori veri · 3 minuti':'Against real players · 3 minutes','Contro la CPU':'Against the CPU','Scegli tu':'Your choice','Partita libera':'Free match','Squadra, campo e punti':'Team, court and points',
 'Tutorial e prove libere':'Tutorial and free practice','Da solo':'Solo','DA SOLO':'SOLO','Negozio emote':'Emote shop','Il tuo nickname':'Your nickname','Lo vedono gli avversari online, gli amici e la classifica.':'Online opponents, friends and the leaderboard will see it.',
@@ -958,7 +983,7 @@ LANGS.en={
 'Continua con Google':'Continue with Google','Serve avere almeno 14 anni. Il gioco resta giocabile anche come ospite.':'You must be at least 14. You can still play as a guest.','Gioca ▶':'Play ▶','Il mio giocatore':'My player',
 'Le opzioni con il prezzo si provano gratis: si comprano per salvarle.':'Items with a price can be tried for free: buy them to save them.','Partita rapida':'Quick match','Crea stanza':'Create room','Invita (link)':'Invite (link)','Entra con codice':'Join with code',
 'Partita rapida 2v2':'Quick match 2v2','Crea lobby con amici':'Create lobby with friends','Entra in una lobby':'Join a lobby','Il tuo codice amico':'Your friend code','Classifica globale':'Global leaderboard','Pass Stagione 1':'Season 1 Pass',
-'Smash Duo v1.6.2':'Smash Duo v1.6.2','👁 Stai guardando':'👁 Spectating','Cambia squadra':'Change team','Ospite':'Guest','Lobby':'Lobby','Missioni':'Missions','Pass':'Pass','Negozio':'Shop','Team':'Team','Amici':'Friends','Profilo':'Profile',
+'Smash Duo v1.6.3':'Smash Duo v1.6.3','👁 Stai guardando':'👁 Spectating','Cambia squadra':'Change team','Ospite':'Guest','Lobby':'Lobby','Missioni':'Missions','Pass':'Pass','Negozio':'Shop','Team':'Team','Amici':'Friends','Profilo':'Profile',
 'Giocatore':'Player','Personalizza':'Customize','Gruppo':'Party','Chat':'Chat','Emote':'Emote','Online':'Online','PRONTO':'READY','Pronto':'Ready','Ranked':'Ranked','Nuovo':'New','Allenamento':'Practice','ALLENAMENTO':'PRACTICE','Chiudi':'Close','Salva':'Save','Privacy':'Privacy',
 'Esci':'Exit','Squadra':'Team','Campo':'Court','CAMPO':'COURT','Compra':'Buy','Annulla':'Cancel','Classifica':'Leaderboard','Copia':'Copy','Aggiungi':'Add','Giocatori':'Players','Premium':'Premium','Campi':'Courts','Gemme':'Gems','Bonus':'Bonus','Opzioni':'Options',
 'Tocca':'Tap','Pausa':'Pause','Riprendi':'Resume','Ricomincia':'Restart','Comandi':'Controls','Vittoria':'Victory','Sconfitta':'Defeat','VITTORIA':'VICTORY','SCONFITTA':'DEFEAT','Rivincita':'Rematch','Menu':'Menu','Muoviti':'Move','Tempismo':'Timing','Mira':'Aim','Spazio':'Space',
@@ -971,7 +996,7 @@ LANGS.en={
 /* --- tutorial e comandi --- */
 'Muovi solo il tuo giocatore. L\'anello del tuo colore dice che la palla è tua.':'You only move your own player. The ring in your color means the ball is yours.',
 'Tieni premuto e trascina: la schiacciata va dove miri, senza lasciare.':'Hold and drag: the spike goes where you aim, without letting go.','Muro e tuffo':'Block and dive',
-'Sotto rete premi per il muro. Palla lontana: premi e ti tuffi.':'At the net, press to block. Ball far away: press to dive.','Quando brilli, tocca la barra Super: la prossima schiacciata è super. Facoltativa.':'When you glow, tap the Super bar: your next spike is a super. Optional.',
+'Sotto rete premi per il muro. Palla lontana: premi e ti tuffi.':'At the net, press to block. Ball far away: press to dive.','Quando il cerchio SUPER è pieno, schiaccia con il tasto SUPER (tocca o trascina per mirare). Col tasto normale fai schiacciate normali.':'When the SUPER circle is full, spike with the SUPER button (tap or drag to aim). The normal button does normal spikes.',
 'Da PC:':'On PC:','o frecce per muoverti ·':'or arrows to move ·','per l\'azione ·':'for action ·','Spazio + direzione':'Space + direction','per mirare ·':'to aim ·','super ·':'super ·','Ho capito ▶':'Got it ▶',
 'ti insegna tutti i colpi in 2 minuti, passo per passo. L\'':'teaches you every shot in 2 minutes, step by step.','allenamento libero':'Free practice','è una partita senza fine contro la CPU facile: la battuta arriva sempre verso di te.':'is an endless match against an easy CPU: the serve always comes to you.',
 'Allenamento libero':'Free practice','Prima partita?':'First match?','Ti consiglio il tutorial: 2 minuti per imparare bagher, alzata, schiacciata, muro, tuffo e super.':'Try the tutorial: 2 minutes to learn bump, set, spike, block, dive and super.','Fai il tutorial':'Do the tutorial','Tutorial completato!':'Tutorial complete!',
@@ -980,7 +1005,7 @@ LANGS.en={
 'Dopo il bagher il compagno alza per te: premi per saltare, la schiacciata parte da sola quando arrivi alla palla.':'After the bump your teammate sets for you: press to jump, the spike happens by itself when you reach the ball.',
 'Mira: tieni premuto il tasto e trascina verso un angolo del campo, poi lascia quando sei in aria. La croce rossa è dove va la palla.':'Aim: hold the button and drag toward a corner of the court, then release in the air. The red cross shows where the ball goes.',
 'Ora la battuta va al compagno: quando ti passa la palla premi per l\'alzata.':'Now the serve goes to your teammate: when they pass to you, press to set.','Muro: quando l\'avversario salta per schiacciare, corri sotto rete e premi.':'Block: when the opponent jumps to spike, run to the net and press.',
-'Tuffo: la palla arriva lontana. Non correre: premi quando scende e ti tuffi.':'Dive: the ball lands far away. Don\'t run: press as it drops and you dive.','Super: la barra è carica e il tuo giocatore brilla. Tocca la barra SUPER (da PC: E), poi schiaccia.':'Super: the bar is full and your player glows. Tap the SUPER bar (PC: E), then spike.',
+'Tuffo: la palla arriva lontana. Non correre: premi quando scende e ti tuffi.':'Dive: the ball lands far away. Don\'t run: press as it drops and you dive.','Super: il cerchio SUPER è pieno e il tuo giocatore brilla. Usa il tasto SUPER (accanto al mirino) per schiacciare: tocca o trascina per mirare (da PC: E, poi schiaccia).':'Super: the SUPER circle is full and your player glows. Use the SUPER button (next to the crosshair) to spike: tap or drag to aim (PC: E, then spike).',
 'Battuta: premi per lanciare la palla in alto e ripremi quando è al punto più alto. Trascina per mirare.':'Serve: press to toss the ball up and press again at the highest point. Drag to aim.','Ottimo! Passo successivo…':'Great! Next step…','Ottimo!':'Great!','Tutorial ·':'Tutorial ·','Tutorial · {}':'Tutorial · {}','Salta passo':'Skip step',
 'La partita non finisce mai: prova i colpi con calma. La CPU è facile e la battuta arriva verso di te.':'The match never ends: practice your shots calmly. The CPU is easy and the serve comes to you.','Adesso conosci tutti i colpi. Prova l\'allenamento libero o sfida qualcuno online.':'Now you know every shot. Try free practice or challenge someone online.',
 'Super sempre carica':'Super always charged','Batto io':'I serve','Tocca: super':'Tap: super','Colpisci!':'Hit!','PREMI!':'PRESS!','Avanti ▶':'Next ▶',
@@ -1230,6 +1255,8 @@ const skinOf=cid=>{if(cid==='me')return myChar().skins[0];const c=CHM[cid],e=S.e
 /* ============ AUDIO (effetti sintetizzati) ============ */
 // Colonna sonora: inserisci qui i file quando pronti, es. {menu:'music/menu.mp3', match:'music/match.mp3'}
 const MUSIC={menu:'',match:''};
+/* colonna sonora di ogni campo: metti il file in music/ e scrivi qui il nome, es. lido:'music/lido.mp3'. Senza file si usano le musiche 8-bit del gioco */
+const COURT_OST={};
 let AC=null,MG=null,NB=null,musicEl=null;
 function initAudio(){if(AC)return;try{AC=new(window.AudioContext||window.webkitAudioContext)();MG=AC.createGain();MG.gain.value=.6;MG.connect(AC.destination);NB=AC.createBuffer(1,AC.sampleRate*2,AC.sampleRate);const d=NB.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1}catch(e){AC=null}}
 function tone(f,d,type='sine',v=.3,to=0,dl=0){if(!AC||!S.set.sfx)return;const t=AC.currentTime+dl,o=AC.createOscillator(),g=AC.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(to)o.frequency.exponentialRampToValueAtTime(to,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.008);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(MG);o.start(t);o.stop(t+d+.03)}
@@ -1253,7 +1280,7 @@ const SFX={
  dribble(){tone(140,.07,'sine',.35,70);noise(.05,.18,'lowpass',500)},
  split(){tone(700,.18,'square',.14,1400);tone(1050,.18,'square',.1,520,.04);noise(.2,.2,'highpass',3500)},
  tick(){tone(1800,.03,'square',.06)}};
-function playMusic(k){try{const src=MUSIC[k];if(musicEl&&(!src||musicEl.dataset.k!==k)){musicEl.pause();musicEl=null}if(!S.set.music){if(typeof chipStop==='function')chipStop();return}
+function playMusic(k){try{if(k==='match'&&typeof GM!=='undefined'&&GM.court&&COURT_OST[GM.court.id]){MUSIC['ost_'+GM.court.id]=COURT_OST[GM.court.id];k='ost_'+GM.court.id}const src=MUSIC[k];if(musicEl&&(!src||musicEl.dataset.k!==k)){musicEl.pause();musicEl=null}if(!S.set.music){if(typeof chipStop==='function')chipStop();return}
  if(src){if(typeof chipStop==='function')chipStop();if(musicEl)return;musicEl=new Audio(src);musicEl.dataset.k=k;musicEl.loop=true;musicEl.volume=.5;musicEl.play().catch(()=>{});return}
  if(k==='match')k=matchTrack();if(CHIP.k!==k)chipPlay(k)}catch(e){}}
 function vib(ms){if(!S.set.vib)return;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
@@ -1802,7 +1829,7 @@ const hud=$('#hud'),ctr=$('#controls');let lastLbl='',lastMeter=-1;
 $('#bars').innerHTML='<i></i>'.repeat(10);
 function shortName(p){return GM.net&&GM.net.cards?pName(p):p.ch.n.split(' ')[0]}
 function updHUD(full){const [A,B]=GM.teams;$('#scA').textContent=A.score;$('#scB').textContent=B.score;if(full){$('#nmA').innerHTML=A.p.map(q=>`<span style="color:${pcol(q)}">${shortName(q)}</span>`).join(' / ');$('#nmB').innerHTML=B.p.map(q=>`<span style="color:${pcol(q)}">${shortName(q)}</span>`).join(' / ');lastClk=''}$('#srvA').classList.toggle('on',GM.serveTeam===0);$('#srvB').classList.toggle('on',GM.serveTeam===1)}
-function hudFrame(){if(GM.mode!=='play')return;clockFrame();netStripFrame();const A=GM.teams[GM.meT||0],IN=GM.ctrl.in||{};const m=Math.round(GM.ctrl.meter)+(IN.armed?1000:0);if(m!==lastMeter){lastMeter=m;const v=GM.ctrl.meter;$$('#bars i').forEach((e,i)=>e.classList.toggle('on',i<Math.round(v/10)));$('#meter').classList.toggle('full',v>=100&&!IN.armed);$('#meter').classList.toggle('armed',IN.armed);$('#meterLbl').textContent=IN.armed?CLS[GM.ctrl.ch.cls].sp+' pronta':v>=100?'Tocca: super':'Super'}
+function hudFrame(){if(GM.mode!=='play')return;clockFrame();netStripFrame();const A=GM.teams[GM.meT||0],IN=GM.ctrl.in||{};const m=Math.round(GM.ctrl.meter)+(IN.armed?1000:0);if(m!==lastMeter){lastMeter=m;const v=GM.ctrl.meter;$$('#bars i').forEach((e,i)=>e.classList.toggle('on',i<Math.round(v/10)));$('#meter').classList.toggle('full',v>=100&&!IN.armed);$('#meter').classList.toggle('armed',IN.armed);$('#meterLbl').textContent=IN.armed?CLS[GM.ctrl.ch.cls].sp+' pronta':v>=100?'Tocca: super':'Super';supFrame(v,IN.armed)}
  const tc=GM.ball.lastTeam===(GM.meT||0)?A.touches:0;$$('#dots i').forEach((d,i)=>d.classList.toggle('on',i<tc));
  let l='Tocca';const me=GM.ctrl,bb=GM.ball;if(GM.state==='serve'&&GM.server===me)l=GM.toss?'Colpisci!':'Lancia';else if(GM.state==='rally'){if(Math.abs(me.x)<1.8&&bb.lastTeam!==me.t&&(bb.x*A.side<0||bb.lastTeam===1-me.t))l='Muro';else if(bb.lastTeam!==me.t)l='Bagher';else if(A.touches===1)l='Alzata';else l=IN.armed?'Super!':'Schiaccia'}if(IN.hold&&IN.hold.L>.2)l='Mira';if(A.des===GM.ctrl&&GM.state==='rally'&&forzaIn(GM.ctrl)&&GM.ball.x*A.side>-1)l='PREMI!';if(l!==lastLbl){lastLbl=l;$('#actLbl').textContent=l}$('#actBtn').classList.toggle('hot',IN.armed||l==='PREMI!')}
 function shieldHTML(p,label,extra=''){return`<div class="pw${extra}"><span class="pl">${label}</span>${cardHTML(p.ch,p.sk,{name:pName(p),team:p.t})}</div>`}
@@ -1813,15 +1840,32 @@ let lastClk='';
 function clockFrame(){let t,low=false;if(GM.train)t=GM.train.kind==='tut'?'Tutorial':'Allenamento';else if(!GM.timed)t='a '+GM.ptsTo+' punti';else if(GM.golden)t="Punto d'oro";else{const c=Math.ceil(GM.clock);t=Math.floor(c/60)+':'+String(c%60).padStart(2,'0');low=c<=10}
  if(t+low===lastClk)return;lastClk=t+low;const e=$('#toPts');e.textContent=t;e.classList.toggle('low',low);e.classList.toggle('gold',!!GM.golden)}
 
+/* tasto super: carica lungo il cerchio, icona del tipo di super */
+const SUPICO={forza:'<path d="M20 4 9 15" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M14 4h6v6" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7.5" cy="16.5" r="4.5" fill="#111"/><path d="M2 22l3-3M5 22l2-2M2 19l2-2" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>',
+ abilita:'<path d="M5 21V11a7 7 0 0 1 14 0v10l-2.5-2-2.3 2-2.2-2-2.2 2-2.3-2z" fill="#111"/><circle cx="9.5" cy="11" r="1.6" fill="#fff"/><circle cx="14.5" cy="11" r="1.6" fill="#fff"/>',
+ velocita:'<path d="M3 5h11" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M14 5c4 0 5 4 5 8v5" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round"/><path d="M14.5 15.5 19 21l4.5-5.5" fill="none" stroke="#111" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>',
+ versatile:'<path d="M3 18a9 9 0 0 1 18 0" fill="none" stroke="#111" stroke-width="2.6"/><path d="M6.5 18a5.5 5.5 0 0 1 11 0" fill="none" stroke="#111" stroke-width="2.6"/><circle cx="12" cy="18" r="2" fill="#111"/>',
+ tattica:'<circle cx="8" cy="12" r="5" fill="#111"/><circle cx="17" cy="12" r="5" fill="none" stroke="#111" stroke-width="2.2" stroke-dasharray="2.5 2"/>'};
+let supCls='';
+function supFrame(v,armed){const b=$('#supBtn');if(!b)return;const c=GM.ctrl&&GM.ctrl.ch&&GM.ctrl.ch.cls;if(c&&c!==supCls){supCls=c;$('#supIco').innerHTML=SUPICO[c]||'';b.style.setProperty('--sc',CLS[c].c)}
+ $('#supArc').style.strokeDasharray=Math.min(100,v)+' 100';b.classList.toggle('full',v>=100);b.classList.toggle('armed',!!armed);$('#supLbl').textContent=v>=100?CLS[c].sp:Math.floor(v)+'%'}
+
 /* ===== 17-input.js ===== */
 /* ============ INPUT ============ */
 const joyZ=$('#joyZone'),joyB=$('#joyBase'),joyK=$('#joyKnob'),act=$('#actBtn'),actK=$('#actKnob');let joyId=null,joyC=[0,0],actId=null,actC=[0,0];
 joyZ.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();joyId=e.pointerId;joyZ.setPointerCapture(e.pointerId);const [x,y]=toApp(e.clientX,e.clientY);const zr=joyZ.getBoundingClientRect();const o=toApp(ROT?(FLIP?zr.left:zr.right):zr.left,ROT&&FLIP?zr.bottom:zr.top);joyC=[x,y];joyB.style.left=(x-o[0])+'px';joyB.style.top=(y-o[1])+'px';joyK.style.transform='';INP.jx=INP.jy=0});
 joyZ.addEventListener('pointermove',e=>{if(e.pointerId!==joyId)return;const [x,y]=toApp(e.clientX,e.clientY);let dx=x-joyC[0],dy=y-joyC[1];const L=Math.hypot(dx,dy),R=52;if(L>R){dx*=R/L;dy*=R/L}joyK.style.transform=`translate(${dx}px,${dy}px)`;INP.jx=dx/R;INP.jy=dy/R});
 const joyEnd=e=>{if(e.pointerId!==joyId)return;joyId=null;INP.jx=INP.jy=0;joyK.style.transform=''};joyZ.addEventListener('pointerup',joyEnd);joyZ.addEventListener('pointercancel',joyEnd);
-act.addEventListener('pointerdown',e=>{e.preventDefault();initAudio();actId=e.pointerId;act.setPointerCapture(e.pointerId);const r=act.getBoundingClientRect();actC=toApp(r.left+r.width/2,r.top+r.height/2);RAW.hold={ax:0,ay:0,L:0};RAW.press++;act.classList.add('down');actK.style.transform=''});
-act.addEventListener('pointermove',e=>{if(e.pointerId!==actId||!RAW.hold)return;const [x,y]=toApp(e.clientX,e.clientY);let dx=x-actC[0],dy=y-actC[1];const R=80,L=Math.hypot(dx,dy);const k=L>R?R/L:1;dx*=k;dy*=k;actK.style.transform=`translate(${dx*.6}px,${dy*.6}px)`;RAW.hold={ax:dx/R,ay:dy/R,L:Math.min(1,L/R)}});
-const actEnd=e=>{if(e.pointerId!==actId)return;actId=null;act.classList.remove('down');actK.style.transform='';const h=RAW.hold||{L:0,ax:0,ay:0};RAW.hold=null;RAW.rel={type:h.L>.2&&e.type!=='pointercancel'?'aim':'tap',ax:h.ax,ay:h.ay,L:h.L,c:e.type==='pointercancel'}};act.addEventListener('pointerup',actEnd);act.addEventListener('pointercancel',actEnd);
+/* tasto azione (mirino) e tasto super: stessi gesti (tocca o trascina per mirare). Il super attiva la super, il normale la toglie */
+const supB=$('#supBtn'),supK=$('#supKnob');let actEl=null;
+function bindPad(el,knob,isSup){el.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();initAudio();if(actId!==null)return;
+  const IN=GM.ctrl&&GM.ctrl.in;if(isSup&&!(GM.ctrl&&GM.ctrl.meter>=100))return;
+  if(GM.mode==='play')RAW.arm=isSup?2:(IN&&IN.armed?3:0);
+  actId=e.pointerId;actEl=el;el.setPointerCapture(e.pointerId);const r=el.getBoundingClientRect();actC=toApp(r.left+r.width/2,r.top+r.height/2);RAW.hold={ax:0,ay:0,L:0};RAW.press++;el.classList.add('down');knob.style.transform=''});
+ el.addEventListener('pointermove',e=>{if(e.pointerId!==actId||actEl!==el||!RAW.hold)return;const [x,y]=toApp(e.clientX,e.clientY);let dx=x-actC[0],dy=y-actC[1];const R=80,L=Math.hypot(dx,dy);const k=L>R?R/L:1;dx*=k;dy*=k;knob.style.transform=`translate(${dx*.45}px,${dy*.45}px)`;RAW.hold={ax:dx/R,ay:dy/R,L:Math.min(1,L/R)}});
+ const end=e=>{if(e.pointerId!==actId||actEl!==el)return;actId=null;actEl=null;el.classList.remove('down');knob.style.transform='';const h=RAW.hold||{L:0,ax:0,ay:0};RAW.hold=null;RAW.rel={type:h.L>.2&&e.type!=='pointercancel'?'aim':'tap',ax:h.ax,ay:h.ay,L:h.L,c:e.type==='pointercancel'}};
+ el.addEventListener('pointerup',end);el.addEventListener('pointercancel',end)}
+bindPad(act,actK,false);bindPad(supB,supK,true);
 /* tastiera (PC): WASD o frecce per muoversi, Spazio per l'azione, Spazio + direzione per mirare, E per la super, Esc pausa */
 const KEYS={};const GAMEKEYS=['Space','KeyW','KeyA','KeyS','KeyD','ArrowUp','ArrowDown','ArrowLeft','ArrowRight'];
 function keyAim(){const x=INP.kx,y=INP.ky,l=Math.hypot(x,y);return l?{ax:x/l,ay:y/l,L:1}:{ax:0,ay:0,L:0}}
@@ -1836,15 +1880,15 @@ $('#meter').addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagat
 const q2=v=>Math.round(v*100)/100;
 function inputStep(){if(GM.net&&GM.net.spec){specInputStep();return}if(GM.net){netInputStep();return}let e;const rp=GM.replay;
  if(rp){const L=rp.log;while(rp.i<L.length&&L[rp.i][0]<GM.tick)rp.i++;const cur=rp.i<L.length&&L[rp.i][0]===GM.tick?L[rp.i]:null;if(cur){rp.st={jx:cur[1],jy:cur[2],h:cur[5]};e={jx:cur[1],jy:cur[2],p:cur[3],r:cur[4],h:cur[5],a:cur[6]||0}}else{const s=rp.st||{jx:0,jy:0,h:null};e={jx:s.jx,jy:s.jy,p:0,r:null,h:s.h,a:0}}}
- else{e={jx:q2(clamp(INP.jx+INP.kx,-1,1)),jy:q2(clamp(INP.jy+INP.ky,-1,1)),p:RAW.press?1:0,r:RAW.rel,h:RAW.hold?[q2(RAW.hold.ax),q2(RAW.hold.ay),q2(RAW.hold.L)]:null,a:RAW.arm?1:0};RAW.press=0;RAW.rel=null;RAW.arm=0;
-  const rec=GM.rec;if(rec){const l=rec.log,pv=l.length?l[l.length-1]:null;const hs=JSON.stringify(e.h);if(e.p||e.r||e.a||!pv||pv[1]!==e.jx||pv[2]!==e.jy||JSON.stringify(pv[5])!==hs)l.push(e.a?[GM.tick,e.jx,e.jy,e.p,e.r,e.h,1]:[GM.tick,e.jx,e.jy,e.p,e.r,e.h])}}
+ else{e={jx:q2(clamp(INP.jx+INP.kx,-1,1)),jy:q2(clamp(INP.jy+INP.ky,-1,1)),p:RAW.press?1:0,r:RAW.rel,h:RAW.hold?[q2(RAW.hold.ax),q2(RAW.hold.ay),q2(RAW.hold.L)]:null,a:RAW.arm|0};RAW.press=0;RAW.rel=null;RAW.arm=0;
+  const rec=GM.rec;if(rec){const l=rec.log,pv=l.length?l[l.length-1]:null;const hs=JSON.stringify(e.h);if(e.p||e.r||e.a||!pv||pv[1]!==e.jx||pv[2]!==e.jy||JSON.stringify(pv[5])!==hs)l.push(e.a?[GM.tick,e.jx,e.jy,e.p,e.r,e.h,e.a]:[GM.tick,e.jx,e.jy,e.p,e.r,e.h])}}
  if(GM.ctrl&&GM.ctrl.in)applyIn(GM.ctrl,e)}
 /* applica un input (joystick, pressione, rilascio, mira, attiva-super) al giocatore umano p */
 function applyIn(p,e){const I=p.in;I.jx=e.jx;I.jy=e.jy;I.hold=e.h?{ax:e.h[0],ay:e.h[1],L:e.h[2]}:null;
- if(e.a&&p.meter>=100&&!GM.cine)I.armed=!I.armed;I.press=!!e.p;I.rel=!!e.r;if(e.p)I.pressT=GM.t;
+ if(e.a===2){if(p.meter>=100&&!GM.cine)I.armed=true}else if(e.a===3)I.armed=false;else if(e.a&&p.meter>=100&&!GM.cine)I.armed=!I.armed;I.press=!!e.p;I.rel=!!e.r;if(e.p)I.pressT=GM.t;
  if(e.r&&!e.r.c){I.pending={type:e.r.type,ax:e.r.ax,ay:e.r.ay,L:e.r.L,t:GM.t};if(e.r.type==='aim')I.lastAim={type:'aim',ax:e.r.ax,ay:e.r.ay}}}
 /* legge l'input grezzo del telefono (una volta per passo logico) */
-function sampleLocal(){const e={jx:q2(clamp(INP.jx+INP.kx,-1,1)),jy:q2(clamp(INP.jy+INP.ky,-1,1)),p:RAW.press?1:0,r:RAW.rel,h:RAW.hold?[q2(RAW.hold.ax),q2(RAW.hold.ay),q2(RAW.hold.L)]:null,a:RAW.arm?1:0};RAW.press=0;RAW.rel=null;RAW.arm=0;return e}
+function sampleLocal(){const e={jx:q2(clamp(INP.jx+INP.kx,-1,1)),jy:q2(clamp(INP.jy+INP.ky,-1,1)),p:RAW.press?1:0,r:RAW.rel,h:RAW.hold?[q2(RAW.hold.ax),q2(RAW.hold.ay),q2(RAW.hold.L)]:null,a:RAW.arm|0};RAW.press=0;RAW.rel=null;RAW.arm=0;return e}
 /* Rigioca una partita registrata (stesso seed + stessi input = stessa partita) */
 function replayMatch(rec){const a=rec.args;S.set.assist=rec.assist;newMatch(a[0],a[1].map(charOf),a[1].map((id,i)=>{const c=charOf(id);return c.skins.find(k=>k.id===a[2][i])||c.skins[0]}),CTM[a[3]],a[4],a[5],a[6],a[7],rec.seed);GM.replay={log:rec.log,i:0,st:null};GM.rec=null}
 const stateHash=()=>{const b=GM.ball;let h=[GM.tick,GM.state,GM.teams.map(t=>t.score).join(':'),b.x.toFixed(4),b.y.toFixed(4),b.z.toFixed(4)];for(const t of GM.teams)for(const p of t.p)h.push(p.x.toFixed(4),p.z.toFixed(4));return h.join('|')};
@@ -2531,7 +2575,7 @@ const TSTEPS=[
  {k:'set',t:'Ora la battuta va al compagno: quando ti passa la palla premi per l\'alzata.'},
  {k:'block',t:'Muro: quando l\'avversario salta per schiacciare, corri sotto rete e premi.'},
  {k:'dive',t:'Tuffo: la palla arriva lontana. Non correre: premi quando scende e ti tuffi.'},
- {k:'super',t:'Super: la barra è carica e il tuo giocatore brilla. Tocca la barra SUPER (da PC: E), poi schiaccia.'},
+ {k:'super',t:'Super: il cerchio SUPER è pieno e il tuo giocatore brilla. Usa il tasto SUPER (accanto al mirino) per schiacciare: tocca o trascina per mirare (da PC: E, poi schiaccia).'},
  {k:'serve',t:'Battuta: premi per lanciare la palla in alto e ripremi quando è al punto più alto. Trascina per mirare.'}];
 const TREW=300;
 function trEv(k,q){const T=GM.train;if(!T||GM.mode!=='play')return;if(T.kind!=='tut'||T.wait)return;const cur=TSTEPS[T.step];if(!cur)return;
