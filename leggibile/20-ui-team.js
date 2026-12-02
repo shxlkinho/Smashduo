@@ -64,6 +64,7 @@ function renderChars() {
   $$("#charGrid .scell[data-c]").forEach((b) => {
     const id = b.dataset.c;
     b.onclick = () => {
+      if (dragMoved) return;
       SFX.click();
       if (CM === "select") {
         const cur = SEL.slots.indexOf(id);
@@ -207,3 +208,5 @@ function renderSlots() {
     openCourts();
   };
 }
+
+dragScroll($("#charGrid"), "x");

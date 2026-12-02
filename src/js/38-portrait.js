@@ -45,13 +45,16 @@ ${shades?'':`<ellipse cx="42" cy="50" rx="3.8" ry="3.1" fill="#fff"/><ellipse cx
 <path d="M43.5 63.5 Q50 68.5 56.5 63.5" stroke="#6a2a22" stroke-width="2.1" fill="${ch.beard?'none':'#fff'}" fill-opacity=".9" stroke-linecap="round"/>
 <ellipse cx="37" cy="58" rx="3.4" ry="2" fill="#ff7a7a" opacity=".18"/><ellipse cx="63" cy="58" rx="3.4" ry="2" fill="#ff7a7a" opacity=".18"/>
 ${hair}${acc}</svg>`}
-/* carta del giocatore: cornice lucida per rarità, alone del colore della classe, ritratto vettoriale, nome */
+/* personaggio in pixel 8-bit (lo stesso sprite del campo) nella sua posa, trasformato in immagine e tenuto in cache */
+const SPURL={};
+function spriteURL(ch,skn,pose,fr=0){const k=ch.id+'|'+(skn&&skn.id)+'|'+pose+'|'+fr;if(SPURL[k])return SPURL[k];const c=document.createElement('canvas');drawPortrait(c,ch,skn,null,pose,fr);return SPURL[k]=c.toDataURL()}
+/* carta del giocatore: cornice lucida per rarità, alone del colore della classe, personaggio in pixel nella sua posa, nome */
 const rarK=s=>s&&s.r==='s'?'s':s&&s.r==='b'?'b':'g';
 function cardHTML(ch,skn,o={}){if(!ch)return'';skn=skn||ch.skins[0];const cl=CLS[ch.cls]||CLS.versatile,esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const rk=o.team!=null?'t'+o.team:ch.me||o.me?'me':rarK(skn),name=o.name||ch.n.split(' ')[0];
  return`<div class="pc2 rr-${rk}${o.cls?' '+o.cls:''}" style="--cc:${cl.c}"><i class="pc2-glow"></i><i class="pc2-shine"></i>
  <span class="pc2-cls" style="background:${cl.c}">${cl.k}</span>${o.rating!=null?`<span class="pc2-rt"><b>${o.rating}</b><small>${esc(league(o.rating)[1])}</small></span>`:''}${o.tag?`<span class="pc2-tag">${esc(o.tag)}</span>`:''}
- <div class="pc2-art">${charSVG(ch,skn)}</div><div class="pc2-name"><b>${esc(name)}</b>${o.sub!=null?`<small>${esc(o.sub)}</small>`:''}</div></div>`}
+ <div class="pc2-art"><img class="pc2-px" src="${spriteURL(ch,skn,...(o.pose?[o.pose,0]:sigOf(ch)))}" alt=""></div><div class="pc2-name"><b>${esc(name)}</b>${o.sub!=null?`<small>${esc(o.sub)}</small>`:''}</div></div>`}
 /* icona del ping: 4 tacche, colore in base ai millisecondi */
 function pingIcon(ms){const lv=ms==null?0:ms<90?4:ms<160?3:ms<260?2:1,col=['#5b6478','#ff3d5a','#ff8a1f','#c6e83a','#3ddc84'][lv];
  return`<span class="ping" title="Ping ${ms==null?'?':Math.round(ms)+' ms'}"><svg viewBox="0 0 14 12">${[0,1,2,3].map(i=>`<rect x="${i*3.6}" y="${9-i*3}" width="2.6" height="${3+i*3}" rx=".6" fill="${i<lv?col:'#3a4254'}"/>`).join('')}</svg><small style="color:${col}">${ms==null?'–':Math.round(ms)}</small></span>`}

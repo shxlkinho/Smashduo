@@ -118,7 +118,8 @@ mentre team, partita rapida 2v2 ed ELO mostrano un messaggio.
 | Nuova **schermata di ricerca partita** con radar, tempo, posti trovati e carte | `40-party.js` (`mmShow`) |
 | **Sempre in orizzontale**: ricalcolo del layout quando iPhone sbaglia le misure, opzione Capovolto, sensore su Android | `05-layout.js`, `27-ui-options.js` |
 | **3 brani nuovi** a rotazione in partita: Onda Olimpica, Ancora al Porto (zouk), Battaglia sulla Sabbia (6/8) | `37-music.js` |
-| **Carte giocatore nuove**, non in pixel: ritratto vettoriale, cornice lucida per rarità, riflesso animato | `38-portrait.js` |
+| **Carte giocatore nuove**: personaggio in pixel 8-bit nella sua posa, cornice lucida per rarità, riflesso animato. Selezione su due righe grandi che scorrono | `38-portrait.js` (`spriteURL`, `cardHTML`) |
+| Nuovo personaggio **Dario Conti "Lo Stratega"** (Tattica, senese) con 3 skin | `02-data.js` |
 | **Super rifatte**, tutte parabili con un indizio: Meteora (mirino rosso), Fantasma (ombra viola sempre visibile), Picchiata (punto d'impatto azzurro), Arcobaleno (due cerchi), Gemelli (solo la vera ha l'ombra). Descrizione e "come pararla" nella scheda del personaggio | `02-data.js` (`CLS`), `11-actions.js`, `15-render.js` (`drawSuperTells`) |
 
 **Server:** `supabase/003_party_mm.sql` (ricerca partita per gruppi) va applicato al progetto "Smash Duo" (SQL Editor → incolla → Run).

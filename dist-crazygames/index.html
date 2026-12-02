@@ -608,6 +608,10 @@ em.cap{font:700 10px/1 var(--fp);font-style:normal;background:#ffd400;color:#000
 .mmSlot.full{border:0}.mmSlot.me .pc2{box-shadow:0 0 0 3px #ffd400,0 0 20px rgba(255,212,0,.5)}
 .mmVs{font:900 calc(var(--vh)*7)/1 Nunito,system-ui,sans-serif;font-style:italic;color:#ffd400;text-shadow:3px 3px 0 #000}
 #mmCancel{grid-column:1/3;justify-self:center}
+.pc2-art img.pc2-px{height:100%;width:auto;max-width:100%;object-fit:contain;image-rendering:pixelated;image-rendering:crisp-edges;filter:drop-shadow(0 4px 0 rgba(0,0,0,.35))}
+/* selezione personaggi: due righe di carte grandi che scorrono in orizzontale */
+#charGrid{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:calc((100% - 18px)/4);grid-template-rows:repeat(2,minmax(0,1fr));overflow-x:auto;overflow-y:hidden;scrollbar-width:none;padding:4px 2px}
+#charGrid::-webkit-scrollbar{display:none}
 
 </style>
 </head>
@@ -883,6 +887,9 @@ const CH=[
  {id:'bea',n:'Bea Ferri',nick:'Jolly',cls:'versatile',ovr:84,st:{pot:2,vel:3,sal:4,tec:3},skin:'#f1c6a0',hair:'#7a3b1c',hs:'bob',b:'normal',h:1.8,
   bio:'Certaldese doc: gioca col sorriso e trova sempre la soluzione giusta.',
   skins:[sk('base','Classica','#ff7a1a','#ffffff','#0b1f4d','visor','#0b1f4d',0,'c','b'),sk('vigna','Vigna','#7a1a3a','#e8d8b0','#c9a227','cap','#7a1a3a',500,'c','s'),sk('iride','Iride','#ffffff','#2b2b6b','#ff5a4e','halo','#ff9ad5',80,'g','g')]},
+ {id:'dario',n:'Dario Conti',nick:'Lo Stratega',cls:'tattica',ovr:84,st:{pot:2,vel:3,sal:3,tec:4},skin:'#e2a877',hair:'#3b1f12',hs:'spiky',beard:1,b:'normal',h:1.84,
+  bio:'Senese, ex campione di scacchi della sua contrada: prevede ogni mossa con tre tocchi d\'anticipo.',
+  skins:[sk('base','Classica','#0b6b3a','#ffffff','#3ddc84','visor','#3ddc84',0,'c','b'),sk('palio','Palio','#ffffff','#141414','#e63b2e','band','#e63b2e',600,'c','s'),sk('scacco','Scacco Matto','#141414','#ffffff','#ffd400','crown','#ffd54a',80,'g','g')]},
  {id:'ama',n:'Ama Lawson',nick:'Specchio',cls:'tattica',ovr:85,st:{pot:3,vel:3,sal:2,tec:4},skin:'#8a5a36',hair:'#120a06',hs:'braid',b:'slim',h:1.79,
   bio:'Campionessa di dama a Lomé: ti fa vedere due palloni e tu scegli sempre quello sbagliato.',
   skins:[sk('base','Classica','#3ddc84','#0b2a1f','#ffffff','band','#ffffff',0,'c','b'),sk('kente','Kente','#ffc21a','#0b6b3a','#e63b2e','band','#e63b2e',600,'c','s'),sk('riflesso','Riflesso','#d8e2f0','#5b6b86','#3ddc84','visor','#3ddc84',80,'g','g')]}];
@@ -906,7 +913,7 @@ const COURTS=[
 const CTM={};COURTS.forEach(c=>CTM[c.id]=c);
 const DIFF=[{n:'Facile',react:.42,spd:.8,err:1.1,pow:.8,serveErr:.12},{n:'Normale',react:.26,spd:.93,err:.6,pow:.92,serveErr:.06},{n:'Difficile',react:.14,spd:1.03,err:.3,pow:1,serveErr:.03}];
 const TEAMC=['#2f7bff','#ff3d5a'];
-const SIG={rocco:['flex',0],ingrid:['spike',0],kenji:['set',0],lumi:['point',0],zuri:['run',0],dash:['jump',0],kossi:['cheer',0],bea:['bump',0],ama:['point',0]};
+const SIG={rocco:['flex',0],ingrid:['spike',0],kenji:['set',0],lumi:['point',0],zuri:['run',0],dash:['jump',0],kossi:['cheer',0],bea:['bump',0],ama:['point',0],dario:['set',0]};
 const BASEST={forza:{pot:5,vel:2,sal:3,tec:2},abilita:{pot:2,vel:3,sal:2,tec:5},velocita:{pot:2,vel:5,sal:3,tec:2},versatile:{pot:3,vel:3,sal:3,tec:3},tattica:{pot:3,vel:3,sal:2,tec:4}};
 const SP={};Object.keys(CLS).forEach(k=>SP[k]=CLS[k].sp+': '+CLS[k].sd);
 const col=v=>({v});
@@ -1644,7 +1651,7 @@ const slotName=i=>i===0?'Tu':i<SEL.n?'Compagno':'CPU';
 function openChars(mode){CM=mode;$('#charsTitle').textContent=mode==='select'?'Squadra':'Campioni';$('#slots').style.display=mode==='select'?'':'none';$('#segMode').style.display=mode==='select'?'':'none';if(mode==='select'){SEL.slots=defSlots(SEL.n);SEL.act=0;DET=SEL.slots[0];seg($('#segMode'),'',[2,3],['2v2','3v3'],()=>SEL.n,v=>{SEL.n=v;S.mode=v;SEL.slots=defSlots(v);SEL.act=0;DET=SEL.slots[0];renderChars()})}else if(DET==='me'&&!S.me)DET='kossi';renderChars();show('chars')}
 function shieldCell(id){const ch=charOf(id),s=skinOf(id);const si=CM==='select'?SEL.slots.indexOf(id):-1;return`<button class="scell${id===DET?' sel':''}" data-c="${id}">${cardHTML(ch,s,{tag:si>=0?(si===0?'TU':si<SEL.n?'COMP':'CPU'):'',sub:ch.nick})}</button>`}
 function renderChars(){const g=$('#charGrid');const ids=[...(S.me?['me']:[]),...CH.map(c=>c.id)];g.innerHTML=ids.map(shieldCell).join('')+(S.me?'':`<button class="scell" id="addMe"><span class="add">+ Crea il tuo giocatore</span></button>`);
- $$('#charGrid .scell[data-c]').forEach(b=>{const id=b.dataset.c;b.onclick=()=>{SFX.click();if(CM==='select'){const cur=SEL.slots.indexOf(id);if(cur>=0&&cur!==SEL.act)SEL.slots[cur]=SEL.slots[SEL.act];SEL.slots[SEL.act]=id}DET=id;askSkin=null;renderChars()}});
+ $$('#charGrid .scell[data-c]').forEach(b=>{const id=b.dataset.c;b.onclick=()=>{if(dragMoved)return;SFX.click();if(CM==='select'){const cur=SEL.slots.indexOf(id);if(cur>=0&&cur!==SEL.act)SEL.slots[cur]=SEL.slots[SEL.act];SEL.slots[SEL.act]=id}DET=id;askSkin=null;renderChars()}});
  const am=$('#addMe');if(am)am.onclick=()=>{SFX.click();openCreate()};
  renderDetail();renderSlots()}
 function renderDetail(){const c=charOf(DET),cl=CLS[c.cls];$('#dinfo').dataset.o=0;$('#dinfo .inner').style.transform='';$('#dCls').textContent=cl.n;$('#dCls').style.background=cl.c;$('#dName').textContent=c.n;$('#dNick').textContent=c.nick;
@@ -1658,6 +1665,8 @@ function renderSlots(){if(CM!=='select')return;const el=$('#slots');el.innerHTML
  $$('#slots .slot').forEach(b=>{b.onclick=()=>{SFX.click();SEL.act=+b.dataset.i;DET=SEL.slots[SEL.act];renderChars()};const id=SEL.slots[+b.dataset.i];drawPortrait(b.querySelector('canvas'),charOf(id),skinOf(id))});
  $('#rndBtn').onclick=()=>{SFX.click();const rest=CH.map(c=>c.id).filter(id=>id!==SEL.slots[0]).sort(()=>Math.random()-.5);SEL.slots=[SEL.slots[0],...rest.slice(0,SEL.n*2-1)];renderChars()};
  $('#nextBtn').onclick=()=>{SFX.click();if(SEL.n===3)S.last3=SEL.slots.slice();else S.last=SEL.slots.slice();save();openCourts()}}
+
+dragScroll($('#charGrid'),'x');
 
 /* ===== 21-ui-courts.js ===== */
 /* --- campi --- */
@@ -1699,7 +1708,7 @@ const optFree=o=>!o.p&&!o.g&&!o.pass;
 const optOwned=(k,o)=>optFree(o)||!!S.own[ownKey(k,o.v)];
 function openCreate(){CR=Object.assign({},DEFME,S.me||{});CTAB=0;$('#cName').value=CR.name||'';renderCreate();show('create')}
 $('#cName').addEventListener('input',e=>{CR.name=e.target.value.slice(0,12);drawCPrev()});
-function drawCPrev(){const ch=buildMe(CR);$('#cPrev').innerHTML=cardHTML(ch,ch.skins[0],{rating:S.prof.rating,name:CR.name||'Tu',sub:CLS[ch.cls].n})}
+function drawCPrev(){const ch=buildMe(CR);$('#cPrev').innerHTML=cardHTML(ch,ch.skins[0],{rating:S.prof.rating,name:CR.name||'Tu',sub:CLS[ch.cls].n,pose:CR.pose})}
 function lockedSel(){const l=[];for(const k in CUST){const o=CUST[k].opts.find(x=>x.v===CR[k]);if(o&&!optOwned(k,o))l.push([k,o])}return l}
 function renderCreate(){$('#cTabs').innerHTML=CTABS.map((t,i)=>`<button class="${i===CTAB?'on':''}" data-i="${i}">${t[0]}</button>`).join('');$$('#cTabs button').forEach(b=>b.onclick=()=>{SFX.click();CTAB=+b.dataset.i;renderCreate()});
  $('#cOpts').innerHTML=CTABS[CTAB][1].map(k=>{const g=CUST[k];return`<div class="cgrp"><span>${g.lab}</span><div class="copt">${g.opts.map((o,i)=>{const sw=!o.n;const own=optOwned(k,o);const pr=own?'':o.pass?'<span class="pr">PASS</span>':`<span class="pr">${o.g?GEM:COIN}${o.g||o.p}</span>`;return`<button class="${sw?'sw ':''}${CR[k]===o.v?'on ':''}${own?'':'lock'}" data-k="${k}" data-i="${i}" ${sw?`style="background:${o.v}"`:''} aria-label="${g.lab} ${o.n||o.v}">${o.n||''}${pr}</button>`}).join('')}</div></div>`}).join('');
@@ -2739,13 +2748,16 @@ ${shades?'':`<ellipse cx="42" cy="50" rx="3.8" ry="3.1" fill="#fff"/><ellipse cx
 <path d="M43.5 63.5 Q50 68.5 56.5 63.5" stroke="#6a2a22" stroke-width="2.1" fill="${ch.beard?'none':'#fff'}" fill-opacity=".9" stroke-linecap="round"/>
 <ellipse cx="37" cy="58" rx="3.4" ry="2" fill="#ff7a7a" opacity=".18"/><ellipse cx="63" cy="58" rx="3.4" ry="2" fill="#ff7a7a" opacity=".18"/>
 ${hair}${acc}</svg>`}
-/* carta del giocatore: cornice lucida per rarità, alone del colore della classe, ritratto vettoriale, nome */
+/* personaggio in pixel 8-bit (lo stesso sprite del campo) nella sua posa, trasformato in immagine e tenuto in cache */
+const SPURL={};
+function spriteURL(ch,skn,pose,fr=0){const k=ch.id+'|'+(skn&&skn.id)+'|'+pose+'|'+fr;if(SPURL[k])return SPURL[k];const c=document.createElement('canvas');drawPortrait(c,ch,skn,null,pose,fr);return SPURL[k]=c.toDataURL()}
+/* carta del giocatore: cornice lucida per rarità, alone del colore della classe, personaggio in pixel nella sua posa, nome */
 const rarK=s=>s&&s.r==='s'?'s':s&&s.r==='b'?'b':'g';
 function cardHTML(ch,skn,o={}){if(!ch)return'';skn=skn||ch.skins[0];const cl=CLS[ch.cls]||CLS.versatile,esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const rk=o.team!=null?'t'+o.team:ch.me||o.me?'me':rarK(skn),name=o.name||ch.n.split(' ')[0];
  return`<div class="pc2 rr-${rk}${o.cls?' '+o.cls:''}" style="--cc:${cl.c}"><i class="pc2-glow"></i><i class="pc2-shine"></i>
  <span class="pc2-cls" style="background:${cl.c}">${cl.k}</span>${o.rating!=null?`<span class="pc2-rt"><b>${o.rating}</b><small>${esc(league(o.rating)[1])}</small></span>`:''}${o.tag?`<span class="pc2-tag">${esc(o.tag)}</span>`:''}
- <div class="pc2-art">${charSVG(ch,skn)}</div><div class="pc2-name"><b>${esc(name)}</b>${o.sub!=null?`<small>${esc(o.sub)}</small>`:''}</div></div>`}
+ <div class="pc2-art"><img class="pc2-px" src="${spriteURL(ch,skn,...(o.pose?[o.pose,0]:sigOf(ch)))}" alt=""></div><div class="pc2-name"><b>${esc(name)}</b>${o.sub!=null?`<small>${esc(o.sub)}</small>`:''}</div></div>`}
 /* icona del ping: 4 tacche, colore in base ai millisecondi */
 function pingIcon(ms){const lv=ms==null?0:ms<90?4:ms<160?3:ms<260?2:1,col=['#5b6478','#ff3d5a','#ff8a1f','#c6e83a','#3ddc84'][lv];
  return`<span class="ping" title="Ping ${ms==null?'?':Math.round(ms)+' ms'}"><svg viewBox="0 0 14 12">${[0,1,2,3].map(i=>`<rect x="${i*3.6}" y="${9-i*3}" width="2.6" height="${3+i*3}" rx=".6" fill="${i<lv?col:'#3a4254'}"/>`).join('')}</svg><small style="color:${col}">${ms==null?'–':Math.round(ms)}</small></span>`}
@@ -2787,7 +2799,7 @@ function netStripFrame(){const el=$('#netStrip');if(!el)return;const N=GM.net,on
 /* ---------------- FINE PARTITA: STAR PLAYER ---------------- */
 function starPlayer(){const w=GM.teams[0].score>=GM.teams[1].score?0:1;return GM.teams[w].p.reduce((a,p)=>(p.sc||0)>(a.sc||0)?p:a)}
 function renderEndStage(){const el=$('#endStage');if(!el)return;const star=starPlayer();const meT=GM.meT||0;
- const card=p=>{const s=p.sc||0,st=p===star;return`<div class="ePl${st?' star':''}${p===GM.ctrl&&!(GM.net&&GM.net.spec)?' me':''}" style="--d:${(p.t*GM.n+p.i)*.12}s">${st?'<span class="ribbon">STAR PLAYER</span>':''}${cardHTML(p.ch,p.sk,{team:p.t,name:pName(p),sub:pBot(p)?'BOT':CLS[p.ch.cls].n})}<span class="ePts" data-v="${s}">0</span></div>`};
+ const card=p=>{const s=p.sc||0,st=p===star;return`<div class="ePl${st?' star':''}${p===GM.ctrl&&!(GM.net&&GM.net.spec)?' me':''}" style="--d:${(p.t*GM.n+p.i)*.12}s">${st?'<span class="ribbon">STAR PLAYER</span>':''}${cardHTML(p.ch,p.sk,{team:p.t,name:pName(p),sub:pBot(p)?'BOT':CLS[p.ch.cls].n,pose:p.t===(GM.teams[0].score>=GM.teams[1].score?0:1)?(st?'cheer':sigOf(p.ch)[0]):'sad'})}<span class="ePts" data-v="${s}">0</span></div>`};
  el.innerHTML=`<div class="eTeam t${meT}">${GM.teams[meT].p.map(card).join('')}</div><span class="eVs">VS</span><div class="eTeam t${1-meT}">${GM.teams[1-meT].p.map(card).join('')}</div><div class="confetti"></div>`;
  const pts=[...el.querySelectorAll('.ePts')],t0=performance.now(),D=1100;const tick=now=>{const k=Math.min(1,(now-t0-350)/D);if(k>0)pts.forEach(e=>e.textContent=Math.round(+e.dataset.v*(1-Math.pow(1-k,3))));if(k<1)requestAnimationFrame(tick)};requestAnimationFrame(tick);
  setTimeout(()=>{el.classList.add('reveal');SFX.coin();const cf=el.querySelector('.confetti');if(cf)cf.innerHTML=Array.from({length:36},(_,i)=>`<i style="left:${Math.random()*100}%;background:${['#ffd400','#ff3d5a','#2f7bff','#3ddc84','#b25cff','#fff'][i%6]};animation-delay:${Math.random()*.6}s;animation-duration:${1.6+Math.random()*1.2}s"></i>`).join('')},1650)}

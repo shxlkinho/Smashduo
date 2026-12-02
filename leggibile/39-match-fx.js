@@ -176,7 +176,7 @@ function renderEndStage() {
   const card = (p) => {
     const s = p.sc || 0,
       st = p === star;
-    return `<div class="ePl${st ? " star" : ""}${p === GM.ctrl && !(GM.net && GM.net.spec) ? " me" : ""}" style="--d:${(p.t * GM.n + p.i) * 0.12}s">${st ? '<span class="ribbon">STAR PLAYER</span>' : ""}${cardHTML(p.ch, p.sk, { team: p.t, name: pName(p), sub: pBot(p) ? "BOT" : CLS[p.ch.cls].n })}<span class="ePts" data-v="${s}">0</span></div>`;
+    return `<div class="ePl${st ? " star" : ""}${p === GM.ctrl && !(GM.net && GM.net.spec) ? " me" : ""}" style="--d:${(p.t * GM.n + p.i) * 0.12}s">${st ? '<span class="ribbon">STAR PLAYER</span>' : ""}${cardHTML(p.ch, p.sk, { team: p.t, name: pName(p), sub: pBot(p) ? "BOT" : CLS[p.ch.cls].n, pose: p.t === (GM.teams[0].score >= GM.teams[1].score ? 0 : 1) ? (st ? "cheer" : sigOf(p.ch)[0]) : "sad" })}<span class="ePts" data-v="${s}">0</span></div>`;
   };
   el.innerHTML = `<div class="eTeam t${meT}">${GM.teams[meT].p.map(card).join("")}</div><span class="eVs">VS</span><div class="eTeam t${1 - meT}">${GM.teams[1 - meT].p.map(card).join("")}</div><div class="confetti"></div>`;
   const pts = [...el.querySelectorAll(".ePts")],

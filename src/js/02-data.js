@@ -42,6 +42,9 @@ const CH=[
  {id:'bea',n:'Bea Ferri',nick:'Jolly',cls:'versatile',ovr:84,st:{pot:2,vel:3,sal:4,tec:3},skin:'#f1c6a0',hair:'#7a3b1c',hs:'bob',b:'normal',h:1.8,
   bio:'Certaldese doc: gioca col sorriso e trova sempre la soluzione giusta.',
   skins:[sk('base','Classica','#ff7a1a','#ffffff','#0b1f4d','visor','#0b1f4d',0,'c','b'),sk('vigna','Vigna','#7a1a3a','#e8d8b0','#c9a227','cap','#7a1a3a',500,'c','s'),sk('iride','Iride','#ffffff','#2b2b6b','#ff5a4e','halo','#ff9ad5',80,'g','g')]},
+ {id:'dario',n:'Dario Conti',nick:'Lo Stratega',cls:'tattica',ovr:84,st:{pot:2,vel:3,sal:3,tec:4},skin:'#e2a877',hair:'#3b1f12',hs:'spiky',beard:1,b:'normal',h:1.84,
+  bio:'Senese, ex campione di scacchi della sua contrada: prevede ogni mossa con tre tocchi d\'anticipo.',
+  skins:[sk('base','Classica','#0b6b3a','#ffffff','#3ddc84','visor','#3ddc84',0,'c','b'),sk('palio','Palio','#ffffff','#141414','#e63b2e','band','#e63b2e',600,'c','s'),sk('scacco','Scacco Matto','#141414','#ffffff','#ffd400','crown','#ffd54a',80,'g','g')]},
  {id:'ama',n:'Ama Lawson',nick:'Specchio',cls:'tattica',ovr:85,st:{pot:3,vel:3,sal:2,tec:4},skin:'#8a5a36',hair:'#120a06',hs:'braid',b:'slim',h:1.79,
   bio:'Campionessa di dama a Lomé: ti fa vedere due palloni e tu scegli sempre quello sbagliato.',
   skins:[sk('base','Classica','#3ddc84','#0b2a1f','#ffffff','band','#ffffff',0,'c','b'),sk('kente','Kente','#ffc21a','#0b6b3a','#e63b2e','band','#e63b2e',600,'c','s'),sk('riflesso','Riflesso','#d8e2f0','#5b6b86','#3ddc84','visor','#3ddc84',80,'g','g')]}];
@@ -65,7 +68,7 @@ const COURTS=[
 const CTM={};COURTS.forEach(c=>CTM[c.id]=c);
 const DIFF=[{n:'Facile',react:.42,spd:.8,err:1.1,pow:.8,serveErr:.12},{n:'Normale',react:.26,spd:.93,err:.6,pow:.92,serveErr:.06},{n:'Difficile',react:.14,spd:1.03,err:.3,pow:1,serveErr:.03}];
 const TEAMC=['#2f7bff','#ff3d5a'];
-const SIG={rocco:['flex',0],ingrid:['spike',0],kenji:['set',0],lumi:['point',0],zuri:['run',0],dash:['jump',0],kossi:['cheer',0],bea:['bump',0],ama:['point',0]};
+const SIG={rocco:['flex',0],ingrid:['spike',0],kenji:['set',0],lumi:['point',0],zuri:['run',0],dash:['jump',0],kossi:['cheer',0],bea:['bump',0],ama:['point',0],dario:['set',0]};
 const BASEST={forza:{pot:5,vel:2,sal:3,tec:2},abilita:{pot:2,vel:3,sal:2,tec:5},velocita:{pot:2,vel:5,sal:3,tec:2},versatile:{pot:3,vel:3,sal:3,tec:3},tattica:{pot:3,vel:3,sal:2,tec:4}};
 const SP={};Object.keys(CLS).forEach(k=>SP[k]=CLS[k].sp+': '+CLS[k].sd);
 const col=v=>({v});

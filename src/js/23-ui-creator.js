@@ -5,7 +5,7 @@ const optFree=o=>!o.p&&!o.g&&!o.pass;
 const optOwned=(k,o)=>optFree(o)||!!S.own[ownKey(k,o.v)];
 function openCreate(){CR=Object.assign({},DEFME,S.me||{});CTAB=0;$('#cName').value=CR.name||'';renderCreate();show('create')}
 $('#cName').addEventListener('input',e=>{CR.name=e.target.value.slice(0,12);drawCPrev()});
-function drawCPrev(){const ch=buildMe(CR);$('#cPrev').innerHTML=cardHTML(ch,ch.skins[0],{rating:S.prof.rating,name:CR.name||'Tu',sub:CLS[ch.cls].n})}
+function drawCPrev(){const ch=buildMe(CR);$('#cPrev').innerHTML=cardHTML(ch,ch.skins[0],{rating:S.prof.rating,name:CR.name||'Tu',sub:CLS[ch.cls].n,pose:CR.pose})}
 function lockedSel(){const l=[];for(const k in CUST){const o=CUST[k].opts.find(x=>x.v===CR[k]);if(o&&!optOwned(k,o))l.push([k,o])}return l}
 function renderCreate(){$('#cTabs').innerHTML=CTABS.map((t,i)=>`<button class="${i===CTAB?'on':''}" data-i="${i}">${t[0]}</button>`).join('');$$('#cTabs button').forEach(b=>b.onclick=()=>{SFX.click();CTAB=+b.dataset.i;renderCreate()});
  $('#cOpts').innerHTML=CTABS[CTAB][1].map(k=>{const g=CUST[k];return`<div class="cgrp"><span>${g.lab}</span><div class="copt">${g.opts.map((o,i)=>{const sw=!o.n;const own=optOwned(k,o);const pr=own?'':o.pass?'<span class="pr">PASS</span>':`<span class="pr">${o.g?GEM:COIN}${o.g||o.p}</span>`;return`<button class="${sw?'sw ':''}${CR[k]===o.v?'on ':''}${own?'':'lock'}" data-k="${k}" data-i="${i}" ${sw?`style="background:${o.v}"`:''} aria-label="${g.lab} ${o.n||o.v}">${o.n||''}${pr}</button>`}).join('')}</div></div>`}).join('');

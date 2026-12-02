@@ -7,7 +7,7 @@ const slotName=i=>i===0?'Tu':i<SEL.n?'Compagno':'CPU';
 function openChars(mode){CM=mode;$('#charsTitle').textContent=mode==='select'?'Squadra':'Campioni';$('#slots').style.display=mode==='select'?'':'none';$('#segMode').style.display=mode==='select'?'':'none';if(mode==='select'){SEL.slots=defSlots(SEL.n);SEL.act=0;DET=SEL.slots[0];seg($('#segMode'),'',[2,3],['2v2','3v3'],()=>SEL.n,v=>{SEL.n=v;S.mode=v;SEL.slots=defSlots(v);SEL.act=0;DET=SEL.slots[0];renderChars()})}else if(DET==='me'&&!S.me)DET='kossi';renderChars();show('chars')}
 function shieldCell(id){const ch=charOf(id),s=skinOf(id);const si=CM==='select'?SEL.slots.indexOf(id):-1;return`<button class="scell${id===DET?' sel':''}" data-c="${id}">${cardHTML(ch,s,{tag:si>=0?(si===0?'TU':si<SEL.n?'COMP':'CPU'):'',sub:ch.nick})}</button>`}
 function renderChars(){const g=$('#charGrid');const ids=[...(S.me?['me']:[]),...CH.map(c=>c.id)];g.innerHTML=ids.map(shieldCell).join('')+(S.me?'':`<button class="scell" id="addMe"><span class="add">+ Crea il tuo giocatore</span></button>`);
- $$('#charGrid .scell[data-c]').forEach(b=>{const id=b.dataset.c;b.onclick=()=>{SFX.click();if(CM==='select'){const cur=SEL.slots.indexOf(id);if(cur>=0&&cur!==SEL.act)SEL.slots[cur]=SEL.slots[SEL.act];SEL.slots[SEL.act]=id}DET=id;askSkin=null;renderChars()}});
+ $$('#charGrid .scell[data-c]').forEach(b=>{const id=b.dataset.c;b.onclick=()=>{if(dragMoved)return;SFX.click();if(CM==='select'){const cur=SEL.slots.indexOf(id);if(cur>=0&&cur!==SEL.act)SEL.slots[cur]=SEL.slots[SEL.act];SEL.slots[SEL.act]=id}DET=id;askSkin=null;renderChars()}});
  const am=$('#addMe');if(am)am.onclick=()=>{SFX.click();openCreate()};
  renderDetail();renderSlots()}
 function renderDetail(){const c=charOf(DET),cl=CLS[c.cls];$('#dinfo').dataset.o=0;$('#dinfo .inner').style.transform='';$('#dCls').textContent=cl.n;$('#dCls').style.background=cl.c;$('#dName').textContent=c.n;$('#dNick').textContent=c.nick;
@@ -21,3 +21,5 @@ function renderSlots(){if(CM!=='select')return;const el=$('#slots');el.innerHTML
  $$('#slots .slot').forEach(b=>{b.onclick=()=>{SFX.click();SEL.act=+b.dataset.i;DET=SEL.slots[SEL.act];renderChars()};const id=SEL.slots[+b.dataset.i];drawPortrait(b.querySelector('canvas'),charOf(id),skinOf(id))});
  $('#rndBtn').onclick=()=>{SFX.click();const rest=CH.map(c=>c.id).filter(id=>id!==SEL.slots[0]).sort(()=>Math.random()-.5);SEL.slots=[SEL.slots[0],...rest.slice(0,SEL.n*2-1)];renderChars()};
  $('#nextBtn').onclick=()=>{SFX.click();if(SEL.n===3)S.last3=SEL.slots.slice();else S.last=SEL.slots.slice();save();openCourts()}}
+
+dragScroll($('#charGrid'),'x');

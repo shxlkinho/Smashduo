@@ -21,6 +21,7 @@ function drawCPrev() {
     rating: S.prof.rating,
     name: CR.name || "Tu",
     sub: CLS[ch.cls].n,
+    pose: CR.pose,
   });
 }
 function lockedSel() {
