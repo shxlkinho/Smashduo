@@ -4,8 +4,9 @@ const MUSIC={menu:'',match:''};
 /* v1.7: colonna sonora delle partite (stessa per tutti i campi). Suona con Web Audio: intro una volta, poi gira senza stacchi
    tra ls e le (secondi, punti trovati confrontando il suono). Per un campo diverso: COURT_OST.id={src,ls,le}. Senza file: musiche 8-bit */
 const OST_DEF={src:'music/ost.mp3',ls:13.119,le:116.3596};
-/* v1.8: Spiaggia e Neve hanno la loro musica. ls/le trovati confrontando le parti che si ripetono (sezione identica al 98-99%), g = volume pareggiato in LUFS */
-const COURT_OST={lido:{src:'music/beach.mp3',ls:94.2472,le:182.857,g:.38},neve:{src:'music/winter.mp3',ls:25.587,le:110.945,g:.68}};
+/* v1.8: Spiaggia e Neve hanno la loro musica, rifatta in 8-bit con le stesse note (melodia a onda quadra, accordi ad arpeggio, basso a triangolo, batteria a rumore).
+   ls/le = parti che si ripetono nel brano; la fine del loop sfuma nell'inizio, così non ci sono stacchi. g = volume pareggiato in LUFS */
+const COURT_OST={lido:{src:'music/beach.mp3',ls:94.2472,le:182.857,g:.78},neve:{src:'music/winter.mp3',ls:25.587,le:110.945,g:.78}};
 const OST={cache:{},node:null,want:null,src:''};
 function ostFor(){const id=typeof GM!=='undefined'&&GM.court&&GM.court.id;return COURT_OST[id]||OST_DEF}
 function ostStop(){OST.want=null;if(OST.node){try{OST.node.stop()}catch(e){}OST.node=null;OST.src=''}}
