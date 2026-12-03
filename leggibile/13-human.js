@@ -58,6 +58,8 @@ function humanThink(p, dt) {
     return;
   }
   if (!onMySide(p) || (b.lastTeam === me && tm.touches >= 3)) return;
+  /* v1.8: lo stesso giocatore non tocca due volte di fila (chi alza non schiaccia) */
+  if (b.lastTeam === me && b.lastP === p && tm.p.length > 1) return;
   const ttype =
     b.lastTeam !== me ? "receive" : tm.touches === 1 ? "set" : "attack";
   if (ttype === "attack") {
@@ -89,11 +91,12 @@ function humanThink(p, dt) {
     I.pbuf = null;
     tm.des = p;
     if (ttype === "receive" && forzaIn(p)) {
-      if (GM.t - I.pressT < 0.5 && q > 0) {
-        doPass(p, q === 2 ? 1 : 0);
-        floatTxt(q === 2 ? "METEORA PARATA!" : "PRESA!", p, "#3ddc84");
+      if (GM.t - I.pressT < 0.5 && q === 2) {
+        doPass(p, 1);
+        floatTxt("CANNONATA PARATA!", p, "#3ddc84");
         scoreEv(p, "parata");
-      } else knockBack(p);
+      } else if (GM.t - I.pressT < 0.5 && q === 1) popUp(p);
+      else knockBack(p);
       return;
     }
     if (ttype === "receive" && superIn(p)) {
@@ -113,7 +116,9 @@ function humanThink(p, dt) {
     I.pbuf = null;
     tm.des = p;
     if (superIn(p)) {
-      const ok = GM.ball.fx.type === "velocita" && early < 0.3;
+      const ok =
+        (GM.ball.fx.type === "velocita" || GM.ball.fx.type === "abilita") &&
+        early < 0.3;
       doDive(p, 0, ok);
       if (ok) {
         floatTxt("PARATA!", p, "#3ddc84");

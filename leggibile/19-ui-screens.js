@@ -25,7 +25,7 @@ function menuInfo() {
   b.style.background = lg[2];
   $("#rkTag").textContent = lg[1] + " · " + P.rating;
   $("#rkSub").textContent = S.me
-    ? "Contro la CPU"
+    ? "Contro giocatori veri"
     : "Crea prima il tuo giocatore";
   $("#psTag").textContent = S.pass.prem ? "" : "Lv " + passLv();
   $("#meBtn").textContent = S.me ? "Personalizza" : "Crea";
@@ -47,11 +47,12 @@ function acctChip() {
           (u.user_metadata.full_name || u.user_metadata.name)) ||
         "Account"
       : "Ospite");
-  $("#acctSub").textContent = real
-    ? "Progressi salvati"
-    : u
-      ? "Ospite · salva i progressi"
-      : "Offline";
+  $("#acctSub").textContent =
+    real || (u && window.CG_BUILD)
+      ? "Progressi salvati"
+      : u
+        ? "Ospite · salva i progressi"
+        : "Offline";
 }
 function openAcct() {
   const u = ON.user,
@@ -63,9 +64,13 @@ function openAcct() {
       ". Monete, skin, pass e classifica sono salvati sul cloud: entra con lo stesso account su un altro telefono e li ritrovi."
     : "Accedi per non perdere monete, skin, pass e classifica, e per giocare con gli stessi progressi su qualsiasi telefono.";
   $("#acctBtns").style.display = real || window.CG_BUILD ? "none" : "";
-  if (window.CG_BUILD && !real)
+  if (window.CG_BUILD && !real) {
+    $("#acctTitle").textContent = "Il tuo profilo";
     $("#acctText").textContent =
       "I tuoi progressi sono salvati in automatico su questo dispositivo e sul cloud del gioco.";
+    $(".acctNote").innerHTML =
+      '<a href="https://shxlkinho.github.io/Smashduo/privacy.html" target="_blank" rel="noopener">Privacy</a>';
+  }
   $("#acctOut").style.display = real ? "" : "none";
   $("#nickIn").value = (ON.prof && ON.prof.nickname) || "";
   $("#nickMsg").textContent = u

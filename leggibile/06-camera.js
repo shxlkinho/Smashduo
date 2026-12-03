@@ -59,7 +59,10 @@ function projN(c, x, y, z) {
     zc,
   ];
 }
+/* v1.8: VFLIP = visuale specchiata per chi gioca nella squadra di destra online (si vede sempre a sinistra). Solo disegno: la partita non cambia */
+let VFLIP = false;
 function P(c, x, y, z) {
+  if (VFLIP) x = -x;
   const q = projN(c, x, y, z);
   return { x: c.cx + q[0] * c.F, y: c.cy - q[1] * c.F, d: q[2], s: c.F / q[2] };
 }

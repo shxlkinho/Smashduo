@@ -3,22 +3,22 @@
    (segnalato da trEv nelle azioni) e poi passa al successivo. La CPU batte sempre dove serve al passo.
    Allenamento libero: partita infinita, battuta sempre verso di te, super ricaricabile a piacere. Solo offline. */
 const TSTEPS=[
- {k:'move',t:'Muovi il joystick a sinistra (da PC: WASD o frecce) per spostarti sulla sabbia.'},
- {k:'pass',t:'Arriva la battuta: vai sull\'anello del tuo colore e premi il tasto quando la palla scende. È il bagher.'},
- {k:'spike',t:'Dopo il bagher il compagno alza per te: premi per saltare, la schiacciata parte da sola quando arrivi alla palla.'},
- {k:'aim',t:'Mira: tieni premuto il tasto e trascina verso un angolo del campo, poi lascia quando sei in aria. La croce rossa è dove va la palla.'},
- {k:'set',t:'Ora la battuta va al compagno: quando ti passa la palla premi per l\'alzata.'},
- {k:'block',t:'Muro: quando l\'avversario salta per schiacciare, corri sotto rete e premi.'},
- {k:'dive',t:'Tuffo: la palla arriva lontana. Non correre: premi quando scende e ti tuffi.'},
- {k:'super',t:'Super: il cerchio SUPER è pieno e il tuo giocatore brilla. Usa il tasto SUPER (accanto al mirino) per schiacciare: tocca o trascina per mirare (da PC: E, poi schiaccia).'},
- {k:'serve',t:'Battuta: premi per lanciare la palla in alto e ripremi quando è al punto più alto. Trascina per mirare.'}];
+ {k:'move',t:'Muovi il joystick a sinistra (da PC: WASD o frecce) per spostarti sulla sabbia.',pc:'Usa W A S D (o le frecce) per spostarti sulla sabbia.'},
+ {k:'pass',t:'Arriva la battuta: vai sull\'anello del tuo colore e premi il tasto quando la palla scende. È il bagher.',pc:'Arriva la battuta: vai sull\'anello del tuo colore e premi SPAZIO quando la palla scende. È il bagher.'},
+ {k:'spike',t:'Dopo il bagher il compagno alza per te: premi per saltare, la schiacciata parte da sola quando arrivi alla palla.',pc:'Dopo il bagher il compagno alza per te: premi SPAZIO per saltare, la schiacciata parte da sola quando arrivi alla palla.'},
+ {k:'aim',t:'Mira: tieni premuto il tasto e trascina verso un angolo del campo, poi lascia quando sei in aria. La croce rossa è dove va la palla.',pc:'Mira: tieni premuto SPAZIO e intanto premi una direzione (W A S D) verso un angolo del campo, poi lascia SPAZIO quando sei in aria. La croce rossa è dove va la palla.'},
+ {k:'set',t:'Ora la battuta va al compagno: quando ti passa la palla premi per l\'alzata.',pc:'Ora la battuta va al compagno: quando ti passa la palla premi SPAZIO per l\'alzata.'},
+ {k:'block',t:'Muro: quando l\'avversario salta per schiacciare, corri sotto rete e premi.',pc:'Muro: quando l\'avversario salta per schiacciare, corri sotto rete e premi SPAZIO.'},
+ {k:'dive',t:'Tuffo: la palla arriva lontana. Non correre: premi quando scende e ti tuffi.',pc:'Tuffo: la palla arriva lontana. Non correre: premi SPAZIO quando scende e ti tuffi.'},
+ {k:'super',t:'Super: il cerchio SUPER è pieno e il tuo giocatore brilla. Usa il tasto SUPER (accanto al mirino) per schiacciare: tocca o trascina per mirare (da PC: E, poi schiaccia).',pc:'Super: il tasto E si è illuminato. Premi E per caricare la super, poi SPAZIO per schiacciare (tieni una direzione per mirare).'},
+ {k:'serve',t:'Battuta: premi per lanciare la palla in alto e ripremi quando è al punto più alto. Trascina per mirare.',pc:'Battuta: premi SPAZIO per lanciare la palla in alto e ripremi quando è al punto più alto. Tieni premuta una direzione per mirare.'}];
 const TREW=300;
 function trEv(k,q){const T=GM.train;if(!T||GM.mode!=='play')return;if(T.kind!=='tut'||T.wait)return;const cur=TSTEPS[T.step];if(!cur)return;
  const ok=k===cur.k||(cur.k==='spike'&&(k==='aim'||k==='super'))||(cur.k==='aim'&&k==='super');if(ok)trStepDone()}
 function trStepDone(){const T=GM.train;T.wait=true;SFX.coin();vib(30);floatTxt('Fatto!',GM.ctrl,'#3ddc84');$('#trBar').classList.add('ok');$('#trTxt').textContent=T.step+1<TSTEPS.length?'Ottimo! Passo successivo…':'Ottimo!';
  clearTimeout(T.h);T.h=setTimeout(()=>{if(GM.train!==T)return;T.step++;T.wait=false;if(T.step>=TSTEPS.length){trFinish();return}trShow()},1400)}
 function trShow(){const T=GM.train;const bar=$('#trBar');bar.hidden=false;bar.classList.remove('ok');
- if(T.kind==='tut'){const s=TSTEPS[T.step];$('#trStep').textContent='Tutorial · '+(T.step+1)+'/'+TSTEPS.length;$('#trTxt').textContent=s.t;$('#trBtns').innerHTML='<button class="btn dark" id="trSkip">Salta passo</button><button class="btn red" id="trQuit">Esci</button>';T.mv=0;
+ if(T.kind==='tut'){const s=TSTEPS[T.step];$('#trStep').textContent='Tutorial · '+(T.step+1)+'/'+TSTEPS.length;$('#trTxt').textContent=kbOn()&&s.pc?s.pc:s.t;$('#trBtns').innerHTML='<button class="btn dark" id="trSkip">Salta passo</button><button class="btn red" id="trQuit">Esci</button>';T.mv=0;
   if(s.k==='super'&&GM.ctrl)GM.ctrl.meter=100;
   $('#trSkip').onclick=e=>{e.stopPropagation();SFX.click();if(!T.wait)trStepDone()}}
  else{$('#trStep').textContent='Allenamento libero';$('#trTxt').textContent='La partita non finisce mai: prova i colpi con calma. La CPU è facile e la battuta arriva verso di te.';

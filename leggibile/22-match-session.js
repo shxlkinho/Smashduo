@@ -106,6 +106,10 @@ function endMatch() {
     dive: ms.dive,
     seed: GM.seed,
   };
+  const chestTxt =
+    typeof chestAfterMatch === "function"
+      ? chestAfterMatch(win, !!GM.net || GM.ranked)
+      : "";
   const mdone = misProgress(ev);
   save();
   submitMatch(ev);
@@ -114,7 +118,7 @@ function endMatch() {
   $("#endTitle").style.color = win ? "#ffd400" : "#ff3d5a";
   $("#endScore").textContent = A.score + " - " + B.score;
   $("#endReward").innerHTML =
-    `${COIN}+${coins} · +${xp} XP pass${rk}${passLv() > lvBefore ? " · Pass livello " + passLv() + "!" : ""}${mdone.length ? "<br>Missione completata: " + mdone.join(", ") : ""}`;
+    `${COIN}+${coins} · +${xp} XP pass${rk}${chestTxt}${passLv() > lvBefore ? " · Pass livello " + passLv() + "!" : ""}${mdone.length ? "<br>Missione completata: " + mdone.join(", ") : ""}`;
   $("#againBtn").textContent = GM.net
     ? "Altra online"
     : GM.ranked

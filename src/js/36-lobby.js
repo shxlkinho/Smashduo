@@ -5,7 +5,7 @@
    Sfondo in pixel art disegnato a bassa risoluzione: cielo al tramonto, mare, palme e una partitella con la palla
    che fa la "colombella" da un campo all'altro. Se non tocchi niente per un po', il cielo passa da tramonto a notte,
    alba e giorno, a intervalli fissi. Tutto è solo grafica: non tocca la logica della partita. */
-const LMODES={online:{n:'Online',art:'online',f:['1v1','2v2']},ranked:{n:'Ranked',art:'ranked',f:['1v1','2v2']},libera:{n:'Partita libera',art:'play',f:['2v2','3v3']},train:{n:'Allenamento',art:'train',f:['solo']}};
+const LMODES={online:{n:'Free Match',art:'online',f:['1v1','2v2']},ranked:{n:'Ranked',art:'ranked',f:['1v1','2v2']},libera:{n:'Free Match',art:'play',f:['2v2','3v3']},train:{n:'Allenamento',art:'train',f:['solo']}};
 const FMTN={'1v1':'1 VS 1','2v2':'2 VS 2','3v3':'3 VS 3',solo:'DA SOLO'};
 const LIDLE=10000,LHOLD=14,LTRANS=7;
 /* momenti del giorno: colori del cielo (dall'alto all'orizzonte), mare, sabbia, palme, sole/luna, stelle */
@@ -23,7 +23,7 @@ function skyNow(){const per=LHOLD+LTRANS,i=Math.floor(LB.phaseT/per)%LSKY.length
   sunY:lerp(A.sun.y,B.sun.y,k),sunC:m(A.sun.c,B.sun.c),moon:lerp(A.moon,B.moon,k),st:lerp(A.st,B.st,k),cloud:m(A.cloud,B.cloud),tintA:A.tint,tintB:B.tint,name:k<.5?A.n:B.n}}
 /* ---------- chi c'è nella lobby ---------- */
 function lobbyMode(){if(typeof PT!=='undefined'&&PT.id&&!PT.lead&&PT.mode&&LMODES[PT.mode.m])return PT.mode;const L=S.lobby||(S.lobby={m:'online',f:'1v1'});if(!LMODES[L.m])L.m='online';if(!LMODES[L.m].f.includes(L.f))L.f=LMODES[L.m].f[0];return L}
-function lobbyMe(){const L=S.lobby||{};if(L.m==='libera'&&SEL.slots[0]){const id=SEL.slots[0];return{ch:charOf(id),sk:skinOf(id),id}}if(S.me){const c=myChar();return{ch:c,sk:c.skins[0],id:'me'}}const id=(S.last&&S.last[0]&&S.last[0]!=='me'&&CHM[S.last[0]])?S.last[0]:'kossi';return{ch:CHM[id],sk:skinOf(id),id}}
+function lobbyMe(){const L=S.lobby||{};if(L.m==='libera'&&SEL.slots[0]&&(SEL.slots[0]==='me'||!S.me)){const id=SEL.slots[0];return{ch:charOf(id),sk:skinOf(id),id}}if(S.me){const c=myChar();return{ch:c,sk:c.skins[0],id:'me'}}const id=(S.last&&S.last[0]&&S.last[0]!=='me'&&CHM[S.last[0]])?S.last[0]:'kossi';return{ch:CHM[id],sk:skinOf(id),id}}
 function lobbySlots(){const L=lobbyMode(),me=lobbyMe(),out=[{kind:'me',...me}];
  /* gruppo di amici: tutti accanto a te, il capogruppo con la corona */
  if(typeof inParty==='function'&&inParty()){PT.members.forEach(x=>{if(x.uid===myUid()||!x.card)return;const [ch,sk]=cardChar(x.card.c,'pt'+x.uid.slice(0,6));out.push({kind:'mate',ch,sk,nick:x.nick,lead:x.uid===PT.id})});if(PT.lead&&L.m==='online'&&out.length<4)out.push({kind:'add'});return out.slice(0,4)}
@@ -36,9 +36,9 @@ function slotPos(n,i){if(n===4)return[{x:W*.5,foot:H*.87,sc:1,face:1},{x:W*.35,f
  return i===0?{x:W*.5,foot:H*.87,sc:1,face:1}:i===1?{x:W*.36,foot:H*.83,sc:.88,face:1}:{x:W*.64,foot:H*.83,sc:.88,face:-1}}
 const figScale=sc=>Math.max(1.5,Math.round(H*.43/56*2)/2)*sc;
 /* ---------- interfaccia ---------- */
-function lobbyRefresh(){if(!$('#lobbyCv'))return;const L=lobbyMode(),M=LMODES[L.m];$('#lModeName').textContent=M.n;$('#lModeSub').textContent=FMTN[L.f];$('#lFmt').textContent=FMTN[L.f];$('#lFmt').disabled=M.f.length<2;$('#lFmt').style.opacity=M.f.length<2?.6:1;
+function lobbyRefresh(){if(!$('#lobbyCv'))return;const L=lobbyMode(),M=LMODES[L.m];$('#lModeName').textContent=M.n;$('#lModeSub').textContent=FMTN[L.f];{const n=$('#lNet'),on=L.m==='online'||L.m==='ranked';n.className='lnet '+(on?'on':L.m==='libera'?'bot':'off');n.textContent=on?'● Online':L.m==='libera'?'Offline · contro bot':'Offline'}
  const art=$('#lModeArt');art.dataset.art=M.art;requestAnimationFrame(()=>modeArt(art));
- $$('#modes .mode').forEach(m=>m.classList.toggle('sel',m.dataset.mode===L.m));$$('#modes .fchips button').forEach(b=>b.classList.toggle('on',b.dataset.mode===L.m&&b.dataset.f===L.f));
+ if(typeof mpMark==='function')mpMark();$$('#modes .fchips button').forEach(b=>b.classList.toggle('on',b.dataset.mode===L.m&&b.dataset.f===L.f));
  const P=S.prof,lv=passLv(),xpIn=S.pass.xp-(lv-1)*PASSXP;$('#lsLv').textContent='Livello '+lv;$('#lsXp').style.width=(lv>=PASS.length?100:clamp(xpIn/PASSXP*100,0,100))+'%';
  LB.slots=lobbySlots();lobbyNames();if(typeof readyBtn==='function')readyBtn()}
 function lobbyNames(){const el=$('#lNames');if(!el)return;const n=LB.slots.length,esc=s=>String(s||'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');const nick=(typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname)||'';
@@ -48,7 +48,7 @@ function lobbyNames(){const el=$('#lNames');if(!el)return;const n=LB.slots.lengt
   return`<div class="lname" data-li="${i}" style="left:${p.x/W*100}%;top:${top/H*100}%"><b>${esc(nm)}</b>${tag}</div>`}).join('');
  el.querySelectorAll('[data-li]').forEach(b=>b.onclick=e=>{e.stopPropagation();const s=LB.slots[+b.dataset.li];SFX.click();if(s.kind==='add')openInvite();else if(s.kind==='mate')openChat('party');else if(s.kind==='cpu'){}else if(s.kind==='me')openCreate()})}
 function lobbySelect(m,f){if(PT.id&&!PT.lead){toast('La modalità la sceglie il capogruppo');lobbySheet(false);return}if(inParty()&&m!=='online'){toast('In gruppo si gioca online: esci dal gruppo per le altre modalità');return}const L=lobbyMode();L.m=m;L.f=LMODES[m].f.includes(f)?f:LMODES[m].f[0];save();lobbySheet(false);lobbyRefresh();if(PT.lead)ptState()}
-function lobbySheet(on){LB.sheet=on;$('#lSheet').classList.toggle('on',on);$('#lHint').style.opacity=on?0:1;if(on)requestAnimationFrame(()=>$$('#modes canvas').forEach(modeArt))}
+function lobbySheet(on){LB.sheet=on;if(on&&typeof mpOpen==='function')mpOpen();$('#lSheet').classList.toggle('on',on);$('#lHint').style.opacity=on?0:1;if(on)requestAnimationFrame(()=>$$('#modes canvas').forEach(modeArt))}
 function lobbyEmote(id){if(!emOwned(id))return;LB.emote={id,t0:LB.t};LB.act=performance.now()}
 /* PRONTO: parte la modalità scelta */
 function lobbyReady(){if(needMe())return;const L=lobbyMode();SFX.coin();vib(20);
@@ -58,7 +58,7 @@ function lobbyReady(){if(needMe())return;const L=lobbyMode();SFX.coin();vib(20);
  else openTrain()}
 $('#lReady').onclick=e=>{e.stopPropagation();lobbyReady()};
 $('#lMode').onclick=e=>{e.stopPropagation();SFX.click();lobbySheet(true)};
-$('#lFmt').onclick=e=>{e.stopPropagation();const L=lobbyMode(),F=LMODES[L.m].f;if(F.length<2)return;SFX.click();lobbySelect(L.m,F[(F.indexOf(L.f)+1)%F.length])};
+$('#lFmt').onclick=e=>{e.stopPropagation();SFX.click();lobbySheet(true)};
 $('#lEmote').onclick=e=>{e.stopPropagation();SFX.click();openEmotes()};
 $('#emoteShop').onclick=e=>{e.stopPropagation();SFX.click();$('#emoteOv').classList.remove('on');openShop('emote')};
 $$('#modes .mode').forEach(m=>m.onclick=e=>{SFX.click();const b=e.target.closest('[data-f]');lobbySelect(m.dataset.mode,b?b.dataset.f:(lobbyMode().m===m.dataset.mode?lobbyMode().f:LMODES[m.dataset.mode].f[0]))});

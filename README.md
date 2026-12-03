@@ -196,6 +196,17 @@ Finché non è applicato, un gruppo che preme PRONTO in 2v2 finisce in una lobby
 | **Tifo degli spettatori**: chi guarda manda emoji che compaiono a tutti | `45-cheer.js`, `30-net.js` (messaggio `ch`) |
 | Pacchetti gemme con soldi veri: pronti per il negozio CrazyGames (Xsolla, id `gems_80`, `gems_450`, `gems_1000`, `gems_2200`), restano "In arrivo" finché non viene attivato | `26-ui-shop.js` (`iapOk`, `buyGemPack`) |
 
+### v2.0 · menu modalità, bauli, cosmetici e super nuove
+
+| Novità | Dove |
+| --- | --- |
+| **Menu modalità** a pannello che entra da destra: Free Match con interruttore Online / Offline · Bot, Ranked solo online (1v1 e 2v2), Allenamento. In lobby il bollino dice sempre se giochi online o contro i bot | `47-modepanel.js`, `36-lobby.js` |
+| **Bauli** Argento, Oro, Epico, Leggendario: ogni 3 vittorie (contro i bot valgono mezza), uno gratis al giorno, in vendita nel Negozio. Apertura animata con tocchi e premi uno alla volta | `48-chests.js` |
+| **Cosmetici nuovi** con rarità (4 tagli, colori, 14 accessori, 8 simboli, 12 completi): molti si trovano solo nei bauli | `02b-cosmetics.js`, `07-sprites.js` |
+| **Super riscritte** (tranne Arcobaleno): Cannonata (Forza), Boomerang (Abilità), Zig-Zag (Velocità), Radici (Tattica) | `11-actions.js`, `14-match-flow.js`, `15-render.js`, `42-supervid.js` |
+| Comandi da PC (WASD, Spazio, E) e versione CrazyGames in inglese | `17b-kbhud.js`, `00-i18n.js` |
+| Protocollo online NETV 9: le versioni vecchie non si mischiano con la 2.0 | `30-net.js` |
+
 ## Dashboard
 
 `dashboard.html` (online su `/Smashduo/dashboard.html`): giocatori online in tempo reale (presenza del canale `sd-lobby`, divisi tra menu, partita online, contro la CPU e spettatori), grafico dell'ultima ora, giocatori totali/nuovi/attivi, partite al giorno, orari di gioco, modalità, leghe e classifica.

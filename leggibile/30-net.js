@@ -6,7 +6,7 @@
    si aspetta. Ogni 2 secondi si confronta un hash dello stato per scoprire subito eventuali desync.
    Chi esce durante la partita viene sostituito dalla CPU in un passo concordato da tutti.
    Prima della partita c'è la lobby, gestita dall'host. Trasporto: Supabase Realtime (broadcast). */
-const NETV = 7,
+const NETV = 9,
   NETD = 10,
   NETB = 4,
   NET_TIMEOUT = 7000,
@@ -146,6 +146,7 @@ async function netHost(room, label, fmt = "1v1", opt = {}) {
     slots: [null, null, null, null],
     seen: {},
     quick: !!opt.quick,
+    rk: !!opt.rk,
     code: opt.code || "",
     t0: performance.now(),
   };
@@ -265,7 +266,8 @@ function autoStartCheck() {
     NET.fmt === "2v2" &&
     NET.quick &&
     !NET.autoT &&
-    (n === 4 || (n >= 2 && performance.now() - NET.t0 > 45000 && teamsOk()))
+    (n === 4 ||
+      (!NET.rk && n >= 2 && performance.now() - NET.t0 > 45000 && teamsOk()))
   )
     NET.autoT = setTimeout(
       () => {
@@ -278,7 +280,10 @@ function autoStartCheck() {
 /* almeno un giocatore vero per squadra; nella rapida, dopo 45 s, va bene anche un gruppo di amici contro la CPU */
 const teamsOk = () =>
   (!!(NET.slots[0] || NET.slots[1]) && !!(NET.slots[2] || NET.slots[3])) ||
-  (NET.quick && humansIn(NET.slots) >= 2 && performance.now() - NET.t0 > 45000);
+  (NET.quick &&
+    !NET.rk &&
+    humansIn(NET.slots) >= 2 &&
+    performance.now() - NET.t0 > 45000);
 function lobbyMove(to) {
   if (NET.host) {
     const me = NET.slots.findIndex((c) => c && c.id === myNetId);
@@ -770,7 +775,10 @@ function netStart(g) {
   $("#pauseOv").classList.remove("on");
   $("#endOv").classList.remove("on");
   showPop(null);
-  playMusic("match");
+  if (GM.net && !GM.net.spec) {
+    musicPause();
+    ostPreload();
+  } else playMusic("match");
   SFX.whistle();
   showVS(g);
 }
@@ -1289,6 +1297,41 @@ async function quick2() {
     );
   }
 }
+/* v1.8 Ranked 2v2: solo giocatori veri, stanze separate dalla rapida; si parte solo quando siete in 4 (niente CPU, si aspetta) */
+async function quickR() {
+  mmShow("2v2");
+  try {
+    netReset();
+    NET.st = "mm";
+    onlineMsg("Cerco una Ranked 2v2…");
+    const { data, error } = await ON.sb.rpc("mm2_find_ranked", {
+      p_rating: S.prof.rating,
+    });
+    if (error) throw error;
+    if (data.host) {
+      await netHost(data.room, "Ranked 2v2: aspetto altri giocatori…", "2v2", {
+        quick: true,
+        rk: true,
+      });
+      NET.mm2 = true;
+      NET.pingT = setInterval(
+        () =>
+          ON.sb.rpc("mm2_ping", { p_room: NET.room }).then(
+            () => {},
+            () => {},
+          ),
+        15000,
+      );
+      onlineMsg("Ranked 2v2: si parte quando siete in 4 giocatori veri.");
+    } else {
+      await netJoin(data.room);
+      NET.mm2 = true;
+    }
+  } catch (e) {
+    netReset();
+    mmFail("Errore: " + (e.message || e));
+  }
+}
 /* lobby: due squadre da due posti. Tocchi un posto vuoto per spostarti */
 function renderLobby() {
   const el = $("#lobby");
@@ -1357,10 +1400,15 @@ document.addEventListener("visibilitychange", () => {
       fmt: NET.fmt,
       code: NET.code,
       quick: NET.quick,
+      rk: NET.rk,
       label: NET.label,
       mm2: NET.mm2,
     };
-    netHost(room, keep.label, keep.fmt, { code: keep.code, quick: keep.quick })
+    netHost(room, keep.label, keep.fmt, {
+      code: keep.code,
+      quick: keep.quick,
+      rk: keep.rk,
+    })
       .then(() => {
         NET.slots = keep.slots;
         NET.mm2 = keep.mm2;

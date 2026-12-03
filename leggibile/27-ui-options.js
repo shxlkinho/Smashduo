@@ -14,7 +14,7 @@ function renderOpts() {
       "Lobby: Fischi in Spiaggia · Partita: Sfida in Do minore e Salto nel Sole, alternati",
     ) +
     T("vib", "Vibrazione", "Sulle schiacciate, se il telefono la supporta") +
-    `<div class="opt"><p>Lingua<small>La lingua del gioco</small></p><div class="seg" id="segLg"></div></div><div class="opt wide"><p>Orientamento<small>Il gioco resta sempre in orizzontale. Se col telefono girato lo vedi capovolto, scegli "Capovolto"</small></p><div class="seg" id="segFl"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div>`;
+    `<div class="opt"><p>Lingua<small>La lingua del gioco</small></p><div class="seg" id="segLg"></div></div><div class="opt wide"><p>Orientamento<small>Il gioco resta sempre in orizzontale. Se col telefono girato lo vedi capovolto, scegli "Capovolto"</small></p><div class="seg" id="segFl"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div><div class="opt"><p>Privacy<small>Come vengono usati i tuoi dati</small></p><a class="btn dark sm" href="https://shxlkinho.github.io/Smashduo/privacy.html" target="_blank" rel="noopener">Apri</a></div>`;
   $$("#optsBody .tog").forEach(
     (b) =>
       (b.onclick = () => {

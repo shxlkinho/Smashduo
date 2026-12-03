@@ -23,17 +23,14 @@ function update(dt) {
     b.z = p.z;
     b.vx = b.vy = b.vz = 0;
     b.trail.length = 0;
-    if (isHuman(p) && p.in.hold && p.in.hold.L > 0.2)
-      c.tg = aimTarget(p, p.in.hold.ax, p.in.hold.ay);
+    // v1.8: durante la super la direzione è bloccata (scelta al momento dell'attivazione)
     if (op.plan === "receive" && c.tg && c.t < 0.45)
       op.dp = { x: c.tg.x, z: c.tg.z };
     if (c.t >= c.dur) {
       GM.cine = null;
       GM.cineGo = true;
-      GM.cineTg = isHuman(p) ? null : c.tg;
-      const aim =
-        isHuman(p) && p.in.hold && p.in.hold.L > 0.2 ? p.in.hold : c.aim;
-      doSpike(p, aim, c.q);
+      GM.cineTg = c.tg;
+      doSpike(p, null, c.q);
       GM.cineGo = false;
       GM.cineTg = null;
       if (p.in) p.in.press = false;
@@ -81,6 +78,9 @@ function update(dt) {
         const s = tm.side;
         p.x = s < 0 ? clamp(p.x, -11, -0.35) : clamp(p.x, 0.35, 11);
         p.z = clamp(p.z, -6, 6);
+      } else if (p.root > 0) {
+        p.root -= dt;
+        steer(p, 0, 0, dt);
       } else if (
         GM.state === "point" ||
         GM.state === "end" ||
@@ -203,16 +203,25 @@ function updBall(dt, dead) {
         if (op.des) op.des.react = Math.max(op.des.react, 0.14);
       }
     }
-    if (f.type === "tattica" && !f.done && f.t > f.T * 0.4) splitBall(b, f);
-    if (f.type === "velocita" && b.ng && f.t >= f.t1) {
-      f.dived = 1;
-      const d2 = hyp(f.tg.x - b.x, f.tg.z - b.z, b.y);
-      launch(b, f.tg, clamp(d2 / 18, 0.32, 0.55));
-      SFX.spike();
+    if (f.type === "velocita" && f.zz < 2 && f.t > f.T * (f.zz ? 0.66 : 0.33)) {
+      f.zz++;
+      f.az = -f.az;
+      const Tr = Math.max(0.12, f.T - f.t);
+      launch(b, { x: f.tg.x, y: 0, z: f.tg.z }, Tr, f.az);
       SFX.split();
-      GM.shake = 0.2;
-      const op = GM.teams[b.x < 0 ? 0 : 1];
-      if (op.des) op.des.react = Math.max(op.des.react, 0.1);
+      for (let i = 0; i < 8; i++)
+        GM.parts.push({
+          x: b.x,
+          y: b.y,
+          z: b.z,
+          vx: rnd(-2, 2),
+          vy: rnd(-1, 2),
+          vz: rnd(-2, 2),
+          life: rnd(0.2, 0.4),
+          t: 0,
+          col: "#7fe7ff",
+          r: rnd(0.06, 0.12),
+        });
     }
   }
   if (!dead && !b.dead) {
@@ -289,9 +298,11 @@ function updBall(dt, dead) {
         const pr =
           b.fx && b.fx.fool && GM.decoy && tm !== GM.teams[b.lastTeam]
             ? GM.decoy.tg
-            : b.fx && b.fx.type === "velocita" && b.ng
+            : b.fx && b.fx.type === "velocita" && b.fx.t > b.fx.T * 0.5
               ? b.fx.tg
-              : simulate(b, 1);
+              : b.fx && b.fx.type === "abilita" && b.fx.t < b.fx.T * 0.55
+                ? simulate(Object.assign({}, b, { az: 0 }), 1)
+                : simulate(b, 1);
         tm.dp = { x: pr.x, z: pr.z };
       }
     if (GM.predT <= 0) GM.predT = 0.1;

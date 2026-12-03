@@ -165,25 +165,29 @@ function startMatch() {
     false,
   );
 }
-function startRanked() {
+function startRanked(f = "2v2") {
   if (!S.me) {
     toast("Per le Ranked serve il tuo giocatore: crealo adesso.");
     openCreate();
     return;
   }
-  const r = S.prof.rating,
-    diff = r < 1450 ? 1 : 2;
-  const pool = CH.map((c) => c.id).sort(() => Math.random() - 0.5);
-  const own = COURTS.filter((c) => S.courts.includes(c.id));
-  withTut(() =>
-    beginMatch(
-      ["me", pool[0], pool[1], pool[2]],
-      own[Math.floor(Math.random() * own.length)],
-      0,
-      diff,
-      2,
-      true,
-    ),
+  if (ON.state !== "on" || !ON.user || !ON.sb) {
+    toast(
+      "Le Ranked si giocano online contro altri giocatori: collegati a internet e riprova.",
+    );
+    return;
+  }
+  if (NET.st !== "idle" && NET.st !== "done") {
+    toast("Prima esci dalla stanza");
+    return;
+  }
+  /* 1v1: due giocatori veri, ognuno con un compagno CPU (stessa coda dell'Online 1v1); 2v2: solo giocatori veri */ withTut(
+    () => {
+      if (f === "1v1") {
+        ONTAB = "1v1";
+        quick1();
+      } else quickR();
+    },
   );
 }
 function showTut(cb) {

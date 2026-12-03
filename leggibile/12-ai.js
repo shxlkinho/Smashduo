@@ -115,11 +115,14 @@ function aiTouch(p) {
   if (tm.plan === "receive") {
     if (b.vy < 0 && reachOK(p, b, 0.15, 1.9, m)) {
       if (forzaIn(p)) {
-        if (R() < (p.t === 1 ? [0.3, 0.42, 0.55][GM.diff] : 0.42)) {
-          doPass(p, 0);
-          floatTxt("PRESA!", p, "#3ddc84");
+        const r = R(),
+          ok = p.t === 1 ? [0.2, 0.28, 0.38][GM.diff] : 0.28;
+        if (r < ok) {
+          doPass(p, 1);
+          floatTxt("CANNONATA PARATA!", p, "#3ddc84");
           scoreEv(p, "parata");
-        } else knockBack(p);
+        } else if (r < ok + 0.3) popUp(p);
+        else knockBack(p);
       } else if (superIn(p)) {
         if (R() < (p.t === 1 ? [0.35, 0.45, 0.58][GM.diff] : 0.45)) {
           doPass(p, 0);

@@ -6,38 +6,47 @@ const TSTEPS = [
   {
     k: "move",
     t: "Muovi il joystick a sinistra (da PC: WASD o frecce) per spostarti sulla sabbia.",
+    pc: "Usa W A S D (o le frecce) per spostarti sulla sabbia.",
   },
   {
     k: "pass",
     t: "Arriva la battuta: vai sull'anello del tuo colore e premi il tasto quando la palla scende. È il bagher.",
+    pc: "Arriva la battuta: vai sull'anello del tuo colore e premi SPAZIO quando la palla scende. È il bagher.",
   },
   {
     k: "spike",
     t: "Dopo il bagher il compagno alza per te: premi per saltare, la schiacciata parte da sola quando arrivi alla palla.",
+    pc: "Dopo il bagher il compagno alza per te: premi SPAZIO per saltare, la schiacciata parte da sola quando arrivi alla palla.",
   },
   {
     k: "aim",
     t: "Mira: tieni premuto il tasto e trascina verso un angolo del campo, poi lascia quando sei in aria. La croce rossa è dove va la palla.",
+    pc: "Mira: tieni premuto SPAZIO e intanto premi una direzione (W A S D) verso un angolo del campo, poi lascia SPAZIO quando sei in aria. La croce rossa è dove va la palla.",
   },
   {
     k: "set",
     t: "Ora la battuta va al compagno: quando ti passa la palla premi per l'alzata.",
+    pc: "Ora la battuta va al compagno: quando ti passa la palla premi SPAZIO per l'alzata.",
   },
   {
     k: "block",
     t: "Muro: quando l'avversario salta per schiacciare, corri sotto rete e premi.",
+    pc: "Muro: quando l'avversario salta per schiacciare, corri sotto rete e premi SPAZIO.",
   },
   {
     k: "dive",
     t: "Tuffo: la palla arriva lontana. Non correre: premi quando scende e ti tuffi.",
+    pc: "Tuffo: la palla arriva lontana. Non correre: premi SPAZIO quando scende e ti tuffi.",
   },
   {
     k: "super",
     t: "Super: il cerchio SUPER è pieno e il tuo giocatore brilla. Usa il tasto SUPER (accanto al mirino) per schiacciare: tocca o trascina per mirare (da PC: E, poi schiaccia).",
+    pc: "Super: il tasto E si è illuminato. Premi E per caricare la super, poi SPAZIO per schiacciare (tieni una direzione per mirare).",
   },
   {
     k: "serve",
     t: "Battuta: premi per lanciare la palla in alto e ripremi quando è al punto più alto. Trascina per mirare.",
+    pc: "Battuta: premi SPAZIO per lanciare la palla in alto e ripremi quando è al punto più alto. Tieni premuta una direzione per mirare.",
   },
 ];
 const TREW = 300;
@@ -83,7 +92,7 @@ function trShow() {
     const s = TSTEPS[T.step];
     $("#trStep").textContent =
       "Tutorial · " + (T.step + 1) + "/" + TSTEPS.length;
-    $("#trTxt").textContent = s.t;
+    $("#trTxt").textContent = kbOn() && s.pc ? s.pc : s.t;
     $("#trBtns").innerHTML =
       '<button class="btn dark" id="trSkip">Salta passo</button><button class="btn red" id="trQuit">Esci</button>';
     T.mv = 0;

@@ -24,26 +24,29 @@ function doShot(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball;registerTouch(p);con
 function doSpike(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p);const sup=GM.mode==='play'&&(GM.cineGo||wantSuper(p));if(sup&&!GM.cineGo){startCine(p,aim,q,d);return}registerTouch(p);
  let tg;if(aim)tg=aimTarget(p,aim.ax,aim.ay);else if(GM.cineTg)tg={...GM.cineTg};else{tg=aiTarget(p);const e=isHuman(p)?p.err*.5:d.err*(1+(6-p.ch.st.tec)*.12);tg.x+=rr(-e,e);tg.z+=rr(-e,e)}tg.y=0;
  const chain=b.chain==null?1:b.chain;let speed=p.pow*[.6,.9,1.25][q]*(isHuman(p)?1:d.pow)*chain,fx=null;if(q===2&&chain>=1&&isHuman(p)&&!sup)floatTxt('FORZA MAX!',p,'#ffd400');if(q===0){tg.x+=rr(-1,1);tg.z+=rr(-1,1)}
- if(sup){p.meter=0;if(isHuman(p))p.in.armed=false;const ty=p.ch.cls;fx={type:ty,t:0,tg:{x:tg.x,z:tg.z}};if(p===GM.ctrl&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.35;if(ty==='velocita')speed*=1.1;if(ty==='abilita')speed*=1.05;if(ty==='versatile'){speed*=1.12;fx.sw=.55;fx.go=R()<.65}if(ty==='tattica')speed*=1.1;GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
+ if(sup){p.meter=0;if(isHuman(p))p.in.armed=false;const ty=p.ch.cls;fx={type:ty,t:0,tg:{x:tg.x,z:tg.z}};if(p===GM.ctrl&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.5;if(ty==='velocita')speed*=1.33;if(ty==='abilita')speed*=1.2;if(ty==='versatile'){speed*=1.12;fx.sw=.55;fx.go=R()<.65}if(ty==='tattica'){speed*=1.08;rootOpp(p.t,.6)}GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
  const dist=hyp(tg.x-b.x,tg.y-b.y,tg.z-b.z);let T=clearNet(b,tg,dist/speed,.32);launch(b,tg,T);b.fx=fx;b.q=q;qFb(p,q);
- if(fx){fx.T=T;if(fx.sw)fx.alt=rainbowAlt(tg);if(fx.type==='tattica')fx.alt=decoyTarget(tg);
-  if(fx.type==='abilita'){const az=(tg.z>0?-1:1)*rr(5,7);launch(b,tg,T,az)}
-  if(fx.type==='velocita'){const wp={x:lerp(b.x,tg.x,.62),z:lerp(b.z,tg.z,.62),y:Math.max(b.y,NET_H+.9)};const v1=speed*1.5,d1=hyp(wp.x-b.x,wp.y-b.y,wp.z-b.z);b.vx=(wp.x-b.x)/d1*v1;b.vy=(wp.y-b.y)/d1*v1;b.vz=(wp.z-b.z)/d1*v1;b.ng=true;fx.t1=d1/v1;fx.tg=tg;fx.T=fx.t1+.35}}
+ if(fx){fx.T=T;if(fx.sw)fx.alt=rainbowAlt(tg);
+  /* v2.0 Boomerang: la palla parte verso l'esterno (sembra fuori) e rientra sulla riga laterale */
+  if(fx.type==='abilita'){const az=(tg.z>=0?1:-1)*rr(11,13);T*=1.12;fx.T=T;launch(b,tg,T,az)}
+  /* v2.0 Zig-Zag: velocissima, cambia lato due volte in volo (a 1/3 e 2/3) e atterra sempre sul punto scelto */
+  if(fx.type==='velocita'){fx.zz=0;fx.az=(R()<.5?1:-1)*rr(9,11);launch(b,tg,T,fx.az)}}
  setPose(p,'spike',.3);SFX.spike();vib(25);GM.shake=Math.max(GM.shake,.14);afterHit(p,'spike',tg);if(p===GM.ctrl)trEv(sup?'super':aim?'aim':'spike',q)}
 /* la super è di ogni personaggio: si carica toccando la palla e facendo punti, e si usa solo se si vuole */
 function wantSuper(p){if(p.meter<100)return false;if(isHuman(p))return p.in.armed;const my=GM.teams[p.t],op=GM.teams[1-p.t];return R()<(lateGame()?.8:.45)}
 /* super: parte la scena (schermo scuro, primo piano, salto con aura) mentre gli altri si muovono */
 function startCine(p,aim,q,d){const tm=GM.teams[p.t],op=GM.teams[1-p.t];let tg;
  if(aim)tg=aimTarget(p,aim.ax,aim.ay);else tg=superTarget(p);tg.y=0;
+ if(p.ch.cls==='forza'){const v=cannonVictim(op,tg);if(v){tg={x:v.x+rr(-.25,.25),z:v.z+rr(-.25,.25),y:0};GM.cannonV=v}}
  GM.cine={p,aim,q,t:0,dur:GM.net?1.6:p.t===0?1.25:1.8,y1:Math.max(p.y,.9)+.85,tg};
- const zone={x:tg.x+rr(-1.5,1.5),z:clamp(tg.z+rr(-1.5,1.5),-4,4)};GM.cine.zone=zone;op.plan='receive';op.dp={x:zone.x,z:zone.z};let best=null,bt=1e9;for(const o of op.p){if(o.knock>0)continue;const dd=hyp(o.x-zone.x,o.z-zone.z)/o.spd;if(dd<bt){bt=dd;best=o}}if(best){op.des=best;best.react=.35}
+ const zone=p.ch.cls==='forza'?{x:tg.x,z:tg.z}:{x:tg.x+rr(-1.5,1.5),z:clamp(tg.z+rr(-1.5,1.5),-4,4)};GM.cine.zone=zone;op.plan='receive';op.dp={x:zone.x,z:zone.z};let best=null,bt=1e9;for(const o of op.p){if(o.knock>0)continue;const dd=hyp(o.x-zone.x,o.z-zone.z)/o.spd;if(dd<bt){bt=dd;best=o}}if(best){op.des=best;best.react=.35}
  for(const o of op.p)o.triedBlock=false;tm.des=p;tm.plan='attack';if(typeof showPop==='function')showPop(null);SFX.super();vib(60);GM.shake=.15}
 /* super: mira dove i difensori sono più lontani, vicino a righe e angoli */
 function superTarget(p){const op=GM.teams[1-p.t],s=-GM.teams[p.t].side;let best=null,bs=-1;
  for(const x of [2.6,5,7.6])for(const z of [-3.7,-1.8,0,1.8,3.7]){const tx=s*x;let dm=1e9;for(const o of op.p)dm=Math.min(dm,hyp(o.x-tx,o.z-z));const sc=dm+(Math.abs(z)>3?.6:0)+(x>7?.5:0)+R()*.8;if(sc>bs){bs=sc;best={x:tx,z}}}
  const e=isHuman(p)?.2:.45;return{x:best.x+rr(-e,e),z:clamp(best.z+rr(-e,e),-4.1,4.1),y:0}}
 /* ricevere una super è difficile: serve un tocco perfetto, altrimenti la palla schizza via (punto per chi attacca) */
-function superIn(p){const b=GM.ball;return !!(b.fx&&b.lastTeam!==p.t&&b.fx.type!=='forza'&&b.fx.type!=='tattica')}
+function superIn(p){const b=GM.ball;return !!(b.fx&&b.lastTeam!==p.t&&b.fx.type!=='forza')}
 /* Arcobaleno: secondo punto possibile, sempre nella stessa metà campo e raggiungibile (2,6-3,4 m di lato) */
 function rainbowAlt(tg){const s=sgn(tg.x);return{x:s*clamp(Math.abs(tg.x)+rr(-1.2,1.2),1.6,7.6),z:clamp(tg.z+(tg.z>0?-1:1)*rr(2.6,3.4),-3.9,3.9)}}
 function deflect(p,txt='Respinta!'){const b=GM.ball,tm=GM.teams[p.t];registerTouch(p);tm.touches=3;b.fx=null;b.vx=tm.side*rr(2.5,6);b.vy=rr(3,6.5);b.vz=sgn(rr(-1,1))*rr(2.5,7);b.q=0;b.kind='deflect';floatTxt(txt,p,'#ff8a8a');SFX.set();GM.shake=.2;tm.plan='defend';tm.des=null;setPose(p,'bump',.4)}
@@ -56,6 +59,12 @@ function blockHit(p,q){if(GM.ball.fx&&!(q===2&&R()<.45)){const b=GM.ball,s=GM.te
  if(q===2){b.x=-s*.45;b.vx=-s*rr(2.2,7.5);b.vy=rr(-4,1.8);b.vz=rr(-4.2,4.2);b.kind='block';b.q=2;floatTxt('MURO!',p,'#ff3d3d');scoreEv(p,'muro');SFX.spike();GM.shake=.25;afterHit(p,'block',{x:-s*3,z:b.z,y:0})}
  else if(R()<.16){b.x=s*.45;b.vx=s*rr(1,3);b.vy=rr(3.5,5.5);b.vz=sgn(rr(-1,1))*rr(5.5,8);b.q=0;b.lastTeam=p.t;tm.touches=3;floatTxt('Mani fuori!',p,'#ff8a1f');SFX.set();tm.plan='defend';tm.des=null}
  else{b.x=s*.45;b.vx=s*rr(.8,4.4);b.vy=rr(2.6,6);b.vz=rr(-3.2,3.2);b.q=q;tm.touches=0;b.lastTeam=-1;floatTxt('Toccata!',p,'#4a9bff');scoreEv(p,'tocco');SFX.set();const pr=simulate(b,1);tm.plan='receive';tm.dp={x:pr.x,z:pr.z};const oth=tm.p.filter(x=>x!==p);tm.des=oth.length?nearest(oth,pr.x,pr.z):p;tm.des.react=.1}}
+/* v2.0 Cannonata: sceglie il difensore più vicino al punto mirato (o al punto migliore) */
+function cannonVictim(op,tg){let v=null,bd=1e9;for(const o of op.p){if(o.knock>0)continue;const d=hyp(o.x-tg.x,o.z-tg.z);if(d<bd){bd=d;v=o}}return v}
+/* v2.0 Radici: gli avversari restano bloccati sul posto per un attimo (possono ancora colpire la palla se arriva lì) */
+function rootOpp(t,sec){for(const o of GM.teams[1-t].p){o.root=sec;puff(o.x,o.z,10,'#3ddc84',1.4)}}
+/* v2.0 Cannonata presa con un bagher buono: la palla schizza in alto nel tuo campo e i compagni possono salvarla */
+function popUp(p){const b=GM.ball,tm=GM.teams[p.t];registerTouch(p);b.fx=null;b.vx=tm.side*rr(.6,1.6);b.vy=rr(7.5,9);b.vz=rr(-1.2,1.2);b.q=0;b.kind='pass';b.lastTeam=p.t;floatTxt('RESPINTA ALTA!',p,'#ffd400');SFX.set();GM.shake=.25;setPose(p,'bump',.4);tm.plan='set';const o=tm.p.filter(q=>q!==p&&q.knock<=0);tm.des=o.length?nearest(o,b.x+b.vx*1.6,b.z):p}
 function knockBack(p){const b=GM.ball,tm=GM.teams[p.t];p.knock=.9;p.vx=sgn(b.vx||tm.side)*7;p.vz=clamp(b.vz*.3,-3,3);setPose(p,'knock',.9);tm.des=null;floatTxt('KO!',p,'#ff3d5a');SFX.net();GM.shake=.3;vib(40)}
 /* quanto lontano si arriva senza tuffo: su una schiacciata devi essere quasi sotto la palla */
 function recvM(p,b,tt){if(tt!=='receive')return 1.6;if(b.fx)return .92;return b.kind==='spike'?.72:b.serve?1.05:1.4}

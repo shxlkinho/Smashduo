@@ -104,6 +104,7 @@ function setHumans() {
   const N = GM.net,
     live = N && !N.spec;
   GM.meT = live ? N.meS >> 1 : 0;
+  VFLIP = !!(live && GM.meT === 1);
   GM.meI = live ? N.meS & 1 : 0;
   for (const t of GM.teams) for (const p of t.p) p.in = null;
   if (GM.mode !== "play") return;
@@ -210,8 +211,8 @@ function newMatch(
     GM.state = "count";
     GM.timer = 0;
   }
-  GM.cd0 = GM.net ? 3.6 : 1;
-  {
+  GM.cd0 = GM.net ? 7.2 : 1;
+  /* online: VS (3,2 s) + scelta del campo (3,6 s) prima del 3-2-1 */ {
     const fd = document.getElementById("feed");
     if (fd) fd.innerHTML = "";
   }
@@ -282,6 +283,7 @@ function resetRally() {
         vz: 0,
         react: 0,
         knock: 0,
+        root: 0,
         dive: 0,
         block: false,
         spk: false,

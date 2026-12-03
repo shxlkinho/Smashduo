@@ -13,6 +13,8 @@ let LANG = (() => {
     const s = JSON.parse(localStorage.getItem("smashduo1") || "null");
     if (s && s.set && s.set.lang) return s.set.lang;
   } catch (e) {}
+  if (window.CG_BUILD)
+    return "en"; /* versione CrazyGames: si parte in inglese (si cambia dal menu) */
   const n = (
     (navigator.languages && navigator.languages[0]) ||
     navigator.language ||

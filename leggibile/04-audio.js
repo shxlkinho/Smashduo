@@ -4,7 +4,11 @@ const MUSIC = { menu: "", match: "" };
 /* v1.7: colonna sonora delle partite (stessa per tutti i campi). Suona con Web Audio: intro una volta, poi gira senza stacchi
    tra ls e le (secondi, punti trovati confrontando il suono). Per un campo diverso: COURT_OST.id={src,ls,le}. Senza file: musiche 8-bit */
 const OST_DEF = { src: "music/ost.mp3", ls: 13.119, le: 116.3596 };
-const COURT_OST = {};
+/* v1.8: Spiaggia e Neve hanno la loro musica. ls/le trovati confrontando le parti che si ripetono (sezione identica al 98-99%), g = volume pareggiato in LUFS */
+const COURT_OST = {
+  lido: { src: "music/beach.mp3", ls: 94.2472, le: 182.857, g: 0.38 },
+  neve: { src: "music/winter.mp3", ls: 25.587, le: 110.945, g: 0.68 },
+};
 const OST = { cache: {}, node: null, want: null, src: "" };
 function ostFor() {
   const id = typeof GM !== "undefined" && GM.court && GM.court.id;
@@ -35,7 +39,7 @@ function ostStart(o) {
   s.loopStart = o.ls;
   s.loopEnd = Math.min(o.le, s.buffer.duration);
   const g = AC.createGain();
-  g.gain.value = 0.6;
+  g.gain.value = o.g || 0.6;
   s.connect(g);
   g.connect(AC.destination);
   s.start();
@@ -71,6 +75,34 @@ function ostPlay() {
       });
   }
   return true;
+}
+/* v1.8: online la musica del campo parte solo dopo la scelta del campo (così non lo svela prima): intanto si scarica */
+function musicPause() {
+  ostStop();
+  if (musicEl) {
+    musicEl.pause();
+    musicEl = null;
+  }
+  if (typeof chipStop === "function") chipStop();
+}
+function ostPreload() {
+  if (!AC || location.protocol === "file:") return;
+  const o = ostFor();
+  if (OST.cache[o.src] !== undefined) return;
+  OST.cache[o.src] = null;
+  fetch(o.src)
+    .then((r) => {
+      if (!r.ok) throw 0;
+      return r.arrayBuffer();
+    })
+    .then((a) => new Promise((ok, ko) => AC.decodeAudioData(a, ok, ko)))
+    .then((b) => {
+      OST.cache[o.src] = b;
+      if (OST.want && OST.want.src === o.src && S.set.music) ostStart(o);
+    })
+    .catch(() => {
+      OST.cache[o.src] = false;
+    });
 }
 let AC = null,
   MG = null,

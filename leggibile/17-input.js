@@ -268,6 +268,11 @@ function sampleLocal() {
   RAW.press = 0;
   RAW.rel = null;
   RAW.arm = 0;
+  if (VFLIP) {
+    e.jx = -e.jx;
+    if (e.h) e.h[0] = -e.h[0];
+    if (e.r) e.r = Object.assign({}, e.r, { ax: -e.r.ax });
+  }
   return e;
 }
 /* Rigioca una partita registrata (stesso seed + stessi input = stessa partita) */

@@ -3,14 +3,15 @@
    super, l'avversario legge l'indizio e la para. Serve a far capire cosa fa ogni tipo di personaggio prima di sceglierlo.
    Da v1.6 si gioca solo con il proprio giocatore: chi apre il gioco per la prima volta vede il messaggio di benvenuto. */
 const SVHINT = {
-  forza: "Indizio: il mirino rosso dove cadrà",
-  abilita: "Indizio: l'ombra viola resta sempre visibile",
+  forza: "Indizio: il mirino rosso è su chi deve pararla",
+  abilita: "Indizio: il cerchio viola compare dove rientra",
   velocita: "Indizio: il punto d'impatto azzurro",
   versatile: "Indizio: due cerchi, cade su uno dei due",
-  tattica: "Indizio: solo la palla vera ha l'ombra",
+  tattica: "Indizio: le radici verdi durano poco, poi corri",
 };
 const SVL = {};
 function superVid(cv, cls) {
+  if (!cv) return;
   cv.dataset.cls = cls;
   if (SVL[cv.id]) return;
   const BW = 176,
@@ -65,18 +66,18 @@ function svDraw(c, W, H, cls, t) {
   /* tempi: 0-.7 salto con aura, .7 colpo, poi volo; la parata a tL; poi la palla torna su */
   const tH = 0.7,
     tL = {
-      forza: 1.02,
-      abilita: 1.75,
-      velocita: 1.5,
+      forza: 0.98,
+      abilita: 1.8,
+      velocita: 1.3,
       versatile: 1.7,
       tattica: 1.7,
     }[cls],
     tgt = {
-      forza: 132,
-      abilita: 130,
+      forza: 150,
+      abilita: 132,
       velocita: 146,
       versatile: 150,
-      tattica: 150,
+      tattica: 126,
     }[cls],
     alt = cls === "versatile" ? 122 : cls === "tattica" ? 120 : 0;
   const ell = (x, y, rw, rh, cc, f) => {
@@ -133,21 +134,19 @@ function svDraw(c, W, H, cls, t) {
   ];
   if (t >= tH && t < tL) {
     const y0 = G - SH - 20 - 2;
-    if (cls === "forza") [bx, by] = arc(ax + 6, y0, tgt, 2);
-    else if (cls === "abilita") {
-      [bx, by] = arc(ax + 6, y0, tgt, 14);
-      vis = !(k > 0.3 && k < 0.75);
+    if (cls === "forza") {
+      bx = lerp(ax + 6, tgt, k);
+      by = lerp(y0, G - 16, k);
+    } else if (cls === "abilita") {
+      const q = k < 0.62 ? k / 0.62 : 1 - ((k - 0.62) / 0.38) * 0.55;
+      bx = lerp(ax + 6, 172, q) - (k > 0.62 ? 0 : 0);
+      if (k > 0.62) bx = lerp(172, tgt, (k - 0.62) / 0.38);
+      by = lerp(y0, G - 3, k) - Math.sin(k * Math.PI) * 14;
     } else if (cls === "velocita") {
-      const k1 = 0.62;
-      if (k < k1) {
-        const q = k / k1;
-        bx = lerp(ax + 6, 128, q);
-        by = lerp(y0, 10, q);
-      } else {
-        const q = (k - k1) / (1 - k1);
-        bx = lerp(128, tgt, q);
-        by = lerp(10, G - 3, q * q);
-      }
+      bx = lerp(ax + 6, tgt, k);
+      by =
+        lerp(y0, G - 3, k) +
+        (k < 0.33 ? -1 : k < 0.66 ? 1 : -1) * Math.sin(k * 3 * Math.PI) * 9;
     } else if (cls === "versatile") {
       const q = k;
       bx =
@@ -157,10 +156,6 @@ function svDraw(c, W, H, cls, t) {
       by = lerp(y0, G - 3, q) - Math.sin(q * Math.PI) * 16;
     } else {
       [bx, by] = arc(ax + 6, y0, tgt, 16);
-      if (k > 0.45) {
-        const q = (k - 0.45) / 0.55;
-        dec = [lerp(lerp(ax + 6, tgt, 0.45), alt, q), by];
-      }
     }
   } else if (t >= tL) {
     const q = Math.min(1, (t - tL) / 0.9);
@@ -169,8 +164,23 @@ function svDraw(c, W, H, cls, t) {
   }
   /* indizi a terra */
   if (t < tL) {
-    if (cls === "forza" && t > 0.15) cross(tgt, "#ff3d3d");
-    if (cls === "velocita" && k > 0.62) cross(tgt, "#7fe7ff");
+    if (cls === "forza" && t > 0.15) cross(tgt + 4, "#ff3d3d");
+    if (cls === "velocita" && k > 0.5) cross(tgt, "#7fe7ff");
+    if (cls === "abilita" && k > 0.45)
+      ["#b25cff", "#e2b8ff"].forEach((cc, i) =>
+        ell(tgt, G + 3, 9 - i * 4, 2.6 - i, cc),
+      );
+    if (cls === "tattica" && t >= tH && t < tH + 0.6) {
+      for (let i = 0; i < 5; i++) {
+        c.fillStyle = i % 2 ? "#1f8a4c" : "#3ddc84";
+        c.fillRect(
+          156 + i * 3 - 6,
+          G - 4 - ((i * 7 + Math.floor(t * 20)) % 5),
+          2,
+          6,
+        );
+      }
+    }
     if (cls === "versatile" && t >= tH) {
       rainbow(alt);
       rainbow(tgt);
@@ -178,29 +188,21 @@ function svDraw(c, W, H, cls, t) {
   }
   if (t >= tH && t < tL) {
     if (shadow)
-      ell(
-        bx,
-        G + 3,
-        3 + (by / G) * 1.5,
-        1.2,
-        cls === "abilita" && !vis ? "rgba(80,20,120,.75)" : "rgba(10,12,20,.4)",
-        true,
-      );
-    if (cls === "abilita" && !vis)
-      ell(bx, G + 3, 7 + Math.sin(t * 16), 2.2, "#b25cff");
+      ell(bx, G + 3, 3 + (by / G) * 1.5, 1.2, "rgba(10,12,20,.4)", true);
   }
   /* difensore: legge l'indizio e va sul punto */
-  const dStart = 150,
+  const dStart = cls === "forza" ? tgt + 5 : cls === "tattica" ? 156 : 150,
     dGo =
       cls === "forza"
-        ? 0.2
+        ? 9
         : cls === "velocita"
-          ? tH + (tL - tH) * 0.62
+          ? tH + (tL - tH) * 0.5
           : cls === "abilita"
-            ? tH
-            : tH + (tL - tH) * 0.5,
-    d0 =
-      cls === "versatile" || cls === "tattica" ? (alt + tgt) / 2 + 6 : dStart,
+            ? tH + (tL - tH) * 0.45
+            : cls === "tattica"
+              ? tH + 0.6
+              : tH + (tL - tH) * 0.5,
+    d0 = cls === "versatile" ? (alt + tgt) / 2 + 6 : dStart,
     dx = t < dGo ? d0 : lerp(d0, tgt + 5, clamp((t - dGo) / 0.3, 0, 1));
   const dpose =
     t >= tL - 0.08 && t < tL + 0.35

@@ -6,9 +6,9 @@
    che fa la "colombella" da un campo all'altro. Se non tocchi niente per un po', il cielo passa da tramonto a notte,
    alba e giorno, a intervalli fissi. Tutto è solo grafica: non tocca la logica della partita. */
 const LMODES = {
-  online: { n: "Online", art: "online", f: ["1v1", "2v2"] },
-  ranked: { n: "Ranked", art: "ranked", f: ["2v2"] },
-  libera: { n: "Partita libera", art: "play", f: ["2v2", "3v3"] },
+  online: { n: "Free Match", art: "online", f: ["1v1", "2v2"] },
+  ranked: { n: "Ranked", art: "ranked", f: ["1v1", "2v2"] },
+  libera: { n: "Free Match", art: "play", f: ["2v2", "3v3"] },
   train: { n: "Allenamento", art: "train", f: ["solo"] },
 };
 const FMTN = {
@@ -275,15 +275,20 @@ function lobbyRefresh() {
     M = LMODES[L.m];
   $("#lModeName").textContent = M.n;
   $("#lModeSub").textContent = FMTN[L.f];
-  $("#lFmt").textContent = FMTN[L.f];
-  $("#lFmt").disabled = M.f.length < 2;
-  $("#lFmt").style.opacity = M.f.length < 2 ? 0.6 : 1;
+  {
+    const n = $("#lNet"),
+      on = L.m === "online" || L.m === "ranked";
+    n.className = "lnet " + (on ? "on" : L.m === "libera" ? "bot" : "off");
+    n.textContent = on
+      ? "● Online"
+      : L.m === "libera"
+        ? "Offline · contro bot"
+        : "Offline";
+  }
   const art = $("#lModeArt");
   art.dataset.art = M.art;
   requestAnimationFrame(() => modeArt(art));
-  $$("#modes .mode").forEach((m) =>
-    m.classList.toggle("sel", m.dataset.mode === L.m),
-  );
+  if (typeof mpMark === "function") mpMark();
   $$("#modes .fchips button").forEach((b) =>
     b.classList.toggle("on", b.dataset.mode === L.m && b.dataset.f === L.f),
   );
@@ -365,6 +370,7 @@ function lobbySelect(m, f) {
 }
 function lobbySheet(on) {
   LB.sheet = on;
+  if (on && typeof mpOpen === "function") mpOpen();
   $("#lSheet").classList.toggle("on", on);
   $("#lHint").style.opacity = on ? 0 : 1;
   if (on) requestAnimationFrame(() => $$("#modes canvas").forEach(modeArt));
@@ -397,7 +403,7 @@ function lobbyReady() {
     }
     ONTAB = L.f;
     L.f === "2v2" ? quick2() : quick1();
-  } else if (L.m === "ranked") startRanked();
+  } else if (L.m === "ranked") startRanked(L.f);
   else if (L.m === "libera") {
     const n = L.f === "3v3" ? 3 : 2;
     SEL.n = n;
@@ -422,11 +428,8 @@ $("#lMode").onclick = (e) => {
 };
 $("#lFmt").onclick = (e) => {
   e.stopPropagation();
-  const L = lobbyMode(),
-    F = LMODES[L.m].f;
-  if (F.length < 2) return;
   SFX.click();
-  lobbySelect(L.m, F[(F.indexOf(L.f) + 1) % F.length]);
+  lobbySheet(true);
 };
 $("#lEmote").onclick = (e) => {
   e.stopPropagation();
@@ -1101,7 +1104,7 @@ function lobbyFrame(now) {
       drawFig(x2, s.ch, s.sk, p.x, p.foot, f, a, p.face);
       x2.restore();
       x2.fillStyle = "#fff";
-      x2.font = `700 ${Math.round(f * 14)}px "Pixelify Sans",monospace`;
+      x2.font = `700 ${Math.round(f * 14)}px "Jersey 10",monospace`;
       x2.textAlign = "center";
       x2.fillText("?", p.x, p.foot - f * 22);
       return;
@@ -1116,7 +1119,7 @@ function lobbyFrame(now) {
   // nome del momento del giorno quando cambia
   if (K.k > 0 && K.k < 1) {
     x2.globalAlpha = Math.sin(K.k * Math.PI);
-    x2.font = '700 13px "Pixelify Sans",monospace';
+    x2.font = '700 13px "Jersey 10",monospace';
     x2.textAlign = "center";
     x2.fillStyle = "#000";
     x2.fillText(K.name.toUpperCase(), W / 2 + 1, H * 0.2 + 1);

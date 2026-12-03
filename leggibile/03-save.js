@@ -46,7 +46,7 @@ S.set.assist = 0;
     S.coins += back;
     S.refundMsg = back;
   }
-  ["lido", "olimpia"].forEach((id) => {
+  ["lido", "olimpia", "neve"].forEach((id) => {
     if (!S.courts.includes(id)) S.courts.push(id);
   });
   if (!COURTS.some((c) => c.id === S.court)) S.court = "lido";

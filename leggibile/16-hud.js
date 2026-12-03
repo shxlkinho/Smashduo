@@ -8,7 +8,11 @@ function shortName(p) {
   return GM.net && GM.net.cards ? pName(p) : p.ch.n.split(" ")[0];
 }
 function updHUD(full) {
-  const [A, B] = GM.teams;
+  const [A, B] = VFLIP ? [GM.teams[1], GM.teams[0]] : GM.teams;
+  if (full) {
+    const h = $("#hud");
+    if (h) h.classList.toggle("vflip", VFLIP);
+  }
   for (const [id, v] of [
     ["#scA", A.score],
     ["#scB", B.score],
@@ -32,8 +36,8 @@ function updHUD(full) {
       .join(" / ");
     lastClk = "";
   }
-  $("#srvA").classList.toggle("on", GM.serveTeam === 0);
-  $("#srvB").classList.toggle("on", GM.serveTeam === 1);
+  $("#srvA").classList.toggle("on", GM.serveTeam === (VFLIP ? 1 : 0));
+  $("#srvB").classList.toggle("on", GM.serveTeam === (VFLIP ? 0 : 1));
 }
 function hudFrame() {
   if (GM.mode !== "play") return;

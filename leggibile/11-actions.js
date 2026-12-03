@@ -1,4 +1,6 @@
 /* ---------- tocchi ---------- */
+/* v1.8: la schiacciata ha la forza massima solo se bagher e alzata della squadra sono stati Perfetti (b.chain = 1) */
+const CHAIN = [0.78, 0.9, 1];
 function registerTouch(p) {
   const tm = GM.teams[p.t],
     b = GM.ball;
@@ -9,6 +11,7 @@ function registerTouch(p) {
     tm.touches = 1;
     GM.teams[1 - p.t].touches = 0;
     b.prevP = null;
+    b.chain = 1;
   }
   b.lastTeam = p.t;
   b.lastP = p;
@@ -143,6 +146,7 @@ function doPass(p, q = 1) {
   if (tg.x * tm.side < 0) T = clearNet(b, tg, T, 0.2);
   launch(b, tg, T);
   b.q = q;
+  b.chain = (b.chain || 1) * CHAIN[q];
   if (p.pose !== "dive") setPose(p, "bump", 0.35);
   SFX.bump();
   qFb(p, q);
@@ -158,7 +162,8 @@ function doSet(p, q = 1) {
   registerTouch(p);
   const cand = tm.p.filter((q) => q !== p && q.knock <= 0);
   const att = cand.length ? cand.filter((q) => q !== passer)[0] || cand[0] : p;
-  const e = [1, 0.35, 0.08][q];
+  /* chi alza non può schiacciare: att è sempre un altro giocatore se c'è */ const e =
+    [1, 0.35, 0.08][q];
   const tg = {
     x: tm.side * clamp(1.05 + rr(-e, e), 0.4, 8),
     z: clamp(att.z, -2.8, 2.8) + rr(-e, e),
@@ -166,6 +171,7 @@ function doSet(p, q = 1) {
   };
   launch(b, tg, 1.05);
   b.q = q;
+  b.chain = (b.chain || 1) * CHAIN[q];
   setPose(p, "set", 0.35);
   SFX.set();
   qFb(p, q);
@@ -218,8 +224,11 @@ function doSpike(p, aim, q = 1) {
     tg.z += rr(-e, e);
   }
   tg.y = 0;
-  let speed = p.pow * [0.6, 0.9, 1.25][q] * (isHuman(p) ? 1 : d.pow),
+  const chain = b.chain == null ? 1 : b.chain;
+  let speed = p.pow * [0.6, 0.9, 1.25][q] * (isHuman(p) ? 1 : d.pow) * chain,
     fx = null;
+  if (q === 2 && chain >= 1 && isHuman(p) && !sup)
+    floatTxt("FORZA MAX!", p, "#ffd400");
   if (q === 0) {
     tg.x += rr(-1, 1);
     tg.z += rr(-1, 1);
@@ -230,15 +239,18 @@ function doSpike(p, aim, q = 1) {
     const ty = p.ch.cls;
     fx = { type: ty, t: 0, tg: { x: tg.x, z: tg.z } };
     if (p === GM.ctrl && GM.ms) GM.ms.sup++;
-    if (ty === "forza") speed *= 1.35;
-    if (ty === "velocita") speed *= 1.1;
-    if (ty === "abilita") speed *= 1.05;
+    if (ty === "forza") speed *= 1.5;
+    if (ty === "velocita") speed *= 1.33;
+    if (ty === "abilita") speed *= 1.2;
     if (ty === "versatile") {
       speed *= 1.12;
       fx.sw = 0.55;
       fx.go = R() < 0.65;
     }
-    if (ty === "tattica") speed *= 1.1;
+    if (ty === "tattica") {
+      speed *= 1.08;
+      rootOpp(p.t, 0.6);
+    }
     GM.shake = 0.4;
     bigTxt(CLS[ty].sp.toUpperCase() + "!", CLS[ty].c);
   }
@@ -251,26 +263,18 @@ function doSpike(p, aim, q = 1) {
   if (fx) {
     fx.T = T;
     if (fx.sw) fx.alt = rainbowAlt(tg);
-    if (fx.type === "tattica") fx.alt = decoyTarget(tg);
+    /* v2.0 Boomerang: la palla parte verso l'esterno (sembra fuori) e rientra sulla riga laterale */
     if (fx.type === "abilita") {
-      const az = (tg.z > 0 ? -1 : 1) * rr(5, 7);
+      const az = (tg.z >= 0 ? 1 : -1) * rr(11, 13);
+      T *= 1.12;
+      fx.T = T;
       launch(b, tg, T, az);
     }
+    /* v2.0 Zig-Zag: velocissima, cambia lato due volte in volo (a 1/3 e 2/3) e atterra sempre sul punto scelto */
     if (fx.type === "velocita") {
-      const wp = {
-        x: lerp(b.x, tg.x, 0.62),
-        z: lerp(b.z, tg.z, 0.62),
-        y: Math.max(b.y, NET_H + 0.9),
-      };
-      const v1 = speed * 1.5,
-        d1 = hyp(wp.x - b.x, wp.y - b.y, wp.z - b.z);
-      b.vx = ((wp.x - b.x) / d1) * v1;
-      b.vy = ((wp.y - b.y) / d1) * v1;
-      b.vz = ((wp.z - b.z) / d1) * v1;
-      b.ng = true;
-      fx.t1 = d1 / v1;
-      fx.tg = tg;
-      fx.T = fx.t1 + 0.35;
+      fx.zz = 0;
+      fx.az = (R() < 0.5 ? 1 : -1) * rr(9, 11);
+      launch(b, tg, T, fx.az);
     }
   }
   setPose(p, "spike", 0.3);
@@ -296,6 +300,13 @@ function startCine(p, aim, q, d) {
   if (aim) tg = aimTarget(p, aim.ax, aim.ay);
   else tg = superTarget(p);
   tg.y = 0;
+  if (p.ch.cls === "forza") {
+    const v = cannonVictim(op, tg);
+    if (v) {
+      tg = { x: v.x + rr(-0.25, 0.25), z: v.z + rr(-0.25, 0.25), y: 0 };
+      GM.cannonV = v;
+    }
+  }
   GM.cine = {
     p,
     aim,
@@ -305,10 +316,10 @@ function startCine(p, aim, q, d) {
     y1: Math.max(p.y, 0.9) + 0.85,
     tg,
   };
-  const zone = {
-    x: tg.x + rr(-1.5, 1.5),
-    z: clamp(tg.z + rr(-1.5, 1.5), -4, 4),
-  };
+  const zone =
+    p.ch.cls === "forza"
+      ? { x: tg.x, z: tg.z }
+      : { x: tg.x + rr(-1.5, 1.5), z: clamp(tg.z + rr(-1.5, 1.5), -4, 4) };
   GM.cine.zone = zone;
   op.plan = "receive";
   op.dp = { x: zone.x, z: zone.z };
@@ -362,12 +373,7 @@ function superTarget(p) {
 /* ricevere una super è difficile: serve un tocco perfetto, altrimenti la palla schizza via (punto per chi attacca) */
 function superIn(p) {
   const b = GM.ball;
-  return !!(
-    b.fx &&
-    b.lastTeam !== p.t &&
-    b.fx.type !== "forza" &&
-    b.fx.type !== "tattica"
-  );
+  return !!(b.fx && b.lastTeam !== p.t && b.fx.type !== "forza");
 }
 /* Arcobaleno: secondo punto possibile, sempre nella stessa metà campo e raggiungibile (2,6-3,4 m di lato) */
 function rainbowAlt(tg) {
@@ -501,6 +507,47 @@ function blockHit(p, q) {
     tm.des = oth.length ? nearest(oth, pr.x, pr.z) : p;
     tm.des.react = 0.1;
   }
+}
+/* v2.0 Cannonata: sceglie il difensore più vicino al punto mirato (o al punto migliore) */
+function cannonVictim(op, tg) {
+  let v = null,
+    bd = 1e9;
+  for (const o of op.p) {
+    if (o.knock > 0) continue;
+    const d = hyp(o.x - tg.x, o.z - tg.z);
+    if (d < bd) {
+      bd = d;
+      v = o;
+    }
+  }
+  return v;
+}
+/* v2.0 Radici: gli avversari restano bloccati sul posto per un attimo (possono ancora colpire la palla se arriva lì) */
+function rootOpp(t, sec) {
+  for (const o of GM.teams[1 - t].p) {
+    o.root = sec;
+    puff(o.x, o.z, 10, "#3ddc84", 1.4);
+  }
+}
+/* v2.0 Cannonata presa con un bagher buono: la palla schizza in alto nel tuo campo e i compagni possono salvarla */
+function popUp(p) {
+  const b = GM.ball,
+    tm = GM.teams[p.t];
+  registerTouch(p);
+  b.fx = null;
+  b.vx = tm.side * rr(0.6, 1.6);
+  b.vy = rr(7.5, 9);
+  b.vz = rr(-1.2, 1.2);
+  b.q = 0;
+  b.kind = "pass";
+  b.lastTeam = p.t;
+  floatTxt("RESPINTA ALTA!", p, "#ffd400");
+  SFX.set();
+  GM.shake = 0.25;
+  setPose(p, "bump", 0.4);
+  tm.plan = "set";
+  const o = tm.p.filter((q) => q !== p && q.knock <= 0);
+  tm.des = o.length ? nearest(o, b.x + b.vx * 1.6, b.z) : p;
 }
 function knockBack(p) {
   const b = GM.ball,

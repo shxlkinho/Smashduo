@@ -34,6 +34,7 @@ function drawNet(c, cm) {
   }
 }
 function ballHidden() {
+  return false;
   const f = GM.ball && GM.ball.fx;
   if (!f || f.type !== "abilita") return false;
   const k = f.t / f.T;
@@ -41,7 +42,7 @@ function ballHidden() {
     (k > 0.26 && k < 0.72) || (k > 0.18 && k < 0.8 && Math.sin(GM.t * 40) > 0)
   );
 }
-/* indizi delle super: mirino della Meteora, punto d'impatto della Picchiata, i due cerchi dell'Arcobaleno */
+/* indizi delle super (v2.0): mirino rosso sul bersaglio della Cannonata, cerchio viola del Boomerang, punto azzurro dello Zig-Zag, i due cerchi dell'Arcobaleno, radici verdi */
 function crossMark(c, cm, x, z, col, k) {
   const K = HDK,
     pu = 1 + Math.sin(GM.t * 14) * 0.12;
@@ -65,30 +66,28 @@ function drawSuperTells(c, cm) {
     cn = GM.cine;
   if (cn && cn.p.ch.cls === "forza" && cn.tg && cn.dur - cn.t < 1)
     crossMark(c, cm, cn.tg.x, cn.tg.z, "#ff3d3d", 1 - (cn.dur - cn.t));
+  for (const tm of GM.teams)
+    for (const p of tm.p)
+      if (p.root > 0) {
+        const pu = 0.5 + Math.sin(GM.t * 18) * 0.06;
+        pring(c, cm, p.x, p.z, pu, "#3ddc84", 20, HDK);
+        pring(c, cm, p.x, p.z, pu * 0.6, "#1f8a4c", 16, HDK);
+      }
   const f = b.fx;
   if (!f || !f.tg || GM.state !== "rally" || b.dead) return;
   if (f.type === "forza") crossMark(c, cm, f.tg.x, f.tg.z, "#ff3d3d", 1);
-  else if (f.type === "velocita" && f.dived)
-    crossMark(c, cm, f.tg.x, f.tg.z, "#7fe7ff", 1);
+  else if (f.type === "velocita" && f.t > f.T * 0.5)
+    crossMark(c, cm, f.tg.x, f.tg.z, "#7fe7ff", (f.t / f.T - 0.5) * 4);
   else if (f.type === "versatile") {
     const pu = 0.5 + Math.sin(GM.t * 10) * 0.05;
     if (!f.done) {
       rainbowMark(c, cm, f.tg.x, f.tg.z, pu);
       rainbowMark(c, cm, f.alt.x, f.alt.z, pu);
     } else rainbowMark(c, cm, f.tg.x, f.tg.z, pu);
-  } else if (f.type === "abilita" && ballHidden()) {
-    const q = P(cm, b.x, 0, b.z);
-    if (q.d > 1.5)
-      pring(
-        c,
-        cm,
-        b.x,
-        b.z,
-        0.45 + Math.sin(GM.t * 16) * 0.06,
-        "#b25cff",
-        20,
-        HDK,
-      );
+  } else if (f.type === "abilita" && f.t > f.T * 0.5) {
+    const pu = 0.55 + Math.sin(GM.t * 14) * 0.06;
+    pring(c, cm, f.tg.x, f.tg.z, pu, "#b25cff", 28, HDK);
+    pring(c, cm, f.tg.x, f.tg.z, pu * 0.5, "#e2b8ff", 16, HDK);
   }
 }
 function drawBallPx(c, cm, b) {
@@ -153,14 +152,14 @@ function drawPlayerPx(c, cm, p) {
   if (pose === "block") pose = "set";
   const K = HDK;
   if (pose === "dive") {
-    const s = spriteHD(p.ch, p.sk, "bump", 0, p.vx < 0);
+    const s = spriteHD(p.ch, p.sk, "bump", 0, p.vx < 0 !== VFLIP);
     c.save();
     c.translate(Math.round(q.x), Math.round(q.y));
-    c.rotate(p.vx < 0 ? -1.25 : 1.25);
+    c.rotate(p.vx < 0 !== VFLIP ? -1.25 : 1.25);
     c.drawImage(s, (-SW * K) / 2, -SH * K + K);
     c.restore();
   } else {
-    const s = spriteHD(p.ch, p.sk, pose, fr, p.face < 0);
+    const s = spriteHD(p.ch, p.sk, pose, fr, p.face < 0 !== VFLIP);
     c.drawImage(
       s,
       Math.round(q.x - (SW * K) / 2),
@@ -338,7 +337,7 @@ function render() {
       m.translate(Math.round(W / 2), Math.round(H * 0.3));
       m.scale(sc, sc);
       const fs = Math.round(H * 0.14);
-      m.font = `700 ${fs}px "Pixelify Sans",monospace`;
+      m.font = `700 ${fs}px "Jersey 10",monospace`;
       const o = Math.max(3, Math.round(fs / 14));
       m.fillStyle = "#000";
       for (const [dx, dy] of [

@@ -232,7 +232,7 @@ function emNote(c, x, y, u, col) {
 }
 function emText(c, t, x, y, u, col) {
   c.save();
-  c.font = `700 ${Math.round(u * 6)}px "Pixelify Sans",monospace`;
+  c.font = `700 ${Math.round(u * 6)}px "Jersey 10",monospace`;
   c.textAlign = "center";
   c.fillStyle = "#000";
   c.fillText(t, x + u * 0.7, y + u * 0.7);

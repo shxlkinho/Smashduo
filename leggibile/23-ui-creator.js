@@ -2,7 +2,7 @@
 let CR = null,
   CTAB = 0;
 const ownKey = (k, v) => k + ":" + v;
-const optFree = (o) => !o.p && !o.g && !o.pass && !o.gift;
+const optFree = (o) => !o.p && !o.g && !o.pass && !o.gift && !o.ch;
 const optOwned = (k, o) => optFree(o) || !!S.own[ownKey(k, o.v)];
 function openCreate() {
   CR = Object.assign({}, DEFME, S.me || {});
@@ -62,8 +62,10 @@ function renderCreate() {
               : ""
             : o.pass
               ? '<span class="pr">PASS</span>'
-              : `<span class="pr">${o.g ? GEM : COIN}${o.g || o.p}</span>`;
-          return `<button class="${sw ? "sw " : ""}${CR[k] === o.v ? "on " : ""}${own ? "" : "lock"}" data-k="${k}" data-i="${i}" ${sw ? `style="background:${o.v}"` : ""} aria-label="${g.lab} ${o.n || o.v}">${pv}${o.n || ""}${pr}</button>`;
+              : o.ch
+                ? '<span class="pr ch">BAULE</span>'
+                : `<span class="pr">${o.g ? GEM : COIN}${o.g || o.p}</span>`;
+          return `<button style="--rc:${o.r ? RAR[o.r].col : "transparent"};${sw ? `background:${o.v}` : ""}" class="${o.r ? "rar " : ""}${sw ? "sw " : ""}${CR[k] === o.v ? "on " : ""}${own ? "" : "lock"}" data-k="${k}" data-i="${i}" aria-label="${g.lab} ${o.n || o.v}">${pv}${o.n || ""}${pr}</button>`;
         })
         .join("")}</div></div>`;
     })
@@ -93,6 +95,12 @@ function renderCreate() {
     if (o.gift) {
       $("#cMsg").textContent = `${name}: è un dono, non si compra.`;
       buy.hidden = true;
+    } else if (o.ch) {
+      $("#cMsg").textContent =
+        `${name} (${RAR[o.r].n}): si trova solo nei bauli.`;
+      buy.hidden = false;
+      buy.textContent = "Apri i bauli";
+      buy.onclick = () => openChests();
     } else if (o.pass) {
       $("#cMsg").textContent = `${name}: si sblocca solo col Pass Stagione 1.`;
       buy.hidden = true;
@@ -160,7 +168,11 @@ function optPreview(k, v) {
     const head =
         k === "hs" ||
         k === "beard" ||
-        (k === "acc" && v !== "wings" && v !== "tail"),
+        (k === "acc" &&
+          v !== "wings" &&
+          v !== "tail" &&
+          v !== "cape" &&
+          v !== "jetpack"),
       chest = k === "chest";
     const r = head ? [3, 0, 14, 13] : chest ? [5, 9, 11, 11] : [0, 0, SW, SH];
     const S3 = 4,

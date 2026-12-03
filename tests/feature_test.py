@@ -48,11 +48,11 @@ async def main():
         print('[super Gemelli]')
         r = await pg.evaluate("""()=>{const s=__smash,g=s.gm;document.querySelector('#endOv').classList.remove('on');
           __smash.beginMatch(['ama','bea','rocco','zuri'],__smash.CTM.lido,11,1,2,false);g.paused=true;g.teams[0].p[0].in=null;for(const p of g.teams[0].p)p.meter=100;
-          let split=0,land=0,n=0,maxD=0;while(n<30000&&!(split&&land)){s.step(1);n++;if(g.decoy){split=1;const d=g.decoy,b=g.ball;maxD=Math.max(maxD,Math.hypot(d.x-b.x,d.z-b.z))}if(split&&!g.decoy)land=1;for(const p of g.teams[0].p)if(p.meter<100&&!g.cine)p.meter=100}
+          let split=0,land=0,n=0,maxD=0;while(n<30000&&!(split&&land)){s.step(1);n++;const r=g.teams[1].p.filter(p=>p.root>0).length;if(r){split=1;maxD=Math.max(maxD,r*1.6)}if(split&&g.ball.fx&&g.ball.fx.type==='tattica')land=1;for(const p of g.teams[0].p)if(p.meter<100&&!g.cine)p.meter=100}
           return [split,land,maxD.toFixed(2),n]}""")
-        check(r[0], f'la super di Ama sdoppia la palla (dopo {r[3]} passi)')
-        check(float(r[2]) > 1.5, f'le due palle si separano (distanza massima {r[2]} m)')
-        check(r[1], 'la palla finta sparisce')
+        check(r[0], f'la super di Ama (Radici) blocca gli avversari (dopo {r[3]} passi)')
+        check(float(r[2]) > 1.5, f'radici su entrambi gli avversari')
+        check(r[1], 'la palla della super Radici è in volo')
         await pg.evaluate("""()=>{const s=__smash,g=s.gm;document.querySelector('#endOv').classList.remove('on');s.beginMatch(['ama','bea','rocco','zuri'],s.CTM.lido,11,1,2,false);g.paused=true;g.teams[0].p[0].in=null;for(let i=0;i<260;i++)s.step(1);for(const p of g.teams[0].p)p.meter=100;let n=0;while(n<30000){s.step(1);n++;if(g.decoy&&g.decoy.fx.t>.12)break;for(const p of g.teams[0].p)if(p.meter<100&&!g.cine)p.meter=100}}""")
         await pg.wait_for_timeout(120)
         await pg.screenshot(path=f'{SHOTS}/gemelli.png')

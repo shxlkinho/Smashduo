@@ -11,6 +11,7 @@ function update(dt){inputStep();GM.tick++;GM.t+=dt;GM.shake=Math.max(0,GM.shake-
  for(const tm of GM.teams)for(const p of tm.p){p.cool=Math.max(0,p.cool-dt);p.diveCD=Math.max(0,(p.diveCD||0)-dt);if(GM.cine&&p===GM.cine.p)continue;if(p.lock>0){p.lock-=dt;p.poseT+=dt}
   if(p.dive>0){p.dive-=dt;p.x+=p.vx*dt;p.z+=p.vz*dt;p.vx*=.9;p.vz*=.9;const s=tm.side;p.x=s<0?clamp(p.x,-11,-.35):clamp(p.x,.35,11);p.z=clamp(p.z,-6,6)}
   else if(p.knock>0){p.knock-=dt;p.x+=p.vx*dt;p.z+=p.vz*dt;p.vx*=.93;p.vz*=.93;const s=tm.side;p.x=s<0?clamp(p.x,-11,-.35):clamp(p.x,.35,11);p.z=clamp(p.z,-6,6)}
+  else if(p.root>0){p.root-=dt;steer(p,0,0,dt)}
   else if(GM.state==='point'||GM.state==='end'||GM.state==='count')steer(p,0,0,dt);else if(isHuman(p))humanThink(p,dt);else aiThink(p,dt);
   if(p.jumping){p.vy-=G*dt;p.y+=p.vy*dt;if(p.y<=0){p.y=0;p.vy=0;p.jumping=false;p.block=false;p.spk=false;if(GM.court.sand)puff(p.x,p.z,4,'#fff1cc',1)}}
   if(p.lock<=0){if(GM.state==='count'&&p===GM.server)p.pose='idle';else if(GM.state==='point'||GM.state==='end')p.pose=GM.lastWin===p.t?'cheer':'sad';else p.pose=p.jumping?'jump':p.run>.6?'run':'idle'}}
@@ -26,15 +27,14 @@ function update(dt){inputStep();GM.tick++;GM.t+=dt;GM.shake=Math.max(0,GM.shake-
  for(const x of GM.texts)x.t+=dt;GM.texts=GM.texts.filter(x=>x.t<x.d)}
 function updBall(dt,dead){const b=GM.ball;if(!b.ng)b.vy-=G*dt;
  if(b.fx){const f=b.fx;f.t+=dt;if(f.sw&&!f.done&&f.t>f.T*f.sw){f.done=1;if(f.go){const Tr=Math.max(.15,f.T-f.t);b.vx=(f.alt.x-b.x)/Tr;b.vz=(f.alt.z-b.z)/Tr;f.tg=f.alt;SFX.split();const op=GM.teams[b.x<0?0:1];if(op.des)op.des.react=Math.max(op.des.react,.14)}}
-  if(f.type==='tattica'&&!f.done&&f.t>f.T*.4)splitBall(b,f);
-  if(f.type==='velocita'&&b.ng&&f.t>=f.t1){f.dived=1;const d2=hyp(f.tg.x-b.x,f.tg.z-b.z,b.y);launch(b,f.tg,clamp(d2/18,.32,.55));SFX.spike();SFX.split();GM.shake=.2;const op=GM.teams[b.x<0?0:1];if(op.des)op.des.react=Math.max(op.des.react,.1)}}
+  if(f.type==='velocita'&&f.zz<2&&f.t>f.T*(f.zz?.66:.33)){f.zz++;f.az=-f.az;const Tr=Math.max(.12,f.T-f.t);launch(b,{x:f.tg.x,y:0,z:f.tg.z},Tr,f.az);SFX.split();for(let i=0;i<8;i++)GM.parts.push({x:b.x,y:b.y,z:b.z,vx:rnd(-2,2),vy:rnd(-1,2),vz:rnd(-2,2),life:rnd(.2,.4),t:0,col:'#7fe7ff',r:rnd(.06,.12)})}}
  if(!dead&&!b.dead){const rt=b.vx>0?1:0;if(b.lastTeam!==rt&&Math.abs(b.x)<.6)for(const q of GM.teams[rt].p){if(q.block&&q.jumping&&Math.abs(b.z-q.z)<.9&&b.y>q.y+1.6&&b.y<q.y+3.1){blockHit(q,isHuman(q)?(Math.abs(q.vy)<2.2?2:Math.abs(q.vy)<4.2?1:0):(R()<.45?2:1));break}}}
  b.vz+=(b.az||0)*dt;const px=b.x;b.x+=b.vx*dt;b.y+=b.vy*dt;b.z+=b.vz*dt;b.rot+=b.spin*dt;
  /* v1.7: la palla fuori non finisce sul pubblico: rimbalza sulle transenne davanti agli spalti */
  if(b.z<-5.5){b.z=-5.5;if(b.vz<0)b.vz*=-.35;b.vx*=.6}if(b.z>7.6){b.z=7.6;if(b.vz>0)b.vz*=-.35}if(Math.abs(b.x)>13){b.x=Math.sign(b.x)*13;if(b.vx*b.x>0)b.vx*=-.35}
  if(!dead&&px*b.x<0){if(b.y<NET_H+BR&&b.y>-.1&&Math.abs(b.z)<4.7&&!b.dead){b.x=sgn(px)*.22;b.vx=-b.vx*.18;b.vz*=.4;b.vy=Math.min(b.vy,0)*.3;b.dead=true;b.fx=null;b.ng=false;SFX.net();floatTxt('Rete!',null,'#fff')}else{GM.teams[0].touches=GM.teams[1].touches=0}}
  if(b.fx||hyp(b.vx,b.vy,b.vz)>3){b.trail.push({x:b.x,y:b.y,z:b.z});if(b.trail.length>12)b.trail.shift()}else if(b.trail.length)b.trail.shift();
- if(GM.state==='rally'){GM.predT-=dt;GM.stuck+=dt;for(const tm of GM.teams)if(tm.plan==='receive'&&GM.predT<=0&&b.vx*tm.side>0){const pr=b.fx&&b.fx.fool&&GM.decoy&&tm!==GM.teams[b.lastTeam]?GM.decoy.tg:b.fx&&b.fx.type==='velocita'&&b.ng?b.fx.tg:simulate(b,1);tm.dp={x:pr.x,z:pr.z}}if(GM.predT<=0)GM.predT=.1;if(GM.stuck>9)point(b.x<0?1:0,'')}
+ if(GM.state==='rally'){GM.predT-=dt;GM.stuck+=dt;for(const tm of GM.teams)if(tm.plan==='receive'&&GM.predT<=0&&b.vx*tm.side>0){const pr=b.fx&&b.fx.fool&&GM.decoy&&tm!==GM.teams[b.lastTeam]?GM.decoy.tg:b.fx&&b.fx.type==='velocita'&&b.fx.t>b.fx.T*.5?b.fx.tg:b.fx&&b.fx.type==='abilita'&&b.fx.t<b.fx.T*.55?simulate(Object.assign({},b,{az:0}),1):simulate(b,1);tm.dp={x:pr.x,z:pr.z}}if(GM.predT<=0)GM.predT=.1;if(GM.stuck>9)point(b.x<0?1:0,'')}
  if(!dead&&(Math.abs(b.z)>11||Math.abs(b.x)>17))b.y=BR;
  if(b.y<=BR){b.y=BR;if(dead){b.vy=Math.abs(b.vy)*.35;b.vx*=.6;b.vz*=.6;if(Math.abs(b.vy)<.6){b.vy=0;b.vx*=.9;b.vz*=.9;b.landed=hyp(b.vx,b.vz)<.3}return}land()}}
 function land(){const b=GM.ball;b.ng=false;SFX.land();puff(b.x,b.z,GM.court.sand?14:8,GM.court.sand?'#f3dca6':'#ffffff',2.2);const inb=Math.abs(b.x)<=8+BR&&Math.abs(b.z)<=4+BR;let w,why;

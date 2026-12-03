@@ -119,19 +119,38 @@ function showVS(g) {
         return `<div class="vsP${me ? " me" : ""}" style="--d:${0.15 + i * 0.12}s">${cardHTML(p.ch, p.sk, { team: t, name: c ? c.nick : p.ch.n.split(" ")[0], sub: c ? (c.tag ? "[" + c.tag + "] " : "") + c.rating : "BOT" })}<div class="vsN">${c ? pingIcon(ms) : '<span class="bot">BOT</span>'}</div></div>`;
       })
       .join("");
-  ov.innerHTML = `<div class="vsSide t0">${side(0)}</div><div class="vsMid"><b>VS</b><small>${g.fmt === "2v2" ? "2 CONTRO 2" : "1 CONTRO 1"} · 3 MINUTI</small></div><div class="vsSide t1">${side(1)}</div>`;
+  const L = VFLIP ? 1 : 0;
+  ov.classList.toggle("flip", VFLIP);
+  ov.innerHTML = `<div class="vsSide t0">${side(L)}</div><div class="vsMid"><b>VS</b><small>${g.fmt === "2v2" ? "2 CONTRO 2" : "1 CONTRO 1"} · 3 MINUTI</small></div><div class="vsSide t1">${side(1 - L)}</div>`;
   ov.classList.remove("out");
   ov.classList.add("on");
   SFX.super();
   clearTimeout(showVS.h);
-  showVS.h = setTimeout(() => ov.classList.add("out"), 2900);
-  setTimeout(() => {
-    ov.classList.remove("on", "out");
-  }, 3500);
+  const cp = !!(GM.net && !GM.net.spec);
+  showVS.h = setTimeout(() => {
+    if (!cp) ov.classList.add("out");
+  }, 2900);
+  setTimeout(
+    () => {
+      ov.classList.remove("on", "out");
+    },
+    cp ? 3400 : 3500,
+  );
+  clearTimeout(showVS.c);
+  if (cp)
+    showVS.c = setTimeout(() => {
+      if (GM.net && GM.state === "count") showCourtPick(g.court);
+      else {
+        ov.classList.remove("on", "out");
+        if (screen === "game") playMusic("match");
+      }
+    }, 3000);
 }
 function hideVS() {
   const ov = $("#vsOv");
   if (ov) ov.classList.remove("on", "out");
+  clearTimeout(showVS.c);
+  if (typeof hideCourtPick === "function") hideCourtPick();
 }
 /* ---------------- PING IN PARTITA ---------------- */
 let netStripK = "";

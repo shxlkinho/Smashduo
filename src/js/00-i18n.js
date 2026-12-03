@@ -6,6 +6,7 @@
 const LANGS={};
 const LANG_LIST=[['it','Italiano'],['en','English']];
 let LANG=(()=>{try{const s=JSON.parse(localStorage.getItem('smashduo1')||'null');if(s&&s.set&&s.set.lang)return s.set.lang}catch(e){}
+ if(window.CG_BUILD)return 'en'; /* versione CrazyGames: si parte in inglese (si cambia dal menu) */
  const n=((navigator.languages&&navigator.languages[0])||navigator.language||'it').slice(0,2).toLowerCase();return n==='it'?'it':LANG_LIST.some(l=>l[0]===n)?n:'en'})();
 const I18N={d:null,up:null,re:[],cache:new Map(),outs:new Set()};
 function i18nInit(){const d=LANGS[LANG];if(LANG==='it'||!d){I18N.d=null;return}

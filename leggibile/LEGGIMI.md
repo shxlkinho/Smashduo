@@ -29,3 +29,7 @@ Il gioco vero si modifica in `src/js` e si ricostruisce con `node tools/build.mj
 21. `00-i18n.js`, `00-lang-en.js`, `00zz-i18n-go.js` – lingue: traduttore automatico, dizionario inglese, avvio
 22. `08b-courts.js` – i 7 campi della v1.7: sfondi, terreno, animazioni e cori
 23. `45-cheer.js` – tifo degli spettatori con le emoji
+24. `17b-kbhud.js` – comandi da PC: tasti WASD/Spazio/E al posto di joystick e mirini
+25. `02b-cosmetics.js` – cosmetici nuovi della v2.0 e rarità (Comune, Raro, Epico, Leggendario)
+26. `47-modepanel.js` – menu modalità a pannello: Free Match online/offline, Ranked, Allenamento
+27. `48-chests.js` – bauli (argento, oro, epico, leggendario): come si ottengono, premi e apertura animata

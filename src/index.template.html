@@ -27,7 +27,7 @@
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v1.8</span>
+  <span class="ver">v2.0</span>
   <img class="tBall" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAyCAYAAAAjrenXAAADgklEQVR4XtWYv2sUQRTHZ6NiBBGLbHcnBNKIQS1FTExhJ9oogpW9f0AaS7HJf2ApCIJlxD6eoqZT8bA5NJi12itEFCMiK29yb33z5s3szO6t2XzguNyPZD/zve+83Vyi/jNzc73Cd8jxOEtClILe1BRJNt/IjD+brvSsw/gW0bo4leaySLJoetDfccm3Ju4VXpjTzsnsuDz+z53fVoX6vflycXwBrYiL0hPZMuWJtCRMccnPNO2vj7IaKH04V3ALlQa2s0/iIaaWON+AhjQIA79SpUbjstNVaUvJY2VaSdxKmkgjMdI0eQzoYGtVofUY2h/skdlDSaw8ZeqJWyNPkC7eK+9JyAXte3uJj8ZOAQDkk5qpQ12mnngMdZMHpiKOG8Z1ZvQBXY9ZLNalUVVAOD85r9RgoNK0r8dcbIoxG3Rz83W5xuaJDwZKLS/HhKaBRZ59JO9R+BT4J0GlgUaJ5/l2bekzdwptfe7ursLbe4lVGZTfePbcWmFt8aIoCqiHrsoEqE6ymFXWBaUp0nPSYq5fu9lscyaJnRDCL1MpvtcoP7JXauHWS+e8r93xcmNOyFcP6J8wOUkwRBqE4UZZubhk1AiuV6KrwoU1Vz6Xx/lyv6/l4WMOEeUp+8CaQE2jxUOhncWuSj0GeMIc3Jx4ZQgtrV0VifzFaf00pE4B4brSCKaNTFUccMlzpC674NJAc3HSbw5PHqmqBjJ6cD5xfZ0RLU7ntks633pYHpzKx6TMpT9ujdS37zt6PMJ98AVOsbRkz1RM++opM+ze6u7jbE2lF96Vrx2//NhZB8rXpzeMx7ApQfbY0VntGyxeNQINcSKNUHmEL4LLUqTvVtoZh9nav+OuD8uTE5Cu/dH3LlFJUqKeuGtDQtpMmqPPsE9OWM+nH+SvIVzEi3Np2m8qzQmQDU0bCBI3JkkI60PzXQ7pGFGOcxwWb27rKeKaoxo+TUA4QBpoIu1NPL20Lk8TCS4LCCkjsX1uvjlpvzHtAGku2jTtyo5XniUDpachygnanBaQNpX21KINacB5yjdO8Z4LqaoutyUuJu6dJBSWdBtddiGKV3a7hbkcizXHK9PugHTlVPHVAsBqtNVjH1ZVxJp0JGWKIS7WRNiAe5EwxxiH4n85BKhGF6SNOe6SpiOuK9LezdlVYUR3nHd7L6dFKFocJ8l+EEZmMO39JK2pPFN2lL/sANvwJ7ekbwAAAABJRU5ErkJggg==">
   <div class="tLang" id="tLang"><button data-l="it">Italiano</button><button data-l="en">English</button></div>
 </section>
@@ -55,21 +55,44 @@
     <div class="lsrow"><b id="pname">Giocatore</b><button class="btn sm dark" data-go="me" id="meBtn">Personalizza</button></div>
   </div>
   <div id="lNames"></div>
-  <div class="lsoc"><button class="lsb" id="lParty"><svg viewBox="0 0 16 16"><path d="M3 2h4v4H3zM9 3h4v4H9zM1 8h8v6H1zM9 9h6v5H9z" fill="#4fd8ff"/></svg><span>Gruppo</span></button><button class="lsb" id="lChat"><svg viewBox="0 0 16 16"><path d="M1 2h14v9H6l-4 3v-3H1z" fill="#ffd400"/><path d="M4 5h8v1H4zM4 7h5v1H4z" fill="#14141c"/></svg><span>Chat</span><em></em></button></div>
+  <div class="lsoc"><button class="lsb lchest" id="lChest"><svg viewBox="0 0 16 16"><path d="M2 6h12v8H2z" fill="#ffcf3a"/><path d="M2 3h12v4H2z" fill="#ffe08a"/><path d="M2 7h12v1H2z" fill="#8a5a00"/><path d="M7 7h2v3H7z" fill="#5a3a00"/></svg><span>Bauli</span><em id="lChestN" style="display:none">0</em></button><button class="lsb" id="lParty"><svg viewBox="0 0 16 16"><path d="M3 2h4v4H3zM9 3h4v4H9zM1 8h8v6H1zM9 9h6v5H9z" fill="#4fd8ff"/></svg><span>Gruppo</span></button><button class="lsb" id="lChat"><svg viewBox="0 0 16 16"><path d="M1 2h14v9H6l-4 3v-3H1z" fill="#ffd400"/><path d="M4 5h8v1H4zM4 7h5v1H4z" fill="#14141c"/></svg><span>Chat</span><em></em></button></div>
   <button class="lemote" id="lEmote" aria-label="Emote"><svg viewBox="0 0 16 16"><path d="M5 1h6v1h2v2h1v8h-1v2h-2v1H5v-1H3v-2H2V4h1V2h2z" fill="#ffd400"/><path d="M5 5h2v2H5zM9 5h2v2H9zM4 9h1v1h6V9h1v2h-1v1H5v-1H4z" fill="#14141c"/></svg><span>Emote</span></button>
-  <button class="lmode" id="lMode"><canvas class="px" id="lModeArt" data-art="online"></canvas><span class="lmi"><small>Modalità</small><b id="lModeName">Online</b><em id="lModeSub">1 vs 1</em></span><span class="lmup">▲</span></button>
-  <div class="lplay"><button class="lfmt" id="lFmt">1 VS 1</button><button class="lready" id="lReady">PRONTO</button></div>
+  <button class="lmode" id="lMode"><canvas class="px" id="lModeArt" data-art="online"></canvas><span class="lmi"><small id="lNet" class="lnet on">● Online</small><b id="lModeName">Online</b><em id="lModeSub">1 vs 1</em></span><span class="lmup">▲</span></button>
+  <div class="lplay"><button class="lfmt" id="lFmt">Cambia modalità ▸</button><button class="lready" id="lReady">PRONTO</button></div>
   <div class="lhint" id="lHint">▲ Scorri in su per cambiare modalità</div>
-  <div class="lsheet" id="lSheet">
-    <div class="lsh-handle"></div><h3>Scegli la modalità</h3>
-    <div class="lsh-grid" id="modes">
-      <div class="mode main" data-mode="online"><span class="tagl y">1v1 · 2v2</span><canvas class="px" data-art="online"></canvas><span class="mi"><b>Gioca online</b><small>Contro giocatori veri · 3 minuti</small></span><span class="fchips"><button data-mode="online" data-f="1v1">1 vs 1</button><button data-mode="online" data-f="2v2">2 vs 2</button></span></div>
-      <div class="mode" data-mode="ranked"><span class="tagl" id="rkTag">Sabbia</span><canvas class="px" data-art="ranked"></canvas><span class="mi"><b>Ranked</b><small id="rkSub">Contro giocatori veri</small></span><span class="fchips"><button data-mode="ranked" data-f="1v1">1 vs 1</button><button data-mode="ranked" data-f="2v2">2 vs 2</button></span></div>
-      <div class="mode" data-mode="libera"><span class="tagl">Scegli tu</span><canvas class="px" data-art="play"></canvas><span class="mi"><b>Partita libera</b><small>Squadra, campo e punti</small></span><span class="fchips"><button data-mode="libera" data-f="2v2">2 vs 2</button><button data-mode="libera" data-f="3v3">3 vs 3</button></span></div>
-      <div class="mode" data-mode="train"><span class="tagl g">Nuovo</span><canvas class="px" data-art="train"></canvas><span class="mi"><b>Allenamento</b><small>Tutorial e prove libere</small></span><span class="fchips"><button data-mode="train" data-f="solo">Da solo</button></span></div>
+  <div class="lsheet mpanel" id="lSheet" role="dialog" aria-label="Scegli la modalità">
+    <div class="mp-back" id="mpBack"></div>
+    <div class="mp-box">
+      <div class="mp-head"><h3>Scegli come giocare</h3><button class="mp-x" id="mpClose" aria-label="Chiudi">✕</button></div>
+      <div class="mp-grid" id="modes">
+        <div class="mp-card free" data-card="free"><span class="mp-badge" id="mpFreeBadge">● Online</span><canvas class="px" data-art="play"></canvas>
+          <div class="mp-body"><b class="mp-t">Free Match</b><small class="mp-s" id="mpFreeSub">Partite da 3 minuti, senza classifica</small>
+            <div class="mp-toggle" id="mpNet"><button data-net="on"><i class="dot on"></i>Online</button><button data-net="off"><i class="dot off"></i>Offline · Bot</button></div>
+            <div class="mp-fmts" id="mpFreeF"></div></div></div>
+        <div class="mp-card ranked" data-card="ranked"><span class="mp-badge on">● Solo online</span><span class="tagl" id="rkTag">Sabbia</span><canvas class="px" data-art="ranked"></canvas>
+          <div class="mp-body"><b class="mp-t">Ranked</b><small class="mp-s" id="rkSub">Contro giocatori veri</small>
+            <div class="mp-fmts"><button data-mode="ranked" data-f="1v1"><b>1 VS 1</b><small>Tu e un compagno CPU</small></button><button data-mode="ranked" data-f="2v2"><b>2 VS 2</b><small>Solo giocatori veri</small></button></div></div></div>
+        <div class="mp-card train" data-card="train"><span class="mp-badge off">Offline</span><canvas class="px" data-art="train"></canvas>
+          <div class="mp-body"><b class="mp-t">Allenamento</b><small class="mp-s">Tutorial e prove libere</small>
+            <div class="mp-fmts"><button data-mode="train" data-f="solo"><b>Inizia</b><small>Da solo, senza fretta</small></button></div></div></div>
+      </div>
     </div>
   </div>
 </section>
+<div class="ov" id="chestOv"><div class="box chestBox">
+  <div class="chHead"><h2>Bauli</h2><button class="mp-x" id="chestClose" aria-label="Chiudi">✕</button></div>
+  <div class="chInv" id="chestInv"></div>
+  <div class="chProg"><div class="chBar"><i id="chestProg"></i></div><small id="chestProgT"></small></div>
+  <h3 class="chSub">Compra un baule</h3>
+  <div class="chShop" id="chestShop"></div>
+</div></div>
+<div class="ov" id="chestOpenOv"><div class="choRays"></div>
+  <h2 id="choTitle">Baule</h2>
+  <div id="choStage"><canvas id="choCv" class="px"></canvas><div class="choCard" id="choCard"></div></div>
+  <div class="choSum" id="choSum"></div>
+  <p class="choHint" id="choHint">Tocca per aprire</p>
+  <div class="row" id="choBtns" hidden><button class="btn dark" id="choCreate">Personalizza</button><button class="btn" id="choOk">Fatto</button></div>
+</div>
 <div class="ov" id="emoteOv"><div class="box emoBox"><h2>Emote</h2><div class="emoGrid" id="emoteGrid"></div><div class="row"><button class="btn dark" data-go="shop" id="emoteShop">Negozio emote</button><button class="btn" id="emoteClose">Chiudi</button></div></div></div>
 <div class="ov" id="acctOv"><div class="box acctBox">
   <h2 id="acctTitle">Salva i progressi</h2>
@@ -79,7 +102,7 @@
     <button class="sso g" id="ssoGoogle"><svg viewBox="0 0 16 16"><path d="M15 8.2c0-.6 0-1.1-.1-1.6H8v3h4a3.4 3.4 0 0 1-1.5 2.2v1.9h2.4c1.4-1.3 2.1-3.2 2.1-5.5z" fill="#4285f4"/><path d="M8 15c2 0 3.7-.7 4.9-1.8l-2.4-1.9c-.7.5-1.5.7-2.5.7-1.9 0-3.6-1.3-4.2-3.1H1.3v2A7 7 0 0 0 8 15z" fill="#34a853"/><path d="M3.8 8.9a4.2 4.2 0 0 1 0-2.7v-2H1.3a7 7 0 0 0 0 6.3z" fill="#fbbc05"/><path d="M8 3.9c1.1 0 2.1.4 2.9 1.1l2.1-2.1A7 7 0 0 0 1.3 4.2l2.5 2c.6-1.9 2.3-3.3 4.2-3.3z" fill="#ea4335"/></svg>Continua con Google</button>
     
   </div>
-  <small class="acctNote">Serve avere almeno 14 anni. Il gioco resta giocabile anche come ospite. <a href="privacy.html" target="_blank" rel="noopener">Privacy</a></small>
+  <small class="acctNote">Serve avere almeno 14 anni. Il gioco resta giocabile anche come ospite. <a href="https://shxlkinho.github.io/Smashduo/privacy.html" target="_blank" rel="noopener">Privacy</a></small>
   <div class="row"><button class="btn dark" id="acctOut" style="display:none">Esci</button><button class="btn" id="acctClose">Chiudi</button></div>
 </div></div>
 
@@ -156,14 +179,14 @@
 </section>
 <section id="shop" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Negozio</h2><div class="wallet"></div></header>
-  <div class="tabs" id="shopTabs"><button data-t="campi" class="on">Campi</button><button data-t="emote">Emote</button><button data-t="gemme">Gemme</button><button data-t="bonus">Bonus</button></div>
+  <div class="tabs" id="shopTabs"><button data-t="bauli">Bauli</button><button data-t="campi" class="on">Campi</button><button data-t="emote">Emote</button><button data-t="gemme">Gemme</button><button data-t="bonus">Bonus</button></div>
   <div class="hs shopRow" id="shopRow"></div>
 </section>
 
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v1.8</div>
+  <div class="verl" id="ver">Smash Duo v2.0</div>
 </section>
 
 <div id="hud" hidden>
@@ -197,6 +220,14 @@
     <div><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z" fill="#ffd400"/><path d="M7 9h2V7h2V5h2v2h-2v2H9v2H7z" fill="#111"/></svg><b>Mira</b><p>Tieni premuto e trascina: la schiacciata va dove miri, senza lasciare.</p></div>
     <div><svg viewBox="0 0 16 16"><path d="M1 6h14v4H1z" fill="#2a3142"/><path d="M2 7h9v2H2z" fill="#ff3d5a"/></svg><b>Muro e tuffo</b><p>Sotto rete premi per il muro. Palla lontana: premi e ti tuffi.</p></div>
     <div><svg viewBox="0 0 16 16"><path d="M7 1h2v4h4v2H9v8H7V7H3V5h4z" fill="#ff3d5a"/></svg><b>Super</b><p>Quando il cerchio SUPER è pieno, schiaccia con il tasto SUPER (tocca o trascina per mirare). Col tasto normale fai schiacciate normali.</p></div>
+  </div>
+  <div class="tutPc">
+    <div class="kk"><b>W</b><b>A</b><b>S</b><b>D</b><i>o</i><b>↑←↓→</b></div><p><strong>Muoviti</strong> · sposti solo il tuo giocatore. L'anello del tuo colore sulla sabbia vuol dire che la palla è tua.</p>
+    <div class="kk"><b>Spazio</b></div><p><strong>Colpisci</strong> · premi al momento giusto per battuta, bagher, alzata e schiacciata. Perfetto = alone rosso, buono = blu.</p>
+    <div class="kk"><b>Spazio</b><i>+</i><b>W</b><b>A</b><b>S</b><b>D</b></div><p><strong>Mira</strong> · tieni premuto Spazio e scegli la direzione con WASD, poi lascia Spazio: la palla va dove miri.</p>
+    <div class="kk"><b>Spazio</b></div><p><strong>Muro e tuffo</strong> · sotto rete Spazio fa il muro; se la palla è lontana ti tuffi.</p>
+    <div class="kk"><b>E</b></div><p><strong>Super</strong> · quando il tasto E si illumina la super è carica: premi E, poi schiaccia con Spazio.</p>
+    <div class="kk"><b>Esc</b></div><p><strong>Pausa</strong></p>
   </div>
   <p class="pckeys">Da PC: <b>WASD</b> o frecce per muoverti · <b>Spazio</b> per l'azione · <b>Spazio + direzione</b> per mirare · <b>E</b> super · <b>Esc</b> pausa</p>
   <div class="row"><button class="btn" id="tutOk">Ho capito ▶</button></div></div></div>
