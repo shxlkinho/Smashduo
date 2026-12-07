@@ -24,7 +24,7 @@ function doShot(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball;registerTouch(p);con
 function doSpike(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p);const sup=GM.mode==='play'&&(GM.cineGo||wantSuper(p));if(sup&&!GM.cineGo){startCine(p,aim,q,d);return}registerTouch(p);
  let tg;if(aim)tg=aimTarget(p,aim.ax,aim.ay);else if(GM.cineTg)tg={...GM.cineTg};else{tg=aiTarget(p);const e=isHuman(p)?p.err*.5:d.err*(1+(6-p.ch.st.tec)*.12);tg.x+=rr(-e,e);tg.z+=rr(-e,e)}tg.y=0;
  const chain=b.chain==null?1:b.chain;let speed=p.pow*[.6,.9,1.25][q]*(isHuman(p)?1:d.pow)*chain,fx=null;if(q===2&&chain>=1&&isHuman(p)&&!sup)floatTxt('FORZA MAX!',p,'#ffd400');if(q===0){tg.x+=rr(-1,1);tg.z+=rr(-1,1)}
- if(sup){p.meter=0;if(isHuman(p))p.in.armed=false;const ty=p.ch.cls;fx={type:ty,t:0,tg:{x:tg.x,z:tg.z}};if(p===GM.ctrl&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.5;if(ty==='velocita')speed*=1.33;if(ty==='abilita')speed*=1.2;if(ty==='versatile'){speed*=1.12;fx.sw=.55;fx.go=R()<.65}if(ty==='tattica'){rootOpp(p.t,1)}GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
+ if(sup){p.meter=0;if(isHuman(p))p.in.armed=false;const ty=p.ch.cls;fx={type:ty,t:0,tg:{x:tg.x,z:tg.z}};if(p===GM.ctrl&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.5;if(ty==='velocita')speed*=1.33;if(ty==='abilita')speed*=1.2;if(ty==='versatile'){speed*=1.18;fx.sw=.6;fx.go=R()<.6}if(ty==='tattica'){rootOpp(p.t,1)}GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
  const dist=hyp(tg.x-b.x,tg.y-b.y,tg.z-b.z);let T=clearNet(b,tg,dist/speed,.32);launch(b,tg,T);b.fx=fx;b.q=q;qFb(p,q);
  if(fx){fx.T=T;if(fx.sw)fx.alt=rainbowAlt(tg);
   /* v2.2: Cannonata, Boomerang, Zig-Zag e Radici seguono una traiettoria disegnata (11b-superpaths.js) */
@@ -46,7 +46,7 @@ function superTarget(p){const op=GM.teams[1-p.t],s=-GM.teams[p.t].side;let best=
 /* ricevere una super è difficile: serve un tocco perfetto, altrimenti la palla schizza via (punto per chi attacca) */
 function superIn(p){const b=GM.ball;return !!(b.fx&&b.lastTeam!==p.t&&b.fx.type!=='forza')}
 /* Arcobaleno: secondo punto possibile, sempre nella stessa metà campo e raggiungibile (2,6-3,4 m di lato) */
-function rainbowAlt(tg){const s=sgn(tg.x);return{x:s*clamp(Math.abs(tg.x)+rr(-1.2,1.2),1.6,7.6),z:clamp(tg.z+(tg.z>0?-1:1)*rr(2.6,3.4),-3.9,3.9)}}
+function rainbowAlt(tg){const s=sgn(tg.x);return{x:s*clamp(Math.abs(tg.x)+rr(-1.2,1.2),1.6,7.6),z:clamp(tg.z+(tg.z>0?-1:1)*rr(3.8,4.6),-3.9,3.9)}}
 function deflect(p,txt='Respinta!'){const b=GM.ball,tm=GM.teams[p.t];registerTouch(p);tm.touches=3;b.fx=null;b.vx=tm.side*rr(2.5,6);b.vy=rr(3,6.5);b.vz=sgn(rr(-1,1))*rr(2.5,7);b.q=0;b.kind='deflect';floatTxt(txt,p,'#ff8a8a');SFX.set();GM.shake=.2;tm.plan='defend';tm.des=null;setPose(p,'bump',.4)}
 /* parare una super: bagher buono = salvata (palla alta per i compagni), perfetto = rimandata bene; scarso = respinta */
 function superRecv(p,q){if(q>=1){doPass(p,q===2?1:0);floatTxt(q===2?'PARATA PERFETTA!':'PARATA!',p,'#3ddc84');scoreEv(p,'parata');return}deflect(p,'Troppo forte!')}
