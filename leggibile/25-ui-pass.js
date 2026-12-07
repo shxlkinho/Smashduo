@@ -1,10 +1,18 @@
 /* --- pass stagionale --- */
+const CHN = {
+  silver: "Baule d'argento",
+  gold: "Baule d'oro",
+  epic: "Baule epico",
+  legend: "Baule leggendario",
+};
 const rwHTML = (r) =>
-  r.c
-    ? `${COIN}<span>${r.c} monete</span>`
-    : r.g
-      ? `${GEM}<span>${r.g} gemme</span>`
-      : `<span style="color:var(--acc)">★</span><span>${r.n}</span>`;
+  r.ch
+    ? `<canvas class="rwch" data-ch="${r.ch}"></canvas><span>${CHN[r.ch]}</span>`
+    : r.c
+      ? `${COIN}<span>${r.c} monete</span>`
+      : r.g
+        ? `${GEM}<span>${r.g} gemme</span>`
+        : `<span style="color:var(--acc)">★</span><span>${r.n}</span>`;
 function openPass() {
   renderPass();
   show("pass");
@@ -36,6 +44,11 @@ function renderPass() {
     };
     return `<div class="tier${ok ? " done" : ""}"><b>${n}</b>${cell(t[0], "f")}${cell(t[1], "p")}</div>`;
   }).join("");
+  $$("#passRow canvas.rwch").forEach((cv) => {
+    try {
+      drawChest(cv, cv.dataset.ch);
+    } catch (e) {}
+  });
   $$("#passRow .cl[data-k]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -45,13 +58,16 @@ function renderPass() {
         if (r.c) S.coins += r.c;
         if (r.g) S.gems += r.g;
         if (r.own) S.own[r.own] = 1;
+        if (r.ch && typeof chestAdd === "function") chestAdd(r.ch);
         S.pass.cl[key] = 1;
         save();
         SFX.coin();
         toast(
           r.own
             ? r.n + " sbloccato: lo trovi nel tuo giocatore"
-            : "Premio riscattato!",
+            : r.ch
+              ? CHN[r.ch] + ": lo trovi nei bauli in lobby"
+              : "Premio riscattato!",
         );
         refreshWallets();
         renderPass();

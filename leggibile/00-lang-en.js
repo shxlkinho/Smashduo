@@ -238,7 +238,7 @@ LANGS.en = {
   "Il tuo codice amico": "Your friend code",
   "Classifica globale": "Global leaderboard",
   "Pass Stagione 1": "Season 1 Pass",
-  "Smash Duo v2.0": "Smash Duo v2.0",
+  "Smash Duo v2.1": "Smash Duo v2.1",
   "👁 Stai guardando": "👁 Spectating",
   "Cambia squadra": "Change team",
   Ospite: "Guest",

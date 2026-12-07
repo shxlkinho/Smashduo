@@ -11,6 +11,9 @@ const FITS={
  pirate:{j:'#1d1d2b',p:'#3a2a1a',sl:1,sh:'#2a1a0a',d:(px,a,b,u)=>{px(a,12+u,'#ffffff',b-a+1,1);px(a,14+u,'#ffffff',b-a+1,1);px(a,16+u,'#ffffff',b-a+1,1);px(a,17+u,'#c41a2a',b-a+1,1);px(10,17+u,'#ffd400')}},
  king:{j:'#7a1fd6',p:'#7a1fd6',sl:1,sh:'#ffd400',d:(px,a,b,u)=>{px(a,11+u,'#ffffff',b-a+1,1);px(a,12+u,'#e8e8f0',1,7);px(b,12+u,'#e8e8f0',1,7);px(10,13+u,'#ffd400',1,4);px(9,14+u,'#ffd400',3,1)}},
  knight:{j:'#b9c2d0',p:'#8f98a8',sl:1,sh:'#6a7282',d:(px,a,b,u)=>{px(a+1,12+u,'#e4e9f2',b-a-1,1);px(10,13+u,'#c41a2a',1,4);px(9,14+u,'#c41a2a',3,1);px(a,17+u,'#6a7282',b-a+1,1)}},
+ hawaii:{j:'#1fa1ff',d:(px,a,b,u)=>{const m=Math.round((a+b)/2);px(a+1,12+u,'#ffd400');px(b-1,14+u,'#ff5a7a');px(a+1,16+u,'#ffffff');px(b-2,12+u,'#ff5a7a');px(a+2,17+u,'#ffd400');px(b-1,17+u,'#3ddc84');px(m,11+u,'#ffffff',1,8)}},
+ lifeguard:{j:'#e8262b',p:'#e8262b',d:(px,a,b,u)=>{const m=Math.round((a+b)/2);px(m,12+u,'#ffffff',1,3);px(m-1,13+u,'#ffffff',3,1)}},
+ sunset:{j:'#ff7a1a',p:'#3a1f5c',d:(px,a,b,u)=>{px(a,11+u,'#ffd400',b-a+1,2);px(a,13+u,'#ff7a1a',b-a+1,2);px(a,15+u,'#ff3fa4',b-a+1,2);px(a,17+u,'#7d3cff',b-a+1,2)}},
  surf:{j:'#101820',p:'#101820',sl:1,sh:'#101820',d:(px,a,b,u)=>{px(a,13+u,'#19c3ff',b-a+1,1);px(a,15+u,'#ff8a1f',b-a+1,1);px(b-1,11+u,'#19c3ff',1,7)}},
  basket:{j:'#ff7a1a',p:null,sl:0,sh:'#ffffff',d:(px,a,b,u)=>{px(a,11+u,'#ffffff',b-a+1,1);px(a,11+u,'#ffffff',1,8);px(b,11+u,'#ffffff',1,8);px(9,13+u,'#ffffff',1,3);px(11,13+u,'#ffffff',1,3);px(10,13+u,'#ffffff')}},
  chef:{j:'#ffffff',p:'#26262e',sl:1,sh:'#141418',d:(px,a,b,u)=>{px(9,12+u,'#c9ced8');px(9,14+u,'#c9ced8');px(11,12+u,'#c9ced8');px(11,14+u,'#c9ced8');px(a,17+u,'#e63b2e',b-a+1,1)}},
@@ -101,6 +104,15 @@ function sprite(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose
  if(A==='flower'){px(7,hy-1,'#ff5a7a',2,2);px(8,hy-1,'#ffd400');px(9,hy,'#3ddc84')}
  if(A==='cape'){const k=X,d=shade(X,-.3);px(5,11+u,k,2,1);px(4,12+u,k,2,6);px(3,15+u,d,1,4);px(4,18+u,d,2,1);px(13,11+u,k,1,1)}
  if(A==='jetpack'){px(4,12+u,'#9aa3b5',3,5);px(4,12+u,'#c9d0dc',1,5);px(4,17+u,'#ff8a1f',3,1);px(5,18+u,'#ffd400',1,2);px(4,19+u,'#ff5a1f',1,1)}
+ /* v2.1 Stagione 2 · Onda Tropicale */
+ if(A==='straw'){px(5,hy,'#e8c35a',10,1);px(7,hy-2,'#f0d27a',6,2);px(7,hy-1,X,6,1);px(5,hy,'#c99a2e',1,1);px(14,hy,'#c99a2e',1,1)}
+ if(A==='snorkel'){px(7,hy+2,'#2fb8ff',6,1);px(10,hy+2,'#d8f6ff',2,1);px(7,hy+1,'#1a6fa8',6,1);px(6,hy-1,'#ffd400',1,5);px(6,hy-2,'#ff5a1f',1,1)}
+ if(A==='flowercrown'){px(7,hy-1,'#3ddc84',6,1);px(7,hy-2,'#ff5a7a');px(9,hy-2,'#ffd400');px(11,hy-2,'#ff9ad5');px(12,hy-1,'#ff5a7a')}
+ if(A==='surfboard'){px(3,9+u,'#ffffff',2,12);px(3,9+u,X,1,12);px(3,8+u,'#ffffff',1,1);px(4,14+u,'#ff5a1f',1,2)}
+ if(skn.chest==='lei'){px(8,11+u,'#ff5a7a');px(9,12+u,'#ffd400');px(10,12+u,'#ff5a7a');px(11,12+u,'#3ddc84');px(12,11+u,'#ffd400');px(10,13+u,'#ff9ad5')}
+ if(skn.chest==='palm'){px(10,13+u,'#8a5a2b',1,4);px(8,12+u,'#3ddc84',5,1);px(9,11+u,'#2fae5c',3,1);px(8,13+u,'#2fae5c');px(12,13+u,'#2fae5c')}
+ if(skn.chest==='wave'){px(8,14+u,'#2fb8ff',5,1);px(9,13+u,'#2fb8ff',2,1);px(10,12+u,'#d8f6ff');px(8,15+u,'#1a6fa8',5,1)}
+ if(skn.chest==='cup'){px(9,12+u,'#dfe8ff',3,2);px(8,12+u,'#8f98a8');px(12,12+u,'#8f98a8');px(10,14+u,'#dfe8ff');px(9,15+u,'#8f98a8',3,1);px(10,12+u,'#ffd400')}
  if(skn.chest==='medal'){px(9,11+u,'#2f7bff',1,2);px(11,11+u,'#ff3d5a',1,2);px(9,13+u,'#ffd400',3,2);px(10,13+u,'#fff3a0')}
  if(skn.chest==='heart'){px(8,13+u,'#ff3d5a',2,1);px(11,13+u,'#ff3d5a',2,1);px(8,14+u,'#ff3d5a',5,1);px(9,15+u,'#ff3d5a',3,1);px(10,16+u,'#ff3d5a');px(8,13+u,'#ff9aa8')}
  if(skn.chest==='bolt'){px(10,12+u,'#ffd400',2,1);px(9,13+u,'#ffd400',2,1);px(9,14+u,'#ffd400',3,1);px(10,15+u,'#ffd400',2,1);px(10,16+u,'#ffd400')}

@@ -267,7 +267,7 @@ function playMusic(k) {
         musicEl = null;
       }
       if (typeof chipStop === "function") chipStop();
-      if (ostPlay()) return;
+      if (S.set.ost === "mp3" && ostPlay()) return;
     }
     const src = MUSIC[k];
     if (musicEl && (!src || musicEl.dataset.k !== k)) {

@@ -29,7 +29,7 @@ Object.assign(BACK,{
   for(let i=0;i<3;i++){const x=R()*w*.3+(i%2?w*.68:0),y=b*(.35+R()*.15);pell(c,x,y,10,2,'#ffffff');c.fillStyle='#d9c08a';c.fillRect(Math.round(x)-6,Math.round(y)+2,12,2);c.fillRect(Math.round(x)-3,Math.round(y)+4,6,2)}
   for(let i=0;i<w;i+=10)cloud(c,i+R()*6,b-15,.8,'#ffffff');
   stands(c,w,b-13,b-9,R,{bg:'#c9c0ef',step:'#a99ddf',body:['#ffffff','#fdf2ff','#fff7d6'],skin:['#f1c6a0','#e2a877','#7a4a2a','#c98d5e'],halo:1});
-  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#fff8e6':'#f6e7b8';c.fillRect(x,b-9,64,9);c.fillStyle='#e0b23a';c.fillRect(x,b-9,64,1);c.fillRect(x+63,b-9,1,9);pixText(c,['SMASH DUO','PARADISO','OPEN MATCH','STAGIONE 1'][i%4],x+Math.round((64-pixW(['SMASH DUO','PARADISO','OPEN MATCH','STAGIONE 1'][i%4]))/2),b-7,'#b8862a');x+=64;i++}},
+  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#fff8e6':'#f6e7b8';c.fillRect(x,b-9,64,9);c.fillStyle='#e0b23a';c.fillRect(x,b-9,64,1);c.fillRect(x+63,b-9,1,9);pixText(c,['SMASH DUO','PARADISO','OPEN MATCH','STAGIONE 2'][i%4],x+Math.round((64-pixW(['SMASH DUO','PARADISO','OPEN MATCH','STAGIONE 2'][i%4]))/2),b-7,'#b8862a');x+=64;i++}},
  /* INFERNO */
  inferno(c,w,b,R){grad(c,w,b,[[0,'#140306'],[.5,'#5a0d0d'],[1,'#c4361a']]);for(let i=0;i<40;i++){c.fillStyle=R()<.5?'#ff8a3d':'#ffd060';c.fillRect(R()*w|0,R()*b*.7|0,1,1)}
   pell(c,w*.2,b*.22,8,8,'#ff5a1f');pell(c,w*.2,b*.22,5,5,'#ffb03a');
@@ -38,7 +38,7 @@ Object.assign(BACK,{
   const vx=Math.round(w*.7);c.fillStyle='#200404';for(let k=0;k<26;k++)c.fillRect(vx-26+k,b-14-k,52-2*k,1);c.fillStyle='#ff5a1f';c.fillRect(vx-3,b-41,6,3);c.fillStyle='#ffb03a';c.fillRect(vx-1,b-43,2,2);
   for(const sx of [w*.08,w*.92]){const x=Math.round(sx);c.fillStyle='#120202';for(let k=0;k<30;k++){c.fillRect(x-Math.round((30-k)/6),b-14-k,Math.max(1,Math.round((30-k)/3)),1)}}
   stands(c,w,b-13,b-9,R,{bg:'#2a0a0a',step:'#160404',body:['#7a0f0f','#a51616','#3b0606','#5c0a0a'],skin:['#d43a2a','#b52a1e','#8a1c14'],horns:1});
-  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#1a0606':'#240808';c.fillRect(x,b-9,64,9);c.fillStyle='#ff6a1a';c.fillRect(x,b-9,64,1);c.fillRect(x+63,b-9,1,9);const t=['SMASH DUO','INFERNO','OPEN MATCH','STAGIONE 1'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,'#ff8a3d');x+=64;i++}},
+  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#1a0606':'#240808';c.fillRect(x,b-9,64,9);c.fillStyle='#ff6a1a';c.fillRect(x,b-9,64,1);c.fillRect(x+63,b-9,1,9);const t=['SMASH DUO','INFERNO','OPEN MATCH','STAGIONE 2'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,'#ff8a3d');x+=64;i++}},
  /* OLIMPIADI: stadio pieno */
  olimpia(c,w,b,R){grad(c,w,b,[[0,'#2f7fe0'],[1,'#a9dcff']]);for(let i=0;i<3;i++)cloud(c,R()*w,b*(.06+R()*.08),.6,'#ffffff');
   const top=Math.round(b*.16);c.fillStyle='#3a4256';c.fillRect(0,top,w,4);c.fillStyle='#d6dbe6';for(let x=0;x<w;x+=22){c.fillRect(x,top-8,1,8);c.fillRect(x-2,top-10,5,2);c.fillStyle='#fffbe0';c.fillRect(x-2,top-11,5,1);c.fillStyle='#d6dbe6'}
@@ -56,7 +56,7 @@ Object.assign(BACK,{
   for(let i=0;i<8;i++){const x=R()*w,h=20+R()*16;c.fillStyle='#3d2a18';c.fillRect(x|0,b-14-h|0,3,h|0);c.fillStyle=i%2?'#1f6b34':'#2b8a43';pell(c,x+1,b-14-h,10,5,c.fillStyle);pell(c,x-5,b-12-h,6,3,'#1a5a2c')}
   c.fillStyle='#2d7a3a';for(let x=0;x<w;x+=9){const L=6+((x*13)%18);for(let y=0;y<L;y++)c.fillRect(x+Math.round(Math.sin(y*.5)),y,1,1);c.fillStyle='#3fae4f';c.fillRect(x-1,L,3,2);c.fillStyle='#2d7a3a'}
   stands(c,w,b-13,b-9,R,{bg:'#6b4a2a',step:'#4f3620',body:['#ff8a1f','#ffd400','#3ddc84','#ff5a4e','#ffffff'],skin:['#7a4a2a','#5e3a22','#e2a877','#c98d5e']});
-  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#8a6a3a':'#9c7a46';c.fillRect(x,b-9,64,9);c.fillStyle='#5a4020';for(let k=0;k<64;k+=8)c.fillRect(x+k,b-9,1,9);const t=['SMASH DUO','GIUNGLA','OPEN MATCH','STAGIONE 1'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,'#fff3c4');x+=64;i++}},
+  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#8a6a3a':'#9c7a46';c.fillRect(x,b-9,64,9);c.fillStyle='#5a4020';for(let k=0;k<64;k+=8)c.fillRect(x+k,b-9,1,9);const t=['SMASH DUO','GIUNGLA','OPEN MATCH','STAGIONE 2'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,'#fff3c4');x+=64;i++}},
  /* SPAZIO */
  luna(c,w,b,R){grad(c,w,b,[[0,'#05060f'],[.7,'#140d2e'],[1,'#2a1748']]);for(let i=0;i<6;i++){const x=R()*w,y=R()*b*.7,r=10+R()*16;pell(c,x,y,r,r*.5,i%2?'rgba(178,92,255,.10)':'rgba(79,216,255,.08)')}stars(c,w,b-14,R,130);
   const px=Math.round(w*.78),py=Math.round(b*.3);pell(c,px,py,10,10,'#e0a060');pell(c,px-2,py-3,7,6,'#f0c080');c.fillStyle='#c4844a';c.fillRect(px-9,py+1,18,2);for(let x=-18;x<=18;x++){const y=Math.round(x*.25);c.fillStyle=Math.abs(x)>11?'#f3d7a8':'rgba(0,0,0,0)';if(Math.abs(x)>11)c.fillRect(px+x,py+y,1,1)}
@@ -64,7 +64,7 @@ Object.assign(BACK,{
   const y0=b-30;c.fillStyle='#3a4256';c.fillRect(0,y0,w,16);c.fillStyle='#4c5570';c.fillRect(0,y0,w,2);for(let x=0;x<w;x+=40){c.fillStyle='#2a3044';c.fillRect(x,y0-6,24,22);c.fillStyle='#5a6482';c.fillRect(x+2,y0-4,20,2);c.fillStyle='#ff3d5a';c.fillRect(x+21,y0-5,1,1)}
   c.fillStyle='#0b1022';c.fillRect(0,y0+3,w,10);c.fillStyle='rgba(127,231,255,.25)';c.fillRect(0,y0+3,w,1);
   for(let x=2;x<w;x+=4){if(R()<.2)continue;c.fillStyle='#e8eef8';c.fillRect(x,y0+6,3,3);c.fillStyle='#4fd8ff';c.fillRect(x+1,y0+7,1,1);c.fillStyle=['#ff8a1f','#e8eef8','#ffd400'][Math.floor(R()*3)];c.fillRect(x,y0+9,3,3)}
-  c.fillStyle='#7fe7ff';c.fillRect(0,b-14,w,1);let x=0,i=0;while(x<w){c.fillStyle=i%2?'#101425':'#141a30';c.fillRect(x,b-9,64,9);const t=['SMASH DUO','SPAZIO','OPEN MATCH','STAGIONE 1'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,['#7fe7ff','#b25cff','#ffd400'][i%3]);x+=64;i++}c.fillStyle='#2a3044';c.fillRect(0,b-13,w,4)},
+  c.fillStyle='#7fe7ff';c.fillRect(0,b-14,w,1);let x=0,i=0;while(x<w){c.fillStyle=i%2?'#101425':'#141a30';c.fillRect(x,b-9,64,9);const t=['SMASH DUO','SPAZIO','OPEN MATCH','STAGIONE 2'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,['#7fe7ff','#b25cff','#ffd400'][i%3]);x+=64;i++}c.fillStyle='#2a3044';c.fillRect(0,b-13,w,4)},
  /* NEON */
  neon(c,w,b,R){grad(c,w,b,[[0,'#0d0221'],[.55,'#2d0b5a'],[1,'#ff3fa4']]);stars(c,w,b*.5,R,40,'#ffd6f5');
   const sx=Math.round(w/2),sy=Math.round(b*.6);for(let y=-18;y<=0;y++){const half=Math.round(Math.sqrt(324-y*y));if(y>-10&&(y%3===0))continue;c.fillStyle=mixC8('#ffe14d','#ff3fa4',(y+18)/18);c.fillRect(sx-half,sy+y,half*2,1)}

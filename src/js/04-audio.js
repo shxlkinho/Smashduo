@@ -40,7 +40,7 @@ const SFX={
  dribble(){tone(140,.07,'sine',.35,70);noise(.05,.18,'lowpass',500)},
  split(){tone(700,.18,'square',.14,1400);tone(1050,.18,'square',.1,520,.04);noise(.2,.2,'highpass',3500)},
  tick(){tone(1800,.03,'square',.06)}};
-function playMusic(k){try{if(k!=='match'||!S.set.music)ostStop();if(k==='match'&&S.set.music&&AC){if(musicEl){musicEl.pause();musicEl=null}if(typeof chipStop==='function')chipStop();if(ostPlay())return}const src=MUSIC[k];if(musicEl&&(!src||musicEl.dataset.k!==k)){musicEl.pause();musicEl=null}if(!S.set.music){if(typeof chipStop==='function')chipStop();return}
+function playMusic(k){try{if(k!=='match'||!S.set.music)ostStop();if(k==='match'&&S.set.music&&AC){if(musicEl){musicEl.pause();musicEl=null}if(typeof chipStop==='function')chipStop();if(S.set.ost==='mp3'&&ostPlay())return}const src=MUSIC[k];if(musicEl&&(!src||musicEl.dataset.k!==k)){musicEl.pause();musicEl=null}if(!S.set.music){if(typeof chipStop==='function')chipStop();return}
  if(src){if(typeof chipStop==='function')chipStop();if(musicEl)return;musicEl=new Audio(src);musicEl.dataset.k=k;musicEl.loop=true;musicEl.volume=.5;musicEl.play().catch(()=>{});return}
  if(k==='match')k=matchTrack();if(CHIP.k!==k)chipPlay(k)}catch(e){}}
 function vib(ms){if(!S.set.vib)return;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}

@@ -1,4 +1,4 @@
-# Smash Duo · v1.8
+# Smash Duo · v2.1
 
 Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (font Nunito da Google Fonts; il font pixel Jersey 10 è incluso nel file).
 
@@ -211,3 +211,15 @@ Finché non è applicato, un gruppo che preme PRONTO in 2v2 finisce in una lobby
 
 `dashboard.html` (online su `/Smashduo/dashboard.html`): giocatori online in tempo reale (presenza del canale `sd-lobby`, divisi tra menu, partita online, contro la CPU e spettatori), grafico dell'ultima ora, giocatori totali/nuovi/attivi, partite al giorno, orari di gioco, modalità, leghe e classifica.
 I numeri dal database arrivano dalla funzione `dash_stats()`: va applicato `supabase/004_dashboard.sql` (solo conteggi, nessun dato personale).
+
+## Novità v2.1
+
+| Novità | Dove |
+| --- | --- |
+| **Muro = 1 tocco** (regola del beach volley): se il muro tocca la palla e resta nel tuo campo, è il primo dei 3 tocchi; il compagno alza, poi si attacca | `11-actions.js` (`blockHit`) |
+| **Torneo della Spiaggia**: tabellone a 8 squadre, quarti a 7 punti (CPU facile), semifinale a 9 (media), finale a 11 sulle Olimpiadi (difficile). Coppa: 500 monete, 30 gemme, baule d'oro, petto "Coppa del Torneo" | `49-cup.js`, card nel menu modalità |
+| **Colonna sonora beach originale** (WebAudio, nessun diritto da pagare): Onda Lunga (dembow), Steel Pan Party (soca), Surf Point (surf rock), Tramonto a Lomé (afro house). Un brano per campo, oppure scelto in Opzioni | `37b-beachost.js`, `27-ui-options.js` |
+| I vecchi mp3 (non nostri) non partono più da soli: restano come scelta "Brani mp3" in Opzioni | `04-audio.js` |
+| **Pass Stagione 2 · Onda Tropicale**: 30 livelli, bauli tra i premi, 13 cosmetici nuovi (cappello di paglia, maschera da sub, corona di fiori, tavola da surf, camicia hawaiana, bagnino, completo Tramonto...). I premi della Stagione 1 raggiunti e non riscattati arrivano in automatico | `02c-season2.js`, `07-sprites.js`, `25-ui-pass.js` |
+
+Test: `python3 tests/v21_test.py`

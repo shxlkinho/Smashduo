@@ -36,7 +36,7 @@ function slotPos(n,i){if(n===4)return[{x:W*.5,foot:H*.87,sc:1,face:1},{x:W*.35,f
  return i===0?{x:W*.5,foot:H*.87,sc:1,face:1}:i===1?{x:W*.36,foot:H*.83,sc:.88,face:1}:{x:W*.64,foot:H*.83,sc:.88,face:-1}}
 const figScale=sc=>Math.max(1.5,Math.round(H*.43/56*2)/2)*sc;
 /* ---------- interfaccia ---------- */
-function lobbyRefresh(){if(!$('#lobbyCv'))return;const L=lobbyMode(),M=LMODES[L.m];$('#lModeName').textContent=M.n;$('#lModeSub').textContent=FMTN[L.f];{const n=$('#lNet'),on=L.m==='online'||L.m==='ranked';n.className='lnet '+(on?'on':L.m==='libera'?'bot':'off');n.textContent=on?'● Online':L.m==='libera'?'Offline · contro bot':'Offline'}
+function lobbyRefresh(){if(!$('#lobbyCv'))return;const L=lobbyMode(),M=LMODES[L.m];$('#lModeName').textContent=M.n;$('#lModeSub').textContent=FMTN[L.f];{const n=$('#lNet'),on=L.m==='online'||L.m==='ranked';const bot=L.m==='libera'||L.m==='torneo';n.className='lnet '+(on?'on':bot?'bot':'off');n.textContent=on?'● Online':bot?'Offline · contro bot':'Offline'}
  const art=$('#lModeArt');art.dataset.art=M.art;requestAnimationFrame(()=>modeArt(art));
  if(typeof mpMark==='function')mpMark();$$('#modes .fchips button').forEach(b=>b.classList.toggle('on',b.dataset.mode===L.m&&b.dataset.f===L.f));
  const P=S.prof,lv=passLv(),xpIn=S.pass.xp-(lv-1)*PASSXP;$('#lsLv').textContent='Livello '+lv;$('#lsXp').style.width=(lv>=PASS.length?100:clamp(xpIn/PASSXP*100,0,100))+'%';
@@ -55,6 +55,7 @@ function lobbyReady(){if(needMe())return;const L=lobbyMode();SFX.coin();vib(20);
  if(L.m==='online'){if(PT.id&&!PT.lead){toast('Solo il capogruppo può avviare la partita');return}if(ON.state!=='on'){openOnline();onTab(L.f);openOnline();return}if(PT.id&&PT.members.length>1){partyStart(L.f);return}ONTAB=L.f;L.f==='2v2'?quick2():quick1()}
  else if(L.m==='ranked')startRanked(L.f);
  else if(L.m==='libera'){const n=L.f==='3v3'?3:2;SEL.n=n;S.mode=n;if(SEL.slots.length!==n*2||SEL.slots[0]!=='me')SEL.slots=botSlots(n);if(n===3)S.last3=SEL.slots.slice();else S.last=SEL.slots.slice();save();CM='select';openCourts()}
+ else if(L.m==='torneo')cupOpen();
  else openTrain()}
 $('#lReady').onclick=e=>{e.stopPropagation();lobbyReady()};
 $('#lMode').onclick=e=>{e.stopPropagation();SFX.click();lobbySheet(true)};

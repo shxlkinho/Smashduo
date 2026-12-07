@@ -296,7 +296,7 @@ function modeArt(cvs) {
     c.fillRect(x + 3, y + 17, 12, 3);
     c.fillStyle = "#fff3a0";
     c.fillRect(x + 2, y + 2, 3, 5);
-    pixText(c, "S1", x + 4, y + 30, "#ffd400");
+    pixText(c, "S2", x + 4, y + 30, "#ffd400");
   } else if (kind === "chars") {
     c.fillStyle = "#16213a";
     c.fillRect(0, 0, w, h);
@@ -318,7 +318,7 @@ function modeArt(cvs) {
       c.fillStyle = i < passLv() / 2 ? "#ffd400" : "#3a3220";
       c.fillRect(x, y, 9, h - y - 8);
     }
-    pixText(c, "S1", Math.round(w / 2) - 3, 8, "#ffd400");
+    pixText(c, "S2", Math.round(w / 2) - 3, 8, "#ffd400");
   } else if (kind === "me") {
     c.fillStyle = "#10244f";
     c.fillRect(0, 0, w, h);

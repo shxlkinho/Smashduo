@@ -199,7 +199,7 @@ function lobbyMode() {
 }
 function lobbyMe() {
   const L = S.lobby || {};
-  if (L.m === "libera" && SEL.slots[0]) {
+  if (L.m === "libera" && SEL.slots[0] && (SEL.slots[0] === "me" || !S.me)) {
     const id = SEL.slots[0];
     return { ch: charOf(id), sk: skinOf(id), id };
   }
@@ -278,12 +278,9 @@ function lobbyRefresh() {
   {
     const n = $("#lNet"),
       on = L.m === "online" || L.m === "ranked";
-    n.className = "lnet " + (on ? "on" : L.m === "libera" ? "bot" : "off");
-    n.textContent = on
-      ? "● Online"
-      : L.m === "libera"
-        ? "Offline · contro bot"
-        : "Offline";
+    const bot = L.m === "libera" || L.m === "torneo";
+    n.className = "lnet " + (on ? "on" : bot ? "bot" : "off");
+    n.textContent = on ? "● Online" : bot ? "Offline · contro bot" : "Offline";
   }
   const art = $("#lModeArt");
   art.dataset.art = M.art;
@@ -415,7 +412,8 @@ function lobbyReady() {
     save();
     CM = "select";
     openCourts();
-  } else openTrain();
+  } else if (L.m === "torneo") cupOpen();
+  else openTrain();
 }
 $("#lReady").onclick = (e) => {
   e.stopPropagation();

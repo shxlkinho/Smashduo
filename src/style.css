@@ -866,3 +866,32 @@ body.kb #tutOv .tutPc{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;a
 #choBtns .btn{font-size:16px;padding:10px 22px;min-width:0}
 .mp-card.train .mp-t{font-size:calc(var(--vh)*5.2)}
 .mp-s{font-size:calc(var(--vh)*3.1)}
+/* ===== v2.1 Torneo della Spiaggia ===== */
+.mp-grid{grid-template-columns:1.3fr 1fr .9fr .8fr}
+.mp-card.cup{background:linear-gradient(180deg,#4a1a3a,#151a2e 60%)}
+.mp-card.cup .mp-t{color:#ffd400;font-size:calc(var(--vh)*5.6)}
+.mp-card .tagl{position:absolute;left:8px;top:8px;z-index:2}
+.mp-card.cup .tagl{background:#ffd400;color:#2a1a00;font:700 12px/1 var(--fp);padding:5px 8px;border:2px solid #000;text-transform:uppercase}
+.cupBox{width:min(940px,95%);max-height:92%;display:flex;flex-direction:column;background:linear-gradient(180deg,#2a1438,#10131f);border:3px solid #000;box-shadow:0 0 0 3px #ffd400;padding:14px 16px}
+.cupBox h2{margin:0;font:700 26px/1 var(--fpx);color:#ffd400;text-transform:uppercase;text-shadow:0 3px 0 #000}
+.cupBr{flex:1;min-height:0;display:flex;gap:14px;align-items:stretch;overflow:auto;padding:4px 2px}
+.cupCol{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:5px;min-width:150px}
+.cupCol h4{margin:0 0 2px;font:700 14px/1 var(--fpx);color:#ffb3d9;text-transform:uppercase;text-align:center}
+.cupM{background:#151a2e;border:2px solid #000;box-shadow:0 0 0 2px #39415f}
+.cupM.next{box-shadow:0 0 0 3px #ffd400,0 0 18px rgba(255,212,0,.35);animation:cupPulse 1.2s ease-in-out infinite}
+@keyframes cupPulse{50%{box-shadow:0 0 0 3px #ffd400,0 0 4px rgba(255,212,0,.1)}}
+.cupT{display:flex;align-items:center;gap:6px;padding:3px 7px;font:700 12px/1.1 var(--fp);color:#e6ebf7}
+.cupT+.cupT{border-top:1px solid #2a3050}
+.cupT i{width:10px;height:10px;border:2px solid #000;flex:none}
+.cupT span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cupT b{font:700 16px/1 var(--fpx);color:#ffd400}
+.cupT.me span{color:#ffd400}
+.cupT.out{opacity:.4}
+.cupCol.champ{justify-content:center;align-items:center}
+.cupTrophy canvas{width:64px;image-rendering:pixelated;filter:drop-shadow(0 0 12px rgba(255,212,0,.6))}
+.cupFoot{display:flex;align-items:center;gap:12px;padding-top:8px;border-top:2px solid #2a3050}
+.cupFoot small{flex:1;color:#cfd6ea;font-size:14px}
+.cupW{color:#ffd400;font:700 14px/1 var(--fpx)}
+.cupEnd{color:#ffd400}
+/* premi bauli nel Pass */
+canvas.rwch{width:30px;height:26px;image-rendering:pixelated;flex:none}

@@ -102,7 +102,8 @@ function renderCreate() {
       buy.textContent = "Apri i bauli";
       buy.onclick = () => openChests();
     } else if (o.pass) {
-      $("#cMsg").textContent = `${name}: si sblocca solo col Pass Stagione 1.`;
+      $("#cMsg").textContent =
+        `${name}: si sblocca solo col Pass Stagione ${o.pass === 2 ? 2 : 1}.`;
       buy.hidden = true;
     } else {
       $("#cMsg").textContent = `Stai provando: ${name}. Compralo per salvarlo.`;

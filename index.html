@@ -884,6 +884,35 @@ body.kb #tutOv .tutPc{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;a
 #choBtns .btn{font-size:16px;padding:10px 22px;min-width:0}
 .mp-card.train .mp-t{font-size:calc(var(--vh)*5.2)}
 .mp-s{font-size:calc(var(--vh)*3.1)}
+/* ===== v2.1 Torneo della Spiaggia ===== */
+.mp-grid{grid-template-columns:1.3fr 1fr .9fr .8fr}
+.mp-card.cup{background:linear-gradient(180deg,#4a1a3a,#151a2e 60%)}
+.mp-card.cup .mp-t{color:#ffd400;font-size:calc(var(--vh)*5.6)}
+.mp-card .tagl{position:absolute;left:8px;top:8px;z-index:2}
+.mp-card.cup .tagl{background:#ffd400;color:#2a1a00;font:700 12px/1 var(--fp);padding:5px 8px;border:2px solid #000;text-transform:uppercase}
+.cupBox{width:min(940px,95%);max-height:92%;display:flex;flex-direction:column;background:linear-gradient(180deg,#2a1438,#10131f);border:3px solid #000;box-shadow:0 0 0 3px #ffd400;padding:14px 16px}
+.cupBox h2{margin:0;font:700 26px/1 var(--fpx);color:#ffd400;text-transform:uppercase;text-shadow:0 3px 0 #000}
+.cupBr{flex:1;min-height:0;display:flex;gap:14px;align-items:stretch;overflow:auto;padding:4px 2px}
+.cupCol{flex:1;display:flex;flex-direction:column;justify-content:space-around;gap:5px;min-width:150px}
+.cupCol h4{margin:0 0 2px;font:700 14px/1 var(--fpx);color:#ffb3d9;text-transform:uppercase;text-align:center}
+.cupM{background:#151a2e;border:2px solid #000;box-shadow:0 0 0 2px #39415f}
+.cupM.next{box-shadow:0 0 0 3px #ffd400,0 0 18px rgba(255,212,0,.35);animation:cupPulse 1.2s ease-in-out infinite}
+@keyframes cupPulse{50%{box-shadow:0 0 0 3px #ffd400,0 0 4px rgba(255,212,0,.1)}}
+.cupT{display:flex;align-items:center;gap:6px;padding:3px 7px;font:700 12px/1.1 var(--fp);color:#e6ebf7}
+.cupT+.cupT{border-top:1px solid #2a3050}
+.cupT i{width:10px;height:10px;border:2px solid #000;flex:none}
+.cupT span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cupT b{font:700 16px/1 var(--fpx);color:#ffd400}
+.cupT.me span{color:#ffd400}
+.cupT.out{opacity:.4}
+.cupCol.champ{justify-content:center;align-items:center}
+.cupTrophy canvas{width:64px;image-rendering:pixelated;filter:drop-shadow(0 0 12px rgba(255,212,0,.6))}
+.cupFoot{display:flex;align-items:center;gap:12px;padding-top:8px;border-top:2px solid #2a3050}
+.cupFoot small{flex:1;color:#cfd6ea;font-size:14px}
+.cupW{color:#ffd400;font:700 14px/1 var(--fpx)}
+.cupEnd{color:#ffd400}
+/* premi bauli nel Pass */
+canvas.rwch{width:30px;height:26px;image-rendering:pixelated;flex:none}
 
 </style>
 </head>
@@ -895,7 +924,7 @@ body.kb #tutOv .tutPc{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;a
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v2.0</span>
+  <span class="ver">v2.1</span>
   <img class="tBall" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAyCAYAAAAjrenXAAADgklEQVR4XtWYv2sUQRTHZ6NiBBGLbHcnBNKIQS1FTExhJ9oogpW9f0AaS7HJf2ApCIJlxD6eoqZT8bA5NJi12itEFCMiK29yb33z5s3szO6t2XzguNyPZD/zve+83Vyi/jNzc73Cd8jxOEtClILe1BRJNt/IjD+brvSsw/gW0bo4leaySLJoetDfccm3Ju4VXpjTzsnsuDz+z53fVoX6vflycXwBrYiL0hPZMuWJtCRMccnPNO2vj7IaKH04V3ALlQa2s0/iIaaWON+AhjQIA79SpUbjstNVaUvJY2VaSdxKmkgjMdI0eQzoYGtVofUY2h/skdlDSaw8ZeqJWyNPkC7eK+9JyAXte3uJj8ZOAQDkk5qpQ12mnngMdZMHpiKOG8Z1ZvQBXY9ZLNalUVVAOD85r9RgoNK0r8dcbIoxG3Rz83W5xuaJDwZKLS/HhKaBRZ59JO9R+BT4J0GlgUaJ5/l2bekzdwptfe7ursLbe4lVGZTfePbcWmFt8aIoCqiHrsoEqE6ymFXWBaUp0nPSYq5fu9lscyaJnRDCL1MpvtcoP7JXauHWS+e8r93xcmNOyFcP6J8wOUkwRBqE4UZZubhk1AiuV6KrwoU1Vz6Xx/lyv6/l4WMOEeUp+8CaQE2jxUOhncWuSj0GeMIc3Jx4ZQgtrV0VifzFaf00pE4B4brSCKaNTFUccMlzpC674NJAc3HSbw5PHqmqBjJ6cD5xfZ0RLU7ntks633pYHpzKx6TMpT9ujdS37zt6PMJ98AVOsbRkz1RM++opM+ze6u7jbE2lF96Vrx2//NhZB8rXpzeMx7ApQfbY0VntGyxeNQINcSKNUHmEL4LLUqTvVtoZh9nav+OuD8uTE5Cu/dH3LlFJUqKeuGtDQtpMmqPPsE9OWM+nH+SvIVzEi3Np2m8qzQmQDU0bCBI3JkkI60PzXQ7pGFGOcxwWb27rKeKaoxo+TUA4QBpoIu1NPL20Lk8TCS4LCCkjsX1uvjlpvzHtAGku2jTtyo5XniUDpachygnanBaQNpX21KINacB5yjdO8Z4LqaoutyUuJu6dJBSWdBtddiGKV3a7hbkcizXHK9PugHTlVPHVAsBqtNVjH1ZVxJp0JGWKIS7WRNiAe5EwxxiH4n85BKhGF6SNOe6SpiOuK9LezdlVYUR3nHd7L6dFKFocJ8l+EEZmMO39JK2pPFN2lL/sANvwJ7ekbwAAAABJRU5ErkJggg==">
   <div class="tLang" id="tLang"><button data-l="it">Italiano</button><button data-l="en">English</button></div>
 </section>
@@ -917,7 +946,7 @@ body.kb #tutOv .tutPc{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;a
     <button class="icbtn" data-go="opts" aria-label="Opzioni"><svg viewBox="0 0 24 24" fill="none" stroke="#f2f4f8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
   </header>
   <div class="lseason">
-    <div class="lsrow"><span class="lg" id="lgBadge">Sabbia</span><b>Stagione 1</b></div>
+    <div class="lsrow"><span class="lg" id="lgBadge">Sabbia</span><b>Stagione 2</b></div>
     <div class="lsrow"><b class="lslv" id="lsLv">Livello 1</b><small id="rec">1000 · 0 V / 0 S</small></div>
     <div class="lsxp"><u id="lsXp"></u></div>
     <div class="lsrow"><b id="pname">Giocatore</b><button class="btn sm dark" data-go="me" id="meBtn">Personalizza</button></div>
@@ -940,6 +969,9 @@ body.kb #tutOv .tutPc{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;a
         <div class="mp-card ranked" data-card="ranked"><span class="mp-badge on">● Solo online</span><span class="tagl" id="rkTag">Sabbia</span><canvas class="px" data-art="ranked"></canvas>
           <div class="mp-body"><b class="mp-t">Ranked</b><small class="mp-s" id="rkSub">Contro giocatori veri</small>
             <div class="mp-fmts"><button data-mode="ranked" data-f="1v1"><b>1 VS 1</b><small>Tu e un compagno CPU</small></button><button data-mode="ranked" data-f="2v2"><b>2 VS 2</b><small>Solo giocatori veri</small></button></div></div></div>
+        <div class="mp-card cup" data-card="torneo"><span class="mp-badge bot">Bot</span><span class="tagl">Nuovo</span><canvas class="px" data-art="cup"></canvas>
+          <div class="mp-body"><b class="mp-t">Torneo</b><small class="mp-s">8 squadre, 3 turni: arriva in finale e vinci la Coppa</small>
+            <div class="mp-fmts"><button data-mode="torneo" data-f="2v2"><b>2 VS 2</b><small>Tu e un bot, CPU sempre più forte</small></button></div></div></div>
         <div class="mp-card train" data-card="train"><span class="mp-badge off">Offline</span><canvas class="px" data-art="train"></canvas>
           <div class="mp-body"><b class="mp-t">Allenamento</b><small class="mp-s">Tutorial e prove libere</small>
             <div class="mp-fmts"><button data-mode="train" data-f="solo"><b>Inizia</b><small>Da solo, senza fretta</small></button></div></div></div>
@@ -1041,7 +1073,7 @@ body.kb #tutOv .tutPc{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;a
   <div class="boardBody" id="boardBody"></div>
 </section>
 <section id="pass" class="screen">
-  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Pass Stagione 1</h2><div class="wallet"></div></header>
+  <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Pass Stagione 2 · Onda Tropicale</h2><div class="wallet"></div></header>
   <div class="passTop"><b id="passLv">Livello 1</b><div class="xp"><u id="passXp"></u></div><span id="passXpT" style="font-size:12px;color:var(--mut)"></span><button class="btn sm" id="passBuy">Premium</button></div>
   <div class="hs passRow" id="passRow"></div>
 </section>
@@ -1054,7 +1086,7 @@ body.kb #tutOv .tutPc{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;a
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v2.0</div>
+  <div class="verl" id="ver">Smash Duo v2.1</div>
 </section>
 
 <div id="hud" hidden>
@@ -1081,6 +1113,8 @@ body.kb #tutOv .tutPc{display:grid;grid-template-columns:auto 1fr;gap:8px 14px;a
 <div class="ov" id="pauseOv"><div class="box"><h2>Pausa</h2><div class="row"><button class="btn" id="resumeBtn">Riprendi</button><button class="btn dark" id="restartBtn">Ricomincia</button><button class="btn dark" id="howBtn2">Comandi</button><button class="btn red" id="quitBtn">Esci</button></div></div></div>
 <div id="vsOv"></div>
 <div class="ov" id="endOv"><div class="box endBox"><div class="endHead"><h2 id="endTitle">Vittoria</h2><div class="big" id="endScore">15 - 9</div></div><div class="endStage" id="endStage"></div><div class="endFoot"><div class="reward" id="endReward"></div><div class="row"><button class="btn" id="againBtn">Rivincita</button><button class="btn dark" id="teamBtn">Cambia squadra</button><button class="btn dark" id="menuBtn">Menu</button></div></div></div></div>
+<div class="ov" id="cupOv"><div class="box cupBox"><div class="chHead"><h2>Torneo della Spiaggia</h2><button class="mp-x" id="cupClose" aria-label="Chiudi">✕</button></div>
+ <div class="cupBr" id="cupBr"></div><div class="cupFoot"><small id="cupMsg"></small><span class="cupW" id="cupWins"></span><button class="btn" id="cupGo">Gioca</button></div></div></div>
 <div class="ov" id="tutOv"><div class="box" style="position:relative"><h2>Comandi</h2>
   <div class="tut">
     <div><svg viewBox="0 0 16 16"><path d="M5 1h6v2h2v2h2v6h-2v2h-2v2H5v-2H3v-2H1V5h2V3h2z" fill="none" stroke="#8b94a8" stroke-width="1"/><path d="M8 5h3v3H8z" fill="#fff"/></svg><b>Muoviti</b><p>Muovi solo il tuo giocatore. L'anello del tuo colore dice che la palla è tua.</p></div>
@@ -1218,7 +1252,7 @@ LANGS.en={
 'Continua con Google':'Continue with Google','Serve avere almeno 14 anni. Il gioco resta giocabile anche come ospite.':'You must be at least 14. You can still play as a guest.','Gioca ▶':'Play ▶','Il mio giocatore':'My player',
 'Le opzioni con il prezzo si provano gratis: si comprano per salvarle.':'Items with a price can be tried for free: buy them to save them.','Partita rapida':'Quick match','Crea stanza':'Create room','Invita (link)':'Invite (link)','Entra con codice':'Join with code',
 'Partita rapida 2v2':'Quick match 2v2','Crea lobby con amici':'Create lobby with friends','Entra in una lobby':'Join a lobby','Il tuo codice amico':'Your friend code','Classifica globale':'Global leaderboard','Pass Stagione 1':'Season 1 Pass',
-'Smash Duo v2.0':'Smash Duo v2.0','👁 Stai guardando':'👁 Spectating','Cambia squadra':'Change team','Ospite':'Guest','Lobby':'Lobby','Missioni':'Missions','Pass':'Pass','Negozio':'Shop','Team':'Team','Amici':'Friends','Profilo':'Profile',
+'Smash Duo v2.1':'Smash Duo v2.1','👁 Stai guardando':'👁 Spectating','Cambia squadra':'Change team','Ospite':'Guest','Lobby':'Lobby','Missioni':'Missions','Pass':'Pass','Negozio':'Shop','Team':'Team','Amici':'Friends','Profilo':'Profile',
 'Giocatore':'Player','Personalizza':'Customize','Gruppo':'Party','Chat':'Chat','Emote':'Emote','Online':'Online','PRONTO':'READY','Pronto':'Ready','Ranked':'Ranked','Nuovo':'New','Allenamento':'Practice','ALLENAMENTO':'PRACTICE','Chiudi':'Close','Salva':'Save','Privacy':'Privacy',
 'Esci':'Exit','Squadra':'Team','Campo':'Court','CAMPO':'COURT','Compra':'Buy','Annulla':'Cancel','Classifica':'Leaderboard','Copia':'Copy','Aggiungi':'Add','Giocatori':'Players','Premium':'Premium','Campi':'Courts','Gemme':'Gems','Bonus':'Bonus','Opzioni':'Options',
 'Tocca':'Tap','Pausa':'Pause','Riprendi':'Resume','Ricomincia':'Restart','Comandi':'Controls','Vittoria':'Victory','Sconfitta':'Defeat','VITTORIA':'VICTORY','SCONFITTA':'DEFEAT','Rivincita':'Rematch','Menu':'Menu','Muoviti':'Move','Tempismo':'Timing','Mira':'Aim','Spazio':'Space',
@@ -1355,6 +1389,26 @@ LANGS.en={
 /* --- pochi altri --- */
 'Accessorio {}':'Accessory {}','Colore accessorio {}':'Accessory color {}','Colore {}':'Color {}','Dettagli {}':'Trim {}','Maglia {}':'Shirt {}','Pantaloncini {}':'Shorts {}','Pelle {}':'Skin {}','Barba {}':'Beard {}','Fisico {}':'Build {}','Classe {}':'Class {}','Taglio {}':'Haircut {}','Posa {}':'Pose {}','Petto {}':'Chest {}','Sabbia {}':'Sand {}','Bronzo {}':'Bronze {}','Argento {}':'Silver {}','Oro {}':'Gold {}','Diamante {}':'Diamond {}','Leggenda {}':'Legend {}','Tramonto':'Sunset','Alba':'Dawn','Giorno':'Day','Notte':'Night','Classica':'Classic','Gratis!':'Free!'
 };
+
+/* ===== 00-lang-en2.js ===== */
+/* ============ ENGLISH v2.1 ============ */
+Object.assign(LANGS.en,{
+'Muro: 1 tocco':'Block: 1 touch','Torneo':'Tournament','Torneo della Spiaggia':'Beach Tournament','Nuovo':'New','Bot':'Bot',
+'8 squadre, 3 turni: arriva in finale e vinci la Coppa':'8 teams, 3 rounds: reach the final and win the Cup','Tu e un bot, CPU sempre più forte':'You and a bot, CPU gets tougher',
+'Quarti di finale':'Quarter-finals','Semifinale':'Semi-final','Finale':'Final','Campioni':'Champions','QUARTI DI FINALE':'QUARTER-FINALS','SEMIFINALE':'SEMI-FINAL','FINALE':'FINAL',
+'Gioca':'Play','Gioca la finale':'Play the final','Nuovo torneo':'New tournament','Tabellone':'Bracket','Hai vinto il Torneo della Spiaggia!':'You won the Beach Tournament!',
+'Prossima: {} · a {} punti · CPU {}':'Next: {} · to {} points · {} CPU','facile':'easy','media':'medium','difficile':'hard','Coppe vinte: {}':'Cups won: {}',
+'Eliminato in {}. Riprova!':'Knocked out in the {}. Try again!','Eliminato':'Knocked out','Passi il turno!':'You advance!','Campioni!':'Champions!','Prossima: {}':'Next: {}','Torneo finito in {}':'Tournament over in the {}',
+'quarti di finale':'quarter-finals','semifinale':'semi-final','finale':'final',
+'Musica partita':'Match music','Cambia':'Change','Automatica (una per campo)':'Automatic (one per court)','Brani mp3 (non originali)':'mp3 tracks (not original)',
+'Lobby: Fischi in Spiaggia · Partita: colonna sonora originale beach':'Lobby: Beach Whistles · Match: original beach soundtrack',
+'Stagione 2':'Season 2','STAGIONE 2':'SEASON 2','Pass Stagione 2 · Onda Tropicale':'Season 2 Pass · Tropical Wave',"Baule d'argento":'Silver chest',"Baule d'oro":'Gold chest','Baule epico':'Epic chest','Baule leggendario':'Legendary chest',
+'{}: lo trovi nei bauli in lobby':'{}: find it in your chests in the lobby','Stagione 2 · Onda Tropicale iniziata!':'Season 2 · Tropical Wave has started!','Stagione 2 iniziata! {} premi della Stagione 1 aggiunti in automatico':'Season 2 has started! {} Season 1 rewards added automatically',
+'{}: si sblocca solo col Pass Stagione {}.':'{}: unlocks only with the Season {} Pass.',
+'Maglia Corallo S2':'Coral Shirt S2','Cappello di paglia':'Straw hat','Petto Palma':'Palm chest','Capelli Corallo S2':'Coral Hair S2','Petto Onda':'Wave chest','Maschera da sub':'Snorkel mask',
+'Pantaloncini Turchesi S2':'Turquoise Shorts S2','Camicia hawaiana':'Hawaiian shirt','Collana di fiori':'Flower lei','Corona di fiori':'Flower crown','Maglia Turchese S2':'Turquoise Shirt S2',
+'Capelli Turchesi S2':'Turquoise Hair S2','Bagnino':'Lifeguard','Tavola da surf':'Surfboard','Accessorio Corallo':'Coral accessory','Completo Tramonto':'Sunset outfit','Palma':'Palm','Onda':'Wave','Coppa del Torneo':'Tournament Cup'
+});
 
 /* ===== 00zz-i18n-go.js ===== */
 /* avvia le traduzioni (dopo i dizionari) */
@@ -1505,6 +1559,30 @@ const RAR={c:{n:'Comune',col:'#a7b4c8'},r:{n:'Raro',col:'#3ddc84'},e:{n:'Epico',
 /* tutti i cosmetici che si possono trovare nei bauli (non i doni e non quelli del Pass) */
 function chestPool(r){const out=[];for(const k in CUST){if(k==='cls'||k==='b'||k==='skin')continue;for(const o of CUST[k].opts)if(o.r===r&&!o.gift&&!o.pass)out.push([k,o])}return out}
 
+/* ===== 02c-season2.js ===== */
+/* ============ STAGIONE 2 · ONDA TROPICALE (v2.1) ============
+   Pass da 30 livelli (prima erano 12): ogni livello ha un premio gratis e uno Premium.
+   Premi nuovi: bauli (ch), 13 cosmetici a tema spiaggia che si sbloccano SOLO col Pass Stagione 2 (pass:2).
+   Chi aveva premi della Stagione 1 raggiunti ma non riscattati li riceve in automatico al primo avvio (49-cup.js). */
+const SEASON=2,SEASON_N='Onda Tropicale';
+(()=>{const add=(k,list)=>CUST[k].opts.push(...list);
+ add('hair',[{v:'#ff8a5c',pass:2},{v:'#14d1c6',pass:2}]);
+ add('shirt',[{v:'#ff6f61',pass:2},{v:'#14d1c6',pass:2}]);
+ add('shorts',[{v:'#14d1c6',pass:2}]);
+ add('accC',[{v:'#ff6f61',pass:2}]);
+ add('acc',[{v:'straw',n:'Cappello di paglia',pass:2},{v:'snorkel',n:'Maschera da sub',pass:2},{v:'flowercrown',n:'Corona di fiori',pass:2},{v:'surfboard',n:'Tavola da surf',pass:2}]);
+ add('chest',[{v:'palm',n:'Palma',pass:2},{v:'wave',n:'Onda',pass:2},{v:'lei',n:'Collana di fiori',pass:2},{v:'cup',n:'Coppa del Torneo',gift:1}]);
+ add('fit',[{v:'hawaii',n:'Camicia hawaiana',pass:2},{v:'lifeguard',n:'Bagnino',pass:2},{v:'sunset',n:'Completo Tramonto',pass:2}]);
+ PASS.length=0;PASS.push(
+  [{c:100},{g:20}],[{c:120},{own:'shirt:#ff6f61',n:'Maglia Corallo S2'}],[{ch:'silver'},{c:300}],[{own:'acc:straw',n:'Cappello di paglia'},{g:30}],[{c:150},{own:'chest:palm',n:'Petto Palma'}],
+  [{g:15},{ch:'gold'}],[{c:200},{own:'hair:#ff8a5c',n:'Capelli Corallo S2'}],[{own:'chest:wave',n:'Petto Onda'},{c:400}],[{c:200},{own:'acc:snorkel',n:'Maschera da sub'}],[{ch:'gold'},{g:50}],
+  [{c:250},{own:'shorts:#14d1c6',n:'Pantaloncini Turchesi S2'}],[{g:20},{own:'fit:hawaii',n:'Camicia hawaiana'}],[{c:250},{ch:'gold'}],[{own:'chest:lei',n:'Collana di fiori'},{c:500}],[{ch:'gold'},{own:'acc:flowercrown',n:'Corona di fiori'}],
+  [{c:300},{g:60}],[{g:25},{own:'shirt:#14d1c6',n:'Maglia Turchese S2'}],[{c:300},{ch:'epic'}],[{own:'hair:#14d1c6',n:'Capelli Turchesi S2'},{c:600}],[{ch:'gold'},{own:'fit:lifeguard',n:'Bagnino'}],
+  [{c:350},{g:70}],[{g:30},{own:'acc:surfboard',n:'Tavola da surf'}],[{c:400},{ch:'epic'}],[{ch:'gold'},{c:800}],[{g:40},{own:'accC:#ff6f61',n:'Accessorio Corallo'}],
+  [{c:450},{g:80}],[{ch:'epic'},{ch:'epic'}],[{c:500},{g:100}],[{g:50},{ch:'legend'}],[{ch:'legend'},{own:'fit:sunset',n:'Completo Tramonto'}])})();
+/* la Stagione 1 com'era, per dare a chi aggiorna i premi raggiunti e non ancora presi */
+const PASS_S1=[[{c:100},{g:20}],[{c:100},{own:'shirt:#ff2d55'}],[{c:150},{c:300}],[{own:'hs:spiky'},{g:30}],[{c:150},{own:'hair:#ffd400'}],[{c:200},{c:400}],[{own:'pose:flex'},{g:40}],[{c:200},{own:'shirt:#d4a62a'}],[{c:250},{g:50}],[{g:20},{own:'acc:crown'}],[{c:300},{c:600}],[{own:'acc:shades'},{own:'acc:halo'}]];
+
 /* ===== 03-save.js ===== */
 /* ============ SALVATAGGI ============ */
 const DEF={coins:300,gems:0,owned:{},equip:{},courts:['lido','piazza','palazzetto'],set:{sfx:1,music:1,vib:1,assist:0,diff:1,pts:11},st:{w:0,l:0},daily:'',tut:0,last:['kossi','bea','rocco','zuri'],court:'lido',me:null,own:{},prof:{rating:1000,m:0,w:0,pts:0,aces:0,spk:0,sup:0},pass:{xp:0,prem:0,cl:{}},mode:2,emotes:['palleggio'],emote:'palleggio',lobby:{m:'online',f:'1v1'},last3:['kossi','bea','lumi','rocco','zuri','dash']};
@@ -1559,7 +1637,7 @@ const SFX={
  dribble(){tone(140,.07,'sine',.35,70);noise(.05,.18,'lowpass',500)},
  split(){tone(700,.18,'square',.14,1400);tone(1050,.18,'square',.1,520,.04);noise(.2,.2,'highpass',3500)},
  tick(){tone(1800,.03,'square',.06)}};
-function playMusic(k){try{if(k!=='match'||!S.set.music)ostStop();if(k==='match'&&S.set.music&&AC){if(musicEl){musicEl.pause();musicEl=null}if(typeof chipStop==='function')chipStop();if(ostPlay())return}const src=MUSIC[k];if(musicEl&&(!src||musicEl.dataset.k!==k)){musicEl.pause();musicEl=null}if(!S.set.music){if(typeof chipStop==='function')chipStop();return}
+function playMusic(k){try{if(k!=='match'||!S.set.music)ostStop();if(k==='match'&&S.set.music&&AC){if(musicEl){musicEl.pause();musicEl=null}if(typeof chipStop==='function')chipStop();if(S.set.ost==='mp3'&&ostPlay())return}const src=MUSIC[k];if(musicEl&&(!src||musicEl.dataset.k!==k)){musicEl.pause();musicEl=null}if(!S.set.music){if(typeof chipStop==='function')chipStop();return}
  if(src){if(typeof chipStop==='function')chipStop();if(musicEl)return;musicEl=new Audio(src);musicEl.dataset.k=k;musicEl.loop=true;musicEl.volume=.5;musicEl.play().catch(()=>{});return}
  if(k==='match')k=matchTrack();if(CHIP.k!==k)chipPlay(k)}catch(e){}}
 function vib(ms){if(!S.set.vib)return;if(navigator.userActivation&&!navigator.userActivation.hasBeenActive)return;try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}}
@@ -1622,6 +1700,9 @@ const FITS={
  pirate:{j:'#1d1d2b',p:'#3a2a1a',sl:1,sh:'#2a1a0a',d:(px,a,b,u)=>{px(a,12+u,'#ffffff',b-a+1,1);px(a,14+u,'#ffffff',b-a+1,1);px(a,16+u,'#ffffff',b-a+1,1);px(a,17+u,'#c41a2a',b-a+1,1);px(10,17+u,'#ffd400')}},
  king:{j:'#7a1fd6',p:'#7a1fd6',sl:1,sh:'#ffd400',d:(px,a,b,u)=>{px(a,11+u,'#ffffff',b-a+1,1);px(a,12+u,'#e8e8f0',1,7);px(b,12+u,'#e8e8f0',1,7);px(10,13+u,'#ffd400',1,4);px(9,14+u,'#ffd400',3,1)}},
  knight:{j:'#b9c2d0',p:'#8f98a8',sl:1,sh:'#6a7282',d:(px,a,b,u)=>{px(a+1,12+u,'#e4e9f2',b-a-1,1);px(10,13+u,'#c41a2a',1,4);px(9,14+u,'#c41a2a',3,1);px(a,17+u,'#6a7282',b-a+1,1)}},
+ hawaii:{j:'#1fa1ff',d:(px,a,b,u)=>{const m=Math.round((a+b)/2);px(a+1,12+u,'#ffd400');px(b-1,14+u,'#ff5a7a');px(a+1,16+u,'#ffffff');px(b-2,12+u,'#ff5a7a');px(a+2,17+u,'#ffd400');px(b-1,17+u,'#3ddc84');px(m,11+u,'#ffffff',1,8)}},
+ lifeguard:{j:'#e8262b',p:'#e8262b',d:(px,a,b,u)=>{const m=Math.round((a+b)/2);px(m,12+u,'#ffffff',1,3);px(m-1,13+u,'#ffffff',3,1)}},
+ sunset:{j:'#ff7a1a',p:'#3a1f5c',d:(px,a,b,u)=>{px(a,11+u,'#ffd400',b-a+1,2);px(a,13+u,'#ff7a1a',b-a+1,2);px(a,15+u,'#ff3fa4',b-a+1,2);px(a,17+u,'#7d3cff',b-a+1,2)}},
  surf:{j:'#101820',p:'#101820',sl:1,sh:'#101820',d:(px,a,b,u)=>{px(a,13+u,'#19c3ff',b-a+1,1);px(a,15+u,'#ff8a1f',b-a+1,1);px(b-1,11+u,'#19c3ff',1,7)}},
  basket:{j:'#ff7a1a',p:null,sl:0,sh:'#ffffff',d:(px,a,b,u)=>{px(a,11+u,'#ffffff',b-a+1,1);px(a,11+u,'#ffffff',1,8);px(b,11+u,'#ffffff',1,8);px(9,13+u,'#ffffff',1,3);px(11,13+u,'#ffffff',1,3);px(10,13+u,'#ffffff')}},
  chef:{j:'#ffffff',p:'#26262e',sl:1,sh:'#141418',d:(px,a,b,u)=>{px(9,12+u,'#c9ced8');px(9,14+u,'#c9ced8');px(11,12+u,'#c9ced8');px(11,14+u,'#c9ced8');px(a,17+u,'#e63b2e',b-a+1,1)}},
@@ -1712,6 +1793,15 @@ function sprite(ch,skn,pose,fr=0,flip=false){const key=ch.id+'|'+skn.id+'|'+pose
  if(A==='flower'){px(7,hy-1,'#ff5a7a',2,2);px(8,hy-1,'#ffd400');px(9,hy,'#3ddc84')}
  if(A==='cape'){const k=X,d=shade(X,-.3);px(5,11+u,k,2,1);px(4,12+u,k,2,6);px(3,15+u,d,1,4);px(4,18+u,d,2,1);px(13,11+u,k,1,1)}
  if(A==='jetpack'){px(4,12+u,'#9aa3b5',3,5);px(4,12+u,'#c9d0dc',1,5);px(4,17+u,'#ff8a1f',3,1);px(5,18+u,'#ffd400',1,2);px(4,19+u,'#ff5a1f',1,1)}
+ /* v2.1 Stagione 2 · Onda Tropicale */
+ if(A==='straw'){px(5,hy,'#e8c35a',10,1);px(7,hy-2,'#f0d27a',6,2);px(7,hy-1,X,6,1);px(5,hy,'#c99a2e',1,1);px(14,hy,'#c99a2e',1,1)}
+ if(A==='snorkel'){px(7,hy+2,'#2fb8ff',6,1);px(10,hy+2,'#d8f6ff',2,1);px(7,hy+1,'#1a6fa8',6,1);px(6,hy-1,'#ffd400',1,5);px(6,hy-2,'#ff5a1f',1,1)}
+ if(A==='flowercrown'){px(7,hy-1,'#3ddc84',6,1);px(7,hy-2,'#ff5a7a');px(9,hy-2,'#ffd400');px(11,hy-2,'#ff9ad5');px(12,hy-1,'#ff5a7a')}
+ if(A==='surfboard'){px(3,9+u,'#ffffff',2,12);px(3,9+u,X,1,12);px(3,8+u,'#ffffff',1,1);px(4,14+u,'#ff5a1f',1,2)}
+ if(skn.chest==='lei'){px(8,11+u,'#ff5a7a');px(9,12+u,'#ffd400');px(10,12+u,'#ff5a7a');px(11,12+u,'#3ddc84');px(12,11+u,'#ffd400');px(10,13+u,'#ff9ad5')}
+ if(skn.chest==='palm'){px(10,13+u,'#8a5a2b',1,4);px(8,12+u,'#3ddc84',5,1);px(9,11+u,'#2fae5c',3,1);px(8,13+u,'#2fae5c');px(12,13+u,'#2fae5c')}
+ if(skn.chest==='wave'){px(8,14+u,'#2fb8ff',5,1);px(9,13+u,'#2fb8ff',2,1);px(10,12+u,'#d8f6ff');px(8,15+u,'#1a6fa8',5,1)}
+ if(skn.chest==='cup'){px(9,12+u,'#dfe8ff',3,2);px(8,12+u,'#8f98a8');px(12,12+u,'#8f98a8');px(10,14+u,'#dfe8ff');px(9,15+u,'#8f98a8',3,1);px(10,12+u,'#ffd400')}
  if(skn.chest==='medal'){px(9,11+u,'#2f7bff',1,2);px(11,11+u,'#ff3d5a',1,2);px(9,13+u,'#ffd400',3,2);px(10,13+u,'#fff3a0')}
  if(skn.chest==='heart'){px(8,13+u,'#ff3d5a',2,1);px(11,13+u,'#ff3d5a',2,1);px(8,14+u,'#ff3d5a',5,1);px(9,15+u,'#ff3d5a',3,1);px(10,16+u,'#ff3d5a');px(8,13+u,'#ff9aa8')}
  if(skn.chest==='bolt'){px(10,12+u,'#ffd400',2,1);px(9,13+u,'#ffd400',2,1);px(9,14+u,'#ffd400',3,1);px(10,15+u,'#ffd400',2,1);px(10,16+u,'#ffd400')}
@@ -1773,7 +1863,7 @@ function ballFrame(k){if(BALLHD[k])return BALLHD[k];const R=7,N=R*2+3,o=document
 
 /* ===== 08-scenery.js ===== */
 /* ============ SCENOGRAFIE PIXEL ============ */
-function boards(c,w,y,R,dark){const words=['SMASH DUO','UPTOYOU','OPEN MATCH','STAGIONE 1'];let x=0,i=0;while(x<w){const bw=64;const bgc=dark?(i%2?'#101425':'#141a30'):(i%2?'#ffffff':'#ffd400');c.fillStyle=bgc;c.fillRect(x,y,bw,9);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x,y+8,bw,1);const t=words[i%words.length];pixText(c,t,x+Math.round((bw-pixW(t))/2),y+2,dark?['#3cf2ff','#ff3fa4','#ffd400'][i%3]:'#111');c.fillStyle='#000';c.fillRect(x+bw-1,y,1,9);x+=bw;i++}}
+function boards(c,w,y,R,dark){const words=['SMASH DUO','UPTOYOU','OPEN MATCH','STAGIONE 2'];let x=0,i=0;while(x<w){const bw=64;const bgc=dark?(i%2?'#101425':'#141a30'):(i%2?'#ffffff':'#ffd400');c.fillStyle=bgc;c.fillRect(x,y,bw,9);c.fillStyle='rgba(0,0,0,.25)';c.fillRect(x,y+8,bw,1);const t=words[i%words.length];pixText(c,t,x+Math.round((bw-pixW(t))/2),y+2,dark?['#3cf2ff','#ff3fa4','#ffd400'][i%3]:'#111');c.fillStyle='#000';c.fillRect(x+bw-1,y,1,9);x+=bw;i++}}
 function crowd(c,w,y0,y1,R,bgc){c.fillStyle=bgc;c.fillRect(0,y0,w,y1-y0);const cols=['#ff5a4e','#ffd400','#ffffff','#2f7bff','#3ddc84','#ff9ad5','#19c3ff'],sks=['#e2a877','#7a4a2a','#f1c6a0','#5e3a22','#c98d5e'];for(let y=y0+2;y<y1-1;y+=4){c.fillStyle='rgba(0,0,0,.25)';c.fillRect(0,y+3,w,1);for(let x=(y/4%2)*2;x<w;x+=4){if(R()<.12)continue;c.fillStyle=cols[Math.floor(R()*cols.length)];c.fillRect(x,y+1,3,2);c.fillStyle=sks[Math.floor(R()*sks.length)];c.fillRect(x+1,y,1,1)}}}
 const BACK={
  lido(c,w,b,R){c.fillStyle='#5cc4ff';c.fillRect(0,0,w,b);c.fillStyle='#86d6ff';c.fillRect(0,Math.round(b*.25),w,Math.round(b*.15));pell(c,w*.84,b*.22,5,5,'#fff2b0');for(let i=0;i<4;i++){const x=R()*w,y=b*(.1+R()*.15);c.fillStyle='#fff';c.fillRect(x,y,14,3);c.fillRect(x+3,y-2,7,2)}
@@ -1873,7 +1963,7 @@ Object.assign(BACK,{
   for(let i=0;i<3;i++){const x=R()*w*.3+(i%2?w*.68:0),y=b*(.35+R()*.15);pell(c,x,y,10,2,'#ffffff');c.fillStyle='#d9c08a';c.fillRect(Math.round(x)-6,Math.round(y)+2,12,2);c.fillRect(Math.round(x)-3,Math.round(y)+4,6,2)}
   for(let i=0;i<w;i+=10)cloud(c,i+R()*6,b-15,.8,'#ffffff');
   stands(c,w,b-13,b-9,R,{bg:'#c9c0ef',step:'#a99ddf',body:['#ffffff','#fdf2ff','#fff7d6'],skin:['#f1c6a0','#e2a877','#7a4a2a','#c98d5e'],halo:1});
-  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#fff8e6':'#f6e7b8';c.fillRect(x,b-9,64,9);c.fillStyle='#e0b23a';c.fillRect(x,b-9,64,1);c.fillRect(x+63,b-9,1,9);pixText(c,['SMASH DUO','PARADISO','OPEN MATCH','STAGIONE 1'][i%4],x+Math.round((64-pixW(['SMASH DUO','PARADISO','OPEN MATCH','STAGIONE 1'][i%4]))/2),b-7,'#b8862a');x+=64;i++}},
+  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#fff8e6':'#f6e7b8';c.fillRect(x,b-9,64,9);c.fillStyle='#e0b23a';c.fillRect(x,b-9,64,1);c.fillRect(x+63,b-9,1,9);pixText(c,['SMASH DUO','PARADISO','OPEN MATCH','STAGIONE 2'][i%4],x+Math.round((64-pixW(['SMASH DUO','PARADISO','OPEN MATCH','STAGIONE 2'][i%4]))/2),b-7,'#b8862a');x+=64;i++}},
  /* INFERNO */
  inferno(c,w,b,R){grad(c,w,b,[[0,'#140306'],[.5,'#5a0d0d'],[1,'#c4361a']]);for(let i=0;i<40;i++){c.fillStyle=R()<.5?'#ff8a3d':'#ffd060';c.fillRect(R()*w|0,R()*b*.7|0,1,1)}
   pell(c,w*.2,b*.22,8,8,'#ff5a1f');pell(c,w*.2,b*.22,5,5,'#ffb03a');
@@ -1882,7 +1972,7 @@ Object.assign(BACK,{
   const vx=Math.round(w*.7);c.fillStyle='#200404';for(let k=0;k<26;k++)c.fillRect(vx-26+k,b-14-k,52-2*k,1);c.fillStyle='#ff5a1f';c.fillRect(vx-3,b-41,6,3);c.fillStyle='#ffb03a';c.fillRect(vx-1,b-43,2,2);
   for(const sx of [w*.08,w*.92]){const x=Math.round(sx);c.fillStyle='#120202';for(let k=0;k<30;k++){c.fillRect(x-Math.round((30-k)/6),b-14-k,Math.max(1,Math.round((30-k)/3)),1)}}
   stands(c,w,b-13,b-9,R,{bg:'#2a0a0a',step:'#160404',body:['#7a0f0f','#a51616','#3b0606','#5c0a0a'],skin:['#d43a2a','#b52a1e','#8a1c14'],horns:1});
-  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#1a0606':'#240808';c.fillRect(x,b-9,64,9);c.fillStyle='#ff6a1a';c.fillRect(x,b-9,64,1);c.fillRect(x+63,b-9,1,9);const t=['SMASH DUO','INFERNO','OPEN MATCH','STAGIONE 1'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,'#ff8a3d');x+=64;i++}},
+  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#1a0606':'#240808';c.fillRect(x,b-9,64,9);c.fillStyle='#ff6a1a';c.fillRect(x,b-9,64,1);c.fillRect(x+63,b-9,1,9);const t=['SMASH DUO','INFERNO','OPEN MATCH','STAGIONE 2'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,'#ff8a3d');x+=64;i++}},
  /* OLIMPIADI: stadio pieno */
  olimpia(c,w,b,R){grad(c,w,b,[[0,'#2f7fe0'],[1,'#a9dcff']]);for(let i=0;i<3;i++)cloud(c,R()*w,b*(.06+R()*.08),.6,'#ffffff');
   const top=Math.round(b*.16);c.fillStyle='#3a4256';c.fillRect(0,top,w,4);c.fillStyle='#d6dbe6';for(let x=0;x<w;x+=22){c.fillRect(x,top-8,1,8);c.fillRect(x-2,top-10,5,2);c.fillStyle='#fffbe0';c.fillRect(x-2,top-11,5,1);c.fillStyle='#d6dbe6'}
@@ -1900,7 +1990,7 @@ Object.assign(BACK,{
   for(let i=0;i<8;i++){const x=R()*w,h=20+R()*16;c.fillStyle='#3d2a18';c.fillRect(x|0,b-14-h|0,3,h|0);c.fillStyle=i%2?'#1f6b34':'#2b8a43';pell(c,x+1,b-14-h,10,5,c.fillStyle);pell(c,x-5,b-12-h,6,3,'#1a5a2c')}
   c.fillStyle='#2d7a3a';for(let x=0;x<w;x+=9){const L=6+((x*13)%18);for(let y=0;y<L;y++)c.fillRect(x+Math.round(Math.sin(y*.5)),y,1,1);c.fillStyle='#3fae4f';c.fillRect(x-1,L,3,2);c.fillStyle='#2d7a3a'}
   stands(c,w,b-13,b-9,R,{bg:'#6b4a2a',step:'#4f3620',body:['#ff8a1f','#ffd400','#3ddc84','#ff5a4e','#ffffff'],skin:['#7a4a2a','#5e3a22','#e2a877','#c98d5e']});
-  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#8a6a3a':'#9c7a46';c.fillRect(x,b-9,64,9);c.fillStyle='#5a4020';for(let k=0;k<64;k+=8)c.fillRect(x+k,b-9,1,9);const t=['SMASH DUO','GIUNGLA','OPEN MATCH','STAGIONE 1'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,'#fff3c4');x+=64;i++}},
+  let x=0,i=0;while(x<w){c.fillStyle=i%2?'#8a6a3a':'#9c7a46';c.fillRect(x,b-9,64,9);c.fillStyle='#5a4020';for(let k=0;k<64;k+=8)c.fillRect(x+k,b-9,1,9);const t=['SMASH DUO','GIUNGLA','OPEN MATCH','STAGIONE 2'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,'#fff3c4');x+=64;i++}},
  /* SPAZIO */
  luna(c,w,b,R){grad(c,w,b,[[0,'#05060f'],[.7,'#140d2e'],[1,'#2a1748']]);for(let i=0;i<6;i++){const x=R()*w,y=R()*b*.7,r=10+R()*16;pell(c,x,y,r,r*.5,i%2?'rgba(178,92,255,.10)':'rgba(79,216,255,.08)')}stars(c,w,b-14,R,130);
   const px=Math.round(w*.78),py=Math.round(b*.3);pell(c,px,py,10,10,'#e0a060');pell(c,px-2,py-3,7,6,'#f0c080');c.fillStyle='#c4844a';c.fillRect(px-9,py+1,18,2);for(let x=-18;x<=18;x++){const y=Math.round(x*.25);c.fillStyle=Math.abs(x)>11?'#f3d7a8':'rgba(0,0,0,0)';if(Math.abs(x)>11)c.fillRect(px+x,py+y,1,1)}
@@ -1908,7 +1998,7 @@ Object.assign(BACK,{
   const y0=b-30;c.fillStyle='#3a4256';c.fillRect(0,y0,w,16);c.fillStyle='#4c5570';c.fillRect(0,y0,w,2);for(let x=0;x<w;x+=40){c.fillStyle='#2a3044';c.fillRect(x,y0-6,24,22);c.fillStyle='#5a6482';c.fillRect(x+2,y0-4,20,2);c.fillStyle='#ff3d5a';c.fillRect(x+21,y0-5,1,1)}
   c.fillStyle='#0b1022';c.fillRect(0,y0+3,w,10);c.fillStyle='rgba(127,231,255,.25)';c.fillRect(0,y0+3,w,1);
   for(let x=2;x<w;x+=4){if(R()<.2)continue;c.fillStyle='#e8eef8';c.fillRect(x,y0+6,3,3);c.fillStyle='#4fd8ff';c.fillRect(x+1,y0+7,1,1);c.fillStyle=['#ff8a1f','#e8eef8','#ffd400'][Math.floor(R()*3)];c.fillRect(x,y0+9,3,3)}
-  c.fillStyle='#7fe7ff';c.fillRect(0,b-14,w,1);let x=0,i=0;while(x<w){c.fillStyle=i%2?'#101425':'#141a30';c.fillRect(x,b-9,64,9);const t=['SMASH DUO','SPAZIO','OPEN MATCH','STAGIONE 1'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,['#7fe7ff','#b25cff','#ffd400'][i%3]);x+=64;i++}c.fillStyle='#2a3044';c.fillRect(0,b-13,w,4)},
+  c.fillStyle='#7fe7ff';c.fillRect(0,b-14,w,1);let x=0,i=0;while(x<w){c.fillStyle=i%2?'#101425':'#141a30';c.fillRect(x,b-9,64,9);const t=['SMASH DUO','SPAZIO','OPEN MATCH','STAGIONE 2'][i%4];pixText(c,t,x+Math.round((64-pixW(t))/2),b-7,['#7fe7ff','#b25cff','#ffd400'][i%3]);x+=64;i++}c.fillStyle='#2a3044';c.fillRect(0,b-13,w,4)},
  /* NEON */
  neon(c,w,b,R){grad(c,w,b,[[0,'#0d0221'],[.55,'#2d0b5a'],[1,'#ff3fa4']]);stars(c,w,b*.5,R,40,'#ffd6f5');
   const sx=Math.round(w/2),sy=Math.round(b*.6);for(let y=-18;y<=0;y++){const half=Math.round(Math.sqrt(324-y*y));if(y>-10&&(y%3===0))continue;c.fillStyle=mixC8('#ffe14d','#ff3fa4',(y+18)/18);c.fillRect(sx-half,sy+y,half*2,1)}
@@ -2069,7 +2159,7 @@ function doDive(p,q,hit=true){const b=GM.ball,hd=Math.max(.1,hyp(b.x-p.x,b.z-p.z
 function blockHit(p,q){if(GM.ball.fx&&!(q===2&&R()<.45)){const b=GM.ball,s=GM.teams[p.t].side;p.block=false;registerTouch(p);b.fx=null;b.x=s*.45;b.vx=s*rr(1,3);b.vy=rr(3.5,5.5);b.vz=sgn(rr(-1,1))*rr(5.5,8);b.q=0;b.lastTeam=p.t;GM.teams[p.t].touches=3;floatTxt('Mani fuori!',p,'#ff8a1f');SFX.set();GM.teams[p.t].plan='defend';GM.teams[p.t].des=null;return}if(p===GM.ctrl&&isHuman(p)&&GM.ms)GM.ms.blk++;const b=GM.ball,tm=GM.teams[p.t],s=tm.side;p.block=false;registerTouch(p);b.prevP=null;
  if(q===2){b.x=-s*.45;b.vx=-s*rr(2.2,7.5);b.vy=rr(-4,1.8);b.vz=rr(-4.2,4.2);b.kind='block';b.q=2;floatTxt('MURO!',p,'#ff3d3d');scoreEv(p,'muro');SFX.spike();GM.shake=.25;afterHit(p,'block',{x:-s*3,z:b.z,y:0})}
  else if(R()<.16){b.x=s*.45;b.vx=s*rr(1,3);b.vy=rr(3.5,5.5);b.vz=sgn(rr(-1,1))*rr(5.5,8);b.q=0;b.lastTeam=p.t;tm.touches=3;floatTxt('Mani fuori!',p,'#ff8a1f');SFX.set();tm.plan='defend';tm.des=null}
- else{b.x=s*.45;b.vx=s*rr(.8,4.4);b.vy=rr(2.6,6);b.vz=rr(-3.2,3.2);b.q=q;tm.touches=0;b.lastTeam=-1;floatTxt('Toccata!',p,'#4a9bff');scoreEv(p,'tocco');SFX.set();const pr=simulate(b,1);tm.plan='receive';tm.dp={x:pr.x,z:pr.z};const oth=tm.p.filter(x=>x!==p);tm.des=oth.length?nearest(oth,pr.x,pr.z):p;tm.des.react=.1}}
+ else{b.x=s*.45;b.vx=s*rr(.8,4.4);b.vy=rr(2.6,6);b.vz=rr(-3.2,3.2);b.q=q;/* v2.1: regola del beach volley, il muro toccato vale come primo tocco */tm.touches=1;b.lastTeam=p.t;b.lastP=p;b.kind='blocktouch';floatTxt('Muro: 1 tocco',p,'#4a9bff');scoreEv(p,'tocco');SFX.set();const pr=simulate(b,1);tm.plan='set';tm.dp={x:pr.x,z:pr.z};const oth=tm.p.filter(x=>x!==p);tm.des=oth.length?nearest(oth,pr.x,pr.z):p;tm.des.react=.1}}
 /* v2.0 Cannonata: sceglie il difensore più vicino al punto mirato (o al punto migliore) */
 function cannonVictim(op,tg){let v=null,bd=1e9;for(const o of op.p){if(o.knock>0)continue;const d=hyp(o.x-tg.x,o.z-tg.z);if(d<bd){bd=d;v=o}}return v}
 /* v2.0 Radici: gli avversari restano bloccati sul posto per un attimo (possono ancora colpire la palla se arriva lì) */
@@ -2463,9 +2553,9 @@ function modeArt(cvs){const kind=cvs.dataset.art,r={width:cvs.offsetWidth,height
  if(kind==='play'){c.fillStyle='#e0bf80';c.fillRect(0,0,w,h);for(let x=0;x<w;x+=12){c.fillStyle='#d6b574';c.fillRect(x,0,6,h)}c.fillStyle='#fff';c.fillRect(0,h-14,w,1);c.fillStyle='#1a1d26';c.fillRect(Math.round(w/2),10,1,h-20);c.fillStyle='#fff';c.fillRect(Math.round(w/2)-1,10,3,1);
   const a=CHM.kossi,b=CHM.zuri,d=CHM.rocco;c.drawImage(sprite(a,a.skins[0],'spike',1),Math.round(w/2)-34,h-SH-16);c.drawImage(sprite(b,b.skins[0],'run',0),Math.round(w/2)-58,h-SH-8);c.drawImage(sprite(d,d.skins[0],'jump',0,true),Math.round(w/2)+10,h-SH-18);
   c.fillStyle='#14141c';c.fillRect(Math.round(w/2)-6,13,5,5);c.fillStyle='#fff';c.fillRect(Math.round(w/2)-5,14,3,3)}
- else if(kind==='ranked'){c.fillStyle='#1a1530';c.fillRect(0,0,w,h);for(let i=0;i<30;i++){c.fillStyle='rgba(255,212,0,.5)';c.fillRect(R()*w,R()*h,1,1)}const x=Math.round(w/2)-9,y=16;c.fillStyle='#14141c';c.fillRect(x-1,y-1,20,22);c.fillStyle='#ffd400';c.fillRect(x,y,18,10);c.fillRect(x+4,y+10,10,4);c.fillRect(x+7,y+14,4,3);c.fillRect(x+3,y+17,12,3);c.fillStyle='#fff3a0';c.fillRect(x+2,y+2,3,5);pixText(c,'S1',x+4,y+30,'#ffd400')}
+ else if(kind==='ranked'){c.fillStyle='#1a1530';c.fillRect(0,0,w,h);for(let i=0;i<30;i++){c.fillStyle='rgba(255,212,0,.5)';c.fillRect(R()*w,R()*h,1,1)}const x=Math.round(w/2)-9,y=16;c.fillStyle='#14141c';c.fillRect(x-1,y-1,20,22);c.fillStyle='#ffd400';c.fillRect(x,y,18,10);c.fillRect(x+4,y+10,10,4);c.fillRect(x+7,y+14,4,3);c.fillRect(x+3,y+17,12,3);c.fillStyle='#fff3a0';c.fillRect(x+2,y+2,3,5);pixText(c,'S2',x+4,y+30,'#ffd400')}
  else if(kind==='chars'){c.fillStyle='#16213a';c.fillRect(0,0,w,h);const ids=['ingrid','kenji','bea','dash'];ids.forEach((id,i)=>{const ch=CHM[id];c.drawImage(sprite(ch,ch.skins[0],i%2?'idle':'cheer',0),Math.round(w/2-46+i*22),h-SH-6)})}
- else if(kind==='pass'){c.fillStyle='#1d1608';c.fillRect(0,0,w,h);for(let i=0;i<6;i++){const x=Math.round(w/2-36+i*12),y=40-i*4;c.fillStyle=i<passLv()/2?'#ffd400':'#3a3220';c.fillRect(x,y,9,h-y-8)}pixText(c,'S1',Math.round(w/2)-3,8,'#ffd400')}else if(kind==='me'){c.fillStyle='#10244f';c.fillRect(0,0,w,h);const me=myChar();if(me){const [ps,pf]=sigOf(me);c.drawImage(sprite(me,me.skins[0],ps,pf),Math.round(w/2)-10,h-SH-6)}else{pixText(c,'CREA',Math.round(w/2)-8,24,'#ffd400');pixText(c,'+',Math.round(w/2)-1,36,'#fff',2)}}else if(kind==='hero'){const R2=mulberry(7);const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a1650');g.addColorStop(.55,'#c2336a');g.addColorStop(.75,'#ff9a46');g.addColorStop(.76,'#1f6fa8');g.addColorStop(.86,'#1f6fa8');g.addColorStop(.861,'#e9c47e');g.addColorStop(1,'#d9b06a');c.fillStyle=g;c.fillRect(0,0,w,h);
+ else if(kind==='pass'){c.fillStyle='#1d1608';c.fillRect(0,0,w,h);for(let i=0;i<6;i++){const x=Math.round(w/2-36+i*12),y=40-i*4;c.fillStyle=i<passLv()/2?'#ffd400':'#3a3220';c.fillRect(x,y,9,h-y-8)}pixText(c,'S2',Math.round(w/2)-3,8,'#ffd400')}else if(kind==='me'){c.fillStyle='#10244f';c.fillRect(0,0,w,h);const me=myChar();if(me){const [ps,pf]=sigOf(me);c.drawImage(sprite(me,me.skins[0],ps,pf),Math.round(w/2)-10,h-SH-6)}else{pixText(c,'CREA',Math.round(w/2)-8,24,'#ffd400');pixText(c,'+',Math.round(w/2)-1,36,'#fff',2)}}else if(kind==='hero'){const R2=mulberry(7);const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#2a1650');g.addColorStop(.55,'#c2336a');g.addColorStop(.75,'#ff9a46');g.addColorStop(.76,'#1f6fa8');g.addColorStop(.86,'#1f6fa8');g.addColorStop(.861,'#e9c47e');g.addColorStop(1,'#d9b06a');c.fillStyle=g;c.fillRect(0,0,w,h);
   for(let i=0;i<14;i++){c.fillStyle='rgba(255,240,200,.7)';c.fillRect(Math.round(R2()*w),Math.round(R2()*h*.4),1,1)}c.fillStyle='#ffd06a';c.beginPath();c.arc(Math.round(w*.75),Math.round(h*.75),9,Math.PI,0);c.fill();
   const me=myChar()||CHM.kossi,sk=me.skins[0],[ps,pf]=sigOf(me);const sp=sprite(me,sk,ps,pf);const sc=Math.max(1,Math.floor(Math.min((h*.62)/SH,(w*.7)/SW)));c.fillStyle='rgba(0,0,0,.3)';c.fillRect(Math.round(w/2-SW*sc*.35),Math.round(h*.93),Math.round(SW*sc*.7),Math.max(2,sc));c.drawImage(sp,Math.round(w/2-SW*sc/2),Math.round(h*.94-SH*sc),SW*sc,SH*sc)}
  else if(kind==='train'){c.fillStyle='#10301f';c.fillRect(0,0,w,h);for(let x=0;x<w;x+=10){c.fillStyle='#13392a';c.fillRect(x,0,5,h)}c.fillStyle='#fff';c.fillRect(0,h-12,w,1);
@@ -2555,7 +2645,7 @@ function renderCreate(){$('#cTabs').innerHTML=CTABS.map((t,i)=>`<button class="$
  $('#cOpts').innerHTML=CTABS[CTAB][1].map(k=>{const g=CUST[k];return`<div class="cgrp"><span>${g.lab}</span><div class="copt">${g.opts.map((o,i)=>{if(o.gift&&!optOwned(k,o))return'';const sw=!o.n;const own=optOwned(k,o);const pv=PREVK.includes(k)?`<img class="cpv" alt="" src="${optPreview(k,o.v)}">`:'';const pr=own?(o.gift?'<span class="pr gift">★</span>':''):o.pass?'<span class="pr">PASS</span>':o.ch?'<span class="pr ch">BAULE</span>':`<span class="pr">${o.g?GEM:COIN}${o.g||o.p}</span>`;return`<button style="--rc:${o.r?RAR[o.r].col:'transparent'};${sw?`background:${o.v}`:''}" class="${o.r?'rar ':''}${sw?'sw ':''}${CR[k]===o.v?'on ':''}${own?'':'lock'}" data-k="${k}" data-i="${i}" aria-label="${g.lab} ${o.n||o.v}">${pv}${o.n||''}${pr}</button>`}).join('')}</div></div>`}).join('');
  if(CTAB===0){$('#cOpts').insertAdjacentHTML('beforeend',`<div class="cSup"><p class="special" style="--sc:${CLS[CR.cls].c}">${superHTML(CR.cls)}</p><div class="cVidW"><canvas id="cVid" class="px"></canvas><small>${SVHINT[CR.cls]}</small></div></div>`);requestAnimationFrame(()=>superVid($('#cVid'),CR.cls))}
  $$('#cOpts button').forEach(b=>b.onclick=()=>{SFX.click();const k=b.dataset.k,o=CUST[k].opts[+b.dataset.i];CR[k]=o.v;renderCreate()});
- const lk=lockedSel();const buy=$('#cBuy');if(lk.length){const [k,o]=lk[0];const name=(o.n||CUST[k].lab);if(o.gift){$('#cMsg').textContent=`${name}: è un dono, non si compra.`;buy.hidden=true}else if(o.ch){$('#cMsg').textContent=`${name} (${RAR[o.r].n}): si trova solo nei bauli.`;buy.hidden=false;buy.textContent='Apri i bauli';buy.onclick=()=>openChests()}else if(o.pass){$('#cMsg').textContent=`${name}: si sblocca solo col Pass Stagione 1.`;buy.hidden=true}else{$('#cMsg').textContent=`Stai provando: ${name}. Compralo per salvarlo.`;buy.hidden=false;buy.innerHTML=`Compra ${o.g?GEM:COIN}${o.g||o.p}`;buy.onclick=()=>{const have=o.g?S.gems:S.coins,price=o.g||o.p;if(have<price){toast(o.g?'Gemme insufficienti.':'Monete insufficienti.');return}if(o.g)S.gems-=price;else S.coins-=price;S.own[ownKey(k,o.v)]=1;save();SFX.coin();toast(name+' sbloccato!');refreshWallets();renderCreate()}}}else{$('#cMsg').textContent='Le opzioni con il prezzo si provano gratis: si comprano per salvarle.';buy.hidden=true}
+ const lk=lockedSel();const buy=$('#cBuy');if(lk.length){const [k,o]=lk[0];const name=(o.n||CUST[k].lab);if(o.gift){$('#cMsg').textContent=`${name}: è un dono, non si compra.`;buy.hidden=true}else if(o.ch){$('#cMsg').textContent=`${name} (${RAR[o.r].n}): si trova solo nei bauli.`;buy.hidden=false;buy.textContent='Apri i bauli';buy.onclick=()=>openChests()}else if(o.pass){$('#cMsg').textContent=`${name}: si sblocca solo col Pass Stagione ${o.pass===2?2:1}.`;buy.hidden=true}else{$('#cMsg').textContent=`Stai provando: ${name}. Compralo per salvarlo.`;buy.hidden=false;buy.innerHTML=`Compra ${o.g?GEM:COIN}${o.g||o.p}`;buy.onclick=()=>{const have=o.g?S.gems:S.coins,price=o.g||o.p;if(have<price){toast(o.g?'Gemme insufficienti.':'Monete insufficienti.');return}if(o.g)S.gems-=price;else S.coins-=price;S.own[ownKey(k,o.v)]=1;save();SFX.coin();toast(name+' sbloccato!');refreshWallets();renderCreate()}}}else{$('#cMsg').textContent='Le opzioni con il prezzo si provano gratis: si comprano per salvarle.';buy.hidden=true}
  drawCPrev()}
 $('#cSave').onclick=()=>{const lk=lockedSel();if(lk.length){toast('Prima sblocca: '+lk.map(([k,o])=>o.n||CUST[k].lab).join(', '));return}CR.name=(CR.name||'').trim()||'Giocatore';S.me=Object.assign({},CR);save();SFX.coin();toast('Giocatore salvato: lo trovi in Open Match e Ranked.');Object.keys(SPR).forEach(k=>{if(k.startsWith('me'))delete SPR[k]});show('menu')};
 
@@ -2580,11 +2670,13 @@ function openProfile(){const P=S.prof,lg=league(P.rating);const me=myChar();
 
 /* ===== 25-ui-pass.js ===== */
 /* --- pass stagionale --- */
-const rwHTML=r=>r.c?`${COIN}<span>${r.c} monete</span>`:r.g?`${GEM}<span>${r.g} gemme</span>`:`<span style="color:var(--acc)">★</span><span>${r.n}</span>`;
+const CHN={silver:"Baule d'argento",gold:"Baule d'oro",epic:'Baule epico',legend:'Baule leggendario'};
+const rwHTML=r=>r.ch?`<canvas class="rwch" data-ch="${r.ch}"></canvas><span>${CHN[r.ch]}</span>`:r.c?`${COIN}<span>${r.c} monete</span>`:r.g?`${GEM}<span>${r.g} gemme</span>`:`<span style="color:var(--acc)">★</span><span>${r.n}</span>`;
 function openPass(){renderPass();show('pass')}
 function renderPass(){const lv=passLv(),into=S.pass.xp%PASSXP;$('#passLv').textContent='Livello '+lv+'/'+PASS.length;$('#passXp').style.width=(lv>=PASS.length?100:into/PASSXP*100)+'%';$('#passXpT').textContent=lv>=PASS.length?'Completato':`${into}/${PASSXP} XP`;const pb=$('#passBuy');pb.textContent=S.pass.prem?'Premium attivo':`Premium ${PASSPRICE}`;pb.classList.toggle('dark',!!S.pass.prem);if(!S.pass.prem)pb.insertAdjacentHTML('beforeend',GEM.replace('<svg','<svg style="width:16px;height:16px"'));
  $('#passRow').innerHTML=PASS.map((t,i)=>{const n=i+1,ok=lv>=n;const cell=(r,tr)=>{const key=n+tr,got=S.pass.cl[key],lockP=tr==='p'&&!S.pass.prem;return`<div class="rw${tr==='p'?' pr':''}">${rwHTML(r)}${got?'<button class="cl got" disabled>Preso</button>':ok&&!lockP?`<button class="cl" data-k="${key}">Riscatta</button>`:`<span class="lk">${lockP?'Premium':'Livello '+n}</span>`}</div>`};return`<div class="tier${ok?' done':''}"><b>${n}</b>${cell(t[0],'f')}${cell(t[1],'p')}</div>`}).join('');
- $$('#passRow .cl[data-k]').forEach(b=>b.onclick=()=>{const key=b.dataset.k,n=parseInt(key),r=PASS[n-1][key.endsWith('p')?1:0];if(r.c)S.coins+=r.c;if(r.g)S.gems+=r.g;if(r.own)S.own[r.own]=1;S.pass.cl[key]=1;save();SFX.coin();toast(r.own?r.n+' sbloccato: lo trovi nel tuo giocatore':'Premio riscattato!');refreshWallets();renderPass()})}
+ $$('#passRow canvas.rwch').forEach(cv=>{try{drawChest(cv,cv.dataset.ch)}catch(e){}});
+ $$('#passRow .cl[data-k]').forEach(b=>b.onclick=()=>{const key=b.dataset.k,n=parseInt(key),r=PASS[n-1][key.endsWith('p')?1:0];if(r.c)S.coins+=r.c;if(r.g)S.gems+=r.g;if(r.own)S.own[r.own]=1;if(r.ch&&typeof chestAdd==='function')chestAdd(r.ch);S.pass.cl[key]=1;save();SFX.coin();toast(r.own?r.n+' sbloccato: lo trovi nel tuo giocatore':r.ch?CHN[r.ch]+': lo trovi nei bauli in lobby':'Premio riscattato!');refreshWallets();renderPass()})}
 $('#passBuy').onclick=()=>{if(S.pass.prem)return;if(S.gems<PASSPRICE){toast(`Servono ${PASSPRICE} gemme: il negozio gemme arriva con la versione store.`);return}S.gems-=PASSPRICE;S.pass.prem=1;save();SFX.super();toast('Pass Premium attivo!');refreshWallets();renderPass()};
 
 /* ===== 26-ui-shop.js ===== */
@@ -2635,11 +2727,12 @@ setInterval(()=>{if(PAYPAL_CID&&!window.CG_BUILD)claimGems()},60000);setTimeout(
 /* --- opzioni --- */
 function openOpts(){renderOpts();show('opts')}
 function renderOpts(){const T=(k,n,d)=>`<div class="opt"><p>${n}<small>${d}</small></p><button class="tog${S.set[k]?' on':''}" data-k="${k}" aria-label="${n}"></button></div>`;
- $('#optsBody').innerHTML=T('sfx','Effetti sonori','Colpi, fischio, tifo')+T('music','Musica','Lobby: Fischi in Spiaggia · Partita: Sfida in Do minore e Salto nel Sole, alternati')+T('vib','Vibrazione','Sulle schiacciate, se il telefono la supporta')+`<div class="opt"><p>Lingua<small>La lingua del gioco</small></p><div class="seg" id="segLg"></div></div><div class="opt wide"><p>Orientamento<small>Il gioco resta sempre in orizzontale. Se col telefono girato lo vedi capovolto, scegli "Capovolto"</small></p><div class="seg" id="segFl"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div><div class="opt"><p>Privacy<small>Come vengono usati i tuoi dati</small></p><a class="btn dark sm" href="https://shxlkinho.github.io/Smashduo/privacy.html" target="_blank" rel="noopener">Apri</a></div>`;
+ $('#optsBody').innerHTML=T('sfx','Effetti sonori','Colpi, fischio, tifo')+T('music','Musica','Lobby: Fischi in Spiaggia · Partita: colonna sonora originale beach')+`<div class="opt"><p>Musica partita<small>${ostName()}</small></p><button class="btn dark sm" id="ostBtn">Cambia</button></div>`+T('vib','Vibrazione','Sulle schiacciate, se il telefono la supporta')+`<div class="opt"><p>Lingua<small>La lingua del gioco</small></p><div class="seg" id="segLg"></div></div><div class="opt wide"><p>Orientamento<small>Il gioco resta sempre in orizzontale. Se col telefono girato lo vedi capovolto, scegli "Capovolto"</small></p><div class="seg" id="segFl"></div></div><div class="opt"><p>Comandi<small>Joystick, tasto e mira</small></p><button class="btn dark sm" id="howBtn">Apri</button></div><div class="opt"><p>Statistiche<small>Vittorie ${S.st.w} · Sconfitte ${S.st.l}</small></p><button class="btn red sm" id="resetBtn">Azzera</button></div><div class="opt"><p>Privacy<small>Come vengono usati i tuoi dati</small></p><a class="btn dark sm" href="https://shxlkinho.github.io/Smashduo/privacy.html" target="_blank" rel="noopener">Apri</a></div>`;
  $$('#optsBody .tog').forEach(b=>b.onclick=()=>{S.set[b.dataset.k]=S.set[b.dataset.k]?0:1;save();SFX.click();if(b.dataset.k==='music')playMusic(screen==='game'?'match':'menu');renderOpts()});
  seg($('#segLg'),'',LANG_LIST.map(l=>l[0]),LANG_LIST.map(l=>l[1]),()=>LANG,v=>setLang(v));
  seg($('#segFl'),'',[0,1,2],['Auto','Normale','Capovolto'],()=>S.set.flip|0,v=>{S.set.flip=v;save();layout();setTimeout(renderOpts)});
  $('#howBtn').onclick=()=>showTut();
+ $('#ostBtn').onclick=()=>{const i=OST_LIST.findIndex(x=>x[0]===(S.set.ost||'auto'));S.set.ost=OST_LIST[(i+1)%OST_LIST.length][0];save();SFX.click();if(screen==='game')playMusic('match');else if(S.set.music&&AC&&S.set.ost!=='auto'&&S.set.ost!=='mp3'){chipPlay(S.set.ost);clearTimeout(renderOpts._pv);renderOpts._pv=setTimeout(()=>{if(screen==='opts')playMusic('menu')},9000)}renderOpts()};
  $('#resetBtn').onclick=e=>{if(!e.target.dataset.ask){e.target.dataset.ask=1;e.target.textContent='Sicuro?';return}S=JSON.parse(JSON.stringify(DEF));save();refreshWallets();toast('Progressi azzerati');renderOpts()}}
 let verTaps=0;$('#ver').onclick=()=>{if(++verTaps===5){S.coins+=1000;S.gems+=200;save();refreshWallets();toast('Modalità test: +1000 monete, +200 gemme');verTaps=0}};
 dragScroll($('#optsBody'),'y');
@@ -3334,7 +3427,7 @@ function slotPos(n,i){if(n===4)return[{x:W*.5,foot:H*.87,sc:1,face:1},{x:W*.35,f
  return i===0?{x:W*.5,foot:H*.87,sc:1,face:1}:i===1?{x:W*.36,foot:H*.83,sc:.88,face:1}:{x:W*.64,foot:H*.83,sc:.88,face:-1}}
 const figScale=sc=>Math.max(1.5,Math.round(H*.43/56*2)/2)*sc;
 /* ---------- interfaccia ---------- */
-function lobbyRefresh(){if(!$('#lobbyCv'))return;const L=lobbyMode(),M=LMODES[L.m];$('#lModeName').textContent=M.n;$('#lModeSub').textContent=FMTN[L.f];{const n=$('#lNet'),on=L.m==='online'||L.m==='ranked';n.className='lnet '+(on?'on':L.m==='libera'?'bot':'off');n.textContent=on?'● Online':L.m==='libera'?'Offline · contro bot':'Offline'}
+function lobbyRefresh(){if(!$('#lobbyCv'))return;const L=lobbyMode(),M=LMODES[L.m];$('#lModeName').textContent=M.n;$('#lModeSub').textContent=FMTN[L.f];{const n=$('#lNet'),on=L.m==='online'||L.m==='ranked';const bot=L.m==='libera'||L.m==='torneo';n.className='lnet '+(on?'on':bot?'bot':'off');n.textContent=on?'● Online':bot?'Offline · contro bot':'Offline'}
  const art=$('#lModeArt');art.dataset.art=M.art;requestAnimationFrame(()=>modeArt(art));
  if(typeof mpMark==='function')mpMark();$$('#modes .fchips button').forEach(b=>b.classList.toggle('on',b.dataset.mode===L.m&&b.dataset.f===L.f));
  const P=S.prof,lv=passLv(),xpIn=S.pass.xp-(lv-1)*PASSXP;$('#lsLv').textContent='Livello '+lv;$('#lsXp').style.width=(lv>=PASS.length?100:clamp(xpIn/PASSXP*100,0,100))+'%';
@@ -3353,6 +3446,7 @@ function lobbyReady(){if(needMe())return;const L=lobbyMode();SFX.coin();vib(20);
  if(L.m==='online'){if(PT.id&&!PT.lead){toast('Solo il capogruppo può avviare la partita');return}if(ON.state!=='on'){openOnline();onTab(L.f);openOnline();return}if(PT.id&&PT.members.length>1){partyStart(L.f);return}ONTAB=L.f;L.f==='2v2'?quick2():quick1()}
  else if(L.m==='ranked')startRanked(L.f);
  else if(L.m==='libera'){const n=L.f==='3v3'?3:2;SEL.n=n;S.mode=n;if(SEL.slots.length!==n*2||SEL.slots[0]!=='me')SEL.slots=botSlots(n);if(n===3)S.last3=SEL.slots.slice();else S.last=SEL.slots.slice();save();CM='select';openCourts()}
+ else if(L.m==='torneo')cupOpen();
  else openTrain()}
 $('#lReady').onclick=e=>{e.stopPropagation();lobbyReady()};
 $('#lMode').onclick=e=>{e.stopPropagation();SFX.click();lobbySheet(true)};
@@ -3571,6 +3665,95 @@ function iRim(ac,out,t,v){iNoise(ac,out,t,.03,v,'bandpass',2000,5);iTone(ac,out,
 function iSnare(ac,out,t,v){iNoise(ac,out,t,.13,v,'bandpass',1800,.7);iTone(ac,out,t,190,.08,'triangle',v*.6)}
 function iTimp(ac,out,t,f,v){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f*1.05,t);o.frequency.exponentialRampToValueAtTime(f,t+.08);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.6);o.connect(g);g.connect(out);o.start(t);o.stop(t+.62);iNoise(ac,out,t,.08,v*.3,'lowpass',400)}
 function iCrash(ac,out,t){iNoise(ac,out,t,1.1,.09,'highpass',5000)}
+
+/* ===== 37b-beachost.js ===== */
+/* ============ COLONNA SONORA BEACH (v2.1) ============
+   Quattro brani originali, generati dal vivo con WebAudio come gli altri (nessun file, nessun problema di diritti):
+   - "Onda Lunga": dembow da spiaggia, 96 BPM, Sol minore, marimba in primo piano, shaker e basso profondo.
+   - "Steel Pan Party": soca caraibica, 126 BPM, Do maggiore, melodia di steel drum, rullante in levare e congas.
+   - "Surf Point": surf rock anni '60, 168 BPM, Mi minore, chitarra twang con tremolo, basso al galoppo.
+   - "Tramonto a Lomé": afro house, 120 BPM, La minore, marimba, congas e shaker: il campo di casa.
+   Melodie, accordi e ritmi sono scritti da zero per Smash Duo.
+   Da v2.1 le partite usano questi brani (uno per campo, oppure quello scelto in Opzioni); i vecchi mp3 restano
+   come scelta "Brani mp3" in Opzioni, ma non partono più da soli perché non sono nostri. */
+
+/* --- strumenti nuovi --- */
+/* steel drum: fondamentale + ottava + dodicesima, attacco secco con un filo di "ping" che scende */
+function iSteel(ac,out,t,f,d,v=.11){const L=Math.min(.9,d+.35);[[1,v,1],[2,v*.55,.6],[3,v*.16,.35],[4.18,v*.07,.2]].forEach(([m,a,k])=>{const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(f*m*1.012,t);o.frequency.exponentialRampToValueAtTime(f*m,t+.03);
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(a,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+L*k);o.connect(g);g.connect(out);o.start(t);o.stop(t+L+.02)})}
+/* chitarra surf: dente di sega filtrato, attacco che "twanga" salendo di poco, tremolo veloce */
+function iSurf(ac,out,t,f,d,v=.07){const fl=ac.createBiquadFilter(),g=ac.createGain(),trm=ac.createGain(),lfo=ac.createOscillator(),lg=ac.createGain();fl.type='bandpass';fl.Q.value=1.1;fl.frequency.setValueAtTime(2600,t);fl.frequency.exponentialRampToValueAtTime(1400,t+Math.max(.06,d));
+ g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.004);g.gain.exponentialRampToValueAtTime(v*.5,t+Math.min(.2,d));g.gain.setValueAtTime(v*.5,t+Math.max(.02,d-.03));g.gain.exponentialRampToValueAtTime(.0001,t+d+.1);
+ trm.gain.value=1;lfo.frequency.value=8.5;lg.gain.value=d>.25?.35:0;lfo.connect(lg);lg.connect(trm.gain);
+ [['sawtooth',0],['square',5]].forEach(([ty,dt])=>{const o=ac.createOscillator();o.type=ty;o.frequency.setValueAtTime(f*.985,t);o.frequency.exponentialRampToValueAtTime(f,t+.025);o.detune.value=dt;o.connect(fl);o.start(t);o.stop(t+d+.12)});
+ fl.connect(g);g.connect(trm);trm.connect(out);lfo.start(t);lfo.stop(t+d+.12)}
+/* tom per i fill del surf */
+function iTom(ac,out,t,v=.4){const o=ac.createOscillator(),g=ac.createGain();o.type='sine';o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(95,t+.18);g.gain.setValueAtTime(v,t);g.gain.exponentialRampToValueAtTime(.001,t+.25);o.connect(g);g.connect(out);o.start(t);o.stop(t+.27)}
+
+/* il sequencer di 37-music.js chiama una voce per nome: aggiungo le nuove senza toccare quelle vecchie */
+const _chipBar0=chipBar;
+chipBar=function(ac,out,lead,k,sec,i,t0){const T=TRACKS[k];
+ if(T.voice!=='steel'&&T.voice!=='surf'&&!T.tom)return _chipBar0(ac,out,lead,k,sec,i,t0);
+ /* voce nuova: suono la base con la voce "marimba" muta e poi la melodia con lo strumento giusto */
+ const v0=T.voice;T.voice='__none';const dur=_chipBar0(ac,out,muteFor(ac),k,sec,i,t0);T.voice=v0;
+ const NS=T.steps||16,st=60/T.bpm/(T.spb||4),bar=T.lead[sec][i];const at=j=>t0+j*st+(j%2?T.swing*st:0);
+ for(let j=0;j<NS;j++){const t=at(j);if(T.tom&&T.tom[j])iTom(ac,out,t,T.tom[j]===2?.5:.32);
+  const n=bar[j];if(n!==N_&&n>0){let len=1;while(j+len<NS&&bar[j+len]===-1)len++;const d=len*st*.95,f=mtof(n);
+   if(v0==='steel')iSteel(ac,lead,t,f,d);else if(v0==='surf')iSurf(ac,lead,t,f,d);else iMarimba(ac,lead,t,f,d)}}
+ return dur};
+const MUTES=new WeakMap();function muteFor(ac){let m=MUTES.get(ac);if(!m){m=ac.createGain();m.gain.value=0;m.connect(ac.destination);MUTES.set(ac,m)}return m}
+
+/* "Onda Lunga" — dembow da spiaggia */
+TRACKS.onda={bpm:96,swing:0,name:'Onda Lunga',
+ chords:{A:[[55,58,62],[51,55,58],[46,50,53],[53,57,60]],B:[[51,55,58],[46,50,53],[53,57,60],[50,54,57]]},
+ lead:{A:[[74,-1,72,70,-1,67,-1,70,72,-1,74,-1,77,-1,74,-1],[75,-1,74,72,-1,70,-1,67,70,-1,-1,-1,N_,N_,67,70],[74,-1,72,70,-1,74,-1,77,79,-1,77,-1,74,-1,72,-1],[72,-1,70,-1,69,-1,65,-1,69,-1,-1,-1,N_,N_,N_,N_]],
+       A2:[[74,-1,72,70,-1,67,-1,70,72,-1,74,-1,77,-1,74,-1],[75,-1,74,72,-1,70,-1,67,70,-1,-1,-1,N_,N_,67,70],[74,-1,72,70,-1,74,-1,77,79,-1,77,-1,74,-1,72,-1],[72,-1,74,-1,77,-1,74,-1,79,-1,-1,-1,N_,N_,N_,N_]],
+       B:[[79,-1,N_,79,N_,77,-1,74,-1,-1,77,-1,79,-1,82,-1],[82,-1,N_,79,N_,77,-1,74,-1,-1,70,-1,74,-1,77,-1],[77,-1,N_,77,N_,74,-1,72,-1,-1,74,-1,77,-1,79,-1],[81,-1,79,-1,78,-1,74,-1,78,-1,-1,-1,N_,N_,N_,N_]]},
+ form:[['A','A2'],['B','B'],['A','A2'],['B','A2']],
+ bass:[0,N_,N_,0,N_,N_,0,N_,0,N_,N_,0,N_,N_,7,N_],bassWave:'sine',bassV:.42,bassLen:2.2,
+ kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],snare:[0,0,0,1,0,0,1,0,0,0,0,1,0,0,2,0],hat:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],shaker:[1,1,2,1,1,1,2,1,1,1,2,1,1,1,2,1],
+ pizz:[0,0,0,1,0,0,1,0,0,0,0,1,0,0,1,0],voice:'marimba'};
+
+/* "Steel Pan Party" — soca */
+TRACKS.pan={bpm:126,swing:0,name:'Steel Pan Party',
+ chords:{A:[[48,52,55],[53,57,60],[55,59,62],[48,52,55]],B:[[57,60,64],[53,57,60],[55,59,62],[55,59,62]]},
+ lead:{A:[[72,-1,76,-1,79,-1,76,79,-1,81,-1,79,76,-1,72,-1],[77,-1,81,-1,84,-1,81,84,-1,86,-1,84,81,-1,77,-1],[79,-1,83,-1,86,-1,83,86,-1,88,-1,86,83,-1,79,-1],[84,-1,83,-1,79,-1,76,-1,72,-1,-1,-1,N_,N_,N_,N_]],
+       A2:[[72,-1,76,-1,79,-1,76,79,-1,81,-1,79,76,-1,72,-1],[77,-1,81,-1,84,-1,81,84,-1,86,-1,84,81,-1,77,-1],[79,-1,83,-1,86,-1,83,86,-1,88,-1,86,83,-1,79,-1],[76,-1,79,-1,84,-1,88,-1,84,-1,-1,-1,N_,N_,N_,N_]],
+       B:[[81,81,N_,79,81,-1,84,-1,81,-1,79,-1,76,-1,-1,-1],[77,77,N_,76,77,-1,81,-1,77,-1,76,-1,72,-1,-1,-1],[74,-1,76,-1,77,-1,79,-1,81,-1,83,-1,84,-1,86,-1],[86,-1,-1,-1,83,-1,-1,-1,79,-1,-1,-1,74,-1,-1,-1]]},
+ form:[['A','A2'],['B','B'],['A','A2'],['B','A2']],
+ bass:[0,N_,N_,12,N_,N_,0,N_,0,N_,N_,12,N_,N_,7,N_],bassWave:'triangle',bassV:.34,bassLen:1.8,
+ kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],snare:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,1],clap:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],
+ conga:[0,0,0,1,0,0,2,0,0,0,0,1,0,2,0,0],rim:[0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0],pizz:[0,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0],crash:1,voice:'steel'};
+
+/* "Surf Point" — surf rock */
+TRACKS.surf={bpm:168,swing:0,name:'Surf Point',
+ chords:{A:[[52,55,59],[48,52,55],[50,54,57],[47,51,54]],B:[[57,60,64],[52,55,59],[48,52,55],[47,51,54]]},
+ lead:{A:[[76,-1,-1,74,76,-1,79,-1,76,-1,74,-1,71,-1,-1,-1],[72,-1,-1,71,72,-1,76,-1,72,-1,71,-1,67,-1,-1,-1],[74,-1,-1,72,74,-1,78,-1,81,-1,78,-1,74,-1,-1,-1],[75,-1,-1,-1,78,-1,-1,-1,71,-1,-1,-1,N_,N_,N_,N_]],
+       A2:[[76,-1,-1,74,76,-1,79,-1,76,-1,74,-1,71,-1,-1,-1],[72,-1,-1,71,72,-1,76,-1,72,-1,71,-1,67,-1,-1,-1],[74,-1,-1,72,74,-1,78,-1,81,-1,78,-1,74,-1,-1,-1],[75,-1,78,-1,81,-1,83,-1,-1,-1,-1,-1,N_,N_,N_,N_]],
+       B:[[81,81,81,81,79,79,79,79,76,76,76,76,72,-1,-1,-1],[79,79,79,79,76,76,76,76,71,71,71,71,67,-1,-1,-1],[76,76,76,76,79,79,79,79,84,-1,83,-1,79,-1,76,-1],[78,-1,-1,-1,75,-1,-1,-1,71,-1,74,-1,75,-1,78,-1]]},
+ form:[['A','A2'],['B','B'],['A','A2'],['B','A2']],
+ bass:[0,N_,0,0,7,N_,7,7,12,N_,12,12,7,N_,7,7],bassWave:'triangle',bassV:.3,bassLen:.9,
+ kick:[1,0,0,0,0,0,0,0,1,0,1,0,0,0,0,0],snare:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],hat:[1,0,1,0,1,0,1,0,1,0,1,0,1,0,2,0],
+ tom:[0,0,0,0,0,0,0,0,0,0,0,0,0,1,1,2],crash:1,voice:'surf'};
+
+/* "Tramonto a Lomé" — afro house */
+TRACKS.lome={bpm:120,swing:.04,name:'Tramonto a Lomé',
+ chords:{A:[[57,60,64],[52,55,59],[53,57,60],[55,59,62]],B:[[53,57,60],[55,59,62],[57,60,64],[57,60,64]]},
+ lead:{A:[[76,-1,N_,72,-1,N_,74,-1,76,-1,N_,79,-1,76,-1,N_],[74,-1,N_,71,-1,N_,72,-1,74,-1,N_,76,-1,74,-1,N_],[72,-1,N_,69,-1,N_,72,-1,77,-1,N_,76,-1,74,-1,N_],[71,-1,N_,74,-1,N_,79,-1,-1,-1,N_,N_,N_,N_,N_,N_]],
+       A2:[[76,-1,N_,72,-1,N_,74,-1,76,-1,N_,79,-1,76,-1,N_],[74,-1,N_,71,-1,N_,72,-1,74,-1,N_,76,-1,74,-1,N_],[72,-1,N_,69,-1,N_,72,-1,77,-1,N_,76,-1,74,-1,N_],[74,-1,N_,76,-1,N_,79,-1,83,-1,-1,-1,N_,N_,N_,N_]],
+       B:[[81,-1,79,-1,77,-1,76,-1,77,-1,N_,72,-1,-1,N_,N_],[79,-1,77,-1,76,-1,74,-1,76,-1,N_,71,-1,-1,N_,N_],[76,-1,77,-1,79,-1,81,-1,84,-1,83,-1,81,-1,79,-1],[81,-1,-1,-1,-1,-1,-1,-1,N_,N_,76,-1,79,-1,81,-1]]},
+ form:[['A','A2'],['B','B'],['A','A2'],['B','A2']],
+ bass:[0,N_,N_,0,N_,N_,12,N_,N_,0,N_,N_,7,N_,N_,N_],bassWave:'sine',bassV:.4,bassLen:1.9,
+ kick:[1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0],clap:[0,0,0,0,1,0,0,0,0,0,0,0,1,0,0,0],hat:[0,0,2,0,0,0,2,0,0,0,2,0,0,0,2,0],
+ conga:[0,0,1,0,0,1,0,2,0,0,1,0,2,0,1,0],shaker:[1,1,2,1,1,1,2,1,1,1,2,1,1,1,2,1],voice:'marimba'};
+
+/* quale brano per quale campo (in "Automatica"); la rotazione vale per i campi senza brano */
+const COURT_TRACK={lido:'onda',olimpia:'pan',giungla:'lome',neon:'sole',luna:'surf',cielo:'pan',neve:'beethoven',inferno:'surf'};
+const OST_LIST=[['auto','Automatica (una per campo)'],['onda','Onda Lunga'],['pan','Steel Pan Party'],['surf','Surf Point'],['lome','Tramonto a Lomé'],['sole','Salto nel Sole'],['beethoven','Sfida in Do minore'],['mp3','Brani mp3 (non originali)']];
+MATCH_TRACKS.length=0;MATCH_TRACKS.push('onda','pan','surf','lome','sole','beethoven');
+const _matchTrack0=matchTrack;
+matchTrack=function(){const pick=S.set.ost||'auto';if(pick!=='auto'&&pick!=='mp3'&&TRACKS[pick])return pick;const id=GM&&GM.court&&GM.court.id;if(COURT_TRACK[id]&&TRACKS[COURT_TRACK[id]])return COURT_TRACK[id];return _matchTrack0()};
+function ostName(){const o=OST_LIST.find(x=>x[0]===(S.set.ost||'auto'));return o?o[1]:OST_LIST[0][1]}
 
 /* ===== 38-portrait.js ===== */
 /* ============ RITRATTI VETTORIALI E CARTE ============
@@ -4142,6 +4325,75 @@ $('#lChest').onclick=e=>{e.stopPropagation();SFX.click();openChests()};
   if(P.c&&S.coins<P.c){toast('Monete insufficienti: gioca per guadagnarne.');renderShop();return}if(P.g&&S.gems<P.g){toast('Gemme insufficienti.');renderShop();return}
   if(P.c)S.coins-=P.c;else S.gems-=P.g;save();refreshWallets();SFX.coin();renderShop();chestOpen(t)})}}
 setTimeout(chestBadge,500);
+
+/* ===== 49-cup.js ===== */
+/* ============ TORNEO DELLA SPIAGGIA (v2.1) ============
+   Modalità offline nuova: tabellone a 8 squadre, tre turni contro bot sempre più forti.
+   - Quarti: a 7 punti, CPU facile · Semifinale: a 9 punti, CPU media · Finale: a 11 punti, CPU difficile, campo Olimpiadi.
+   - Le altre partite del tabellone si giocano da sole (risultati simulati) e il tabellone si aggiorna dopo ogni turno.
+   - Perdi una partita = fuori. Vinci la finale = Coppa: 500 monete, 30 gemme, un baule d'oro e (la prima volta)
+     il petto "Coppa del Torneo", che non si compra.
+   Il torneo in corso resta salvato (S.cup): se esci al menu lo riprendi da dove eri. */
+LMODES.torneo={n:'Torneo',art:'cup',f:['2v2']};
+const CUP_NAMES=['Squali di Lomé','Gabbiani Rossi','Tsunami','Cocco Bello','Re della Sabbia','Delfini Blu','Vulcani','Palme d\'Oro','Onde Anomale','Granchi Matti','Tiki Boys','Sole Nero'];
+const CUP_COL=['#ff3d5a','#2fb8ff','#3ddc84','#ffd400','#b25cff','#ff8a1f','#ff9ad5','#7fe7ff','#e8e8e8','#ff6f61','#14d1c6','#c9a46a'];
+const CUP_R=[{n:'Quarti di finale',pts:7,diff:0},{n:'Semifinale',pts:9,diff:1},{n:'Finale',pts:11,diff:2}];
+let CUP=null;
+function cupNew(){const pool=CUP_NAMES.map((n,i)=>({n,c:CUP_COL[i]})).sort(()=>Math.random()-.5).slice(0,7);
+ const me={n:(S.me&&S.me.name?S.me.name:'Tu')+' & CPU',c:'#ffffff',me:1};const teams=[me,...pool];
+ return{r:0,teams,res:[[],[],[]],alive:true,won:false,seed:Date.now()}}
+/* squadre ancora in gioco a inizio turno r: indici in coppie [a,b] */
+function cupPairs(c,r){let cur=[0,1,2,3,4,5,6,7];for(let k=0;k<r;k++){const nx=[];for(let i=0;i<cur.length;i+=2){const m=c.res[k][i/2];nx.push(m?m.w:cur[i])}cur=nx}const out=[];for(let i=0;i<cur.length;i+=2)out.push([cur[i],cur[i+1]]);return out}
+function cupSimScore(pts){const a=pts+Math.floor(Math.random()*3),b=Math.max(0,a-2-Math.floor(Math.random()*6));return[a,b]}
+function cupOpen(){if(needMe())return;CUP=S.cup&&S.cup.alive&&!S.cup.won?S.cup:cupNew();S.cup=CUP;save();cupRender();$('#cupOv').classList.add('on')}
+function cupRender(){const c=CUP,box=$('#cupBr');const col=(r)=>{const prs=cupPairs(c,r);return`<div class="cupCol"><h4>${CUP_R[r].n}</h4>${prs.map((p,i)=>{const m=c.res[r][i];const row=t=>{const T=c.teams[t];const sc=m?(m.w===t?m.s[0]:m.s[1]):'';const lose=m&&m.w!==t;return`<div class="cupT${T.me?' me':''}${lose?' out':''}"><i style="background:${T.c}"></i><span>${T.n}</span><b>${sc}</b></div>`};return`<div class="cupM${p.includes(0)&&r===c.r&&c.alive&&!c.won?' next':''}">${row(p[0])}${row(p[1])}</div>`}).join('')}</div>`};
+ let champ='';if(c.res[2][0]){const T=c.teams[c.res[2][0].w];champ=`<div class="cupCol champ"><h4>Campioni</h4><div class="cupTrophy"></div><div class="cupT${T.me?' me':''}"><i style="background:${T.c}"></i><span>${T.n}</span></div></div>`}
+ box.innerHTML=col(0)+col(1)+col(2)+champ;
+ const tr=box.querySelector('.cupTrophy');if(tr){const cv=document.createElement('canvas');cv.className='px';drawTrophy(cv,40);tr.appendChild(cv)}
+ const msg=$('#cupMsg'),go=$('#cupGo');
+ if(c.won){msg.textContent='Hai vinto il Torneo della Spiaggia!';go.textContent='Nuovo torneo'}
+ else if(!c.alive){msg.textContent='Eliminato in '+CUP_R[c.r].n.toLowerCase()+'. Riprova!';go.textContent='Nuovo torneo'}
+ else{const R=CUP_R[c.r];msg.textContent=`Prossima: ${R.n} · a ${R.pts} punti · CPU ${['facile','media','difficile'][R.diff]}`;go.textContent=c.r===2?'Gioca la finale':'Gioca'}}
+function cupPlay(){const c=CUP;if(!c)return;if(c.won||!c.alive){CUP=S.cup=cupNew();save();cupRender();return}
+ const R=CUP_R[c.r];$('#cupOv').classList.remove('on');SEL.n=2;S.mode=2;const ids=botSlots(2);
+ const court=c.r===2?CTM.olimpia:COURTS[Math.floor(Math.random()*COURTS.length)];
+ CUP.playing=true;_beginMatch(ids,court,R.pts,R.diff,2,false);GM.cupR=c.r;bigTxt(R.n.toUpperCase(),'#ffd400',1.8)}
+/* fine partita: aggiorno il tabellone e il riquadro di fine partita */
+const _endMatch=endMatch;
+endMatch=function(){const inCup=GM.cupR!=null&&CUP&&CUP.playing&&!GM.net&&!GM.ranked;_endMatch();if(!inCup)return;
+ const c=CUP,r=GM.cupR;c.playing=false;GM.cupR=null;const A=GM.teams[GM.meT||0],B=GM.teams[1-(GM.meT||0)],win=A.score>B.score;
+ const prs=cupPairs(c,r);prs.forEach((p,i)=>{if(p.includes(0)){const opp=p[0]===0?p[1]:p[0];c.res[r][i]={w:win?0:opp,s:win?[A.score,B.score]:[B.score,A.score]}}else{const w=Math.random()<.5?p[0]:p[1];c.res[r][i]={w,s:cupSimScore(CUP_R[r].pts)}}});
+ let extra='';
+ if(!win){c.alive=false;$('#endTitle').textContent='Eliminato';extra='Torneo finito in '+CUP_R[r].n.toLowerCase()}
+ else if(r===2){c.won=true;S.cupW=(S.cupW|0)+1;S.coins+=500;S.gems+=30;if(typeof chestAdd==='function')chestAdd('gold');const first=!S.own['chest:cup'];S.own['chest:cup']=1;
+  $('#endTitle').textContent='Campioni!';extra=`Coppa vinta! ${COIN}+500 · +30 gemme · baule d'oro${first?' · nuovo petto "Coppa del Torneo"':''}`;setTimeout(()=>{try{SFX.super()}catch(e){}},900)}
+ else{c.r++;$('#endTitle').textContent='Passi il turno!';extra='Prossima: '+CUP_R[c.r].n}
+ S.cup=c;save();refreshWallets();$('#endReward').insertAdjacentHTML('afterbegin',`<b class="cupEnd">🏆 ${extra}</b><br>`);
+ $('#againBtn').textContent='Tabellone';CUP.await=true};
+/* "Tabellone" dal riquadro di fine partita: endAgain rilancia beginMatch(...lastStart), lo intercetto */
+const _beginMatch=beginMatch;
+beginMatch=function(...a){if(CUP&&CUP.await){CUP.await=false;$('#endOv').classList.remove('on');toMenu();setTimeout(()=>{cupRender();$('#cupOv').classList.add('on')},120);return}return _beginMatch.apply(this,a)};
+const _toMenu=toMenu;toMenu=function(){if(CUP){CUP.await=false;CUP.playing=false}if(typeof GM!=='undefined')GM.cupR=null;return _toMenu.apply(this,arguments)};
+/* coppa in pixel art (anche per il disegno della modalità) */
+function drawTrophy(cv,h){const w=Math.round(h*.8);cv.width=w;cv.height=h;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;const s=h/40,P=(x,y,ww,hh,col)=>{c.fillStyle=col;c.fillRect(Math.round(x*s),Math.round(y*s),Math.ceil(ww*s),Math.ceil(hh*s))};
+ P(6,4,20,3,'#ffd400');P(7,7,18,10,'#ffcf3a');P(9,17,14,3,'#e0a800');P(13,20,6,6,'#c98a00');P(9,26,14,3,'#ffd400');P(7,29,18,5,'#7a4a1a');P(9,31,14,1,'#ffd400');
+ P(2,6,4,2,'#ffcf3a');P(2,8,2,6,'#ffcf3a');P(4,13,3,2,'#ffcf3a');P(26,6,4,2,'#ffcf3a');P(28,8,2,6,'#ffcf3a');P(25,13,3,2,'#ffcf3a');
+ P(10,8,3,7,'#fff3a8');P(14,9,5,5,'#ffffff');P(15,10,3,3,'#2fb8ff')}
+const _modeArt=modeArt;
+modeArt=function(cvs){if(cvs.dataset.art!=='cup')return _modeArt(cvs);const r={width:cvs.offsetWidth,height:cvs.offsetHeight};const h=72,w=Math.max(60,Math.round(h*(r.width/Math.max(1,r.height))));cvs.width=w;cvs.height=h;const c=cvs.getContext('2d');c.imageSmoothingEnabled=false;
+ const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#ff7a1a');g.addColorStop(.55,'#ff3fa4');g.addColorStop(1,'#3a1f5c');c.fillStyle=g;c.fillRect(0,0,w,h);
+ c.fillStyle='#ffd400';c.beginPath();c.arc(w*.78,h*.62,14,0,7);c.fill();c.fillStyle='#1a1030';c.fillRect(0,h-12,w,12);for(let x=0;x<w;x+=6){c.fillStyle='#2a1a48';c.fillRect(x,h-12,3,1)}
+ for(let i=0;i<14;i++){c.fillStyle='rgba(255,255,255,.8)';c.fillRect((i*37)%w,(i*13)%28,1,1)}
+ const t=document.createElement('canvas');drawTrophy(t,44);c.drawImage(t,Math.round(w/2-t.width/2),h-t.height-6);
+ const a=CHM.kossi,b=CHM.zuri;try{c.drawImage(sprite(a,a.skins[0],'cheer',0),Math.round(w/2)-48,h-SH-8);c.drawImage(sprite(b,b.skins[0],'cheer',1,true),Math.round(w/2)+26,h-SH-8)}catch(e){}};
+/* overlay del tabellone */
+$('#cupClose').onclick=e=>{e.stopPropagation();SFX.click();$('#cupOv').classList.remove('on')};
+$('#cupGo').onclick=e=>{e.stopPropagation();SFX.click();cupPlay()};
+const _cupRender0=cupRender;cupRender=function(){_cupRender0();$('#cupWins').textContent=S.cupW?'Coppe vinte: '+S.cupW:''};
+/* ---- Stagione 2: al primo avvio do i premi S1 raggiunti e non presi, poi azzero il Pass ---- */
+(()=>{if((S.pass.s|0)>=SEASON)return;const lv=Math.min(PASS_S1.length,1+Math.floor((S.pass.xp||0)/PASSXP));let n=0;
+ for(let i=0;i<lv;i++){[['f',0],['p',1]].forEach(([tr,k])=>{if(tr==='p'&&!S.pass.prem)return;if(S.pass.cl[(i+1)+tr])return;const r=PASS_S1[i][k];if(r.c)S.coins+=r.c;if(r.g)S.gems+=r.g;if(r.own)S.own[r.own]=1;n++})}
+ const had=(S.pass.xp|0)>0;S.pass={xp:0,prem:0,cl:{},s:SEASON};save();if(had)setTimeout(()=>toast(n?`Stagione 2 iniziata! ${n} premi della Stagione 1 aggiunti in automatico`:'Stagione 2 · Onda Tropicale iniziata!'),2500)})();
 
 /* ===== 99-main.js ===== */
 /* ============ CICLO ============ */

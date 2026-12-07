@@ -223,12 +223,12 @@ Object.assign(BACK, {
       c.fillRect(x + 63, b - 9, 1, 9);
       pixText(
         c,
-        ["SMASH DUO", "PARADISO", "OPEN MATCH", "STAGIONE 1"][i % 4],
+        ["SMASH DUO", "PARADISO", "OPEN MATCH", "STAGIONE 2"][i % 4],
         x +
           Math.round(
             (64 -
               pixW(
-                ["SMASH DUO", "PARADISO", "OPEN MATCH", "STAGIONE 1"][i % 4],
+                ["SMASH DUO", "PARADISO", "OPEN MATCH", "STAGIONE 2"][i % 4],
               )) /
               2,
           ),
@@ -299,7 +299,7 @@ Object.assign(BACK, {
       c.fillStyle = "#ff6a1a";
       c.fillRect(x, b - 9, 64, 1);
       c.fillRect(x + 63, b - 9, 1, 9);
-      const t = ["SMASH DUO", "INFERNO", "OPEN MATCH", "STAGIONE 1"][i % 4];
+      const t = ["SMASH DUO", "INFERNO", "OPEN MATCH", "STAGIONE 2"][i % 4];
       pixText(c, t, x + Math.round((64 - pixW(t)) / 2), b - 7, "#ff8a3d");
       x += 64;
       i++;
@@ -431,7 +431,7 @@ Object.assign(BACK, {
       c.fillRect(x, b - 9, 64, 9);
       c.fillStyle = "#5a4020";
       for (let k = 0; k < 64; k += 8) c.fillRect(x + k, b - 9, 1, 9);
-      const t = ["SMASH DUO", "GIUNGLA", "OPEN MATCH", "STAGIONE 1"][i % 4];
+      const t = ["SMASH DUO", "GIUNGLA", "OPEN MATCH", "STAGIONE 2"][i % 4];
       pixText(c, t, x + Math.round((64 - pixW(t)) / 2), b - 7, "#fff3c4");
       x += 64;
       i++;
@@ -505,7 +505,7 @@ Object.assign(BACK, {
     while (x < w) {
       c.fillStyle = i % 2 ? "#101425" : "#141a30";
       c.fillRect(x, b - 9, 64, 9);
-      const t = ["SMASH DUO", "SPAZIO", "OPEN MATCH", "STAGIONE 1"][i % 4];
+      const t = ["SMASH DUO", "SPAZIO", "OPEN MATCH", "STAGIONE 2"][i % 4];
       pixText(
         c,
         t,

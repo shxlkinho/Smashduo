@@ -1,6 +1,6 @@
 /* ============ SCENOGRAFIE PIXEL ============ */
 function boards(c, w, y, R, dark) {
-  const words = ["SMASH DUO", "UPTOYOU", "OPEN MATCH", "STAGIONE 1"];
+  const words = ["SMASH DUO", "UPTOYOU", "OPEN MATCH", "STAGIONE 2"];
   let x = 0,
     i = 0;
   while (x < w) {

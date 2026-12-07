@@ -33,3 +33,7 @@ Il gioco vero si modifica in `src/js` e si ricostruisce con `node tools/build.mj
 25. `02b-cosmetics.js` – cosmetici nuovi della v2.0 e rarità (Comune, Raro, Epico, Leggendario)
 26. `47-modepanel.js` – menu modalità a pannello: Free Match online/offline, Ranked, Allenamento
 27. `48-chests.js` – bauli (argento, oro, epico, leggendario): come si ottengono, premi e apertura animata
+28. `02c-season2.js` – Pass Stagione 2 "Onda Tropicale": 30 livelli, bauli come premio, 13 cosmetici a tema spiaggia
+29. `37b-beachost.js` – colonna sonora beach originale: Onda Lunga, Steel Pan Party, Surf Point, Tramonto a Lomé (steel drum e chitarra surf nuovi)
+30. `49-cup.js` – Torneo della Spiaggia: tabellone a 8 squadre, 3 turni contro CPU sempre più forte, Coppa e premi
+31. `00-lang-en2.js` – traduzioni inglesi delle novità v2.1
