@@ -4,6 +4,47 @@ function drawNet(c, cm) {
     bot = NET_H - 1,
     zf = -4.5,
     zn = 4.5;
+  /* v2.3: ombra della rete sulla sabbia e pali imbottiti */
+  {
+    const a = P(cm, 0.5, 0, zf),
+      b2 = P(cm, 0.5, 0, zn),
+      a2 = P(cm, 1.1, 0, zf),
+      b3 = P(cm, 1.1, 0, zn);
+    c.fillStyle = "rgba(10,12,20,.08)";
+    c.beginPath();
+    c.moveTo(a.x, a.y);
+    c.lineTo(b2.x, b2.y);
+    c.lineTo(b3.x, b3.y);
+    c.lineTo(a2.x, a2.y);
+    c.closePath();
+    c.fill();
+  }
+  for (const z of [zf, zn]) {
+    const a = P(cm, 0, 0, z),
+      t = P(cm, 0, 1.5, z);
+    c.fillStyle = "#1f4fd8";
+    c.fillRect(
+      Math.round(a.x) - 2 * HDK,
+      Math.round(t.y),
+      5 * HDK,
+      Math.round(a.y - t.y),
+    );
+    c.fillStyle = "#3d7bff";
+    c.fillRect(
+      Math.round(a.x) - 2 * HDK,
+      Math.round(t.y),
+      HDK,
+      Math.round(a.y - t.y),
+    );
+    c.fillStyle = "#0e2a7a";
+    c.fillRect(
+      Math.round(a.x) + 2 * HDK,
+      Math.round(t.y),
+      HDK,
+      Math.round(a.y - t.y),
+    );
+    pell(c, a.x + HDK, a.y, 4 * HDK, HDK, "rgba(10,12,20,.35)");
+  }
   for (const z of [zf, zn]) {
     const a = P(cm, 0, 0, z),
       t = P(cm, 0, 2.62, z);
@@ -12,8 +53,9 @@ function drawNet(c, cm) {
   }
   for (let y = bot; y <= top + 0.01; y += 0.2)
     wline(c, cm, [0, y, zf + 0.2], [0, y, zn - 0.2], "rgba(20,22,30,.55)");
-  for (let z = zf + 0.2; z <= zn - 0.2; z += 0.5)
-    wline(c, cm, [0, top, z], [0, bot, z], "rgba(20,22,30,.45)");
+  for (let z = zf + 0.2; z <= zn - 0.2; z += 0.3)
+    wline(c, cm, [0, top, z], [0, bot, z], "rgba(20,22,30,.4)");
+  wline(c, cm, [0, bot, zf + 0.2], [0, bot, zn - 0.2], "#e8ecf4", HDK);
   wline(c, cm, [0, top, zf + 0.2], [0, top, zn - 0.2], "#ffffff", HDK);
   const a = P(cm, 0, top, zf + 0.2),
     b = P(cm, 0, top, zn - 0.2);
@@ -208,9 +250,26 @@ function render() {
   if (typeof chantFrame === "function") chantFrame(1 / 60);
   const b = GM.ball,
     all = [...GM.teams[0].p, ...GM.teams[1].p];
+  if (GM.court && GM.court.sand) drawPrints(c, cm, all);
   for (const p of all) {
     const q = P(cm, p.x, 0, p.z);
-    pell(c, q.x, q.y, 10, 2, "rgba(10,12,20,.35)");
+    const hk = clamp(1 - p.y * 0.22, 0.45, 1);
+    /* v2.3: ombra più grande, si stringe quando salti, spostata dal sole */ pell(
+      c,
+      q.x + 3 * K * hk,
+      q.y + K,
+      Math.round(13 * hk),
+      Math.round(3 * hk),
+      `rgba(10,12,20,${(0.32 * hk + 0.08).toFixed(2)})`,
+    );
+    pell(
+      c,
+      q.x + 2 * K * hk,
+      q.y + K,
+      Math.round(8 * hk),
+      2,
+      `rgba(10,12,20,${(0.18 * hk).toFixed(2)})`,
+    );
     c.fillStyle = pcol(p);
     c.fillRect(Math.round(q.x) - 8, Math.round(q.y) + 4, 17, 2);
     c.fillRect(Math.round(q.x) - 10, Math.round(q.y) + 2, 2, 2);
@@ -218,15 +277,17 @@ function render() {
   }
   {
     const q = P(cm, b.x, 0, b.z);
-    if (q.d > 1.5)
+    if (q.d > 1.5) {
+      const hk = clamp(1 - b.y * 0.09, 0.35, 1);
       pell(
         c,
-        q.x,
+        q.x + 2 * K * hk,
         q.y,
-        (clamp(3 - b.y * 0.15, 1, 3) | 0) * K,
-        K,
-        ballHidden() ? "rgba(40,10,60,.6)" : "rgba(10,12,20,.4)",
+        Math.round(clamp(5 * hk, 2, 5) * K),
+        Math.max(1, Math.round(1.6 * hk * K)),
+        `rgba(10,12,20,${(0.15 + 0.35 * hk).toFixed(2)})`,
       );
+    }
   }
   const dc =
     GM.decoy; /* la palla finta dei Gemelli non ha ombra: è l'indizio per riconoscerla */
@@ -327,6 +388,7 @@ function render() {
     cv.height,
   );
   m.setTransform(DPR, 0, 0, DPR, 0, 0);
+  lightPass(m);
   if (GM.spkFx && GM.t - GM.spkFx.t < 0.1) {
     m.fillStyle = `rgba(255,255,255,${(0.1 - (GM.t - GM.spkFx.t)) * 3})`;
     m.fillRect(0, 0, W, H);
@@ -673,5 +735,98 @@ function drawSpkFx(c, cm) {
     c.fillStyle = "#fff";
     c.fillRect(Math.round(q.x) - K, Math.round(q.y) - h, 2 * K, h);
     c.globalAlpha = 1;
+  }
+}
+
+/* ============ LUCE E DETTAGLI (v2.3) ============
+   - luce del campo: alone caldo dal sole in alto a sinistra (di giorno) o luci colorate (Neon, Spazio, Inferno),
+     vignettatura leggera ai bordi per dare profondità;
+   - impronte sulla sabbia: i giocatori lasciano orme che svaniscono in pochi secondi.
+   Solo grafica: non tocca la logica della partita (online resta identico). */
+const LIGHT = {
+  neon: ["rgba(255,63,164,.16)", "rgba(60,242,255,.10)"],
+  luna: ["rgba(127,231,255,.12)", "rgba(80,60,200,.12)"],
+  inferno: ["rgba(255,106,26,.20)", "rgba(120,0,0,.16)"],
+  cielo: ["rgba(255,243,180,.22)", "rgba(255,255,255,.06)"],
+  neve: ["rgba(255,214,150,.14)", "rgba(120,160,255,.10)"],
+  giungla: ["rgba(255,240,170,.16)", "rgba(0,60,20,.12)"],
+};
+const LCACHE = { k: "", g: null };
+function lightPass(m) {
+  if (!GM.court) return;
+  const id = GM.court.id,
+    key = id + "|" + W + "x" + H;
+  if (LCACHE.k !== key) {
+    const cv2 = document.createElement("canvas");
+    cv2.width = Math.max(1, Math.round(W / 2));
+    cv2.height = Math.max(1, Math.round(H / 2));
+    const g = cv2.getContext("2d"),
+      w = cv2.width,
+      h = cv2.height;
+    const L = LIGHT[id] || ["rgba(255,236,170,.20)", "rgba(255,150,60,.06)"];
+    let r = g.createRadialGradient(
+      w * 0.12,
+      -h * 0.1,
+      0,
+      w * 0.12,
+      -h * 0.1,
+      w * 0.75,
+    );
+    r.addColorStop(0, L[0]);
+    r.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = r;
+    g.fillRect(0, 0, w, h);
+    r = g.createRadialGradient(w * 0.9, h * 1.1, 0, w * 0.9, h * 1.1, w * 0.6);
+    r.addColorStop(0, L[1]);
+    r.addColorStop(1, "rgba(0,0,0,0)");
+    g.fillStyle = r;
+    g.fillRect(0, 0, w, h);
+    r = g.createRadialGradient(
+      w / 2,
+      h * 0.55,
+      Math.min(w, h) * 0.45,
+      w / 2,
+      h * 0.55,
+      Math.max(w, h) * 0.75,
+    );
+    r.addColorStop(0, "rgba(0,0,0,0)");
+    r.addColorStop(1, "rgba(5,6,14,.32)");
+    g.fillStyle = r;
+    g.fillRect(0, 0, w, h);
+    LCACHE.k = key;
+    LCACHE.g = cv2;
+  }
+  m.save();
+  m.imageSmoothingEnabled = true;
+  m.drawImage(LCACHE.g, 0, 0, W, H);
+  m.restore();
+}
+const PRINTS = [];
+let PRT = 0;
+function drawPrints(c, cm, all) {
+  const t = performance.now() / 1000;
+  if (t - PRT > 0.12) {
+    PRT = t;
+    for (const p of all) {
+      if (p.y > 0.05 || p.run < 0.5) continue;
+      const k = (p._pk = (p._pk || 0) + 1) % 2;
+      PRINTS.push({
+        x: p.x + (k ? 0.12 : -0.12) * (p.face < 0 ? 1 : -1) * 0.3,
+        z: p.z + (k ? 0.1 : -0.1),
+        t,
+      });
+    }
+    if (PRINTS.length > 140) PRINTS.splice(0, PRINTS.length - 140);
+  }
+  for (let i = PRINTS.length - 1; i >= 0; i--) {
+    const f = PRINTS[i],
+      a = 1 - (t - f.t) / 3.5;
+    if (a <= 0) {
+      PRINTS.splice(i, 1);
+      continue;
+    }
+    const q = P(cm, f.x, 0, f.z);
+    c.fillStyle = `rgba(150,110,60,${(a * 0.35).toFixed(2)})`;
+    c.fillRect(Math.round(q.x), Math.round(q.y), 2 * HDK, HDK);
   }
 }

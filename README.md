@@ -1,4 +1,4 @@
-# Smash Duo · v2.2
+# Smash Duo · v2.3
 
 Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (font Nunito da Google Fonts; il font pixel Jersey 10 è incluso nel file).
 
@@ -237,3 +237,12 @@ Prima le super erano tiri quasi dritti (la curva del Boomerang era di circa 40 c
 | Arcobaleno (Versatile) | invariato |
 
 Codice: `11b-superpaths.js` (`superPath`, `pathStep`). Test: `python3 tests/v22_test.py`
+
+## Novità v2.3
+
+| Novità | Dove |
+| --- | --- |
+| **Solo orizzontale**: su telefono/tablet in verticale il gioco non parte; schermata "Gira il telefono" con le istruzioni per togliere il blocco rotazione (iPhone: Centro di Controllo; Android: Rotazione automatica). In partita offline va in pausa da sola; online avvisa che la partita continua | `05b-orient.js` |
+| **Grafica in partita**: ombre dei giocatori più grandi che si stringono nel salto, ombra della palla che cambia con l'altezza, pali della rete imbottiti e ombra della rete, luce del campo (sole caldo o luci colorate per Neon/Spazio/Inferno) con vignettatura, impronte sulla sabbia | `15-render.js` (`lightPass`, `drawPrints`) |
+
+Test: `python3 tests/v23_test.py`

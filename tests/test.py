@@ -91,7 +91,11 @@ async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
         await menus(b, {'width': 844, 'height': 390}, 'orizzontale')
-        await menus(b, {'width': 390, 'height': 844}, 'verticale')
+        # v2.3: in verticale su telefono il gioco non parte, chiede di girare il telefono
+        pgv, ev = await page(b, {'width': 390, 'height': 844})
+        await pgv.wait_for_timeout(800)
+        check(await pgv.evaluate("()=>document.querySelector('#orientOv').classList.contains('on')"), 'verticale: schermata "Gira il telefono", il gioco non parte')
+        await pgv.close()
         await full_match(b)
         await determinism(b)
         await b.close()

@@ -99,3 +99,15 @@ Object.assign(LANGS.en, {
   "Indizio: esce dal campo, il cerchio viola è dove torna":
     "Hint: it leaves the court, the purple circle is where it comes back",
 });
+Object.assign(LANGS.en, {
+  "Gira il telefono": "Rotate your phone",
+  "Smash Duo si gioca solo in orizzontale.":
+    "Smash Duo is played in landscape only.",
+  "Non si gira?": "Won't rotate?",
+  "Togli il blocco rotazione: scorri dall'angolo in alto a destra per aprire il Centro di Controllo e tocca il lucchetto con la freccia.":
+    "Turn off rotation lock: swipe down from the top-right corner to open Control Center and tap the lock with the arrow.",
+  'Attiva la rotazione automatica: scorri dall\'alto per aprire le impostazioni rapide e tocca "Rotazione automatica".':
+    'Turn on auto-rotate: swipe down from the top to open quick settings and tap "Auto-rotate".',
+  "Sei in una partita online: la partita continua, gira il telefono il prima possibile!":
+    "You're in an online match: it keeps going, rotate your phone as soon as you can!",
+});
