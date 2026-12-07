@@ -25,7 +25,7 @@ function update(dt){inputStep();GM.tick++;GM.t+=dt;GM.shake=Math.max(0,GM.shake-
  else if(GM.state==='point'){if(!b.landed)updBall(dt,true);if(GM.timer>1.9){if(GM.over){GM.state='end';endMatch()}else{if(GM.mode==='demo'&&Math.max(GM.teams[0].score,GM.teams[1].score)>=9)GM.teams[0].score=GM.teams[1].score=0;resetRally()}}}
  for(const q of GM.parts){q.t+=dt;q.vy-=9*dt;q.x+=q.vx*dt;q.y=Math.max(0,q.y+q.vy*dt);q.z+=q.vz*dt}GM.parts=GM.parts.filter(q=>q.t<q.life);
  for(const x of GM.texts)x.t+=dt;GM.texts=GM.texts.filter(x=>x.t<x.d)}
-function updBall(dt,dead){const b=GM.ball;if(!b.ng)b.vy-=G*dt;
+function updBall(dt,dead){const b=GM.ball;if(!dead&&!b.dead&&b.fx&&b.fx.path&&pathStep(b,dt))return;if(!b.ng)b.vy-=G*dt;
  if(b.fx){const f=b.fx;f.t+=dt;if(f.sw&&!f.done&&f.t>f.T*f.sw){f.done=1;if(f.go){const Tr=Math.max(.15,f.T-f.t);b.vx=(f.alt.x-b.x)/Tr;b.vz=(f.alt.z-b.z)/Tr;f.tg=f.alt;SFX.split();const op=GM.teams[b.x<0?0:1];if(op.des)op.des.react=Math.max(op.des.react,.14)}}
   if(f.type==='velocita'&&f.zz<2&&f.t>f.T*(f.zz?.66:.33)){f.zz++;f.az=-f.az;const Tr=Math.max(.12,f.T-f.t);launch(b,{x:f.tg.x,y:0,z:f.tg.z},Tr,f.az);SFX.split();for(let i=0;i<8;i++)GM.parts.push({x:b.x,y:b.y,z:b.z,vx:rnd(-2,2),vy:rnd(-1,2),vz:rnd(-2,2),life:rnd(.2,.4),t:0,col:'#7fe7ff',r:rnd(.06,.12)})}}
  if(!dead&&!b.dead){const rt=b.vx>0?1:0;if(b.lastTeam!==rt&&Math.abs(b.x)<.6)for(const q of GM.teams[rt].p){if(q.block&&q.jumping&&Math.abs(b.z-q.z)<.9&&b.y>q.y+1.6&&b.y<q.y+3.1){blockHit(q,isHuman(q)?(Math.abs(q.vy)<2.2?2:Math.abs(q.vy)<4.2?1:0):(R()<.45?2:1));break}}}

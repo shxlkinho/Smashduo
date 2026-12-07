@@ -14,7 +14,7 @@ function drawSuperTells(c,cm){const b=GM.ball,cn=GM.cine;
  for(const tm of GM.teams)for(const p of tm.p)if(p.root>0){const pu=.5+Math.sin(GM.t*18)*.06;pring(c,cm,p.x,p.z,pu,'#3ddc84',20,HDK);pring(c,cm,p.x,p.z,pu*.6,'#1f8a4c',16,HDK)}
  const f=b.fx;if(!f||!f.tg||GM.state!=='rally'||b.dead)return;
  if(f.type==='forza')crossMark(c,cm,f.tg.x,f.tg.z,'#ff3d3d',1);
- else if(f.type==='velocita'&&f.t>f.T*.5)crossMark(c,cm,f.tg.x,f.tg.z,'#7fe7ff',(f.t/f.T-.5)*4);
+ else if(f.type==='velocita'&&f.t>f.T*(f.rev||.5))crossMark(c,cm,f.tg.x,f.tg.z,'#7fe7ff',(f.t/f.T-(f.rev||.5))*4);
  else if(f.type==='versatile'){const pu=.5+Math.sin(GM.t*10)*.05;if(!f.done){rainbowMark(c,cm,f.tg.x,f.tg.z,pu);rainbowMark(c,cm,f.alt.x,f.alt.z,pu)}else rainbowMark(c,cm,f.tg.x,f.tg.z,pu)}
  else if(f.type==='abilita'&&f.t>f.T*.5){const pu=.55+Math.sin(GM.t*14)*.06;pring(c,cm,f.tg.x,f.tg.z,pu,'#b25cff',28,HDK);pring(c,cm,f.tg.x,f.tg.z,pu*.5,'#e2b8ff',16,HDK)}}
 function drawBallPx(c,cm,b){const q=P(cm,b.x,b.y,b.z);if(q.d<1.5)return;const fx=b.fx,K=HDK;

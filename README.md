@@ -1,4 +1,4 @@
-# Smash Duo · v2.1
+# Smash Duo · v2.2
 
 Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (font Nunito da Google Fonts; il font pixel Jersey 10 è incluso nel file).
 
@@ -223,3 +223,17 @@ I numeri dal database arrivano dalla funzione `dash_stats()`: va applicato `supa
 | **Pass Stagione 2 · Onda Tropicale**: 30 livelli, bauli tra i premi, 13 cosmetici nuovi (cappello di paglia, maschera da sub, corona di fiori, tavola da surf, camicia hawaiana, bagnino, completo Tramonto...). I premi della Stagione 1 raggiunti e non riscattati arrivano in automatico | `02c-season2.js`, `07-sprites.js`, `25-ui-pass.js` |
 
 Test: `python3 tests/v21_test.py`
+
+## Novità v2.2 · super rifatte
+
+Prima le super erano tiri quasi dritti (la curva del Boomerang era di circa 40 cm). Ora la palla segue una traiettoria disegnata, ben visibile, e si può parare solo nell'ultimo tratto (`fx.open`).
+
+| Super | Come vola ora |
+| --- | --- |
+| Cannonata (Forza) | spirale a trivella con scia di fuoco, dritta addosso a un difensore |
+| Boomerang (Abilità) | esce davvero dal campo, larga di oltre 2 metri, e torna sulla riga laterale |
+| Zig-Zag (Velocità) | 4 scarti secchi a destra e sinistra, scintilla a ogni angolo |
+| Radici (Tattica) | radici da 1 secondo (prima 0,6) + pallonetto altissimo nel punto più scoperto |
+| Arcobaleno (Versatile) | invariato |
+
+Codice: `11b-superpaths.js` (`superPath`, `pathStep`). Test: `python3 tests/v22_test.py`

@@ -2,7 +2,7 @@
    Una piccola scena in pixel art, vista di lato, che si ripete: un giocatore della classe scelta salta e tira la sua
    super, l'avversario legge l'indizio e la para. Serve a far capire cosa fa ogni tipo di personaggio prima di sceglierlo.
    Da v1.6 si gioca solo con il proprio giocatore: chi apre il gioco per la prima volta vede il messaggio di benvenuto. */
-const SVHINT={forza:'Indizio: il mirino rosso è su chi deve pararla',abilita:'Indizio: il cerchio viola compare dove rientra',velocita:"Indizio: il punto d'impatto azzurro",versatile:'Indizio: due cerchi, cade su uno dei due',tattica:'Indizio: le radici verdi durano poco, poi corri'};
+const SVHINT={forza:'Indizio: il mirino rosso è su chi deve pararla',abilita:'Indizio: esce dal campo, il cerchio viola è dove torna',velocita:"Indizio: il punto d'impatto azzurro",versatile:'Indizio: due cerchi, cade su uno dei due',tattica:'Indizio: radici per 1 secondo, poi scatta verso il pallonetto'};
 const SVL={};
 function superVid(cv,cls){if(!cv)return;cv.dataset.cls=cls;if(SVL[cv.id])return;const BW=176,BH=99;cv.width=BW;cv.height=BH;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;const t0=performance.now();
  const run=now=>{if(!cv.isConnected||!cv.offsetParent){delete SVL[cv.id];return}SVL[cv.id]=requestAnimationFrame(run);svDraw(c,BW,BH,cv.dataset.cls,((now-t0)/1000)%3.4)};SVL[cv.id]=requestAnimationFrame(run)}
@@ -11,7 +11,7 @@ function svDraw(c,W,H,cls,t){const G=78,NX=88,col=CLS[cls].c,[ach,ask]=svCh(cls)
  const sk=c.createLinearGradient(0,0,0,G);sk.addColorStop(0,'#2f8fe0');sk.addColorStop(1,'#bfe6fb');c.fillStyle=sk;c.fillRect(0,0,W,G);c.fillStyle='#1f8ed8';c.fillRect(0,G-14,W,6);c.fillStyle='#e9cd90';c.fillRect(0,G,W,H-G);c.fillStyle='#d9b878';for(let x=0;x<W;x+=9)c.fillRect(x,G+6+(x%18?4:0),4,1);
  c.fillStyle='#1a1d26';c.fillRect(NX,G-36,2,36);c.fillStyle='rgba(30,32,40,.55)';for(let y=G-34;y<G-20;y+=3)c.fillRect(NX-1,y,4,1);c.fillStyle='#fff';c.fillRect(NX-2,G-36,6,2);
  /* tempi: 0-.7 salto con aura, .7 colpo, poi volo; la parata a tL; poi la palla torna su */
- const tH=.7,tL={forza:.98,abilita:1.8,velocita:1.3,versatile:1.7,tattica:1.7}[cls],tgt={forza:150,abilita:132,velocita:146,versatile:150,tattica:126}[cls],alt=cls==='versatile'?122:cls==='tattica'?120:0;
+ const tH=.7,tL={forza:.98,abilita:1.8,velocita:1.3,versatile:1.7,tattica:2.1}[cls],tgt={forza:150,abilita:132,velocita:146,versatile:150,tattica:126}[cls],alt=cls==='versatile'?122:cls==='tattica'?120:0;
  const ell=(x,y,rw,rh,cc,f)=>{c.save();c.beginPath();c.ellipse(x,y,rw,rh,0,0,TAU);if(f){c.fillStyle=cc;c.fill()}else{c.strokeStyle=cc;c.lineWidth=1;c.stroke()}c.restore()};
  const cross=(x,cc)=>{const p=1+Math.sin(t*14)*.15;ell(x,G+3,8*p,2.4*p,cc);ell(x,G+3,4*p,1.2*p,cc);c.fillStyle=cc;c.fillRect(x-12,G+3,4,1);c.fillRect(x+8,G+3,4,1)};
  const rainbow=x=>['#ff3d3d','#ff8a1f','#ffd400','#3ddc84','#2f7bff','#b25cff'].forEach((cc,i)=>ell(x,G+3,9-i*1.1,2.8-i*.3,cc));
@@ -23,17 +23,17 @@ function svDraw(c,W,H,cls,t){const G=78,NX=88,col=CLS[cls].c,[ach,ask]=svCh(cls)
  let bx=ax+6,by=G-SH-jy-2,vis=true,shadow=true,dec=null;const k=t<tH?0:clamp((t-tH)/(tL-tH),0,1);
  const arc=(x0,y0,x1,h)=>[lerp(x0,x1,k),lerp(y0,G-3,k)-Math.sin(k*Math.PI)*h];
  if(t>=tH&&t<tL){const y0=G-SH-20-2;
-  if(cls==='forza'){bx=lerp(ax+6,tgt,k);by=lerp(y0,G-16,k)}
+  if(cls==='forza'){bx=lerp(ax+6,tgt,k);by=lerp(y0,G-16,k)+Math.sin(k*6*Math.PI)*7*Math.sin(Math.PI*k)}
   else if(cls==='abilita'){const q=k<.62?k/.62:1-(k-.62)/.38*.55;bx=lerp(ax+6,172,q)-(k>.62?0:0);if(k>.62)bx=lerp(172,tgt,(k-.62)/.38);by=lerp(y0,G-3,k)-Math.sin(k*Math.PI)*14}
-  else if(cls==='velocita'){bx=lerp(ax+6,tgt,k);by=lerp(y0,G-3,k)+(k<.33?-1:k<.66?1:-1)*Math.sin(k*3*Math.PI)*9}
+  else if(cls==='velocita'){bx=lerp(ax+6,tgt,k);const zz=k*5,fr=zz-Math.floor(zz),tri=(Math.floor(zz)%2?1-fr:fr)*2-1;by=lerp(y0,G-3,k)+(k<.8?tri*11:tri*11*(1-(k-.8)/.2))}
   else if(cls==='versatile'){const q=k;bx=q<.5?lerp(ax+6,(ax+6+alt)/2,q*2):lerp((ax+6+alt)/2,tgt,(q-.5)*2);by=lerp(y0,G-3,q)-Math.sin(q*Math.PI)*16}
-  else{[bx,by]=arc(ax+6,y0,tgt,16)}}
+  else{bx=lerp(ax+6,tgt,k);by=lerp(y0,G-3,k*k)-Math.sin(k*Math.PI)*34}}
  else if(t>=tL){const q=Math.min(1,(t-tL)/.9);bx=lerp(tgt,tgt-30,q);by=G-12-Math.sin(q*Math.PI)*40}
  /* indizi a terra */
- if(t<tL){if(cls==='forza'&&t>.15)cross(tgt+4,'#ff3d3d');if(cls==='velocita'&&k>.5)cross(tgt,'#7fe7ff');if(cls==='abilita'&&k>.45)['#b25cff','#e2b8ff'].forEach((cc,i)=>ell(tgt,G+3,9-i*4,2.6-i,cc));if(cls==='tattica'&&t>=tH&&t<tH+.6){for(let i=0;i<5;i++){c.fillStyle=i%2?'#1f8a4c':'#3ddc84';c.fillRect(156+i*3-6,G-4-((i*7+Math.floor(t*20))%5),2,6)}}if(cls==='versatile'&&t>=tH){rainbow(alt);rainbow(tgt)}}
+ if(t<tL){if(cls==='forza'&&t>.15)cross(tgt+4,'#ff3d3d');if(cls==='velocita'&&k>.5)cross(tgt,'#7fe7ff');if(cls==='abilita'&&k>.45)['#b25cff','#e2b8ff'].forEach((cc,i)=>ell(tgt,G+3,9-i*4,2.6-i,cc));if(cls==='tattica'&&t>=tH&&t<tH+1){for(let i=0;i<5;i++){c.fillStyle=i%2?'#1f8a4c':'#3ddc84';c.fillRect(156+i*3-6,G-4-((i*7+Math.floor(t*20))%5),2,6)}}if(cls==='versatile'&&t>=tH){rainbow(alt);rainbow(tgt)}}
  if(t>=tH&&t<tL){if(shadow)ell(bx,G+3,3+by/G*1.5,1.2,'rgba(10,12,20,.4)',true)}
  /* difensore: legge l'indizio e va sul punto */
- const dStart=cls==='forza'?tgt+5:cls==='tattica'?156:150,dGo=cls==='forza'?9:cls==='velocita'?tH+(tL-tH)*.5:cls==='abilita'?tH+(tL-tH)*.45:cls==='tattica'?tH+.6:tH+(tL-tH)*.5,d0=cls==='versatile'?(alt+tgt)/2+6:dStart,dx=t<dGo?d0:lerp(d0,tgt+5,clamp((t-dGo)/.3,0,1));
+ const dStart=cls==='forza'?tgt+5:cls==='tattica'?156:150,dGo=cls==='forza'?9:cls==='velocita'?tH+(tL-tH)*.5:cls==='abilita'?tH+(tL-tH)*.45:cls==='tattica'?tH+1:tH+(tL-tH)*.5,d0=cls==='versatile'?(alt+tgt)/2+6:dStart,dx=t<dGo?d0:lerp(d0,tgt+5,clamp((t-dGo)/.3,0,1));
  const dpose=t>=tL-.08&&t<tL+.35?'bump':t>dGo&&t<tL?'run':'idle';c.drawImage(sprite(dch,dsk,dpose,Math.floor(t*8)%2,true),Math.round(dx-SW/2),G-SH+1);
  /* palla e finta */
  const ball=(x,y,a)=>{c.globalAlpha=a;c.fillStyle='#14141c';c.fillRect(Math.round(x)-3,Math.round(y)-2,6,4);c.fillRect(Math.round(x)-2,Math.round(y)-3,4,6);c.fillStyle='#fff';c.fillRect(Math.round(x)-2,Math.round(y)-2,4,4);c.fillStyle=col;c.fillRect(Math.round(x)-1,Math.round(y)-1,2,1);c.globalAlpha=1};

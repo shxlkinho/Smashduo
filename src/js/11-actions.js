@@ -24,13 +24,11 @@ function doShot(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball;registerTouch(p);con
 function doSpike(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p);const sup=GM.mode==='play'&&(GM.cineGo||wantSuper(p));if(sup&&!GM.cineGo){startCine(p,aim,q,d);return}registerTouch(p);
  let tg;if(aim)tg=aimTarget(p,aim.ax,aim.ay);else if(GM.cineTg)tg={...GM.cineTg};else{tg=aiTarget(p);const e=isHuman(p)?p.err*.5:d.err*(1+(6-p.ch.st.tec)*.12);tg.x+=rr(-e,e);tg.z+=rr(-e,e)}tg.y=0;
  const chain=b.chain==null?1:b.chain;let speed=p.pow*[.6,.9,1.25][q]*(isHuman(p)?1:d.pow)*chain,fx=null;if(q===2&&chain>=1&&isHuman(p)&&!sup)floatTxt('FORZA MAX!',p,'#ffd400');if(q===0){tg.x+=rr(-1,1);tg.z+=rr(-1,1)}
- if(sup){p.meter=0;if(isHuman(p))p.in.armed=false;const ty=p.ch.cls;fx={type:ty,t:0,tg:{x:tg.x,z:tg.z}};if(p===GM.ctrl&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.5;if(ty==='velocita')speed*=1.33;if(ty==='abilita')speed*=1.2;if(ty==='versatile'){speed*=1.12;fx.sw=.55;fx.go=R()<.65}if(ty==='tattica'){speed*=1.08;rootOpp(p.t,.6)}GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
+ if(sup){p.meter=0;if(isHuman(p))p.in.armed=false;const ty=p.ch.cls;fx={type:ty,t:0,tg:{x:tg.x,z:tg.z}};if(p===GM.ctrl&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.5;if(ty==='velocita')speed*=1.33;if(ty==='abilita')speed*=1.2;if(ty==='versatile'){speed*=1.12;fx.sw=.55;fx.go=R()<.65}if(ty==='tattica'){rootOpp(p.t,1)}GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
  const dist=hyp(tg.x-b.x,tg.y-b.y,tg.z-b.z);let T=clearNet(b,tg,dist/speed,.32);launch(b,tg,T);b.fx=fx;b.q=q;qFb(p,q);
  if(fx){fx.T=T;if(fx.sw)fx.alt=rainbowAlt(tg);
-  /* v2.0 Boomerang: la palla parte verso l'esterno (sembra fuori) e rientra sulla riga laterale */
-  if(fx.type==='abilita'){const az=(tg.z>=0?1:-1)*rr(11,13);T*=1.12;fx.T=T;launch(b,tg,T,az)}
-  /* v2.0 Zig-Zag: velocissima, cambia lato due volte in volo (a 1/3 e 2/3) e atterra sempre sul punto scelto */
-  if(fx.type==='velocita'){fx.zz=0;fx.az=(R()<.5?1:-1)*rr(9,11);launch(b,tg,T,fx.az)}}
+  /* v2.2: Cannonata, Boomerang, Zig-Zag e Radici seguono una traiettoria disegnata (11b-superpaths.js) */
+  if(fx.type!=='versatile')superPath(p,b,fx,tg)}
  setPose(p,'spike',.3);SFX.spike();vib(25);GM.shake=Math.max(GM.shake,.14);afterHit(p,'spike',tg);if(p===GM.ctrl)trEv(sup?'super':aim?'aim':'spike',q)}
 /* la super è di ogni personaggio: si carica toccando la palla e facendo punti, e si usa solo se si vuole */
 function wantSuper(p){if(p.meter<100)return false;if(isHuman(p))return p.in.armed;const my=GM.teams[p.t],op=GM.teams[1-p.t];return R()<(lateGame()?.8:.45)}
@@ -68,7 +66,8 @@ function popUp(p){const b=GM.ball,tm=GM.teams[p.t];registerTouch(p);b.fx=null;b.
 function knockBack(p){const b=GM.ball,tm=GM.teams[p.t];p.knock=.9;p.vx=sgn(b.vx||tm.side)*7;p.vz=clamp(b.vz*.3,-3,3);setPose(p,'knock',.9);tm.des=null;floatTxt('KO!',p,'#ff3d5a');SFX.net();GM.shake=.3;vib(40)}
 /* quanto lontano si arriva senza tuffo: su una schiacciata devi essere quasi sotto la palla */
 function recvM(p,b,tt){if(tt!=='receive')return 1.6;if(b.fx)return .92;return b.kind==='spike'?.72:b.serve?1.05:1.4}
-function reachOK(p,b,h0,h1,m=1){return hyp(b.x-p.x,b.z-p.z)<p.reach*m&&b.y>=h0+p.y&&b.y<=h1+p.y}
+/* v2.2: una super su traiettoria disegnata si può toccare solo nell'ultimo tratto (fx.open), non a metà degli scarti */
+function reachOK(p,b,h0,h1,m=1){if(b.fx&&b.fx.path&&b.lastTeam!==p.t&&b.fx.t<b.fx.T*(b.fx.open||0))return false;return hyp(b.x-p.x,b.z-p.z)<p.reach*m&&b.y>=h0+p.y&&b.y<=h1+p.y}
 function spikeOK(p,b,m=1){return p.jumping&&hyp(b.x-p.x,b.z-p.z)<p.reach*1.15*m&&b.y>=p.y+1.6&&b.y<=p.y+3.1}
 function onMySide(p){return GM.ball.x*GM.teams[p.t].side>-.15}
 const forzaIn=(p)=>{const b=GM.ball;return b.fx&&b.fx.type==='forza'&&b.lastTeam!==p.t};

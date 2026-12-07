@@ -74,3 +74,28 @@ Object.assign(LANGS.en, {
   Onda: "Wave",
   "Coppa del Torneo": "Tournament Cup",
 });
+Object.assign(LANGS.en, {
+  "trivella a spirale addosso a un avversario":
+    "spiral drill straight at an opponent",
+  "La palla gira a spirale come una trivella e punta dritta addosso a un difensore, avvolta dal fuoco.":
+    "The ball spins in a spiral like a drill and heads straight at a defender, wrapped in fire.",
+  "esce dal campo e torna indietro sulla riga":
+    "leaves the court and comes back onto the line",
+  "La palla esce davvero dal campo, larga oltre la riga laterale, poi torna indietro come un boomerang e cade sulla riga.":
+    "The ball really leaves the court, wide past the sideline, then comes back like a boomerang and lands on the line.",
+  "Quando sta tornando compare un cerchio viola dove cadrà: non inseguire la palla fuori, aspettala sul cerchio e fai un bagher buono o perfetto (vale anche un tuffo puntuale).":
+    "As it comes back a purple circle shows where it will land: don't chase the ball outside, wait on the circle and make a good or perfect bump (a well-timed dive works too).",
+  "quattro scarti secchi a destra e sinistra": "four sharp cuts left and right",
+  "Un tiro rapidissimo che in volo scarta quattro volte, a destra e a sinistra, con angoli netti prima di cadere.":
+    "A lightning-fast shot that cuts four times in the air, left and right, with sharp angles before landing.",
+  "Dopo il terzo scarto compare il punto d'impatto azzurro: corri lì e fai un bagher buono, oppure tuffati con buon tempismo.":
+    "After the third cut the blue impact point appears: run there and make a good bump, or dive with good timing.",
+  "Al momento del colpo spuntano radici sotto gli avversari: restano fermi un secondo intero mentre un pallonetto altissimo cade nel punto più scoperto.":
+    "On the hit, roots grow under the opponents: they are stuck for a full second while a sky-high lob drops into the most open spot.",
+  "Le radici durano un secondo e la palla cade poco dopo: stai vicino al centro del campo e appena sei libero scatta o tuffati verso la palla.":
+    "Roots last one second and the ball lands soon after: stay near the middle and as soon as you are free, sprint or dive to the ball.",
+  "Indizio: radici per 1 secondo, poi scatta verso il pallonetto":
+    "Hint: roots for 1 second, then sprint to the lob",
+  "Indizio: esce dal campo, il cerchio viola è dove torna":
+    "Hint: it leaves the court, the purple circle is where it comes back",
+});

@@ -248,8 +248,7 @@ function doSpike(p, aim, q = 1) {
       fx.go = R() < 0.65;
     }
     if (ty === "tattica") {
-      speed *= 1.08;
-      rootOpp(p.t, 0.6);
+      rootOpp(p.t, 1);
     }
     GM.shake = 0.4;
     bigTxt(CLS[ty].sp.toUpperCase() + "!", CLS[ty].c);
@@ -263,19 +262,8 @@ function doSpike(p, aim, q = 1) {
   if (fx) {
     fx.T = T;
     if (fx.sw) fx.alt = rainbowAlt(tg);
-    /* v2.0 Boomerang: la palla parte verso l'esterno (sembra fuori) e rientra sulla riga laterale */
-    if (fx.type === "abilita") {
-      const az = (tg.z >= 0 ? 1 : -1) * rr(11, 13);
-      T *= 1.12;
-      fx.T = T;
-      launch(b, tg, T, az);
-    }
-    /* v2.0 Zig-Zag: velocissima, cambia lato due volte in volo (a 1/3 e 2/3) e atterra sempre sul punto scelto */
-    if (fx.type === "velocita") {
-      fx.zz = 0;
-      fx.az = (R() < 0.5 ? 1 : -1) * rr(9, 11);
-      launch(b, tg, T, fx.az);
-    }
+    /* v2.2: Cannonata, Boomerang, Zig-Zag e Radici seguono una traiettoria disegnata (11b-superpaths.js) */
+    if (fx.type !== "versatile") superPath(p, b, fx, tg);
   }
   setPose(p, "spike", 0.3);
   SFX.spike();
@@ -570,7 +558,15 @@ function recvM(p, b, tt) {
   if (b.fx) return 0.92;
   return b.kind === "spike" ? 0.72 : b.serve ? 1.05 : 1.4;
 }
+/* v2.2: una super su traiettoria disegnata si può toccare solo nell'ultimo tratto (fx.open), non a metà degli scarti */
 function reachOK(p, b, h0, h1, m = 1) {
+  if (
+    b.fx &&
+    b.fx.path &&
+    b.lastTeam !== p.t &&
+    b.fx.t < b.fx.T * (b.fx.open || 0)
+  )
+    return false;
   return (
     hyp(b.x - p.x, b.z - p.z) < p.reach * m &&
     b.y >= h0 + p.y &&

@@ -76,8 +76,15 @@ function drawSuperTells(c, cm) {
   const f = b.fx;
   if (!f || !f.tg || GM.state !== "rally" || b.dead) return;
   if (f.type === "forza") crossMark(c, cm, f.tg.x, f.tg.z, "#ff3d3d", 1);
-  else if (f.type === "velocita" && f.t > f.T * 0.5)
-    crossMark(c, cm, f.tg.x, f.tg.z, "#7fe7ff", (f.t / f.T - 0.5) * 4);
+  else if (f.type === "velocita" && f.t > f.T * (f.rev || 0.5))
+    crossMark(
+      c,
+      cm,
+      f.tg.x,
+      f.tg.z,
+      "#7fe7ff",
+      (f.t / f.T - (f.rev || 0.5)) * 4,
+    );
   else if (f.type === "versatile") {
     const pu = 0.5 + Math.sin(GM.t * 10) * 0.05;
     if (!f.done) {

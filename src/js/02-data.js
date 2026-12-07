@@ -1,21 +1,21 @@
 /* ============ DATI ============ */
 /* super di ogni classe: cosa fa (how) e come si para (para). Tutte si possono parare, nessuna è facile */
 const CLS={
- forza:{n:'Forza',k:'FOR',c:'#ff5a4e',sp:'Cannonata',sd:'tiro a tutta velocità addosso a un avversario',
-  how:"La schiacciata più veloce del gioco, sparata dritta addosso a un difensore: non va nell'angolo, va su di te.",
+ forza:{n:'Forza',k:'FOR',c:'#ff5a4e',sp:'Cannonata',sd:'trivella a spirale addosso a un avversario',
+  how:'La palla gira a spirale come una trivella e punta dritta addosso a un difensore, avvolta dal fuoco.',
   para:'Il mirino rosso compare sotto chi deve riceverla. Bagher perfetto = parata; bagher buono = la palla schizza in alto e un compagno può salvarla; tardi o niente = KO.'},
- abilita:{n:'Abilità',k:'ABI',c:'#b25cff',sp:'Boomerang',sd:'sembra fuori, poi rientra sulla riga',
-  how:'La palla parte larga, verso fuori campo, poi curva forte e rientra sulla riga laterale.',
-  para:'A metà volo compare un cerchio viola dove rientrerà: non fidarti della palla, vai sul cerchio e fai un bagher buono o perfetto (vale anche un tuffo puntuale).'},
- velocita:{n:'Velocità',k:'VEL',c:'#19c3ff',sp:'Zig-Zag',sd:'velocissima, cambia lato due volte',
-  how:'Un tiro rapidissimo che in volo scarta a destra e a sinistra due volte prima di cadere.',
-  para:"Dopo il primo scarto compare il punto d'impatto azzurro: corri lì e fai un bagher buono, oppure tuffati con buon tempismo."},
+ abilita:{n:'Abilità',k:'ABI',c:'#b25cff',sp:'Boomerang',sd:'esce dal campo e torna indietro sulla riga',
+  how:'La palla esce davvero dal campo, larga oltre la riga laterale, poi torna indietro come un boomerang e cade sulla riga.',
+  para:'Quando sta tornando compare un cerchio viola dove cadrà: non inseguire la palla fuori, aspettala sul cerchio e fai un bagher buono o perfetto (vale anche un tuffo puntuale).'},
+ velocita:{n:'Velocità',k:'VEL',c:'#19c3ff',sp:'Zig-Zag',sd:'quattro scarti secchi a destra e sinistra',
+  how:'Un tiro rapidissimo che in volo scarta quattro volte, a destra e a sinistra, con angoli netti prima di cadere.',
+  para:"Dopo il terzo scarto compare il punto d'impatto azzurro: corri lì e fai un bagher buono, oppure tuffati con buon tempismo."},
  versatile:{n:'Versatile',k:'VER',c:'#ffd400',sp:'Arcobaleno',sd:'a metà volo può cambiare direzione',
   how:'A metà volo la palla può cambiare direzione all\'improvviso (non sempre!).',
   para:'Appena parte compaiono due cerchi arcobaleno: la palla cadrà su uno dei due. Mettiti in mezzo, guarda se curva e para con un bagher buono o perfetto.'},
  tattica:{n:'Tattica',k:'TAT',c:'#3ddc84',sp:'Radici',sd:'blocca gli avversari sul posto',
-  how:'Al momento del colpo spuntano radici sotto gli avversari: restano fermi sul posto per un attimo mentre la palla vola nel punto più scoperto.',
-  para:'Le radici durano poco più di mezzo secondo: stai già vicino al centro del campo, poi scatta verso la palla e fai un bagher buono o perfetto.'}};
+  how:'Al momento del colpo spuntano radici sotto gli avversari: restano fermi un secondo intero mentre un pallonetto altissimo cade nel punto più scoperto.',
+  para:'Le radici durano un secondo e la palla cade poco dopo: stai vicino al centro del campo e appena sei libero scatta o tuffati verso la palla.'}};
 const sk=(id,n,shirt,shorts,trim,acc,accC,price,cur,r)=>({id,n,shirt,shorts,trim,acc,accC,price,cur,r});
 const CH=[
  {id:'rocco',n:'Rocco Mazza',nick:'Il Martello',cls:'forza',ovr:84,st:{pot:5,vel:2,sal:3,tec:2},skin:'#e2a877',hair:'#2a1b12',hs:'buzz',beard:1,b:'big',h:1.95,

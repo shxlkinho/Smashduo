@@ -187,6 +187,7 @@ function update(dt) {
 }
 function updBall(dt, dead) {
   const b = GM.ball;
+  if (!dead && !b.dead && b.fx && b.fx.path && pathStep(b, dt)) return;
   if (!b.ng) b.vy -= G * dt;
   if (b.fx) {
     const f = b.fx;

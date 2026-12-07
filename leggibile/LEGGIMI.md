@@ -37,3 +37,4 @@ Il gioco vero si modifica in `src/js` e si ricostruisce con `node tools/build.mj
 29. `37b-beachost.js` – colonna sonora beach originale: Onda Lunga, Steel Pan Party, Surf Point, Tramonto a Lomé (steel drum e chitarra surf nuovi)
 30. `49-cup.js` – Torneo della Spiaggia: tabellone a 8 squadre, 3 turni contro CPU sempre più forte, Coppa e premi
 31. `00-lang-en2.js` – traduzioni inglesi delle novità v2.1
+32. `11b-superpaths.js` – super rifatte (v2.2): traiettorie disegnate per Cannonata (spirale), Boomerang (esce e rientra), Zig-Zag (4 scarti), Radici (1 secondo + pallonetto)
