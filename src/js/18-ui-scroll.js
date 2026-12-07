@@ -8,5 +8,6 @@ function dragScroll(el,axis='x'){let st=null,vel=0,raf=0;
  el.addEventListener('click',e=>{if(dragMoved){e.stopPropagation();e.preventDefault();dragMoved=false}},true);
  el.addEventListener('wheel',e=>{if(axis==='x')el.scrollLeft+=e.deltaY+e.deltaX;else el.scrollTop+=e.deltaY},{passive:true})}
 ['#courtRow','#shopRow','#passRow'].forEach(s=>dragScroll($(s),'x'));
+dragScroll($('#cOpts'),'y');/* opzioni del creatore: scorrono, così Salva resta sempre visibile */
 /* testo lungo nel dettaglio personaggio: scorre trascinando */
 {const box=$('#dinfo');let st=null;box.addEventListener('pointerdown',e=>{const [,y]=toApp(e.clientX,e.clientY);st={y,o:+(box.dataset.o||0)}});addEventListener('pointermove',e=>{if(!st)return;const [,y]=toApp(e.clientX,e.clientY);const inner=box.firstElementChild;const max=Math.max(0,inner.offsetHeight-box.clientHeight);const o=clamp(st.o+(y-st.y),-max,0);box.dataset.o=o;inner.style.transform=`translateY(${o}px)`});addEventListener('pointerup',()=>st=null)}

@@ -217,7 +217,8 @@ canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
 .cprev .scell{flex:1;width:100%}
 .cprev input{width:100%;font:700 16px var(--fp);background:var(--p1);border:2px solid var(--line);color:var(--txt);padding:8px;text-transform:uppercase;text-align:center}
 .copts{display:flex;flex-direction:column;min-height:0}
-.ctabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px}
+.ctabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:6px;flex-shrink:0}
+#cOpts{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding-right:4px}
 .ctabs button{min-height:32px;padding:0 10px;background:var(--p1);border:2px solid var(--line);font:700 12px/1 var(--fp);text-transform:uppercase}
 .ctabs button.on{background:var(--txt);color:#111;border-color:#000}
 .cgrp{margin-bottom:8px}.cgrp>span{display:block;font:700 12px/1 var(--fp);color:var(--mut);text-transform:uppercase;margin-bottom:4px}
@@ -228,7 +229,7 @@ canvas.px{image-rendering:pixelated;image-rendering:crisp-edges}
 .copt button .pr{position:absolute;right:-4px;top:-6px;background:#000;border:1px solid var(--line);font-size:9px;padding:1px 3px;display:flex;gap:2px;align-items:center}
 .copt button .pr svg{width:9px;height:9px}
 .copt button.lock{opacity:.85}
-.cbar{display:flex;gap:8px;align-items:center;margin-top:auto;padding:6px 0 calc(var(--vh)*2.4);flex-wrap:wrap}
+.cbar{display:flex;gap:8px;align-items:center;margin-top:auto;padding:6px 0 calc(var(--vh)*2.4);flex-wrap:wrap;flex-shrink:0;border-top:2px solid var(--line)}
 .cbar .msg{flex:1;font-size:13px;color:var(--mut)}
 /* profilo */
 .pbody{flex:1;display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:calc(var(--vw)*2);padding:0 calc(var(--vw)*2.2) calc(var(--vh)*3);min-height:0}

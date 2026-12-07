@@ -1431,6 +1431,15 @@ canvas.px {
   gap: 4px;
   flex-wrap: wrap;
   margin-bottom: 6px;
+  flex-shrink: 0;
+}
+#cOpts {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-right: 4px;
 }
 .ctabs button {
   min-height: 32px;
@@ -1507,6 +1516,8 @@ canvas.px {
   margin-top: auto;
   padding: 6px 0 calc(var(--vh) * 2.4);
   flex-wrap: wrap;
+  flex-shrink: 0;
+  border-top: 2px solid var(--line);
 }
 .cbar .msg {
   flex: 1;

@@ -73,6 +73,10 @@ function dragScroll(el, axis = "x") {
   );
 }
 ["#courtRow", "#shopRow", "#passRow"].forEach((s) => dragScroll($(s), "x"));
+dragScroll(
+  $("#cOpts"),
+  "y",
+); /* opzioni del creatore: scorrono, così Salva resta sempre visibile */
 /* testo lungo nel dettaglio personaggio: scorre trascinando */
 {
   const box = $("#dinfo");
