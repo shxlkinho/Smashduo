@@ -6,9 +6,9 @@ const CLS = {
     k: "FOR",
     c: "#ff5a4e",
     sp: "Cannonata",
-    sd: "trivella a spirale addosso a un avversario",
-    how: "La palla gira a spirale come una trivella e punta dritta addosso a un difensore, avvolta dal fuoco.",
-    para: "Il mirino rosso compare sotto chi deve riceverla. Bagher perfetto = parata; bagher buono = la palla schizza in alto e un compagno può salvarla; tardi o niente = KO.",
+    sd: "dritta e velocissima addosso a un avversario",
+    how: "Una schiacciata dritta come un fuso, alla velocità della schiacciata più forte, avvolta dal fuoco e addosso a un difensore.",
+    para: "Il riquadro rosso mostra il quarto di campo dove arriva. Bagher perfetto = parata; bagher buono = la palla schizza in alto e un compagno può salvarla; tardi o niente = KO.",
   },
   abilita: {
     n: "Abilità",
@@ -17,7 +17,7 @@ const CLS = {
     sp: "Boomerang",
     sd: "esce dal campo e torna indietro sulla riga",
     how: "La palla esce davvero dal campo, larga oltre la riga laterale, poi torna indietro come un boomerang e cade sulla riga.",
-    para: "Quando sta tornando compare un cerchio viola dove cadrà: non inseguire la palla fuori, aspettala sul cerchio e fai un bagher buono o perfetto (vale anche un tuffo puntuale).",
+    para: "Il riquadro rosso mostra il quarto di campo dove torna: non inseguire la palla fuori, aspettala nel riquadro e fai un bagher buono o perfetto (vale anche un tuffo puntuale).",
   },
   velocita: {
     n: "Velocità",
@@ -26,7 +26,7 @@ const CLS = {
     sp: "Zig-Zag",
     sd: "quattro scarti secchi a destra e sinistra",
     how: "Un tiro rapidissimo che in volo scarta quattro volte, a destra e a sinistra, con angoli netti prima di cadere.",
-    para: "Dopo il terzo scarto compare il punto d'impatto azzurro: corri lì e fai un bagher buono, oppure tuffati con buon tempismo.",
+    para: "Il riquadro rosso mostra il quarto di campo dove cade: segui gli scarti, corri lì e fai un bagher buono, oppure tuffati con buon tempismo.",
   },
   versatile: {
     n: "Versatile",
@@ -35,7 +35,7 @@ const CLS = {
     sp: "Arcobaleno",
     sd: "a metà volo può cambiare direzione",
     how: "A metà volo la palla può cambiare direzione all'improvviso (non sempre!).",
-    para: "Appena parte compaiono due cerchi arcobaleno: la palla cadrà su uno dei due. Mettiti in mezzo, guarda se curva e para con un bagher buono o perfetto.",
+    para: "Appena parte compaiono uno o due riquadri rossi: la palla cadrà in uno dei due. Mettiti in mezzo, guarda se curva e para con un bagher buono o perfetto.",
   },
   tattica: {
     n: "Tattica",
@@ -43,8 +43,8 @@ const CLS = {
     c: "#3ddc84",
     sp: "Radici",
     sd: "blocca gli avversari sul posto",
-    how: "Al momento del colpo spuntano radici sotto gli avversari: restano fermi un secondo intero mentre un pallonetto altissimo cade nel punto più scoperto.",
-    para: "Le radici durano un secondo e la palla cade poco dopo: stai vicino al centro del campo e appena sei libero scatta o tuffati verso la palla.",
+    how: "Al momento del colpo spuntano radici sotto gli avversari: restano fermi mezzo secondo mentre una schiacciata potente va nel punto più scoperto.",
+    para: "Le radici durano mezzo secondo: guarda il riquadro rosso, stai vicino al centro di quel quarto e appena sei libero tuffati verso la palla.",
   },
 };
 const sk = (id, n, shirt, shorts, trim, acc, accC, price, cur, r) => ({
@@ -923,13 +923,17 @@ const PASS = [
 ];
 const PASSXP = 400,
   PASSPRICE = 600;
+/* v2.4: 9 rank, dal Bronzo al Campione divisi in III, II, I (vedi 02d-ranks.js per stemmi e divisioni) */
 const LEAGUES = [
-  [0, "Sabbia", "#c9a46a"],
-  [1100, "Bronzo", "#cd7f32"],
-  [1250, "Argento", "#c0c8d4"],
-  [1400, "Oro", "#ffd400"],
-  [1600, "Diamante", "#4fd8ff"],
-  [1800, "Leggenda", "#ff3d5a"],
+  [0, "Sabbia", "#d9b878"],
+  [1000, "Bronzo", "#cd7f32"],
+  [1150, "Argento", "#c9d2e0"],
+  [1300, "Oro", "#ffd400"],
+  [1450, "Platino", "#8fe6df"],
+  [1600, "Smeraldo", "#2fe08a"],
+  [1750, "Diamante", "#5ad8ff"],
+  [1900, "Campione", "#ff4d6a"],
+  [2100, "Leggenda", "#ffb21f"],
 ];
 const league = (r) => {
   let l = LEAGUES[0];

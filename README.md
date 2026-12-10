@@ -1,4 +1,4 @@
-# Smash Duo · v2.3
+# Smash Duo · v2.4
 
 Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (font Nunito da Google Fonts; il font pixel Jersey 10 è incluso nel file).
 
@@ -246,3 +246,19 @@ Codice: `11b-superpaths.js` (`superPath`, `pathStep`). Test: `python3 tests/v22_
 | **Grafica in partita**: ombre dei giocatori più grandi che si stringono nel salto, ombra della palla che cambia con l'altezza, pali della rete imbottiti e ombra della rete, luce del campo (sole caldo o luci colorate per Neon/Spazio/Inferno) con vignettatura, impronte sulla sabbia | `15-render.js` (`lightPass`, `drawPrints`) |
 
 Test: `python3 tests/v23_test.py`
+
+## Novità v2.4 · ranked, stemmi e gameplay
+
+| Novità | Dove |
+| --- | --- |
+| **9 rank** con stemma prezioso in pixel art (conchiglia con perla, medaglie di bronzo e argento, coppa d'oro, coppa di platino con le ali, smeraldo, diamante, corona con i rubini, trofeo Leggenda). Dal Bronzo al Campione ogni rank ha 3 divisioni (III, II, I), una ogni 50 punti ELO | `02d-ranks.js` (`rankInfo`, `rankImg`, `rankCard`, `rankLadder`), `02-data.js` (`LEAGUES`) |
+| L'ELO personale sale e scende in Ranked e online: profilo con scheda del rank e scala di tutti i rank, fine partita con ELO guadagnato/perso e scritta di promozione o retrocessione. Stemmi anche in menu, classifiche, lobby, card dei giocatori e team (anche il rating del team ha il suo rank) | `24-ui-profile.js`, `22-match-session.js`, `29-online.js`, `30-net.js`, `34-teams.js`, `38-portrait.js` |
+| **Stemmi dei club** in pixel art 24x24 con 15 colori: 6 forme, 9 disegni, 9 simboli nuovi (Modello), editor pixel con matita, secchiello, contagocce, specchio e annulla (Disegna), immagine caricata e convertita nella tavolozza (Importa). Viaggiano compressi in 398 byte (`{v:2,d}`): entrano nel limite di 600 byte della tabella `teams`, nessun aggiornamento del database. Gli stemmi vecchi vengono convertiti | `34-teams.js` (`crestPreset`, `crestPack`, `crestEditor`) |
+| **Cannonata** (Forza) dritta, alla velocità della schiacciata massima (tutti i passaggi Perfetti); se la linea dritta tocca la rete il bersaglio si allunga verso il fondo | `11b-superpaths.js` |
+| **Radici** (Tattica): niente più pallonetto, schiacciata di potenza Buona; radici di mezzo secondo. Misurato su 60 super: punto per chi attacca 37 volte (prima 55, la super più forte di tutte) | `11-actions.js` |
+| **Alzata con direzione**: chi alza trascina il tasto (flick) su o giù per mandarla verso il lato lontano o vicino, destra/sinistra per alzarla più vicina o più lontana dalla rete. Da PC: Spazio + W/S/A/D. Senza flick va sull'attaccante come prima | `11-actions.js` (`doSet`), `13-human.js` |
+| In partita restano solo le scritte **Perfetto, Buono, Muro** (via Scarso, Tuffo, KO, Parata, nome della super, Rete, elenco dei punti). Tutorial e allenamento non cambiano | `14-match-flow.js` (`floatTxt`), `39-match-fx.js` |
+| **Super**: tolti mirini, cerchi e cerchio tratteggiato. Un riquadro rosso indica solo in quale dei 4 quarti del campo (avanti/dietro, destra/sinistra) cadrà la palla; l'Arcobaleno ne mostra due se i punti possibili sono in quarti diversi | `15-render.js` (`quadMark`, `screenQuad`), `42-supervid.js` |
+| Protocollo online NETV 10: le versioni vecchie non si mischiano con la 2.4 | `30-net.js` |
+
+Test: `python3 tests/v24_test.py`

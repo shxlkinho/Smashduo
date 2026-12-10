@@ -6441,3 +6441,333 @@ canvas.rwch {
 #orOnline[hidden] {
   display: none;
 }
+/* ===== v2.4 rank e stemmi preziosi ===== */
+.rkimg {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  vertical-align: middle;
+  display: inline-block;
+  flex: none;
+}
+.rkimg.xs {
+  margin: -3px 1px 0 0;
+}
+.rkimg.sm {
+  margin: -4px 2px 0 0;
+}
+.rkimg.big {
+  filter: drop-shadow(0 0 10px color-mix(in srgb, var(--rc) 55%, transparent));
+  animation: rkglow 2.4s ease-in-out infinite;
+}
+@keyframes rkglow {
+  50% {
+    filter: drop-shadow(
+      0 0 18px color-mix(in srgb, var(--rc) 80%, transparent)
+    );
+  }
+}
+.lseason .lg,
+#lgBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  background: rgba(10, 12, 20, 0.55) !important;
+  color: var(--rc, #ffd400);
+  border: 2px solid var(--rc, #e0c08a);
+  padding: 1px 6px 1px 2px;
+}
+.brow .bl {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+.rkwrap {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+.rkcard {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--rc) 18%, transparent),
+    transparent 70%
+  );
+  border: 2px solid var(--rc);
+  padding: 8px 12px;
+}
+.rkinfo {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  flex: 1;
+}
+.rkinfo small {
+  font-size: 11px;
+  color: var(--mut);
+  text-transform: uppercase;
+}
+.rkinfo b {
+  font: 700 22px/1 var(--fpx, var(--fp));
+  color: var(--rc);
+  text-transform: uppercase;
+  text-shadow: 2px 2px 0 #000;
+}
+.rkelo {
+  font: 700 14px/1 var(--fp);
+}
+.rkelo em {
+  font-style: normal;
+  padding: 1px 5px;
+  margin-left: 4px;
+}
+.rkelo em.up {
+  background: #1f8a4c;
+}
+.rkelo em.dn {
+  background: #a8262f;
+}
+.rkbar {
+  display: block;
+  height: 8px;
+  background: var(--p3, #2a2f3d);
+  border: 1px solid #000;
+  position: relative;
+}
+.rkbar u {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  background: var(--rc);
+}
+.rknext {
+  font-size: 11px;
+  color: var(--mut);
+}
+.rkpips {
+  display: flex;
+  gap: 4px;
+}
+.rkpips i {
+  width: 14px;
+  height: 5px;
+  background: #000;
+  border: 1px solid var(--rc);
+  opacity: 0.6;
+}
+.rkpips i.on {
+  background: var(--rc);
+  opacity: 1;
+}
+.rkladder {
+  display: flex;
+  gap: 4px;
+  overflow-x: auto;
+  padding-bottom: 2px;
+}
+.rkstep {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 58px;
+  padding: 4px 2px;
+  border: 2px solid transparent;
+  opacity: 0.9;
+}
+.rkstep b {
+  font: 700 10px/1 var(--fp);
+  text-transform: uppercase;
+  color: var(--rc);
+}
+.rkstep small {
+  font-size: 10px;
+  color: var(--mut);
+}
+.rkstep.on {
+  border-color: var(--rc);
+  background: color-mix(in srgb, var(--rc) 14%, transparent);
+}
+.rkstep.lock img {
+  filter: grayscale(0.7) brightness(0.7);
+}
+.reward .rkcard.end {
+  width: 100%;
+  margin-bottom: 6px;
+  font-family: var(--fs, inherit);
+}
+.reward:has(.rkcard) {
+  flex-direction: column;
+  align-items: stretch;
+}
+.rkchg {
+  font: 700 18px/1 var(--fp);
+  text-transform: uppercase;
+  text-align: center;
+  padding: 4px;
+  margin-bottom: 4px;
+  text-shadow: 2px 2px 0 #000;
+}
+.rkchg.up {
+  color: #ffd400;
+  animation: rkpop 0.6s ease-out;
+}
+.rkchg.dn {
+  color: #ff6b6b;
+}
+.rkcard.promo .rkimg.big {
+  animation:
+    rkpromo 1s ease-out,
+    rkglow 2.4s ease-in-out 1s infinite;
+}
+@keyframes rkpop {
+  0% {
+    transform: scale(0.4);
+    opacity: 0;
+  }
+  70% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+@keyframes rkpromo {
+  0% {
+    transform: scale(0.2) rotate(-25deg);
+    opacity: 0;
+  }
+  60% {
+    transform: scale(1.25) rotate(6deg);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+/* ===== v2.4 stemmi dei club 24x24: modello, disegno, import ===== */
+img.crest {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  vertical-align: middle;
+  flex: none;
+}
+.credPrev {
+  background: repeating-conic-gradient(#0c0e13 0 25%, #151922 0 50%) 0 0/12px
+    12px;
+}
+.credOpts {
+  flex: 1;
+}
+.crTabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 4px;
+}
+.crTabs button {
+  font: 700 12px/1 var(--fp);
+  text-transform: uppercase;
+  padding: 6px 10px;
+  background: var(--p3);
+  border: 2px solid var(--line);
+  color: var(--mut);
+}
+.crTabs button.on {
+  color: #ffd400;
+  border-color: #ffd400;
+}
+.crDraw {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+.crCanvas {
+  width: min(216px, 40vw);
+  aspect-ratio: 1;
+  image-rendering: pixelated;
+  touch-action: none;
+  cursor: crosshair;
+  border: 2px solid #000;
+  background: repeating-conic-gradient(#20242e 0 25%, #2a2f3b 0 50%) 0 0 /
+    calc(100% / 12) calc(100% / 12);
+}
+.crTools {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  flex: 1;
+}
+.crPal .tsw {
+  width: 20px;
+  height: 20px;
+}
+.tsw.clear {
+  background: repeating-conic-gradient(#fff 0 25%, #bbb 0 50%) 0 0/8px 8px !important;
+}
+.crImp {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  align-items: flex-start;
+}
+.crImp label {
+  cursor: pointer;
+}
+.lgbar .rkpips i {
+  flex: none;
+  width: 14px;
+  height: 5px;
+}
+.rkcard.end {
+  padding: 4px 8px;
+  gap: 8px;
+}
+.rkcard.end .rkimg.big {
+  width: 48px;
+  height: 48px;
+}
+.rkcard.end .rkinfo b {
+  font-size: 16px;
+}
+.rkcard.end .rknext,
+.rkcard.end .rkinfo small {
+  display: none;
+}
+.endFoot .rkchg {
+  font-size: 14px;
+  margin-bottom: 2px;
+  padding: 2px;
+}
+.rkcard.end .rkbar,
+.rkcard.end .rkpips {
+  display: none;
+}
+.rkcard.end .rkimg.big {
+  width: 40px;
+  height: 40px;
+}
+.endFoot .rkchg {
+  font-size: 12px;
+}
+.reward:has(.rkcard) {
+  padding: 4px 8px;
+  gap: 2px;
+}
+.rwdl {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.reward:has(.rkcard) {
+  min-width: min(420px, 46vw);
+}

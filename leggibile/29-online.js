@@ -240,7 +240,7 @@ async function openBoard(tab) {
     el.innerHTML = rows
       .map(
         (r) =>
-          `<div class="brow tb${r.id === mt ? " me" : ""}"><b>${r.pos}</b><span class="bn">${crestSVG(r.crest, 22)} ${tEsc(r.name)} <span class="ttag">[${tEsc(r.tag)}]</span></span><span class="bl">${r.members}/10</span><span class="br">${r.rating}</span><small>${r.wins}/${r.matches} V</small></div>`,
+          `<div class="brow tb${r.id === mt ? " me" : ""}"><b>${r.pos}</b><span class="bn">${crestSVG(r.crest, 22)} ${tEsc(r.name)} <span class="ttag">[${tEsc(r.tag)}]</span></span><span class="bl">${rankImg(r.rating, 24, "sm")} ${r.members}/10</span><span class="br">${r.rating}</span><small>${r.wins}/${r.matches} V</small></div>`,
       )
       .join("");
     return;
@@ -261,7 +261,7 @@ async function openBoard(tab) {
       const lg = league(r.rating);
       const tx = document.createElement("span");
       tx.textContent = r.nickname;
-      return `<div class="brow${r.nickname === me ? " me" : ""}"><b>${r.pos}</b><span class="bn">${r.tag ? '<span class="ttag">[' + tEsc(r.tag) + "]</span> " : ""}${tx.innerHTML}</span><span class="bl" style="color:${lg[2]}">${lg[1]}</span><span class="br">${r.rating}</span><small>${r.wins}/${r.matches} V</small></div>`;
+      return `<div class="brow${r.nickname === me ? " me" : ""}"><b>${r.pos}</b><span class="bn">${r.tag ? '<span class="ttag">[' + tEsc(r.tag) + "]</span> " : ""}${tx.innerHTML}</span><span class="bl" style="color:${lg[2]}">${rankImg(r.rating, 24, "sm")} ${rankInfo(r.rating).label}</span><span class="br">${r.rating}</span><small>${r.wins}/${r.matches} V</small></div>`;
     })
     .join("");
 }

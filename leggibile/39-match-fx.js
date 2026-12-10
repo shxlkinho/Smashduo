@@ -67,7 +67,9 @@ function scorePoint(w, why) {
     scoreEv(b.prevP, "assist");
 }
 /* striscia dei punti in alto a destra (solo i tuoi) */
+/* v2.4: niente più elenco dei punti durante la partita (i punti contano ancora per lo Star Player) */
 function feedPush(v, lbl, big) {
+  if (GM.mode === "play" && !GM.train) return;
   const el = $("#feed");
   if (!el) return;
   const d = document.createElement("div");

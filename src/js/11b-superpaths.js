@@ -1,10 +1,10 @@
 /* ============ SUPER RIFATTE (v2.2) ============
    Prima le super erano tiri quasi dritti con una curva di pochi centimetri. Ora la palla segue una traiettoria
    disegnata (punti di controllo + tempo), ben visibile, e resta parabile: chi la tocca la "spegne" e riparte la fisica.
-   - Cannonata (Forza): spirale a trivella attorno alla linea di tiro, dritta addosso a un difensore.
+   - Cannonata (Forza): v2.4 dritta, alla velocità della schiacciata massima, addosso a un difensore.
    - Boomerang (Abilità): esce davvero dal campo, larga oltre la riga, poi torna indietro e cade sulla riga.
    - Zig-Zag (Velocità): quattro scarti secchi a destra e sinistra, angoli netti, scintilla a ogni cambio.
-   - Radici (Tattica): radici più lunghe (1 secondo) e un pallonetto alto che cade nel punto più scoperto.
+   - Radici (Tattica): v2.4 radici per mezzo secondo e una schiacciata di potenza "Buona" nel punto più scoperto.
    - Arcobaleno (Versatile): invariato.
    Tutto usa solo R() seminato al momento del colpo: online resta identico su tutti i telefoni. */
 const bez=(a,b,c,d,u)=>{const v=1-u;return v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d};
@@ -19,13 +19,17 @@ const easeOf=(e,u)=>e==='slowout'?1-Math.pow(1-u,1.6):e==='in'?u*u*(1.6-.6*u):u;
 function polyCum(pts){const c=[0];for(let i=1;i<pts.length;i++)c.push(c[i-1]+hyp(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y,pts[i].z-pts[i-1].z));return c}
 /* costruisce la traiettoria della super: chiamata da doSpike subito dopo launch */
 function superPath(p,b,fx,tg){const ty=fx.type,s=-GM.teams[p.t].side,A={x:b.x,y:b.y,z:b.z},T0={x:tg.x,y:0,z:tg.z};
- if(ty==='forza'){fx.T=.78;fx.path={kind:'spiral',a:A,b:T0,r:1.05,turns:3,ph:R()*6.28};fx.rev=0;fx.fake=T0}
+ /* v2.4: Cannonata dritta come un fuso, alla velocità della schiacciata massima (tutti i passaggi Perfetti).
+    Se la linea dritta toccherebbe la rete, il bersaglio si allunga verso il fondo finché passa. */
+ if(ty==='forza'){const sp=p.pow*1.25*(isHuman(p)?1:dOf(p).pow);
+  for(let i=0;i<12;i++){const k=Math.abs(A.x)/Math.max(.01,Math.abs(A.x)+Math.abs(T0.x)),yNet=A.y*(1-k);if(yNet>=NET_H+BR+.12||Math.abs(T0.x)>=7.8)break;T0.x=s*Math.min(7.8,Math.abs(T0.x)+.6)}
+  tg.x=T0.x;fx.tg={x:T0.x,z:T0.z};fx.T=Math.max(.3,hyp(T0.x-A.x,A.y,T0.z-A.z)/sp);fx.path={kind:'spiral',a:A,b:T0,r:0,turns:0,ph:0};fx.rev=0;fx.fake=T0}
  else if(ty==='abilita'){const zs=tg.z>=0?1:-1;const T1={x:tg.x,y:0,z:zs*rr(3.55,3.95)};fx.tg={x:T1.x,z:T1.z};
   fx.path={kind:'bez',pts:[A,{x:A.x+s*1.8,y:A.y+1.4,z:A.z+zs*7.5},{x:T1.x-s*1.2,y:3,z:zs*10.5},T1]};fx.T=1.08;fx.rev=.5;fx.open=.6;fx.fake={x:T1.x+s*1.5,z:zs*6.6};tg.x=T1.x;tg.z=T1.z}
  else if(ty==='velocita'){const pts=[A];const z0=clamp(tg.z,-3.6,3.6);let side=R()<.5?1:-1;
   for(const f of [.2,.4,.6,.8]){const x=A.x+(tg.x-A.x)*f,y=Math.max(1.3,A.y*(1-Math.pow(f,2.2)));pts.push({x,y,z:clamp(z0+side*rr(2.4,3),-4.6,4.6)});side=-side}
   pts.push(T0);fx.path={kind:'poly',pts,cum:polyCum(pts),seg:1};fx.T=.82;fx.rev=.62;fx.open=.8;fx.fake={x:tg.x,z:Math.abs(tg.z)>1.2?-tg.z:tg.z+(tg.z>=0?-3:3)}}
- else if(ty==='tattica'){fx.path={kind:'bez',pts:[A,{x:A.x+s*1.5,y:7.2,z:A.z},{x:tg.x-s*.8,y:6.4,z:tg.z},T0]};fx.T=1.9;fx.rev=0;fx.fake=T0}
+ /* v2.4: Radici non è più un pallonetto: è una schiacciata normale di potenza "Buona" (vedi doSpike), nessuna traiettoria disegnata */
  if(fx.path){fx.t=0;b.az=0;b.ng=true}}
 /* un passo della palla su traiettoria disegnata. Ritorna true se ha gestito il passo */
 function pathStep(b,dt){const f=b.fx,P=f.path;f.t+=dt;const u=Math.min(1,f.t/f.T),q=pathAt(P,easeOf(f.ease,u)),px=b.x,sg=P.seg;

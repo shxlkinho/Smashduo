@@ -103,7 +103,19 @@ function humanThink(p, dt) {
       superRecv(p, q);
       return;
     }
-    ttype === "receive" ? doPass(p, q) : doSet(p, q);
+    if (ttype === "receive") {
+      doPass(p, q);
+      return;
+    }
+    /* v2.4: direzione dell'alzata: trascinamento in corso, oppure un flick appena rilasciato */
+    const fl =
+      I.hold && I.hold.L > 0.25
+        ? I.hold
+        : I.pending && I.pending.type === "aim" && GM.t - I.pending.t < 0.7
+          ? I.pending
+          : null;
+    if (fl && I.pending === fl) I.pending = null;
+    doSet(p, q, fl);
   } else if (
     ttype === "receive" &&
     b.vy < 0 &&

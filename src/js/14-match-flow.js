@@ -52,7 +52,9 @@ function goldenPoint(delay=0){GM.golden=true;bigTxt("PUNTO D'ORO",'#ffd400',1.8,
 function timeUp(){const [A,B]=GM.teams;if(A.score===B.score){goldenPoint();return}const w=A.score>B.score?0:1;GM.state='point';GM.timer=0;GM.lastWin=w;GM.ball.held=false;SFX.whistle();bigTxt('TEMPO!','#ffffff',1);gameOver(w);updHUD(true)}
 const CD_T0=1;
 function bigTxt(t,col,d=1.4,delay=0){if(!delay)GM.texts=GM.texts.filter(x=>!x.big);GM.texts.push({txt:t,col,t:-delay,d,big:1})}
-function floatTxt(t,p,col){GM.texts.push({txt:t,col,t:0,d:1,p,x:p?p.x:0,z:p?p.z:0})}
+/* v2.4: in partita restano solo le scritte principali (Perfetto, Buono, Muro). Tutorial e allenamento non cambiano */
+const TXT_OK=new Set(['Perfetto!','Buono','MURO!','Muro','CPU']),TXT_NO=new Set(['Rete!','Finta!']);
+function floatTxt(t,p,col){if(GM.mode==='play'&&!GM.train&&(p?!TXT_OK.has(t):TXT_NO.has(t)))return;GM.texts.push({txt:t,col,t:0,d:1,p,x:p?p.x:0,z:p?p.z:0})}
 
 /* ---------- super Gemelli: la palla si sdoppia, una sola è vera ---------- */
 function splitBall(b,f){f.done=1;const Tr=Math.max(.22,f.T-f.t);const d={x:b.x,y:b.y,z:b.z,vx:0,vy:0,vz:0,az:0,rot:b.rot,spin:-b.spin,trail:[],q:b.q,fx:{type:'tattica',t:0,T:Tr},tg:f.alt};launch(d,f.alt,Tr);GM.decoy=d;

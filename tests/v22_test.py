@@ -24,11 +24,12 @@ async def main():
               for(let i=0;i<60*4&&GM.state==='rally';i++){update(1/60);if(b.fx&&b.fx.path!==undefined&&b.lastTeam===0){const L=hyp(tg.x-a.x,tg.z-a.z),d=Math.abs((tg.x-a.x)*(a.z-b.z)-(a.x-b.x)*(tg.z-a.z))/Math.max(.1,L);md=Math.max(md,d);mz=Math.max(mz,Math.abs(b.z))}if(b.lastTeam===1){saved++;break}}
               dev+=md;dz=Math.max(dz,mz);if(GM.teams[0].score>0)pts++}return{dev:dev/Math.max(1,ok),maxz:dz,saved,pts,ok}}""" % cid)
             print(f'   {cls:9s} {r}')
-            if cls in ('forza','abilita','velocita'): check(r['dev'] > 0.8, f'{cls}: la palla non va dritta (scarto medio {r["dev"]:.2f} m)')
+            if cls in ('abilita','velocita'): check(r['dev'] > 0.8, f'{cls}: la palla non va dritta (scarto medio {r["dev"]:.2f} m)')
+            if cls == 'forza': check(r['dev'] < 0.15, f'forza (v2.4): la Cannonata va dritta (scarto medio {r["dev"]:.2f} m)')
             if cls == 'abilita': check(r['maxz'] > 4.6, f'Boomerang esce dal campo (|z| max {r["maxz"]:.1f}, riga a 4)')
             if cls != 'versatile': check(r['saved'] >= 1 and r['pts'] >= 1, f'{cls}: parabile ma pericolosa (parate {r["saved"]}, punti {r["pts"]} su {r["ok"]})')
-        rt = await E(pg, "()=>{__smash.beginMatch(['ama','kossi','zuri','rocco'],CTM.lido,99,1,2,false);rootOpp(0,1);return GM.teams[1].p[0].root}")
-        check(rt == 1, 'Radici durano 1 secondo')
+        rt = await E(pg, "()=>{__smash.beginMatch(['ama','kossi','zuri','rocco'],CTM.lido,99,1,2,false);rootOpp(0,.5);return GM.teams[1].p[0].root}")
+        check(rt == .5, 'Radici (v2.4) durano mezzo secondo')
         # foto della traiettoria: sovrappongo i fotogrammi
         for cls in ['forza','abilita','velocita','tattica']:
             await E(pg, """()=>{__smash.beginMatch(['%s','kossi','zuri','rocco'],CTM.lido,99,1,2,false);GM.paused=true;GM.state='rally';const p=GM.teams[0].p[0],b=GM.ball;b.held=false;p.x=-1;p.z=0;p.y=1;p.meter=100;b.x=-.9;b.y=3.3;b.z=0;b.lastTeam=0;b.lastP=GM.teams[0].p[1];GM.teams[0].touches=2;GM.cineGo=true;GM.cineTg=superTarget(p);doSpike(p,null,2);GM.cineGo=false;GM.cineTg=null;for(const o of GM.teams[1].p)o.spd=0.01}""" % ids[cls])

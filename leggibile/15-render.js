@@ -103,11 +103,45 @@ function rainbowMark(c, cm, x, z, r) {
     (col, i) => pring(c, cm, x, z, r - i * 0.06, col, 28, K),
   );
 }
+/* v2.4: niente più cerchi e mirini sul punto esatto. Un riquadro rosso indica solo in quale dei 4 quarti
+   del campo di chi difende cadrà la super (avanti/dietro, destra/sinistra): chi para deve leggere la palla */
+function quadOf(x, z) {
+  const sx = sgn(x) || 1,
+    bk = Math.abs(x) > 4,
+    zs = z >= 0 ? 1 : -1;
+  return {
+    x0: sx * (bk ? 4 : 0.2),
+    x1: sx * (bk ? 8 : 4),
+    z0: zs > 0 ? 0 : -4,
+    z1: zs > 0 ? 4 : 0,
+  };
+}
+function quadPts(x, z) {
+  const q = quadOf(x, z);
+  return [
+    [q.x0, 0, q.z0],
+    [q.x1, 0, q.z0],
+    [q.x1, 0, q.z1],
+    [q.x0, 0, q.z1],
+  ];
+}
+function quadMark(c, cm, x, z) {
+  const pts = quadPts(x, z),
+    pu = 0.5 + 0.5 * Math.sin(GM.t * 9);
+  c.save();
+  c.globalAlpha = 0.18 + 0.16 * pu;
+  c.fillStyle = "#ff2a2a";
+  poly(c, cm, pts);
+  c.fill();
+  c.globalAlpha = 0.55 + 0.3 * pu;
+  c.strokeStyle = "#ff3d3d";
+  c.lineWidth = HDK;
+  poly(c, cm, pts);
+  c.stroke();
+  c.restore();
+}
 function drawSuperTells(c, cm) {
-  const b = GM.ball,
-    cn = GM.cine;
-  if (cn && cn.p.ch.cls === "forza" && cn.tg && cn.dur - cn.t < 1)
-    crossMark(c, cm, cn.tg.x, cn.tg.z, "#ff3d3d", 1 - (cn.dur - cn.t));
+  const b = GM.ball;
   for (const tm of GM.teams)
     for (const p of tm.p)
       if (p.root > 0) {
@@ -117,26 +151,12 @@ function drawSuperTells(c, cm) {
       }
   const f = b.fx;
   if (!f || !f.tg || GM.state !== "rally" || b.dead) return;
-  if (f.type === "forza") crossMark(c, cm, f.tg.x, f.tg.z, "#ff3d3d", 1);
-  else if (f.type === "velocita" && f.t > f.T * (f.rev || 0.5))
-    crossMark(
-      c,
-      cm,
-      f.tg.x,
-      f.tg.z,
-      "#7fe7ff",
-      (f.t / f.T - (f.rev || 0.5)) * 4,
-    );
-  else if (f.type === "versatile") {
-    const pu = 0.5 + Math.sin(GM.t * 10) * 0.05;
-    if (!f.done) {
-      rainbowMark(c, cm, f.tg.x, f.tg.z, pu);
-      rainbowMark(c, cm, f.alt.x, f.alt.z, pu);
-    } else rainbowMark(c, cm, f.tg.x, f.tg.z, pu);
-  } else if (f.type === "abilita" && f.t > f.T * 0.5) {
-    const pu = 0.55 + Math.sin(GM.t * 14) * 0.06;
-    pring(c, cm, f.tg.x, f.tg.z, pu, "#b25cff", 28, HDK);
-    pring(c, cm, f.tg.x, f.tg.z, pu * 0.5, "#e2b8ff", 16, HDK);
+  const done = f.type === "versatile" && f.done;
+  quadMark(c, cm, f.tg.x, f.tg.z);
+  if (f.type === "versatile" && !done && f.alt) {
+    const a = quadOf(f.alt.x, f.alt.z),
+      t = quadOf(f.tg.x, f.tg.z);
+    if (a.x0 !== t.x0 || a.z0 !== t.z0) quadMark(c, cm, f.alt.x, f.alt.z);
   }
 }
 function drawBallPx(c, cm, b) {
@@ -516,6 +536,30 @@ function screenRing(m, x, z, r, col, w) {
   m.lineWidth = w;
   m.stroke();
 }
+function screenQuad(m, x, z) {
+  const pts = quadPts(x, z),
+    pu = 0.5 + 0.5 * Math.sin(GM.t * 9);
+  m.save();
+  m.beginPath();
+  pts.forEach((p, i) => {
+    const q = P(GM.cam, p[0], p[1], p[2]);
+    const X = scrX(q.x),
+      Y = scrY(q.y);
+    i ? m.lineTo(X, Y) : m.moveTo(X, Y);
+  });
+  m.closePath();
+  m.globalAlpha = 0.22 + 0.16 * pu;
+  m.fillStyle = "#ff2a2a";
+  m.fill();
+  m.globalAlpha = 0.85;
+  m.strokeStyle = "#000";
+  m.lineWidth = 5;
+  m.stroke();
+  m.strokeStyle = "#ff3d3d";
+  m.lineWidth = 2.5;
+  m.stroke();
+  m.restore();
+}
 function drawCine(m) {
   const c = GM.cine,
     p = c.p,
@@ -535,15 +579,7 @@ function drawCine(m) {
   m.fillStyle = g;
   m.fillRect(0, 0, W, H);
   // dove cadrà la palla
-  const zn = c.zone || c.tg;
-  if (zn) {
-    const pu = 2.4 + Math.sin(GM.t * 8) * 0.12;
-    m.save();
-    m.setLineDash([10, 8]);
-    screenRing(m, zn.x, zn.z, pu, "#000", 5);
-    screenRing(m, zn.x, zn.z, pu, col, 2.5);
-    m.restore();
-  }
+  if (c.tg) screenQuad(m, c.tg.x, c.tg.z);
   // primo piano stile manga: entra da sinistra, resta, esce
   const CI = D * 0.5;
   if (t < CI + 0.22) {

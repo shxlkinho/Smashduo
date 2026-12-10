@@ -926,6 +926,52 @@ canvas.rwch{width:30px;height:26px;image-rendering:pixelated;flex:none}
 .orLock b{color:#ffd400;font:700 20px/1 var(--fpx,'Jersey 10',sans-serif);text-transform:uppercase}
 #orOnline{color:#ff8a8a;font:600 14px/1.3 var(--fp,sans-serif)}
 #orOnline[hidden]{display:none}
+/* ===== v2.4 rank e stemmi preziosi ===== */
+.rkimg{image-rendering:pixelated;image-rendering:crisp-edges;vertical-align:middle;display:inline-block;flex:none}
+.rkimg.xs{margin:-3px 1px 0 0}.rkimg.sm{margin:-4px 2px 0 0}
+.rkimg.big{filter:drop-shadow(0 0 10px color-mix(in srgb,var(--rc) 55%,transparent));animation:rkglow 2.4s ease-in-out infinite}
+@keyframes rkglow{50%{filter:drop-shadow(0 0 18px color-mix(in srgb,var(--rc) 80%,transparent))}}
+.lseason .lg,#lgBadge{display:inline-flex;align-items:center;gap:4px;background:rgba(10,12,20,.55) !important;color:var(--rc,#ffd400);border:2px solid var(--rc,#e0c08a);padding:1px 6px 1px 2px}
+.brow .bl{display:flex;align-items:center;gap:3px;white-space:nowrap}
+.rkwrap{flex-direction:column;align-items:stretch;gap:10px}
+.rkcard{display:flex;align-items:center;gap:14px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 18%,transparent),transparent 70%);border:2px solid var(--rc);padding:8px 12px}
+.rkinfo{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.rkinfo small{font-size:11px;color:var(--mut);text-transform:uppercase}
+.rkinfo b{font:700 22px/1 var(--fpx,var(--fp));color:var(--rc);text-transform:uppercase;text-shadow:2px 2px 0 #000}
+.rkelo{font:700 14px/1 var(--fp)}.rkelo em{font-style:normal;padding:1px 5px;margin-left:4px}.rkelo em.up{background:#1f8a4c}.rkelo em.dn{background:#a8262f}
+.rkbar{display:block;height:8px;background:var(--p3,#2a2f3d);border:1px solid #000;position:relative}.rkbar u{position:absolute;left:0;top:0;bottom:0;background:var(--rc)}
+.rknext{font-size:11px;color:var(--mut)}
+.rkpips{display:flex;gap:4px}.rkpips i{width:14px;height:5px;background:#000;border:1px solid var(--rc);opacity:.6}.rkpips i.on{background:var(--rc);opacity:1}
+.rkladder{display:flex;gap:4px;overflow-x:auto;padding-bottom:2px}
+.rkstep{display:flex;flex-direction:column;align-items:center;gap:2px;min-width:58px;padding:4px 2px;border:2px solid transparent;opacity:.9}
+.rkstep b{font:700 10px/1 var(--fp);text-transform:uppercase;color:var(--rc)}.rkstep small{font-size:10px;color:var(--mut)}
+.rkstep.on{border-color:var(--rc);background:color-mix(in srgb,var(--rc) 14%,transparent)}.rkstep.lock img{filter:grayscale(.7) brightness(.7)}
+.reward .rkcard.end{width:100%;margin-bottom:6px;font-family:var(--fs,inherit)}
+.reward:has(.rkcard){flex-direction:column;align-items:stretch}
+.rkchg{font:700 18px/1 var(--fp);text-transform:uppercase;text-align:center;padding:4px;margin-bottom:4px;text-shadow:2px 2px 0 #000}
+.rkchg.up{color:#ffd400;animation:rkpop .6s ease-out}.rkchg.dn{color:#ff6b6b}
+.rkcard.promo .rkimg.big{animation:rkpromo 1s ease-out,rkglow 2.4s ease-in-out 1s infinite}
+@keyframes rkpop{0%{transform:scale(.4);opacity:0}70%{transform:scale(1.15)}100%{transform:scale(1);opacity:1}}
+@keyframes rkpromo{0%{transform:scale(.2) rotate(-25deg);opacity:0}60%{transform:scale(1.25) rotate(6deg);opacity:1}100%{transform:scale(1) rotate(0)}}
+/* ===== v2.4 stemmi dei club 24x24: modello, disegno, import ===== */
+img.crest{image-rendering:pixelated;image-rendering:crisp-edges;vertical-align:middle;flex:none}
+.credPrev{background:repeating-conic-gradient(#0c0e13 0 25%,#151922 0 50%) 0 0/12px 12px}
+.credOpts{flex:1}
+.crTabs{display:flex;gap:4px;margin-bottom:4px}.crTabs button{font:700 12px/1 var(--fp);text-transform:uppercase;padding:6px 10px;background:var(--p3);border:2px solid var(--line);color:var(--mut)}
+.crTabs button.on{color:#ffd400;border-color:#ffd400}
+.crDraw{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap}
+.crCanvas{width:min(216px,40vw);aspect-ratio:1;image-rendering:pixelated;touch-action:none;cursor:crosshair;border:2px solid #000;
+ background:repeating-conic-gradient(#20242e 0 25%,#2a2f3b 0 50%) 0 0/calc(100%/12) calc(100%/12)}
+.crTools{display:flex;flex-direction:column;gap:6px;min-width:0;flex:1}
+.crPal .tsw{width:20px;height:20px}
+.tsw.clear{background:repeating-conic-gradient(#fff 0 25%,#bbb 0 50%) 0 0/8px 8px !important}
+.crImp{display:flex;flex-direction:column;gap:8px;align-items:flex-start}.crImp label{cursor:pointer}
+.lgbar .rkpips i{flex:none;width:14px;height:5px}
+.rkcard.end{padding:4px 8px;gap:8px}.rkcard.end .rkimg.big{width:48px;height:48px}.rkcard.end .rkinfo b{font-size:16px}.rkcard.end .rknext,.rkcard.end .rkinfo small{display:none}
+.endFoot .rkchg{font-size:14px;margin-bottom:2px;padding:2px}
+.rkcard.end .rkbar,.rkcard.end .rkpips{display:none}.rkcard.end .rkimg.big{width:40px;height:40px}.endFoot .rkchg{font-size:12px}
+.reward:has(.rkcard){padding:4px 8px;gap:2px}
+.rwdl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}.reward:has(.rkcard){min-width:min(420px,46vw)}
 
 </style>
 </head>
@@ -937,7 +983,7 @@ canvas.rwch{width:30px;height:26px;image-rendering:pixelated;flex:none}
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v2.3</span>
+  <span class="ver">v2.4</span>
   <img class="tBall" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAyCAYAAAAjrenXAAADgklEQVR4XtWYv2sUQRTHZ6NiBBGLbHcnBNKIQS1FTExhJ9oogpW9f0AaS7HJf2ApCIJlxD6eoqZT8bA5NJi12itEFCMiK29yb33z5s3szO6t2XzguNyPZD/zve+83Vyi/jNzc73Cd8jxOEtClILe1BRJNt/IjD+brvSsw/gW0bo4leaySLJoetDfccm3Ju4VXpjTzsnsuDz+z53fVoX6vflycXwBrYiL0hPZMuWJtCRMccnPNO2vj7IaKH04V3ALlQa2s0/iIaaWON+AhjQIA79SpUbjstNVaUvJY2VaSdxKmkgjMdI0eQzoYGtVofUY2h/skdlDSaw8ZeqJWyNPkC7eK+9JyAXte3uJj8ZOAQDkk5qpQ12mnngMdZMHpiKOG8Z1ZvQBXY9ZLNalUVVAOD85r9RgoNK0r8dcbIoxG3Rz83W5xuaJDwZKLS/HhKaBRZ59JO9R+BT4J0GlgUaJ5/l2bekzdwptfe7ursLbe4lVGZTfePbcWmFt8aIoCqiHrsoEqE6ymFXWBaUp0nPSYq5fu9lscyaJnRDCL1MpvtcoP7JXauHWS+e8r93xcmNOyFcP6J8wOUkwRBqE4UZZubhk1AiuV6KrwoU1Vz6Xx/lyv6/l4WMOEeUp+8CaQE2jxUOhncWuSj0GeMIc3Jx4ZQgtrV0VifzFaf00pE4B4brSCKaNTFUccMlzpC674NJAc3HSbw5PHqmqBjJ6cD5xfZ0RLU7ntks633pYHpzKx6TMpT9ujdS37zt6PMJ98AVOsbRkz1RM++opM+ze6u7jbE2lF96Vrx2//NhZB8rXpzeMx7ApQfbY0VntGyxeNQINcSKNUHmEL4LLUqTvVtoZh9nav+OuD8uTE5Cu/dH3LlFJUqKeuGtDQtpMmqPPsE9OWM+nH+SvIVzEi3Np2m8qzQmQDU0bCBI3JkkI60PzXQ7pGFGOcxwWb27rKeKaoxo+TUA4QBpoIu1NPL20Lk8TCS4LCCkjsX1uvjlpvzHtAGku2jTtyo5XniUDpachygnanBaQNpX21KINacB5yjdO8Z4LqaoutyUuJu6dJBSWdBtddiGKV3a7hbkcizXHK9PugHTlVPHVAsBqtNVjH1ZVxJp0JGWKIS7WRNiAe5EwxxiH4n85BKhGF6SNOe6SpiOuK9LezdlVYUR3nHd7L6dFKFocJ8l+EEZmMO39JK2pPFN2lL/sANvwJ7ekbwAAAABJRU5ErkJggg==">
   <div class="tLang" id="tLang"><button data-l="it">Italiano</button><button data-l="en">English</button></div>
 </section>
@@ -1099,7 +1145,7 @@ canvas.rwch{width:30px;height:26px;image-rendering:pixelated;flex:none}
 <section id="opts" class="screen">
   <header class="bar"><button class="back" data-back="menu" aria-label="Indietro">‹</button><h2>Opzioni</h2></header>
   <div class="optsBody" id="optsBody"></div>
-  <div class="verl" id="ver">Smash Duo v2.3</div>
+  <div class="verl" id="ver">Smash Duo v2.4</div>
 </section>
 
 <div id="hud" hidden>
@@ -1251,7 +1297,7 @@ LANGS.en={
 'Arriva la battuta: vai sull\'anello del tuo colore e premi SPAZIO quando la palla scende. È il bagher.':'Here comes the serve: step onto the ring in your colour and press SPACE as the ball drops. That\'s the bump.',
 'Dopo il bagher il compagno alza per te: premi SPAZIO per saltare, la schiacciata parte da sola quando arrivi alla palla.':'After the bump your teammate sets for you: press SPACE to jump, the spike goes off by itself when you reach the ball.',
 'Mira: tieni premuto SPAZIO e intanto premi una direzione (W A S D) verso un angolo del campo, poi lascia SPAZIO quando sei in aria. La croce rossa è dove va la palla.':'Aim: hold SPACE and press a direction (W A S D) towards a corner of the court, then release SPACE while you are in the air. The red cross shows where the ball goes.',
-'Ora la battuta va al compagno: quando ti passa la palla premi SPAZIO per l\'alzata.':'Now the serve goes to your teammate: when they pass you the ball, press SPACE to set.',
+'Ora la battuta va al compagno: quando ti passa la palla premi SPAZIO per l\'alzata. Con SPAZIO + W o S scegli il lato.':'Now the serve goes to your teammate: when they pass you the ball, press SPACE to set. SPACE + W or S picks the side.',
 'Muro: quando l\'avversario salta per schiacciare, corri sotto rete e premi SPAZIO.':'Block: when an opponent jumps to spike, run to the net and press SPACE.',
 'Tuffo: la palla arriva lontana. Non correre: premi SPAZIO quando scende e ti tuffi.':'Dive: the ball lands far away. Don\'t run: press SPACE as it drops and you dive.',
 'Super: il tasto E si è illuminato. Premi E per caricare la super, poi SPAZIO per schiacciare (tieni una direzione per mirare).':'Super: the E key is lit. Press E to load your super, then SPACE to spike (hold a direction to aim).',
@@ -1286,7 +1332,7 @@ LANGS.en={
 'Arriva la battuta: vai sull\'anello del tuo colore e premi il tasto quando la palla scende. È il bagher.':'Here comes the serve: go to the ring in your color and press the button as the ball drops. That\'s a bump.',
 'Dopo il bagher il compagno alza per te: premi per saltare, la schiacciata parte da sola quando arrivi alla palla.':'After the bump your teammate sets for you: press to jump, the spike happens by itself when you reach the ball.',
 'Mira: tieni premuto il tasto e trascina verso un angolo del campo, poi lascia quando sei in aria. La croce rossa è dove va la palla.':'Aim: hold the button and drag toward a corner of the court, then release in the air. The red cross shows where the ball goes.',
-'Ora la battuta va al compagno: quando ti passa la palla premi per l\'alzata.':'Now the serve goes to your teammate: when they pass to you, press to set.','Muro: quando l\'avversario salta per schiacciare, corri sotto rete e premi.':'Block: when the opponent jumps to spike, run to the net and press.',
+'Ora la battuta va al compagno: quando ti passa la palla premi per l\'alzata. Trascina il tasto su o giù per scegliere il lato.':'Now the serve goes to your teammate: when they pass to you, press to set. Drag the button up or down to pick the side.','Muro: quando l\'avversario salta per schiacciare, corri sotto rete e premi.':'Block: when the opponent jumps to spike, run to the net and press.',
 'Tuffo: la palla arriva lontana. Non correre: premi quando scende e ti tuffi.':'Dive: the ball lands far away. Don\'t run: press as it drops and you dive.','Super: il cerchio SUPER è pieno e il tuo giocatore brilla. Usa il tasto SUPER (accanto al mirino) per schiacciare: tocca o trascina per mirare (da PC: E, poi schiaccia).':'Super: the SUPER circle is full and your player glows. Use the SUPER button (next to the crosshair) to spike: tap or drag to aim (PC: E, then spike).',
 'Battuta: premi per lanciare la palla in alto e ripremi quando è al punto più alto. Trascina per mirare.':'Serve: press to toss the ball up and press again at the highest point. Drag to aim.','Ottimo! Passo successivo…':'Great! Next step…','Ottimo!':'Great!','Tutorial ·':'Tutorial ·','Tutorial · {}':'Tutorial · {}','Salta passo':'Skip step',
 'La partita non finisce mai: prova i colpi con calma. La CPU è facile e la battuta arriva verso di te.':'The match never ends: practice your shots calmly. The CPU is easy and the serve comes to you.','Adesso conosci tutti i colpi. Prova l\'allenamento libero o sfida qualcuno online.':'Now you know every shot. Try free practice or challenge someone online.',
@@ -1436,6 +1482,35 @@ Object.assign(LANGS.en,{'Gira il telefono':'Rotate your phone','Smash Duo si gio
 'Attiva la rotazione automatica: scorri dall\'alto per aprire le impostazioni rapide e tocca "Rotazione automatica".':'Turn on auto-rotate: swipe down from the top to open quick settings and tap "Auto-rotate".',
 'Sei in una partita online: la partita continua, gira il telefono il prima possibile!':"You're in an online match: it keeps going, rotate your phone as soon as you can!"});
 
+/* ===== 00-lang-en3.js ===== */
+/* ============ ENGLISH v2.4 ============ */
+Object.assign(LANGS.en,{
+'Platino':'Platinum','Smeraldo':'Emerald','Campione':'Champion','Sabbia':'Sand','Diamante':'Diamond',
+'{} III':'{} III','{} II':'{} II','{} I':'{} I','Il tuo rank':'Your rank','Rank massimo':'Top rank','Prossimo: {} a {}':'Next: {} at {}',
+'NUOVO RANK: {}':'NEW RANK: {}','PROMOSSO: {}':'PROMOTED: {}','Retrocesso: {}':'Demoted: {}','Rating team':'Team rating',
+"L'ELO cambia in Ranked e online: sale se vinci, scende se perdi. Battere chi ha più ELO di te vale di più. Ogni 50 punti cambi divisione.":'ELO changes in Ranked and online: it goes up when you win and down when you lose. Beating someone with more ELO is worth more. Every 50 points you change division.',
+'Modello':'Template','Disegna':'Draw','Importa':'Import','Esagono':'Hexagon','Ottagono':'Octagon','Strisce':'Stripes','Diagonale':'Diagonal','Bordo':'Border','Cerchio':'Circle',
+'Sole':'Sun','Cuore':'Heart','Nessuno':'None','Matita':'Pencil','Secchiello':'Bucket','Contagocce':'Picker','Specchio':'Mirror','Pulisci':'Clear',
+'Scegliendo un modello il disegno riparte da capo. Poi puoi ritoccarlo in Disegna.':'Picking a template starts the drawing over. Then you can touch it up in Draw.',
+'Il primo quadratino è la gomma (trasparente). Specchio disegna uguale a destra e a sinistra.':'The first square is the eraser (transparent). Mirror draws the same on the left and right.',
+"Scegli un'immagine":'Choose an image',
+"L'immagine viene ridotta a 24×24 pixel e convertita nei 15 colori degli stemmi. Le parti trasparenti restano trasparenti. Funziona meglio con loghi semplici e colori pieni.":'The image is shrunk to 24×24 pixels and converted to the 15 crest colors. Transparent parts stay transparent. Works best with simple logos and solid colors.',
+'Immagine importata: ritoccala se vuoi':'Image imported: touch it up if you like','Immagine non valida':'Invalid image',
+'dritta e velocissima addosso a un avversario':'straight and lightning fast at an opponent',
+'Una schiacciata dritta come un fuso, alla velocità della schiacciata più forte, avvolta dal fuoco e addosso a un difensore.':'A dead-straight spike at the speed of the strongest spike, wrapped in fire and aimed at a defender.',
+'Il riquadro rosso mostra il quarto di campo dove arriva. Bagher perfetto = parata; bagher buono = la palla schizza in alto e un compagno può salvarla; tardi o niente = KO.':'The red box shows the quarter of the court where it lands. Perfect bump = save; good bump = the ball pops up and a teammate can save it; late or nothing = KO.',
+'Il riquadro rosso mostra il quarto di campo dove torna: non inseguire la palla fuori, aspettala nel riquadro e fai un bagher buono o perfetto (vale anche un tuffo puntuale).':"The red box shows the quarter of the court where it comes back: don't chase it outside, wait in the box and make a good or perfect bump (a well-timed dive works too).",
+'Il riquadro rosso mostra il quarto di campo dove cade: segui gli scarti, corri lì e fai un bagher buono, oppure tuffati con buon tempismo.':'The red box shows the quarter of the court where it lands: follow the swerves, run there and make a good bump, or dive with good timing.',
+'Appena parte compaiono uno o due riquadri rossi: la palla cadrà in uno dei due. Mettiti in mezzo, guarda se curva e para con un bagher buono o perfetto.':'As soon as it starts, one or two red boxes appear: the ball lands in one of them. Stand in between, watch if it curves and save it with a good or perfect bump.',
+'Al momento del colpo spuntano radici sotto gli avversari: restano fermi mezzo secondo mentre una schiacciata potente va nel punto più scoperto.':'On the hit, roots grow under the opponents: they are stuck for half a second while a powerful spike goes to the most open spot.',
+'Le radici durano mezzo secondo: guarda il riquadro rosso, stai vicino al centro di quel quarto e appena sei libero tuffati verso la palla.':'Roots last half a second: watch the red box, stay near the middle of that quarter and dive for the ball as soon as you are free.',
+'Dritta e velocissima. Indizio: il riquadro rosso mostra in quale quarto di campo arriva':'Straight and lightning fast. Hint: the red box shows which quarter of the court it hits',
+'Esce dal campo e torna. Indizio: il riquadro rosso mostra il quarto di campo':'Leaves the court and comes back. Hint: the red box shows the quarter of the court',
+'Scarti a destra e sinistra. Indizio: il riquadro rosso mostra il quarto di campo':'Swerves left and right. Hint: the red box shows the quarter of the court',
+'Può cambiare punto. Indizio: uno o due riquadri rossi, cade in uno dei due':'It can switch spot. Hint: one or two red boxes, it lands in one of them',
+'Radici per mezzo secondo, poi una schiacciata potente. Indizio: il riquadro rosso':'Roots for half a second, then a powerful spike. Hint: the red box',
+'Muro':'Block','Torna indietro':'Undo'});
+
 /* ===== 00zz-i18n-go.js ===== */
 /* avvia le traduzioni (dopo i dizionari) */
 i18nStart();
@@ -1465,21 +1540,21 @@ const newSeed=()=>(Math.random()*4294967296)>>>0;
 /* ============ DATI ============ */
 /* super di ogni classe: cosa fa (how) e come si para (para). Tutte si possono parare, nessuna è facile */
 const CLS={
- forza:{n:'Forza',k:'FOR',c:'#ff5a4e',sp:'Cannonata',sd:'trivella a spirale addosso a un avversario',
-  how:'La palla gira a spirale come una trivella e punta dritta addosso a un difensore, avvolta dal fuoco.',
-  para:'Il mirino rosso compare sotto chi deve riceverla. Bagher perfetto = parata; bagher buono = la palla schizza in alto e un compagno può salvarla; tardi o niente = KO.'},
+ forza:{n:'Forza',k:'FOR',c:'#ff5a4e',sp:'Cannonata',sd:'dritta e velocissima addosso a un avversario',
+  how:'Una schiacciata dritta come un fuso, alla velocità della schiacciata più forte, avvolta dal fuoco e addosso a un difensore.',
+  para:'Il riquadro rosso mostra il quarto di campo dove arriva. Bagher perfetto = parata; bagher buono = la palla schizza in alto e un compagno può salvarla; tardi o niente = KO.'},
  abilita:{n:'Abilità',k:'ABI',c:'#b25cff',sp:'Boomerang',sd:'esce dal campo e torna indietro sulla riga',
   how:'La palla esce davvero dal campo, larga oltre la riga laterale, poi torna indietro come un boomerang e cade sulla riga.',
-  para:'Quando sta tornando compare un cerchio viola dove cadrà: non inseguire la palla fuori, aspettala sul cerchio e fai un bagher buono o perfetto (vale anche un tuffo puntuale).'},
+  para:'Il riquadro rosso mostra il quarto di campo dove torna: non inseguire la palla fuori, aspettala nel riquadro e fai un bagher buono o perfetto (vale anche un tuffo puntuale).'},
  velocita:{n:'Velocità',k:'VEL',c:'#19c3ff',sp:'Zig-Zag',sd:'quattro scarti secchi a destra e sinistra',
   how:'Un tiro rapidissimo che in volo scarta quattro volte, a destra e a sinistra, con angoli netti prima di cadere.',
-  para:"Dopo il terzo scarto compare il punto d'impatto azzurro: corri lì e fai un bagher buono, oppure tuffati con buon tempismo."},
+  para:'Il riquadro rosso mostra il quarto di campo dove cade: segui gli scarti, corri lì e fai un bagher buono, oppure tuffati con buon tempismo.'},
  versatile:{n:'Versatile',k:'VER',c:'#ffd400',sp:'Arcobaleno',sd:'a metà volo può cambiare direzione',
   how:'A metà volo la palla può cambiare direzione all\'improvviso (non sempre!).',
-  para:'Appena parte compaiono due cerchi arcobaleno: la palla cadrà su uno dei due. Mettiti in mezzo, guarda se curva e para con un bagher buono o perfetto.'},
+  para:'Appena parte compaiono uno o due riquadri rossi: la palla cadrà in uno dei due. Mettiti in mezzo, guarda se curva e para con un bagher buono o perfetto.'},
  tattica:{n:'Tattica',k:'TAT',c:'#3ddc84',sp:'Radici',sd:'blocca gli avversari sul posto',
-  how:'Al momento del colpo spuntano radici sotto gli avversari: restano fermi un secondo intero mentre un pallonetto altissimo cade nel punto più scoperto.',
-  para:'Le radici durano un secondo e la palla cade poco dopo: stai vicino al centro del campo e appena sei libero scatta o tuffati verso la palla.'}};
+  how:'Al momento del colpo spuntano radici sotto gli avversari: restano fermi mezzo secondo mentre una schiacciata potente va nel punto più scoperto.',
+  para:'Le radici durano mezzo secondo: guarda il riquadro rosso, stai vicino al centro di quel quarto e appena sei libero tuffati verso la palla.'}};
 const sk=(id,n,shirt,shorts,trim,acc,accC,price,cur,r)=>({id,n,shirt,shorts,trim,acc,accC,price,cur,r});
 const CH=[
  {id:'rocco',n:'Rocco Mazza',nick:'Il Martello',cls:'forza',ovr:84,st:{pot:5,vel:2,sal:3,tec:2},skin:'#e2a877',hair:'#2a1b12',hs:'buzz',beard:1,b:'big',h:1.95,
@@ -1550,7 +1625,8 @@ const CTABS=[['Classe',['cls','b']],['Aspetto',['skin','beard']],['Capelli',['hs
 const DEFME={name:'',cls:'versatile',b:'normal',skin:'#c98d5e',beard:0,hs:'fade',hair:'#151515',shirt:'#2a7bff',trim:'#ffffff',shorts:'#1b2440',acc:'band',accC:'#ffffff',chest:'none',fit:'none',pose:'cheer'};
 const PASS=[[{c:100},{g:20}],[{c:100},{own:'shirt:#ff2d55',n:'Maglia Rosso S1'}],[{c:150},{c:300}],[{own:'hs:spiky',n:'Capelli a punte'},{g:30}],[{c:150},{own:'hair:#ffd400',n:'Capelli Oro S1'}],[{c:200},{c:400}],[{own:'pose:flex',n:'Posa Muscoli'},{g:40}],[{c:200},{own:'shirt:#d4a62a',n:'Maglia Oro'}],[{c:250},{g:50}],[{g:20},{own:'acc:crown',n:'Corona S1'}],[{c:300},{c:600}],[{own:'acc:shades',n:'Occhiali'},{own:'acc:halo',n:'Aureola'}]];
 const PASSXP=400,PASSPRICE=600;
-const LEAGUES=[[0,'Sabbia','#c9a46a'],[1100,'Bronzo','#cd7f32'],[1250,'Argento','#c0c8d4'],[1400,'Oro','#ffd400'],[1600,'Diamante','#4fd8ff'],[1800,'Leggenda','#ff3d5a']];
+/* v2.4: 9 rank, dal Bronzo al Campione divisi in III, II, I (vedi 02d-ranks.js per stemmi e divisioni) */
+const LEAGUES=[[0,'Sabbia','#d9b878'],[1000,'Bronzo','#cd7f32'],[1150,'Argento','#c9d2e0'],[1300,'Oro','#ffd400'],[1450,'Platino','#8fe6df'],[1600,'Smeraldo','#2fe08a'],[1750,'Diamante','#5ad8ff'],[1900,'Campione','#ff4d6a'],[2100,'Leggenda','#ffb21f']];
 const league=r=>{let l=LEAGUES[0];for(const x of LEAGUES)if(r>=x[0])l=x;return l};
 const hashS=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
 function buildMe(m){return{id:'me'+hashS(JSON.stringify(m)),n:m.name||'Tu',nick:'Il tuo giocatore',cls:m.cls,st:BASEST[m.cls],skin:m.skin,hair:m.hair,hs:m.hs,b:m.b,h:1.85,beard:m.beard,bio:'Il giocatore che hai creato tu: valido in Open Match e Ranked.',pose:m.pose,me:1,skins:[{id:'me',n:'Mia',shirt:m.shirt,shorts:m.shorts,trim:m.trim,acc:m.acc,accC:m.accC,chest:m.chest||'none',fit:m.fit||'none',price:0,cur:'c',r:'g'}]}}
@@ -1608,6 +1684,90 @@ const SEASON=2,SEASON_N='Onda Tropicale';
   [{c:450},{g:80}],[{ch:'epic'},{ch:'epic'}],[{c:500},{g:100}],[{g:50},{ch:'legend'}],[{ch:'legend'},{own:'fit:sunset',n:'Completo Tramonto'}])})();
 /* la Stagione 1 com'era, per dare a chi aggiorna i premi raggiunti e non ancora presi */
 const PASS_S1=[[{c:100},{g:20}],[{c:100},{own:'shirt:#ff2d55'}],[{c:150},{c:300}],[{own:'hs:spiky'},{g:30}],[{c:150},{own:'hair:#ffd400'}],[{c:200},{c:400}],[{own:'pose:flex'},{g:40}],[{c:200},{own:'shirt:#d4a62a'}],[{c:250},{g:50}],[{g:20},{own:'acc:crown'}],[{c:300},{c:600}],[{own:'acc:shades'},{own:'acc:halo'}]];
+
+/* ===== 02d-ranks.js ===== */
+/* ============ RANK E STEMMI PREZIOSI (v2.4) ============
+   Il rating ELO personale (e quello dei team) sale e scende partita dopo partita. Ogni fascia di rating è un rank
+   con il suo stemma: conchiglia con la perla, medaglie, coppe, gemme, corona e trofeo leggendario.
+   Dal Bronzo al Campione ogni rank ha tre divisioni (III, II, I): servono 50 punti per salire di una.
+   Gli stemmi sono pixel art 32x32 disegnata dal codice (niente immagini da scaricare): ogni forma ha 4 toni,
+   luce da in alto a sinistra, contorno scuro e scintille. Vengono disegnati una volta e poi riusati. */
+const RANK_KIND=['shell','medalB','medalS','trophy','trophyP','emerald','diamond','crown','legend'];
+const ROMAN=['III','II','I'];
+function rankInfo(r){r=Math.max(0,r|0);let i=0;for(let k=0;k<LEAGUES.length;k++)if(r>=LEAGUES[k][0])i=k;
+ const L=LEAGUES[i],nx=LEAGUES[i+1],o={i,name:L[1],col:L[2],min:L[0],div:'',r};
+ if(!nx){o.label=L[1];o.pct=1;o.next=null;o.lo=L[0];return o}
+ if(i===0){o.label=L[1];o.lo=0;o.hi=nx[0];o.pct=r/nx[0];o.next=nx[1]+' '+ROMAN[0];o.nextAt=nx[0];return o}
+ const span=(nx[0]-L[0])/3,d=Math.min(2,Math.floor((r-L[0])/span)),lo=L[0]+d*span;o.div=ROMAN[d];o.d=d;o.label=L[1]+' '+ROMAN[d];o.lo=Math.round(lo);o.hi=Math.round(lo+span);o.pct=(r-lo)/span;
+ o.next=d<2?L[1]+' '+ROMAN[d+1]:(i+1===LEAGUES.length-1?nx[1]:nx[1]+' '+ROMAN[0]);o.nextAt=o.hi;return o}
+/* chiave unica di rank + divisione: serve per capire se una partita ti ha promosso o retrocesso */
+const rankKey=r=>{const o=rankInfo(r);return o.i*3+(o.d||0)};
+/* ---------- piccolo rasterizzatore pixel ---------- */
+const RKPAL={gold:['#9a5a0c','#e3a01a','#ffd84a','#fff6c2'],bronze:['#5e3012','#a8622a','#d99153','#f8cfa4'],silver:['#545e6e','#97a3b6','#d3dbe8','#ffffff'],
+ plat:['#2f6f78','#6fc2c0','#bdf2ec','#ffffff'],emer:['#08502e','#139a54','#43e08d','#cfffe4'],dia:['#164f94','#3aa4f2','#93e6ff','#ffffff'],ruby:['#6e0c1e','#d1223c','#ff6b80','#ffd5dc'],
+ shell:['#8e6c46','#d6ae78','#f3ddb4','#fff7e8'],pearl:['#9e97b4','#ddd6ea','#f7f3ff','#ffffff'],red:['#7e1414','#c8322a','#e8584e','#ff9a90'],blue:['#14306e','#2a5bd0','#5a86ee','#a8c4ff'],
+ white:['#9aa3b5','#dfe5ef','#ffffff','#ffffff'],wing:['#6f87a8','#c6d6ec','#f2f7ff','#ffffff']};
+function rkRaster(draw){const N=32,px=new Array(N*N).fill(null),put=(x,y,c)=>{if(x>=0&&y>=0&&x<N&&y<N)px[y*N+x]=c};
+ const tone=(pal,v)=>pal[v>.8?3:v>.56?2:v>.3?1:0];
+ /* riempie i pixel dentro la forma; il tono dipende da quanto il pixel è in alto a sinistra rispetto al centro */
+ const fill=(test,pal,cx,cy,r,f)=>{for(let y=0;y<N;y++)for(let x=0;x<N;x++){const X=x+.5,Y=y+.5;if(!test(X,Y))continue;let v=((cx-X)+(cy-Y))/(r*2.4)+.5;if(f)v=f(X,Y,v);put(x,y,tone(pal,v))}};
+ const H={N,px,put,fill,tone,
+  circ:(cx,cy,r)=>(x,y)=>(x-cx)**2+(y-cy)**2<=r*r,
+  ring:(cx,cy,r1,r0)=>(x,y)=>{const d=(x-cx)**2+(y-cy)**2;return d<=r1*r1&&d>r0*r0},
+  rect:(a,b,c,d)=>(x,y)=>x>=a&&x<=c&&y>=b&&y<=d,
+  poly:pts=>(x,y)=>{let ins=false;for(let i=0,j=pts.length-1;i<pts.length;j=i++){const [xi,yi]=pts[i],[xj,yj]=pts[j];if((yi>y)!==(yj>y)&&x<(xj-xi)*(y-yi)/(yj-yi)+xi)ins=!ins}return ins},
+  star:(cx,cy,R,r0)=>{const p=[];for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rr=k%2?r0:R;p.push([cx+Math.cos(a)*rr,cy+Math.sin(a)*rr])}return p}};
+ draw(H);
+ /* contorno scuro attorno a tutto, poi scintille */
+ const out=px.slice();for(let y=0;y<N;y++)for(let x=0;x<N;x++){if(px[y*N+x])continue;const nb=[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>{const X=x+dx,Y=y+dy;return X>=0&&Y>=0&&X<N&&Y<N&&px[Y*N+X]});if(nb)out[y*N+x]='#14141c'}
+ const cv=document.createElement('canvas');cv.width=cv.height=N;const c=cv.getContext('2d');for(let i=0;i<N*N;i++)if(out[i]){c.fillStyle=out[i];c.fillRect(i%N,(i/N)|0,1,1)}
+ (H.spark||[]).forEach(([x,y,big])=>{c.fillStyle='#ffffff';c.fillRect(x,y,1,1);c.fillRect(x-1,y,3,1);c.fillRect(x,y-1,1,3);if(big){c.fillRect(x-2,y,5,1);c.fillRect(x,y-2,1,5)}});return cv}
+/* ---------- gli stemmi, uno per rank ---------- */
+const RKDRAW={
+ /* Sabbia: conchiglia con la perla */
+ shell(H){const cx=16,cy=26;H.fill((x,y)=>{const d=Math.hypot(x-cx,y-cy),a=Math.atan2(y-cy,x-cx);return d<=13&&y<=cy&&a<-.25&&a>-2.9},RKPAL.shell,14,16,9,(x,y,v)=>{const a=Math.atan2(y-cy,x-cx);return Math.abs(Math.sin(a*8))<.3?v-.4:v+.08});
+  H.fill(H.rect(12,24,20,28),RKPAL.shell,14,24,4);H.fill(H.circ(16,18,3.6),RKPAL.pearl,15,17,3);H.spark=[[15,16],[24,10]]},
+ medalB(H){rkMedal(H,RKPAL.bronze,RKPAL.red,RKPAL.red,false)},
+ medalS(H){rkMedal(H,RKPAL.silver,RKPAL.blue,RKPAL.white,true)},
+ trophy(H){rkTrophy(H,RKPAL.gold);H.spark=[[11,8],[22,4,1]]},
+ /* Platino: coppa di platino con le ali */
+ trophyP(H){rkWings(H,RKPAL.wing);rkTrophy(H,RKPAL.plat,1);H.spark=[[11,8],[23,4,1]]},
+ /* Smeraldo: gemma a taglio smeraldo incastonata nell'oro */
+ emerald(H){for(const [x,y] of [[8,5],[22,5],[8,25],[22,25]])H.fill(H.rect(x,y,x+2,y+2),RKPAL.gold,x+1,y+1,2);
+  H.fill((x,y)=>Math.abs(x-16)<=8.5&&Math.abs(y-16)<=11&&Math.abs(x-16)+Math.abs(y-16)<=15.5,RKPAL.emer,16,16,10,(x,y)=>{const dx=(x-16)/8.5,dy=(y-16)/11;if(Math.abs(x-16)<=4&&Math.abs(y-16)<=6)return(x-16)+(y-16)<-2?.9:.62;if(Math.abs(dy)>Math.abs(dx))return dy<0?.86:.12;return dx<0?.6:.35});
+  H.spark=[[12,10,1],[21,21]]},
+ /* Diamante: brillante con corona e padiglione */
+ diamond(H){const crown=H.poly([[11,7],[21,7],[26,13],[6,13]]),pav=H.poly([[6,13],[26,13],[16,28]]);
+  H.fill(crown,RKPAL.dia,16,10,8,(x)=>[.95,.6,.95,.4,.65][Math.min(4,Math.floor((x-6)/4))]);
+  H.fill(pav,RKPAL.dia,16,18,8,(x,y)=>{const t=(x-16)/Math.max(.5,28-y);return t<-.42?.62:t<-.14?.32:t<.14?.82:t<.42?.2:.45});
+  H.spark=[[10,9,1],[23,17],[16,4]]},
+ /* Campione: corona d'oro con i rubini */
+ crown(H){H.fill(H.poly([[5,26],[5,11],[10,18],[16,6],[22,18],[27,11],[27,26]]),RKPAL.gold,12,12,11);H.fill(H.rect(5,21,27,26),RKPAL.gold,10,20,9,(x,y,v)=>v-.12);
+  for(const [x,y] of [[5,10],[16,5],[27,10]])H.fill(H.circ(x,y,2),RKPAL.gold,x-1,y-1,2);
+  for(const [x,y,r] of [[10,23.5,1.9],[16,23.5,2.2],[22,23.5,1.9],[16,15,2.6]])H.fill(H.circ(x,y,r),RKPAL.ruby,x-1,y-1,r);H.spark=[[15,13],[25,6,1],[7,18]]},
+ /* Leggenda: coppa d'oro con ali di cristallo e diamante, il trofeo più prezioso */
+ legend(H){rkWings(H,RKPAL.dia);rkTrophy(H,RKPAL.gold,1);H.fill(H.poly([[16,8],[19.5,11.5],[16,15.5],[12.5,11.5]]),RKPAL.ruby,15,10,3,(x,y)=>x<16?.9:.4);
+  H.fill(H.rect(9,28,23,30),RKPAL.ruby,14,28,6);H.spark=[[12,6,1],[22,3,1],[4,8],[28,9]]}};
+function rkMedal(H,metal,rib1,rib2,star){H.fill(H.poly([[8,1],[14,1],[18,12],[12,12]]),rib1,11,5,5);H.fill(H.poly([[18,1],[24,1],[20,12],[14,12]]),rib2,19,5,5);
+ H.fill(H.circ(16,20.5,9.5),metal,13,17,9,(x,y,v)=>{const d=Math.hypot(x-16,y-20.5);return d>6.2&&d<7.4?v-.4:v});
+ if(star)H.fill(H.poly(H.star(16,20.5,5,2.2)),metal,15,19,4,v=>.92);else H.fill(H.circ(16,20.5,3.2),metal,15,19,3,(x,y,v)=>v+.25);H.spark=[[12,15,1],[22,25]]}
+function rkTrophy(H,m,wings){H.fill((x,y)=>y>=7&&y<=18&&Math.abs(x-16)<=9-Math.pow((y-7)/11,2)*5.5,m,12,10,9);H.fill(H.rect(6,5,26,7),m,12,5,8,(x,y,v)=>v+.2);
+ if(!wings){H.fill(H.ring(6.5,11,4,2),m,5,9,4);H.fill(H.ring(25.5,11,4,2),m,24,9,4)}H.fill(H.rect(14,18,18,22),m,15,19,3,(x,y,v)=>v-.15);
+ H.fill(H.rect(10,23,22,25),m,14,23,6);H.fill(H.rect(8,26,24,28),m,13,26,8,(x,y,v)=>v-.2);H.fill(H.poly(H.star(16,12,3.4,1.5)),m,15,11,3,()=>.95)}
+function rkWings(H,w){for(const s of [-1,1])for(let k=0;k<3;k++){const cx=16+s*(11.2-k*.6),cy=6.5+k*3.4;H.fill((x,y)=>((x-cx)/(5.4-k*.9))**2+((y-cy)/1.9)**2<=1&&s*(x-16)>6,w,cx-s*2,cy-1,4)}}
+const RKCACHE={};
+function rankEmblemURL(i){i=clamp(i|0,0,RANK_KIND.length-1);if(RKCACHE[i])return RKCACHE[i];let u='';try{u=rkRaster(RKDRAW[RANK_KIND[i]]).toDataURL()}catch(e){}return RKCACHE[i]=u}
+/* <img> dello stemma: s = dimensione in px (multipli di 32 restano più nitidi), r = rating */
+function rankImg(r,s=32,cls=''){const o=rankInfo(r);return`<img class="rkimg ${cls}" src="${rankEmblemURL(o.i)}" width="${s}" height="${s}" alt="${o.label}" title="${o.label}">`}
+/* pallini delle divisioni: tre tacche, quelle raggiunte accese */
+function rankPips(o){if(!o.div)return'';return`<span class="rkpips">${[0,1,2].map(k=>`<i class="${k<=o.d?'on':''}" style="--rc:${o.col}"></i>`).join('')}</span>`}
+/* scheda del rank (profilo e fine partita) */
+function rankCard(r,opt={}){const o=rankInfo(r),pct=Math.round(clamp(o.pct,0,1)*100);
+ return`<div class="rkcard${opt.cls?' '+opt.cls:''}" style="--rc:${o.col}">${rankImg(r,opt.size||96,'big')}<div class="rkinfo"><small>${opt.title||'Ranked'}</small><b>${o.label}</b>${rankPips(o)}
+  <span class="rkelo">${o.r} ELO${opt.delta!=null?` <em class="${opt.delta>=0?'up':'dn'}">${opt.delta>=0?'+':''}${opt.delta}</em>`:''}</span>
+  <i class="rkbar"><u style="width:${pct}%"></u></i><span class="rknext">${o.next?'Prossimo: '+o.next+' a '+o.nextAt:'Rank massimo'}</span></div></div>`}
+/* scala di tutti i rank */
+function rankLadder(r){const cur=rankInfo(r).i;return`<div class="rkladder">${LEAGUES.map((L,i)=>`<div class="rkstep${i===cur?' on':''}${i>cur?' lock':''}" style="--rc:${L[2]}"><img class="rkimg" src="${rankEmblemURL(i)}" width="48" height="48" alt=""><b>${L[1]}</b><small>${L[0]}</small></div>`).join('')}</div>`}
 
 /* ===== 03-save.js ===== */
 /* ============ SALVATAGGI ============ */
@@ -2178,13 +2338,16 @@ function doPass(p,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p),spd=hyp(b.vx,b.
  let tg={x:tm.side*1.5,z:clamp(setter.z*.45,-2.2,2.2),y:2.2};let e=[1.5,.6,.15][q]+Math.max(0,spd-12)*.03;e*=(1.3-p.ch.st.tec*.09);tg.x+=rr(-e,e)*.7;tg.z+=rr(-e,e);tg.x=tm.side*clamp(Math.abs(tg.x),.5,8);
  if(hot&&R()<.35)tg={x:tm.side*rr(-3,11),z:rr(-6.5,6.5),y:0};
  let T=q?1.3:1.05;if(tg.x*tm.side<0)T=clearNet(b,tg,T,.2);launch(b,tg,T);b.q=q;b.chain=(b.chain||1)*CHAIN[q];if(p.pose!=='dive')setPose(p,'bump',.35);SFX.bump();qFb(p,q);scoreEv(p,'pass',q);afterHit(p,'pass',tg,setter);if(p===GM.ctrl)trEv('pass',q)}
-function doSet(p,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p),passer=b.lastTeam===p.t?b.lastP:null;registerTouch(p);const cand=tm.p.filter(q=>q!==p&&q.knock<=0);const att=cand.length?(cand.filter(q=>q!==passer)[0]||cand[0]):p;/* chi alza non può schiacciare: att è sempre un altro giocatore se c'è */const e=[1,.35,.08][q];const tg={x:tm.side*clamp(1.05+rr(-e,e),.4,8),z:clamp(att.z,-2.8,2.8)+rr(-e,e),y:2.95};launch(b,tg,1.05);b.q=q;b.chain=(b.chain||1)*CHAIN[q];setPose(p,'set',.35);SFX.set();qFb(p,q);scoreEv(p,'set',q);afterHit(p,'set',tg,att);if(p===GM.ctrl)trEv('set',q)}
+/* v2.4: alzata con direzione. Chi alza può scegliere dove mandarla trascinando il tasto (flick) o con Spazio + W/S:
+   su = verso il lato lontano, giù = verso il lato vicino; destra/sinistra = più lontano o più vicino alla rete.
+   Senza flick l'alzata va dove si trova l'attaccante, come prima. */
+function doSet(p,q=1,dir=null){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p),passer=b.lastTeam===p.t?b.lastP:null;registerTouch(p);const cand=tm.p.filter(q=>q!==p&&q.knock<=0);const att=cand.length?(cand.filter(q=>q!==passer)[0]||cand[0]):p;/* chi alza non può schiacciare: att è sempre un altro giocatore se c'è */const e=[1,.35,.08][q];let bx=1.05,bz=clamp(att.z,-2.8,2.8);if(dir&&dir.L>.25){bz=clamp(dir.ay*3.2,-3,3);bx=clamp(1.05+dir.ax*tm.side*.8,.6,2.2)}const tg={x:tm.side*clamp(bx+rr(-e,e),.4,8),z:bz+rr(-e,e),y:2.95};launch(b,tg,1.05);b.q=q;b.chain=(b.chain||1)*CHAIN[q];setPose(p,'set',.35);SFX.set();qFb(p,q);scoreEv(p,'set',q);afterHit(p,'set',tg,att);if(p===GM.ctrl)trEv('set',q)}
 function doFree(p){const tm=GM.teams[p.t],b=GM.ball;registerTouch(p);const tg={x:-tm.side*rr(3.5,6.5),z:rr(-2.8,2.8),y:0};let T=clearNet(b,tg,1.45,.35);launch(b,tg,T);setPose(p,'set',.35);SFX.set();afterHit(p,'free',tg)}
 function doShot(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball;registerTouch(p);const tg=aim?aimTarget(p,aim.ax,aim.ay):aiTarget(p);const dist=hyp(tg.x-b.x,tg.y-b.y,tg.z-b.z);let T=clearNet(b,tg,dist/(7+q*3),.3);launch(b,tg,T);b.q=q;setPose(p,'spike',.3);SFX.serve();qFb(p,q);afterHit(p,'shot',tg)}
 function doSpike(p,aim,q=1){const tm=GM.teams[p.t],b=GM.ball,d=dOf(p);const sup=GM.mode==='play'&&(GM.cineGo||wantSuper(p));if(sup&&!GM.cineGo){startCine(p,aim,q,d);return}registerTouch(p);
  let tg;if(aim)tg=aimTarget(p,aim.ax,aim.ay);else if(GM.cineTg)tg={...GM.cineTg};else{tg=aiTarget(p);const e=isHuman(p)?p.err*.5:d.err*(1+(6-p.ch.st.tec)*.12);tg.x+=rr(-e,e);tg.z+=rr(-e,e)}tg.y=0;
- const chain=b.chain==null?1:b.chain;let speed=p.pow*[.6,.9,1.25][q]*(isHuman(p)?1:d.pow)*chain,fx=null;if(q===2&&chain>=1&&isHuman(p)&&!sup)floatTxt('FORZA MAX!',p,'#ffd400');if(q===0){tg.x+=rr(-1,1);tg.z+=rr(-1,1)}
- if(sup){p.meter=0;if(isHuman(p))p.in.armed=false;const ty=p.ch.cls;fx={type:ty,t:0,tg:{x:tg.x,z:tg.z}};if(p===GM.ctrl&&GM.ms)GM.ms.sup++;if(ty==='forza')speed*=1.5;if(ty==='velocita')speed*=1.33;if(ty==='abilita')speed*=1.2;if(ty==='versatile'){speed*=1.18;fx.sw=.6;fx.go=R()<.6}if(ty==='tattica'){rootOpp(p.t,1)}GM.shake=.4;bigTxt(CLS[ty].sp.toUpperCase()+'!',CLS[ty].c)}
+ const chain=b.chain==null?1:b.chain;let speed=p.pow*[.6,.9,1.25][q]*(isHuman(p)?1:d.pow)*chain,fx=null;if(q===0){tg.x+=rr(-1,1);tg.z+=rr(-1,1)}
+ if(sup){p.meter=0;if(isHuman(p))p.in.armed=false;const ty=p.ch.cls;fx={type:ty,t:0,tg:{x:tg.x,z:tg.z}};if(p===GM.ctrl&&GM.ms)GM.ms.sup++;if(ty==='velocita')speed*=1.33;if(ty==='abilita')speed*=1.2;if(ty==='versatile'){speed*=1.18;fx.sw=.6;fx.go=R()<.6}if(ty==='tattica'){/* v2.4: schiacciata di potenza Buona, radici di mezzo secondo */speed=p.pow*.9*(isHuman(p)?1:d.pow);rootOpp(p.t,.5)}GM.shake=.4}
  const dist=hyp(tg.x-b.x,tg.y-b.y,tg.z-b.z);let T=clearNet(b,tg,dist/speed,.32);launch(b,tg,T);b.fx=fx;b.q=q;qFb(p,q);
  if(fx){fx.T=T;if(fx.sw)fx.alt=rainbowAlt(tg);
   /* v2.2: Cannonata, Boomerang, Zig-Zag e Radici seguono una traiettoria disegnata (11b-superpaths.js) */
@@ -2216,7 +2379,7 @@ function doDive(p,q,hit=true){const b=GM.ball,hd=Math.max(.1,hyp(b.x-p.x,b.z-p.z
 function blockHit(p,q){if(GM.ball.fx&&!(q===2&&R()<.45)){const b=GM.ball,s=GM.teams[p.t].side;p.block=false;registerTouch(p);b.fx=null;b.x=s*.45;b.vx=s*rr(1,3);b.vy=rr(3.5,5.5);b.vz=sgn(rr(-1,1))*rr(5.5,8);b.q=0;b.lastTeam=p.t;GM.teams[p.t].touches=3;floatTxt('Mani fuori!',p,'#ff8a1f');SFX.set();GM.teams[p.t].plan='defend';GM.teams[p.t].des=null;return}if(p===GM.ctrl&&isHuman(p)&&GM.ms)GM.ms.blk++;const b=GM.ball,tm=GM.teams[p.t],s=tm.side;p.block=false;registerTouch(p);b.prevP=null;
  if(q===2){b.x=-s*.45;b.vx=-s*rr(2.2,7.5);b.vy=rr(-4,1.8);b.vz=rr(-4.2,4.2);b.kind='block';b.q=2;floatTxt('MURO!',p,'#ff3d3d');scoreEv(p,'muro');SFX.spike();GM.shake=.25;afterHit(p,'block',{x:-s*3,z:b.z,y:0})}
  else if(R()<.16){b.x=s*.45;b.vx=s*rr(1,3);b.vy=rr(3.5,5.5);b.vz=sgn(rr(-1,1))*rr(5.5,8);b.q=0;b.lastTeam=p.t;tm.touches=3;floatTxt('Mani fuori!',p,'#ff8a1f');SFX.set();tm.plan='defend';tm.des=null}
- else{b.x=s*.45;b.vx=s*rr(.8,4.4);b.vy=rr(2.6,6);b.vz=rr(-3.2,3.2);b.q=q;/* v2.1: regola del beach volley, il muro toccato vale come primo tocco */tm.touches=1;b.lastTeam=p.t;b.lastP=p;b.kind='blocktouch';floatTxt('Muro: 1 tocco',p,'#4a9bff');scoreEv(p,'tocco');SFX.set();const pr=simulate(b,1);tm.plan='set';tm.dp={x:pr.x,z:pr.z};const oth=tm.p.filter(x=>x!==p);tm.des=oth.length?nearest(oth,pr.x,pr.z):p;tm.des.react=.1}}
+ else{b.x=s*.45;b.vx=s*rr(.8,4.4);b.vy=rr(2.6,6);b.vz=rr(-3.2,3.2);b.q=q;/* v2.1: regola del beach volley, il muro toccato vale come primo tocco */tm.touches=1;b.lastTeam=p.t;b.lastP=p;b.kind='blocktouch';floatTxt('Muro',p,'#4a9bff');scoreEv(p,'tocco');SFX.set();const pr=simulate(b,1);tm.plan='set';tm.dp={x:pr.x,z:pr.z};const oth=tm.p.filter(x=>x!==p);tm.des=oth.length?nearest(oth,pr.x,pr.z):p;tm.des.react=.1}}
 /* v2.0 Cannonata: sceglie il difensore più vicino al punto mirato (o al punto migliore) */
 function cannonVictim(op,tg){let v=null,bd=1e9;for(const o of op.p){if(o.knock>0)continue;const d=hyp(o.x-tg.x,o.z-tg.z);if(d<bd){bd=d;v=o}}return v}
 /* v2.0 Radici: gli avversari restano bloccati sul posto per un attimo (possono ancora colpire la palla se arriva lì) */
@@ -2236,10 +2399,10 @@ const forzaIn=(p)=>{const b=GM.ball;return b.fx&&b.fx.type==='forza'&&b.lastTeam
 /* ============ SUPER RIFATTE (v2.2) ============
    Prima le super erano tiri quasi dritti con una curva di pochi centimetri. Ora la palla segue una traiettoria
    disegnata (punti di controllo + tempo), ben visibile, e resta parabile: chi la tocca la "spegne" e riparte la fisica.
-   - Cannonata (Forza): spirale a trivella attorno alla linea di tiro, dritta addosso a un difensore.
+   - Cannonata (Forza): v2.4 dritta, alla velocità della schiacciata massima, addosso a un difensore.
    - Boomerang (Abilità): esce davvero dal campo, larga oltre la riga, poi torna indietro e cade sulla riga.
    - Zig-Zag (Velocità): quattro scarti secchi a destra e sinistra, angoli netti, scintilla a ogni cambio.
-   - Radici (Tattica): radici più lunghe (1 secondo) e un pallonetto alto che cade nel punto più scoperto.
+   - Radici (Tattica): v2.4 radici per mezzo secondo e una schiacciata di potenza "Buona" nel punto più scoperto.
    - Arcobaleno (Versatile): invariato.
    Tutto usa solo R() seminato al momento del colpo: online resta identico su tutti i telefoni. */
 const bez=(a,b,c,d,u)=>{const v=1-u;return v*v*v*a+3*v*v*u*b+3*v*u*u*c+u*u*u*d};
@@ -2254,13 +2417,17 @@ const easeOf=(e,u)=>e==='slowout'?1-Math.pow(1-u,1.6):e==='in'?u*u*(1.6-.6*u):u;
 function polyCum(pts){const c=[0];for(let i=1;i<pts.length;i++)c.push(c[i-1]+hyp(pts[i].x-pts[i-1].x,pts[i].y-pts[i-1].y,pts[i].z-pts[i-1].z));return c}
 /* costruisce la traiettoria della super: chiamata da doSpike subito dopo launch */
 function superPath(p,b,fx,tg){const ty=fx.type,s=-GM.teams[p.t].side,A={x:b.x,y:b.y,z:b.z},T0={x:tg.x,y:0,z:tg.z};
- if(ty==='forza'){fx.T=.78;fx.path={kind:'spiral',a:A,b:T0,r:1.05,turns:3,ph:R()*6.28};fx.rev=0;fx.fake=T0}
+ /* v2.4: Cannonata dritta come un fuso, alla velocità della schiacciata massima (tutti i passaggi Perfetti).
+    Se la linea dritta toccherebbe la rete, il bersaglio si allunga verso il fondo finché passa. */
+ if(ty==='forza'){const sp=p.pow*1.25*(isHuman(p)?1:dOf(p).pow);
+  for(let i=0;i<12;i++){const k=Math.abs(A.x)/Math.max(.01,Math.abs(A.x)+Math.abs(T0.x)),yNet=A.y*(1-k);if(yNet>=NET_H+BR+.12||Math.abs(T0.x)>=7.8)break;T0.x=s*Math.min(7.8,Math.abs(T0.x)+.6)}
+  tg.x=T0.x;fx.tg={x:T0.x,z:T0.z};fx.T=Math.max(.3,hyp(T0.x-A.x,A.y,T0.z-A.z)/sp);fx.path={kind:'spiral',a:A,b:T0,r:0,turns:0,ph:0};fx.rev=0;fx.fake=T0}
  else if(ty==='abilita'){const zs=tg.z>=0?1:-1;const T1={x:tg.x,y:0,z:zs*rr(3.55,3.95)};fx.tg={x:T1.x,z:T1.z};
   fx.path={kind:'bez',pts:[A,{x:A.x+s*1.8,y:A.y+1.4,z:A.z+zs*7.5},{x:T1.x-s*1.2,y:3,z:zs*10.5},T1]};fx.T=1.08;fx.rev=.5;fx.open=.6;fx.fake={x:T1.x+s*1.5,z:zs*6.6};tg.x=T1.x;tg.z=T1.z}
  else if(ty==='velocita'){const pts=[A];const z0=clamp(tg.z,-3.6,3.6);let side=R()<.5?1:-1;
   for(const f of [.2,.4,.6,.8]){const x=A.x+(tg.x-A.x)*f,y=Math.max(1.3,A.y*(1-Math.pow(f,2.2)));pts.push({x,y,z:clamp(z0+side*rr(2.4,3),-4.6,4.6)});side=-side}
   pts.push(T0);fx.path={kind:'poly',pts,cum:polyCum(pts),seg:1};fx.T=.82;fx.rev=.62;fx.open=.8;fx.fake={x:tg.x,z:Math.abs(tg.z)>1.2?-tg.z:tg.z+(tg.z>=0?-3:3)}}
- else if(ty==='tattica'){fx.path={kind:'bez',pts:[A,{x:A.x+s*1.5,y:7.2,z:A.z},{x:tg.x-s*.8,y:6.4,z:tg.z},T0]};fx.T=1.9;fx.rev=0;fx.fake=T0}
+ /* v2.4: Radici non è più un pallonetto: è una schiacciata normale di potenza "Buona" (vedi doSpike), nessuna traiettoria disegnata */
  if(fx.path){fx.t=0;b.az=0;b.ng=true}}
 /* un passo della palla su traiettoria disegnata. Ritorna true se ha gestito il passo */
 function pathStep(b,dt){const f=b.fx,P=f.path;f.t+=dt;const u=Math.min(1,f.t/f.T),q=pathAt(P,easeOf(f.ease,u)),px=b.x,sg=P.seg;
@@ -2323,7 +2490,9 @@ function humanThink(p,dt){const tm=GM.teams[p.t],b=GM.ball,I=p.in,me=p.t,op=1-p.
  if(b.vy<0&&reachOK(p,b,.05,top,rm)){if(b.y>ideal+.15)return;const late=ideal-b.y,early=GM.t-I.pbuf.t;let q=late>.5?0:late>.25?1:early<.2?2:early<.38?1:0;if(hd>p.reach*rm*.7)q=Math.max(0,q-1);I.pbuf=null;tm.des=p;
   if(ttype==='receive'&&forzaIn(p)){if(GM.t-I.pressT<.5&&q===2){doPass(p,1);floatTxt('CANNONATA PARATA!',p,'#3ddc84');scoreEv(p,'parata')}else if(GM.t-I.pressT<.5&&q===1)popUp(p);else knockBack(p);return}
   if(ttype==='receive'&&superIn(p)){superRecv(p,q);return}
-  ttype==='receive'?doPass(p,q):doSet(p,q)}
+  if(ttype==='receive'){doPass(p,q);return}
+  /* v2.4: direzione dell'alzata: trascinamento in corso, oppure un flick appena rilasciato */
+  const fl=I.hold&&I.hold.L>.25?I.hold:(I.pending&&I.pending.type==='aim'&&GM.t-I.pending.t<.7?I.pending:null);if(fl&&I.pending===fl)I.pending=null;doSet(p,q,fl)}
  else if(ttype==='receive'&&b.vy<0&&b.y<1.1&&hd>p.reach*rm&&hd<p.reach*2.2&&!(p.diveCD>0)){const early=GM.t-I.pbuf.t;I.pbuf=null;tm.des=p;if(superIn(p)){const ok=(GM.ball.fx.type==='velocita'||GM.ball.fx.type==='abilita')&&early<.3;doDive(p,0,ok);if(ok){floatTxt('PARATA!',p,'#3ddc84');scoreEv(p,'parata')}return}doDive(p,hd>p.reach*1.8?0:1,early<.32)}}
 
 /* ===== 14-match-flow.js ===== */
@@ -2381,7 +2550,9 @@ function goldenPoint(delay=0){GM.golden=true;bigTxt("PUNTO D'ORO",'#ffd400',1.8,
 function timeUp(){const [A,B]=GM.teams;if(A.score===B.score){goldenPoint();return}const w=A.score>B.score?0:1;GM.state='point';GM.timer=0;GM.lastWin=w;GM.ball.held=false;SFX.whistle();bigTxt('TEMPO!','#ffffff',1);gameOver(w);updHUD(true)}
 const CD_T0=1;
 function bigTxt(t,col,d=1.4,delay=0){if(!delay)GM.texts=GM.texts.filter(x=>!x.big);GM.texts.push({txt:t,col,t:-delay,d,big:1})}
-function floatTxt(t,p,col){GM.texts.push({txt:t,col,t:0,d:1,p,x:p?p.x:0,z:p?p.z:0})}
+/* v2.4: in partita restano solo le scritte principali (Perfetto, Buono, Muro). Tutorial e allenamento non cambiano */
+const TXT_OK=new Set(['Perfetto!','Buono','MURO!','Muro','CPU']),TXT_NO=new Set(['Rete!','Finta!']);
+function floatTxt(t,p,col){if(GM.mode==='play'&&!GM.train&&(p?!TXT_OK.has(t):TXT_NO.has(t)))return;GM.texts.push({txt:t,col,t:0,d:1,p,x:p?p.x:0,z:p?p.z:0})}
 
 /* ---------- super Gemelli: la palla si sdoppia, una sola è vera ---------- */
 function splitBall(b,f){f.done=1;const Tr=Math.max(.22,f.T-f.t);const d={x:b.x,y:b.y,z:b.z,vx:0,vy:0,vz:0,az:0,rot:b.rot,spin:-b.spin,trail:[],q:b.q,fx:{type:'tattica',t:0,T:Tr},tg:f.alt};launch(d,f.alt,Tr);GM.decoy=d;
@@ -2407,14 +2578,16 @@ function ballHidden(){return false;const f=GM.ball&&GM.ball.fx;if(!f||f.type!=='
 /* indizi delle super (v2.0): mirino rosso sul bersaglio della Cannonata, cerchio viola del Boomerang, punto azzurro dello Zig-Zag, i due cerchi dell'Arcobaleno, radici verdi */
 function crossMark(c,cm,x,z,col,k){const K=HDK,pu=1+Math.sin(GM.t*14)*.12;pring(c,cm,x,z,.55*pu,col,32,K);pring(c,cm,x,z,.25*pu,col,16,K);c.globalAlpha=clamp(k,0,1);wline(c,cm,[x-.9,0,z],[x-.35,0,z],col,K);wline(c,cm,[x+.35,0,z],[x+.9,0,z],col,K);wline(c,cm,[x,0,z-.75],[x,0,z-.3],col,K);wline(c,cm,[x,0,z+.3],[x,0,z+.75],col,K);c.globalAlpha=1}
 function rainbowMark(c,cm,x,z,r){const K=HDK;['#ff3d3d','#ff8a1f','#ffd400','#3ddc84','#2f7bff','#b25cff'].forEach((col,i)=>pring(c,cm,x,z,r-i*.06,col,28,K))}
-function drawSuperTells(c,cm){const b=GM.ball,cn=GM.cine;
- if(cn&&cn.p.ch.cls==='forza'&&cn.tg&&cn.dur-cn.t<1)crossMark(c,cm,cn.tg.x,cn.tg.z,'#ff3d3d',1-(cn.dur-cn.t));
+/* v2.4: niente più cerchi e mirini sul punto esatto. Un riquadro rosso indica solo in quale dei 4 quarti
+   del campo di chi difende cadrà la super (avanti/dietro, destra/sinistra): chi para deve leggere la palla */
+function quadOf(x,z){const sx=sgn(x)||1,bk=Math.abs(x)>4,zs=z>=0?1:-1;return{x0:sx*(bk?4:.2),x1:sx*(bk?8:4),z0:zs>0?0:-4,z1:zs>0?4:0}}
+function quadPts(x,z){const q=quadOf(x,z);return[[q.x0,0,q.z0],[q.x1,0,q.z0],[q.x1,0,q.z1],[q.x0,0,q.z1]]}
+function quadMark(c,cm,x,z){const pts=quadPts(x,z),pu=.5+.5*Math.sin(GM.t*9);c.save();c.globalAlpha=.18+.16*pu;c.fillStyle='#ff2a2a';poly(c,cm,pts);c.fill();c.globalAlpha=.55+.3*pu;c.strokeStyle='#ff3d3d';c.lineWidth=HDK;poly(c,cm,pts);c.stroke();c.restore()}
+function drawSuperTells(c,cm){const b=GM.ball;
  for(const tm of GM.teams)for(const p of tm.p)if(p.root>0){const pu=.5+Math.sin(GM.t*18)*.06;pring(c,cm,p.x,p.z,pu,'#3ddc84',20,HDK);pring(c,cm,p.x,p.z,pu*.6,'#1f8a4c',16,HDK)}
  const f=b.fx;if(!f||!f.tg||GM.state!=='rally'||b.dead)return;
- if(f.type==='forza')crossMark(c,cm,f.tg.x,f.tg.z,'#ff3d3d',1);
- else if(f.type==='velocita'&&f.t>f.T*(f.rev||.5))crossMark(c,cm,f.tg.x,f.tg.z,'#7fe7ff',(f.t/f.T-(f.rev||.5))*4);
- else if(f.type==='versatile'){const pu=.5+Math.sin(GM.t*10)*.05;if(!f.done){rainbowMark(c,cm,f.tg.x,f.tg.z,pu);rainbowMark(c,cm,f.alt.x,f.alt.z,pu)}else rainbowMark(c,cm,f.tg.x,f.tg.z,pu)}
- else if(f.type==='abilita'&&f.t>f.T*.5){const pu=.55+Math.sin(GM.t*14)*.06;pring(c,cm,f.tg.x,f.tg.z,pu,'#b25cff',28,HDK);pring(c,cm,f.tg.x,f.tg.z,pu*.5,'#e2b8ff',16,HDK)}}
+ const done=f.type==='versatile'&&f.done;quadMark(c,cm,f.tg.x,f.tg.z);
+ if(f.type==='versatile'&&!done&&f.alt){const a=quadOf(f.alt.x,f.alt.z),t=quadOf(f.tg.x,f.tg.z);if(a.x0!==t.x0||a.z0!==t.z0)quadMark(c,cm,f.alt.x,f.alt.z)}}
 function drawBallPx(c,cm,b){const q=P(cm,b.x,b.y,b.z);if(q.d<1.5)return;const fx=b.fx,K=HDK;
  const qc=b.q===2?'#ff3d3d':b.q===1?'#3f8cff':null;for(let i=0;i<b.trail.length;i++){const t=b.trail[i],p=P(cm,t.x,t.y,t.z),k=i/b.trail.length;let col=qc?qc:'#ffffff';if(fx)col=fx.type==='forza'?(i%2?'#ffd400':'#ff5a1f'):fx.type==='velocita'?'#7fe7ff':fx.type==='abilita'?'#b25cff':fx.type==='tattica'?(i%2?'#3ddc84':'#ffffff'):`hsl(${(i*40+GM.t*500)%360},95%,60%)`;c.globalAlpha=(qc||fx)?k:k*.7;c.fillStyle=col;const s=Math.max(1,Math.round(k*4))*(K>1?1:1);c.fillRect(Math.round(p.x-s/2),Math.round(p.y-s/2),s,s)}c.globalAlpha=1;
  if(ballHidden())return;
@@ -2458,12 +2631,13 @@ function cutSprite(p,col){const key=p.ch.id+'|'+p.sk.id+'|'+col;if(CUTC[key])ret
  const o=document.createElement('canvas');o.width=s.width+4;o.height=ch+2;const c=o.getContext('2d');c.imageSmoothingEnabled=false;
  for(const [dx,dy] of [[-2,0],[2,0],[0,-2],[0,2]])c.drawImage(t,2+dx,2+dy);c.drawImage(s,2,2);return CUTC[key]=o}
 function screenRing(m,x,z,r,col,w){m.beginPath();for(let i=0;i<=28;i++){const a=i/28*TAU,q=P(GM.cam,x+Math.cos(a)*r,0,z+Math.sin(a)*r);const X=scrX(q.x),Y=scrY(q.y);i?m.lineTo(X,Y):m.moveTo(X,Y)}m.strokeStyle=col;m.lineWidth=w;m.stroke()}
+function screenQuad(m,x,z){const pts=quadPts(x,z),pu=.5+.5*Math.sin(GM.t*9);m.save();m.beginPath();pts.forEach((p,i)=>{const q=P(GM.cam,p[0],p[1],p[2]);const X=scrX(q.x),Y=scrY(q.y);i?m.lineTo(X,Y):m.moveTo(X,Y)});m.closePath();m.globalAlpha=.22+.16*pu;m.fillStyle='#ff2a2a';m.fill();m.globalAlpha=.85;m.strokeStyle='#000';m.lineWidth=5;m.stroke();m.strokeStyle='#ff3d3d';m.lineWidth=2.5;m.stroke();m.restore()}
 function drawCine(m){const c=GM.cine,p=c.p,col=pcol(p),t=c.t,D=c.dur;const q=P(GM.cam,p.x,p.y+1.1,p.z),sx=scrX(q.x),sy=scrY(q.y);
  m.save();
  // schermo che si scurisce, luce solo sul personaggio
  const dk=Math.min(1,t/.12);const g=m.createRadialGradient(sx,sy,H*.09,sx,sy,H*.7);g.addColorStop(0,'rgba(5,6,12,0)');g.addColorStop(.3,`rgba(5,6,12,${.42*dk})`);g.addColorStop(1,`rgba(5,6,12,${.78*dk})`);m.fillStyle=g;m.fillRect(0,0,W,H);
  // dove cadrà la palla
- const zn=c.zone||c.tg;if(zn){const pu=2.4+Math.sin(GM.t*8)*.12;m.save();m.setLineDash([10,8]);screenRing(m,zn.x,zn.z,pu,'#000',5);screenRing(m,zn.x,zn.z,pu,col,2.5);m.restore()}
+ if(c.tg)screenQuad(m,c.tg.x,c.tg.z);
  // primo piano stile manga: entra da sinistra, resta, esce
  const CI=D*.5;if(t<CI+.22){const ein=1-Math.pow(1-Math.min(1,t/.15),3),kout=t>CI?(t-CI)/.22:0;const ox=-W*.7*(1-ein)-W*.8*kout*kout;
   const top=H*.1,bot=H*.97,tipX=W*.62,tipY=H*.58;if(p.t!==(GM.meT||0)){m.translate(W,0);m.scale(-1,1)}m.translate(Math.round(ox),0);
@@ -2643,7 +2817,7 @@ dragScroll($('#cOpts'),'y');/* opzioni del creatore: scorrono, così Salva resta
 /* ============ SCHERMATE ============ */
 let screen='title';function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));screen=id;const inGame=id==='game';hud.hidden=!inGame;ctr.hidden=!inGame;if(id==='menu'){menuInfo();misBadge();if(typeof FR!=='undefined'&&FR)frSetStatus('menu')}refreshWallets();requestAnimationFrame(refreshCanvases)}
 function menuInfo(){const P=S.prof,lg=league(P.rating),me=myChar();$('#pname').textContent=me&&me.n?me.n:'Giocatore';$('#rec').textContent=`${P.rating} · ${P.w} V / ${P.m-P.w} S`;
- const b=$('#lgBadge');b.textContent=lg[1];b.style.background=lg[2];$('#rkTag').textContent=lg[1]+' · '+P.rating;$('#rkSub').textContent=S.me?'Contro giocatori veri':'Crea prima il tuo giocatore';
+ const b=$('#lgBadge'),ri=rankInfo(P.rating);b.innerHTML=rankImg(P.rating,32,'sm')+'<span>'+ri.label+'</span>';b.style.background='';b.style.setProperty('--rc',lg[2]);$('#rkTag').textContent=ri.label+' · '+P.rating;$('#rkSub').textContent=S.me?'Contro giocatori veri':'Crea prima il tuo giocatore';
  $('#psTag').textContent=S.pass.prem?'':('Lv '+passLv());$('#meBtn').textContent=S.me?'Personalizza':'Crea';acctChip();if(typeof lobbyRefresh==='function')lobbyRefresh()}
 /* account: ospite o collegato con Google/Apple */
 function acctChip(){const c=$('#acctChip');if(!c)return;const u=typeof ON!=='undefined'&&ON.user,real=u&&!u.is_anonymous;c.classList.toggle('on',!!real);
@@ -2744,10 +2918,12 @@ function toMenu(){netQuit();hideVS();$('#trBar').hidden=true;GM.paused=false;cgG
 function passLv(){return Math.min(PASS.length,1+Math.floor(S.pass.xp/PASSXP))}
 function endMatch(){if(GM.net&&GM.net.spec){const [A,B]=GM.teams;toast('Finita '+A.score+' - '+B.score);setTimeout(()=>specEnd('Partita finita: '+A.score+' - '+B.score),2500);return}GM.lastRec=GM.rec;const A=GM.teams[GM.meT||0],B=GM.teams[1-(GM.meT||0)],win=A.score>B.score;cgGame(false);if(win)cgHappy();const _w=win,ms=GM.ms;const mult=[.8,1,1.4][GM.diff];const coins=Math.round(((win?100:30)+A.score*5)*mult);S.coins+=coins;win?S.st.w++:S.st.l++;
  const P=S.prof;P.m++;if(win)P.w++;P.pts+=ms.pts;P.aces+=ms.aces;P.spk+=ms.spk;P.sup+=ms.sup;const lvBefore=passLv();const xp=(win?150:70)+ms.pts*5;S.pass.xp+=xp;
- let rk='';const oppR=GM.net&&GM.net.oppR,mate=GM.net&&GM.net.mate;if(GM.ranked){const d=oppR?eloDelta(P.rating,oppR,win,A.score-B.score):win?25+Math.max(0,A.score-B.score-2)*2:-18;P.rating=Math.max(0,P.rating+d);rk=` · Ranked ${d>0?'+':''}${d} (${P.rating} ${league(P.rating)[1]})`}
+ let rk='',rkHTML='';const oppR=GM.net&&GM.net.oppR,mate=GM.net&&GM.net.mate;if(GM.ranked){const d=oppR?eloDelta(P.rating,oppR,win,A.score-B.score):win?25+Math.max(0,A.score-B.score-2)*2:-18;const k0=rankKey(P.rating),r0=rankInfo(P.rating);P.rating=Math.max(0,P.rating+d);const k1=rankKey(P.rating),r1=rankInfo(P.rating);
+  /* v2.4: scheda del rank con l'ELO guadagnato o perso, e promozione/retrocessione */
+  const ch=k1>k0?`<div class="rkchg up">${r1.i>r0.i?'NUOVO RANK':'PROMOSSO'}: ${r1.label}</div>`:k1<k0?`<div class="rkchg dn">Retrocesso: ${r1.label}</div>`:'';rkHTML=ch+rankCard(P.rating,{size:48,delta:d,title:'Ranked',cls:'end'+(k1>k0?' promo':'')});if(k1>k0)setTimeout(()=>SFX.coin(),700)}
  const ev={win,online:!!GM.net,duo:!!(GM.net&&GM.net.human&&GM.net.human.filter(Boolean).length>2),oppR,mate,ranked:GM.ranked,n:GM.n,cls:GM.ctrl.ch.cls,me:A.score,oppPts:B.score,pts:ms.pts,aces:ms.aces,spk:ms.spk,sup:ms.sup,perf:ms.perf,blk:ms.blk,dive:ms.dive,seed:GM.seed};const chestTxt=typeof chestAfterMatch==='function'?chestAfterMatch(win,!!GM.net||GM.ranked):'';const mdone=misProgress(ev);save();submitMatch(ev);
  renderEndStage();$('#endTitle').textContent=win?'Vittoria':'Sconfitta';$('#endTitle').style.color=win?'#ffd400':'#ff3d5a';$('#endScore').textContent=A.score+' - '+B.score;
- $('#endReward').innerHTML=`${COIN}+${coins} · +${xp} XP pass${rk}${chestTxt}${passLv()>lvBefore?' · Pass livello '+passLv()+'!':''}${mdone.length?'<br>Missione completata: '+mdone.join(', '):''}`;$('#againBtn').textContent=GM.net?'Altra online':GM.ranked?'Altra Ranked':'Rivincita';$('#teamBtn').hidden=true;GM.endNet=!!GM.net;setTimeout(()=>{$('#endOv').classList.add('on');SFX.coin()},300)}
+ $('#endReward').innerHTML=`${rkHTML}<span class="rwdl">${COIN}+${coins} · +${xp} XP pass${rk}${chestTxt}${passLv()>lvBefore?' · Pass livello '+passLv()+'!':''}${mdone.length?'<br>Missione completata: '+mdone.join(', '):''}</span>`;$('#againBtn').textContent=GM.net?'Altra online':GM.ranked?'Altra Ranked':'Rivincita';$('#teamBtn').hidden=true;GM.endNet=!!GM.net;setTimeout(()=>{$('#endOv').classList.add('on');SFX.coin()},300)}
 const endAgain=()=>{cgMidgame(()=>{SFX.click();if(GM.endNet){GM.endNet=false;$('#endOv').classList.remove('on');openOnline();return}if(lastStart&&lastStart[5])startRanked();else if(lastStart)beginMatch(...lastStart)})};const endMenu=()=>{cgMidgame(()=>{SFX.click();toMenu()})};
 /* tocco affidabile: parte al rilascio del dito anche se il telefono non manda il click (bordo basso iPhone), mai due volte */
 function tapBtn(el,fn){const go=()=>{const n=performance.now();if(n-(el._tt||0)<700)return;el._tt=n;try{fn()}catch(e){console.error(e);el._tt=0}};
@@ -2787,9 +2963,8 @@ function optPreview(k,v){const m=Object.assign({},CR,{[k]:v});if(k==='acc'&&v!==
 function openProfile(){const P=S.prof,lg=league(P.rating);const me=myChar();
  $('#pCard').innerHTML=me?cardHTML(me,me.skins[0],{rating:P.rating,sub:CLS[me.cls].n}):`<button class="add" style="height:80%" id="pCreate">+ Crea il tuo giocatore</button>`;
  if(!me)$('#pCreate').onclick=()=>openCreate();
- const nx=LEAGUES.find(l=>l[0]>P.rating),pv=lg[0];const pct=nx?Math.round((P.rating-pv)/(nx[0]-pv)*100):100;
- const k=(v,l)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
- $('#pKpis').innerHTML=`<div class="lgbar"><b style="color:${lg[2]}">${lg[1]} · ${P.rating}</b><i><u style="width:${pct}%"></u></i><span style="font-size:12px;color:var(--mut)">${nx?'prossima: '+nx[1]+' '+nx[0]:'massimo'}</span></div>`+k(P.m,'Partite')+k(P.w,'Vittorie')+k(P.m?Math.round(P.w/P.m*100)+'%':'–','% vittorie')+k(P.pts,'Punti fatti')+k(P.aces,'Ace')+k(P.spk,'Schiacciate vincenti')+k(P.sup,'Super usate')+k(passLv(),'Livello pass')+`<div class="lgbar"><span style="font-size:12px;color:var(--mut)">La valutazione cambia solo in Ranked: +25 se vinci (bonus se stravinci), −18 se perdi.</span><button class="btn sm" id="pEdit">${me?'Modifica':'Crea'} giocatore</button></div><div id="pOnline" style="grid-column:1/-1"></div>`;renderOnline();
+  const k=(v,l)=>`<div class="kpi"><b>${v}</b><span>${l}</span></div>`;
+ $('#pKpis').innerHTML=`<div class="lgbar rkwrap">${rankCard(P.rating,{title:'Il tuo rank'})}${rankLadder(P.rating)}</div>`+k(P.m,'Partite')+k(P.w,'Vittorie')+k(P.m?Math.round(P.w/P.m*100)+'%':'–','% vittorie')+k(P.pts,'Punti fatti')+k(P.aces,'Ace')+k(P.spk,'Schiacciate vincenti')+k(P.sup,'Super usate')+k(passLv(),'Livello pass')+`<div class="lgbar"><span style="font-size:12px;color:var(--mut)">L'ELO cambia in Ranked e online: sale se vinci, scende se perdi. Battere chi ha più ELO di te vale di più. Ogni 50 punti cambi divisione.</span><button class="btn sm" id="pEdit">${me?'Modifica':'Crea'} giocatore</button></div><div id="pOnline" style="grid-column:1/-1"></div>`;renderOnline();
  $('#pEdit').onclick=()=>{SFX.click();openCreate()};show('profile')}
 
 /* ===== 25-ui-pass.js ===== */
@@ -2967,11 +3142,11 @@ function renderOnline(){const el=$('#pOnline');if(!el)return;const esc=s=>String
 $$('#boardTabs button').forEach(b=>b.onclick=()=>{SFX.click();openBoard(b.dataset.t)});
 async function openBoard(tab){if(typeof tab==='string')BTAB=tab;$$('#boardTabs button').forEach(b=>b.classList.toggle('on',b.dataset.t===BTAB));const el=$('#boardBody');el.innerHTML='<p class="bmsg">Carico la classifica…</p>';show('board');
  if(BTAB==='team'){const rows=ON.sb?await teamList():null;if(!rows){el.innerHTML='<p class="bmsg">'+(TEAM.err||'Classifica non disponibile offline.')+'</p>';return}if(!rows.length){el.innerHTML='<p class="bmsg">Ancora nessun team: creane uno dalla scheda Team.</p>';return}
-  const mt=TEAM.mine&&TEAM.mine.id;el.innerHTML=rows.map(r=>`<div class="brow tb${r.id===mt?' me':''}"><b>${r.pos}</b><span class="bn">${crestSVG(r.crest,22)} ${tEsc(r.name)} <span class="ttag">[${tEsc(r.tag)}]</span></span><span class="bl">${r.members}/10</span><span class="br">${r.rating}</span><small>${r.wins}/${r.matches} V</small></div>`).join('');return}
+  const mt=TEAM.mine&&TEAM.mine.id;el.innerHTML=rows.map(r=>`<div class="brow tb${r.id===mt?' me':''}"><b>${r.pos}</b><span class="bn">${crestSVG(r.crest,22)} ${tEsc(r.name)} <span class="ttag">[${tEsc(r.tag)}]</span></span><span class="bl">${rankImg(r.rating,24,'sm')} ${r.members}/10</span><span class="br">${r.rating}</span><small>${r.wins}/${r.matches} V</small></div>`).join('');return}
  const rows=await fetchBoard();
  if(!rows){el.innerHTML='<p class="bmsg">Classifica non disponibile offline.</p>';return}
  if(!rows.length){el.innerHTML='<p class="bmsg">Ancora nessuno in classifica: servono almeno 3 partite.</p>';return}
- const me=ON.prof&&ON.prof.nickname;el.innerHTML=rows.map(r=>{const lg=league(r.rating);const tx=document.createElement('span');tx.textContent=r.nickname;return `<div class="brow${r.nickname===me?' me':''}"><b>${r.pos}</b><span class="bn">${r.tag?'<span class="ttag">['+tEsc(r.tag)+']</span> ':''}${tx.innerHTML}</span><span class="bl" style="color:${lg[2]}">${lg[1]}</span><span class="br">${r.rating}</span><small>${r.wins}/${r.matches} V</small></div>`}).join('')}
+ const me=ON.prof&&ON.prof.nickname;el.innerHTML=rows.map(r=>{const lg=league(r.rating);const tx=document.createElement('span');tx.textContent=r.nickname;return `<div class="brow${r.nickname===me?' me':''}"><b>${r.pos}</b><span class="bn">${r.tag?'<span class="ttag">['+tEsc(r.tag)+']</span> ':''}${tx.innerHTML}</span><span class="bl" style="color:${lg[2]}">${rankImg(r.rating,24,'sm')} ${rankInfo(r.rating).label}</span><span class="br">${r.rating}</span><small>${r.wins}/${r.matches} V</small></div>`}).join('')}
 /* carico la libreria Supabase dalla CDN (versione fissata) e mi collego */
 (function(){const sc=document.createElement('script');sc.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.119.0/dist/umd/supabase.js';sc.async=true;sc.onload=()=>onlineInit();sc.onerror=()=>onSet('off','libreria non raggiungibile');document.head.appendChild(sc)})();
 dragScroll($('#boardBody'),'y');
@@ -2995,7 +3170,7 @@ async function logout(){if(!ON.sb)return;await ON.sb.auth.signOut();ON.user=null
    si aspetta. Ogni 2 secondi si confronta un hash dello stato per scoprire subito eventuali desync.
    Chi esce durante la partita viene sostituito dalla CPU in un passo concordato da tutti.
    Prima della partita c'è la lobby, gestita dall'host. Trasporto: Supabase Realtime (broadcast). */
-const NETV=9,NETD=10,NETB=4,NET_TIMEOUT=7000,DROP_MS=5000,HIST_KEEP=900,HASH_EVERY=240;
+const NETV=10,NETD=10,NETB=4,NET_TIMEOUT=7000,DROP_MS=5000,HIST_KEEP=900,HASH_EVERY=240;
 var NET={st:'idle'};
 const myNetId=(()=>{try{let v=sessionStorage.getItem('sd_nid');if(!v){v=Math.random().toString(36).slice(2,10);sessionStorage.setItem('sd_nid',v)}return v}catch(e){return Math.random().toString(36).slice(2,10)}})();
 const slotTeam=s=>s>>1,slotP=s=>GM.teams[s>>1].p[s&1];
@@ -3189,7 +3364,7 @@ async function quickR(){mmShow('2v2');try{netReset();NET.st='mm';onlineMsg('Cerc
 function renderLobby(){const el=$('#lobby');if(!el)return;const on=inLobbyView();el.hidden=!on;const mn=$('#onMain');if(mn)mn.hidden=on;if(!on)return;if(ONTAB!=='2v2')onTab('2v2');
  const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');const me=NET.slots.findIndex(c=>c&&c.id===myNetId);
  const cell=s=>{const c=NET.slots[s];if(!c)return`<button class="lslot empty" data-mv="${s}"><b>CPU</b><small>${me>=0&&slotTeam(me)!==slotTeam(s)||me>=0?'Tocca per spostarti qui':'Posto libero'}</small></button>`;
-  return`<div class="lslot${c.id===myNetId?' me':''}">${c.crest?crestSVG(c.crest,22):''}<span><b>${esc(c.nick)}</b><small>${c.tag?'['+esc(c.tag)+'] ':''}${c.rating} · ${league(c.rating)[1]}</small></span></div>`};
+  return`<div class="lslot${c.id===myNetId?' me':''}">${c.crest?crestSVG(c.crest,22):''}<span><b>${esc(c.nick)}</b><small>${c.tag?'['+esc(c.tag)+'] ':''}${rankImg(c.rating,16,'xs')} ${c.rating} · ${rankInfo(c.rating).label}</small></span></div>`};
  const n=humansIn(NET.slots);
  el.innerHTML=`<div class="lteams"><div class="lteam t0"><h3>Squadra blu</h3>${cell(0)}${cell(1)}</div><span class="vs">VS</span><div class="lteam t1"><h3>Squadra rossa</h3>${cell(2)}${cell(3)}</div></div>
   <p class="lmsg">${NET.code?'Codice lobby <b>'+NET.code+'</b> · ':''}${n}/4 giocatori · ${NET.host?(teamsOk()?(n===4&&!NET.quick?'lobby piena: puoi iniziare':NET.quick?'si parte da sola quando siete in 4':'puoi iniziare: i posti vuoti li prende la CPU'):'serve almeno un giocatore per squadra'):'l\'host fa partire la partita'}</p>
@@ -3345,7 +3520,7 @@ const TSTEPS=[
  {k:'pass',t:'Arriva la battuta: vai sull\'anello del tuo colore e premi il tasto quando la palla scende. È il bagher.',pc:'Arriva la battuta: vai sull\'anello del tuo colore e premi SPAZIO quando la palla scende. È il bagher.'},
  {k:'spike',t:'Dopo il bagher il compagno alza per te: premi per saltare, la schiacciata parte da sola quando arrivi alla palla.',pc:'Dopo il bagher il compagno alza per te: premi SPAZIO per saltare, la schiacciata parte da sola quando arrivi alla palla.'},
  {k:'aim',t:'Mira: tieni premuto il tasto e trascina verso un angolo del campo, poi lascia quando sei in aria. La croce rossa è dove va la palla.',pc:'Mira: tieni premuto SPAZIO e intanto premi una direzione (W A S D) verso un angolo del campo, poi lascia SPAZIO quando sei in aria. La croce rossa è dove va la palla.'},
- {k:'set',t:'Ora la battuta va al compagno: quando ti passa la palla premi per l\'alzata.',pc:'Ora la battuta va al compagno: quando ti passa la palla premi SPAZIO per l\'alzata.'},
+ {k:'set',t:'Ora la battuta va al compagno: quando ti passa la palla premi per l\'alzata. Trascina il tasto su o giù per scegliere il lato.',pc:'Ora la battuta va al compagno: quando ti passa la palla premi SPAZIO per l\'alzata. Con SPAZIO + W o S scegli il lato.'},
  {k:'block',t:'Muro: quando l\'avversario salta per schiacciare, corri sotto rete e premi.',pc:'Muro: quando l\'avversario salta per schiacciare, corri sotto rete e premi SPAZIO.'},
  {k:'dive',t:'Tuffo: la palla arriva lontana. Non correre: premi quando scende e ti tuffi.',pc:'Tuffo: la palla arriva lontana. Non correre: premi SPAZIO quando scende e ti tuffi.'},
  {k:'super',t:'Super: il cerchio SUPER è pieno e il tuo giocatore brilla. Usa il tasto SUPER (accanto al mirino) per schiacciare: tocca o trascina per mirare (da PC: E, poi schiaccia).',pc:'Super: il tasto E si è illuminato. Premi E per caricare la super, poi SPAZIO per schiacciare (tieni una direzione per mirare).'},
@@ -3392,24 +3567,64 @@ function openTrain(){$('#trPick').classList.add('on')}
 
 /* ===== 34-teams.js ===== */
 /* ============ TEAM ============
-   Team fino a 10 giocatori, con nome, sigla (2-4 caratteri) e stemma disegnato in pixel art.
+   Team fino a 10 giocatori, con nome, sigla (2-4 caratteri) e stemma in pixel art 24x24 (v2.4: modelli, disegno libero e import).
    Il rating del team lo calcola il server: ogni partita valida di un membro sposta il team di un terzo
    dei punti ELO del giocatore (il doppio se in 2v2 il compagno era dello stesso team).
    Tabelle e funzioni: supabase/002_team_elo_2v2.sql */
 var TEAM={mine:null,members:[],list:null,err:''};
-/* ---------- stemma ---------- */
-const CREST_SHAPES=['Scudo','Tondo','Bandiera','Rombo'];
-const CREST_PATS=['Pieno','Metà','Fascia','Freccia','Quarti'];
-const CREST_ICONS=['Pallone','Stella','Onda','Fiamma','Corona','Fulmine'];
+/* ---------- stemma (v2.4) ----------
+   Stemma in pixel art 24x24 con 15 colori (prima era un disegno 16x16 a forme fisse).
+   Si parte da un Modello (forma, disegno, simbolo, due colori), poi si può ritoccare pixel per pixel in Disegna
+   oppure caricare un'immagine in Importa (viene ridotta a 24x24 con i colori della tavolozza).
+   Sul server viaggia compresso: {v:2,d:"..."} = 576 pixel da 4 bit in base64 (384 caratteri, entra nei 600 byte
+   che la tabella teams accetta, quindi non serve cambiare il database). Gli stemmi vecchi restano validi. */
+const CR_N=24;
+const CR_PAL=[null,'#1b1f2b','#ffffff','#e63b2e','#ff8a1f','#ffd400','#3ddc84','#19c3ff','#2a5bff','#b25cff','#ff5fa2','#8b5a2b','#0f7a3d','#7d8597','#c9a46a','#0b2a6f'];
+const CREST_SHAPES=['Scudo','Tondo','Bandiera','Rombo','Esagono','Ottagono'];
+const CREST_PATS=['Pieno','Metà','Fascia','Freccia','Quarti','Strisce','Diagonale','Bordo','Cerchio'];
+const CREST_ICONS=['Pallone','Stella','Onda','Fiamma','Corona','Fulmine','Sole','Cuore','Nessuno'];
+/* colori degli stemmi vecchi (v1.x): servono solo per leggerli */
 const CREST_COLS=['#e63b2e','#ff8a1f','#ffd400','#3ddc84','#19c3ff','#2a5bff','#b25cff','#ff5fa2','#ffffff','#1b1f2b'];
-const CREST_DEF={s:0,c1:'#2a5bff',c2:'#ffd400',p:1,i:0};
-const CREST_PATH=['M2 1h12v7l-1 3-2 2-3 2-3-2-2-2-1-3z','M5 1h6l2 1 1 2 1 2v4l-1 2-1 2-2 1H5l-2-1-1-2-1-2V6l1-2 1-2z','M2 1h12v13l-6-3-6 3z','M8 0l7 8-7 8-7-8z'];
-const CREST_PAT=['','<path d="M8 0h8v16H8z"/>','<path d="M0 6h16v4H0z"/>','<path d="M0 5l8 5 8-5v4l-8 5-8-5z"/>','<path d="M8 0h8v8H8zM0 8h8v8H0z"/>'];
-const CREST_ICON=['M6 4h4v1h1v1h1v4h-1v1h-1v1H6v-1H5v-1H4V6h1V5h1zM7 6v1H6v2h1v1h2V9h1V7H9V6z','M7 3h2v3h3v2h-2v1l1 3H9L8 11l-1 1H5l1-3V8H4V6h3z','M3 7h2v1h2V7h2v1h2V7h2v2h-2v1H9V9H7v1H5V9H3zM3 10h2v1h2v-1h2v1h2v-1h2v2h-2v1H9v-1H7v1H5v-1H3z','M8 2h1v2h1v2h1v2h1v4h-1v1h-1v1H6v-1H5v-1H4V9h1V7h1V5h1V3h1zM7 10v1h2v-1h1V9H9V8H8v1H7z','M4 5h1v2h1V5h1v2h2V5h1v2h1V5h1v6H4z','M8 3h3l-2 4h2l-5 6 1-4H5z'];
+const CREST_DEF={s:0,c1:8,c2:5,p:1,i:0};
+const crMask=[(X,Y)=>X>=2.5&&X<=21.5&&Y>=1.5&&Y<=22.6&&(Y<=11||Math.abs(X-12)<=9.6*(1-Math.pow((Y-11)/11.6,1.7))),
+ (X,Y)=>Math.hypot(X-12,Y-12)<=10.6,(X,Y)=>X>=2.5&&X<=21.5&&Y>=1.5&&Y<=22.5&&!(Y>16&&Math.abs(X-12)<(Y-16)*1.25),
+ (X,Y)=>Math.abs(X-12)+Math.abs(Y-12)<=11.3,(X,Y)=>Math.abs(Y-12)<=9.6&&Math.abs(X-12)+Math.abs(Y-12)*.58<=11.2,
+ (X,Y)=>Math.abs(X-12)<=10.5&&Math.abs(Y-12)<=10.5&&Math.abs(X-12)+Math.abs(Y-12)<=15];
+const crPat=[()=>false,(X)=>X>12,(X,Y)=>Y>9&&Y<15,(X,Y)=>Y>6.5+Math.abs(X-12)*.65&&Y<11.5+Math.abs(X-12)*.65,(X,Y)=>(X>12)!==(Y>12),(X)=>Math.floor((X-.5)/3)%2===1,(X,Y)=>X>Y,null,(X,Y)=>Math.hypot(X-12,Y-12)<=5.6];
+const CR_ICON={
+ Stella:['.....##.....','.....##.....','....####....','############','.##########.','..########..','...######...','..########..','..###..###..','.###....###.','.##......##.'],
+ Onda:['...####.....','..##..##....','.##....##...','.#..##..##..','...####..###','..##..##..##','.##....###..','##.......###','............','############','############'],
+ Fiamma:['.....#......','.....##.....','....###..#..','....####.#..','...#####.##.','..#########.','..####.####.','.####...###.','.###.....##.','.###.....##.','..###...##..','...######...'],
+ Corona:['#....##....#','##..####..##','###.####.###','############','############','#.##.##.##.#','############','############'],
+ Fulmine:['.......####.','......####..','.....####...','....####....','...########.','..########..','......###...','.....###....','....###.....','...##.......','..##........','.#..........'],
+ Cuore:['.###....###.','#####..#####','############','############','############','.##########.','..########..','...######...','....####....','.....##.....']};
+function crIconMap(name){if(name==='Pallone')return['....####....','..#####o##..','.######o###.','.#####o####.','######o#####','######o#####','####oo#oo###','##oo#####oo#','.o########o.','.##########.','..########..','....####....'];
+ if(name==='Sole'){const m=[];for(let y=0;y<12;y++){let r='';for(let x=0;x<12;x++){const X=x+.5-6,Y=y+.5-6,d=Math.hypot(X,Y),a=Math.atan2(Y,X);r+=d<=3.3||(d>4.2&&d<=5.9&&Math.abs(Math.sin(a*4))<.38)?'#':'.'}m.push(r)}return m}
+ return CR_ICON[name]||null}
+/* da Modello a pixel */
+function crestPreset(pre){const px=new Uint8Array(CR_N*CR_N),mk=crMask[clamp(pre.s|0,0,crMask.length-1)],c1=clamp(pre.c1|0,1,15),c2=clamp(pre.c2|0,1,15),pi=clamp(pre.p|0,0,crPat.length-1);
+ const inM=(x,y)=>x>=0&&y>=0&&x<CR_N&&y<CR_N&&mk(x+.5,y+.5);
+ for(let y=0;y<CR_N;y++)for(let x=0;x<CR_N;x++){if(!inM(x,y))continue;let c=c1;
+  if(pi===7){let edge=false;for(let dy=-2;dy<=2&&!edge;dy++)for(let dx=-2;dx<=2;dx++)if(Math.abs(dx)+Math.abs(dy)<=2&&!inM(x+dx,y+dy)){edge=true;break}if(edge)c=c2}else if(crPat[pi](x+.5,y+.5))c=c2;px[y*CR_N+x]=c}
+ /* contorno scuro */
+ const out=px.slice(),ol=c1===1?13:1;for(let y=0;y<CR_N;y++)for(let x=0;x<CR_N;x++)if(inM(x,y)&&[[1,0],[-1,0],[0,1],[0,-1]].some(([dx,dy])=>!inM(x+dx,y+dy)))out[y*CR_N+x]=ol;
+ /* simbolo al centro, con ombra */
+ const ic=crIconMap(CREST_ICONS[clamp(pre.i|0,0,CREST_ICONS.length-1)]);
+ if(ic){const h=ic.length,w=ic[0].length,ox=Math.round((CR_N-w)/2),oy=Math.round((CR_N-h)/2)+(pre.s===0?-1:0),bg=out[12*CR_N+12],light=bg===2||bg===5||bg===14||bg===6||bg===7;const ink=light?1:2;
+  if(!light)for(let y=0;y<h;y++)for(let x=0;x<w;x++)if(ic[y][x]!=='.'){const X=ox+x+1,Y=oy+y+1;if(inM(X,Y)&&!(ic[y+1]&&ic[y+1][x+1]&&ic[y+1][x+1]!=='.'))out[Y*CR_N+X]=1}
+  for(let y=0;y<h;y++)for(let x=0;x<w;x++){const ch=ic[y][x];if(ch==='.')continue;const X=ox+x,Y=oy+y;if(X<0||Y<0||X>=CR_N||Y>=CR_N)continue;out[Y*CR_N+X]=ch==='o'?(ink===2?1:2):ink}}
+ return out}
+/* compressione: 2 pixel per byte, poi base64 */
+function crestPack(px){let s='';for(let i=0;i<px.length;i+=2)s+=String.fromCharCode((px[i]&15)<<4|(px[i+1]&15));return{v:2,d:btoa(s)}}
+function crestUnpack(d){if(typeof d!=='string'||d.length!==384||!/^[A-Za-z0-9+/]+$/.test(d))return null;let s;try{s=atob(d)}catch(e){return null}if(s.length!==288)return null;const px=new Uint8Array(576);for(let i=0;i<288;i++){const b=s.charCodeAt(i);px[i*2]=b>>4;px[i*2+1]=b&15}return px}
+function crestLegacy(c){const col=v=>{const k=CREST_COLS.indexOf(v);return k<0?null:[3,4,5,6,7,8,9,10,2,1][k]};return{s:clamp(c.s|0,0,3),c1:col(c.c1)||8,c2:col(c.c2)||5,p:clamp(c.p|0,0,4),i:clamp(c.i|0,0,5)}}
+function crestOk(c){c=c&&typeof c==='object'?c:{};if(c.v===2&&crestUnpack(c.d))return{v:2,d:c.d};return crestPack(crestPreset(crestLegacy(c)))}
+function crestPixels(c){return crestUnpack(crestOk(c).d)}
+const CR_URL={};
+function crestURL(px){const key=crestPack(px).d;if(CR_URL[key])return CR_URL[key];let u='';try{const cv=document.createElement('canvas');cv.width=cv.height=CR_N;const g=cv.getContext('2d');for(let i=0;i<px.length;i++)if(px[i]){g.fillStyle=CR_PAL[px[i]];g.fillRect(i%CR_N,(i/CR_N)|0,1,1)}u=cv.toDataURL()}catch(e){}return CR_URL[key]=u}
+/* stesso nome di prima: restituisce l'immagine dello stemma (img nitida, non più svg) */
+function crestSVG(c,size=32){return`<img class="crest" src="${crestURL(crestPixels(c))}" width="${size}" height="${size}" alt="">`}
 let _crestN=0;
-function crestOk(c){c=c&&typeof c==='object'?c:{};const col=v=>CREST_COLS.includes(v)?v:null;return{s:clamp(c.s|0,0,3),c1:col(c.c1)||CREST_DEF.c1,c2:col(c.c2)||CREST_DEF.c2,p:clamp(c.p|0,0,4),i:clamp(c.i|0,0,5)}}
-function crestSVG(c,size=32){c=crestOk(c);const id='cr'+(++_crestN),sh=CREST_PATH[c.s],ink=c.c1==='#ffffff'&&c.c2==='#ffffff'?'#1b1f2b':(c.p===0?(c.c1==='#ffffff'||c.c1==='#ffd400'?'#1b1f2b':'#ffffff'):'#ffffff');
- return`<svg class="crest" width="${size}" height="${size}" viewBox="-1 -1 18 18" shape-rendering="crispEdges"><defs><clipPath id="${id}"><path d="${sh}"/></clipPath></defs><path d="${sh}" fill="#000" stroke="#000" stroke-width="2" stroke-linejoin="miter"/><g clip-path="url(#${id})"><path d="M0 0h16v16H0z" fill="${c.c1}"/><g fill="${c.c2}">${CREST_PAT[c.p]}</g></g><path d="${CREST_ICON[c.i]}" fill="#000" transform="translate(.6 .6)" opacity=".55"/><path d="${CREST_ICON[c.i]}" fill="${ink}"/></svg>`}
 const tEsc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 /* ---------- dati dal server ---------- */
 function teamErr(e){const m=String((e&&e.message)||e||''),c=e&&e.code;if(c==='PGRST202'||c==='42883'||c==='42P01'||/does not exist|Could not find/i.test(m))return'I team non sono ancora attivi sul server: va applicato l\'aggiornamento del database.';
@@ -3423,32 +3638,70 @@ async function teamRpc(fn,args){if(!ON.sb||!ON.user){toast('Sei offline');return
 /* ---------- schermata ---------- */
 let TCR=null,TSEARCH='',TEDIT=false;
 function openTeam(){show('team');TEDIT=false;renderTeam();if(ON.state==='on'){teamRefresh().then(()=>{if(!TEAM.mine)teamList().then(()=>renderTeam())})}}
-function crestEditor(){const c=TCR;const chip=(k,arr)=>arr.map((n,i)=>`<button class="chipT${c[k]===i?' on':''}" data-ck="${k}" data-cv="${i}">${n}</button>`).join('');
- const sw=k=>CREST_COLS.map(v=>`<button class="tsw${c[k]===v?' on':''}" data-ck="${k}" data-cc="${v}" style="background:${v}" aria-label="colore"></button>`).join('');
- return`<div class="cred"><div class="credPrev">${crestSVG(c,84)}</div><div class="credOpts">
-  <div class="cgrp"><span>Forma</span><div class="copt2">${chip('s',CREST_SHAPES)}</div></div>
+/* ---------- editor dello stemma (v2.4): Modello · Disegna · Importa ---------- */
+function crestState(c,fresh){const pre=fresh?{s:Math.floor(Math.random()*CREST_SHAPES.length),c1:[3,4,6,7,8,9,10,12,15][Math.floor(Math.random()*9)],c2:5,p:Math.floor(Math.random()*5),i:Math.floor(Math.random()*8)}:Object.assign({},CREST_DEF);
+ return{px:fresh?crestPreset(pre):crestPixels(c),pre,tab:'m',col:2,tool:'pen',mir:false,undo:[]}}
+function crestEditor(){const c=TCR,P=c.pre;const chip=(k,arr)=>arr.map((n,i)=>`<button class="chipT${P[k]===i?' on':''}" data-pk="${k}" data-pv="${i}">${n}</button>`).join('');
+ const sw=(k,cur)=>CR_PAL.map((v,i)=>i===0&&k!=='draw'?'':`<button class="tsw${cur===i?' on':''}${i===0?' clear':''}" data-${k==='draw'?'dc':'pk="'+k+'" data-pc'}="${i}" style="background:${v||'transparent'}" aria-label="colore"></button>`).join('');
+ const tabs=`<div class="crTabs">${[['m','Modello'],['d','Disegna'],['i','Importa']].map(([k,n])=>`<button class="${c.tab===k?'on':''}" data-ctab="${k}">${n}</button>`).join('')}</div>`;
+ let pane='';
+ if(c.tab==='m')pane=`<div class="cgrp"><span>Forma</span><div class="copt2">${chip('s',CREST_SHAPES)}</div></div>
   <div class="cgrp"><span>Disegno</span><div class="copt2">${chip('p',CREST_PATS)}</div></div>
   <div class="cgrp"><span>Simbolo</span><div class="copt2">${chip('i',CREST_ICONS)}</div></div>
-  <div class="cgrp"><span>Colore 1</span><div class="copt2">${sw('c1')}</div></div>
-  <div class="cgrp"><span>Colore 2</span><div class="copt2">${sw('c2')}</div></div></div></div>`}
-function bindCrest(root){root.querySelectorAll('[data-ck]').forEach(b=>b.onclick=()=>{SFX.click();const k=b.dataset.ck;TCR[k]=b.dataset.cc||+b.dataset.cv;const ed=root.querySelector('.cred');ed.outerHTML=crestEditor();bindCrest(root)})}
+  <div class="cgrp"><span>Colore 1</span><div class="copt2">${sw('c1',P.c1)}</div></div>
+  <div class="cgrp"><span>Colore 2</span><div class="copt2">${sw('c2',P.c2)}</div></div><p class="tnote">Scegliendo un modello il disegno riparte da capo. Poi puoi ritoccarlo in Disegna.</p>`;
+ else if(c.tab==='d')pane=`<div class="crDraw"><canvas class="crCanvas" width="${CR_N}" height="${CR_N}"></canvas><div class="crTools">
+   <div class="copt2">${[['pen','Matita'],['fill','Secchiello'],['pick','Contagocce']].map(([k,n])=>`<button class="chipT${c.tool===k?' on':''}" data-tool="${k}">${n}</button>`).join('')}<button class="chipT${c.mir?' on':''}" data-mir="1">Specchio</button></div>
+   <div class="copt2 crPal">${sw('draw',c.col)}</div>
+   <div class="copt2"><button class="chipT" data-undo="1">Torna indietro</button><button class="chipT" data-wipe="1">Pulisci</button></div>
+   <p class="tnote">Il primo quadratino è la gomma (trasparente). Specchio disegna uguale a destra e a sinistra.</p></div></div>`;
+ else pane=`<div class="crImp"><label class="btn sm">Scegli un'immagine<input type="file" accept="image/*" id="crFile" hidden></label>
+  <p class="tnote">L'immagine viene ridotta a 24×24 pixel e convertita nei 15 colori degli stemmi. Le parti trasparenti restano trasparenti. Funziona meglio con loghi semplici e colori pieni.</p></div>`;
+ return`<div class="cred"><div class="credPrev"><img class="crest crPrev" src="${crestURL(c.px)}" width="96" height="96" alt=""></div><div class="credOpts">${tabs}${pane}</div></div>`}
+function crestRedraw(root){const cv=root.querySelector('.crCanvas');if(cv){const g=cv.getContext('2d');g.clearRect(0,0,CR_N,CR_N);for(let i=0;i<TCR.px.length;i++)if(TCR.px[i]){g.fillStyle=CR_PAL[TCR.px[i]];g.fillRect(i%CR_N,(i/CR_N)|0,1,1)}}const pv=root.querySelector('.crPrev');if(pv)pv.src=crestURL(TCR.px)}
+function crestPush(){TCR.undo.push(TCR.px.slice());if(TCR.undo.length>30)TCR.undo.shift()}
+function crestFill(x,y,col){const px=TCR.px,t=px[y*CR_N+x];if(t===col)return;const st=[[x,y]];while(st.length){const [a,b]=st.pop();if(a<0||b<0||a>=CR_N||b>=CR_N||px[b*CR_N+a]!==t)continue;px[b*CR_N+a]=col;st.push([a+1,b],[a-1,b],[a,b+1],[a,b-1])}}
+function crestImport(file,root){if(!file)return;const fr=new FileReader();fr.onload=()=>{const im=new Image();im.onload=()=>{const cv=document.createElement('canvas');cv.width=cv.height=CR_N;const g=cv.getContext('2d');g.imageSmoothingEnabled=true;g.imageSmoothingQuality='high';
+  const k=Math.min(CR_N/im.width,CR_N/im.height),w=im.width*k,h=im.height*k;g.drawImage(im,(CR_N-w)/2,(CR_N-h)/2,w,h);const d=g.getImageData(0,0,CR_N,CR_N).data;
+  const rgb=CR_PAL.map(v=>v?[parseInt(v.slice(1,3),16),parseInt(v.slice(3,5),16),parseInt(v.slice(5,7),16)]:null);crestPush();
+  for(let i=0;i<CR_N*CR_N;i++){if(d[i*4+3]<110){TCR.px[i]=0;continue}let best=1,bd=1e9;for(let j=1;j<rgb.length;j++){const [r,gg,b]=rgb[j],dr=d[i*4]-r,dg=d[i*4+1]-gg,db=d[i*4+2]-b,dd=dr*dr*.3+dg*dg*.59+db*db*.11;if(dd<bd){bd=dd;best=j}}TCR.px[i]=best}
+  TCR.tab='d';const ed=root.querySelector('.cred');ed.outerHTML=crestEditor();bindCrest(root);toast('Immagine importata: ritoccala se vuoi')};im.onerror=()=>toast('Immagine non valida');im.src=fr.result};fr.readAsDataURL(file)}
+function bindCrest(root){const re=()=>{const ed=root.querySelector('.cred');ed.outerHTML=crestEditor();bindCrest(root)};
+ root.querySelectorAll('[data-ctab]').forEach(b=>b.onclick=()=>{SFX.click();TCR.tab=b.dataset.ctab;re()});
+ root.querySelectorAll('[data-pk]').forEach(b=>b.onclick=()=>{SFX.click();const k=b.dataset.pk;TCR.pre[k]=b.dataset.pc!=null?+b.dataset.pc:+b.dataset.pv;crestPush();TCR.px=crestPreset(TCR.pre);re()});
+ root.querySelectorAll('[data-dc]').forEach(b=>b.onclick=()=>{SFX.click();TCR.col=+b.dataset.dc;if(TCR.tool==='pick')TCR.tool='pen';re()});
+ root.querySelectorAll('[data-tool]').forEach(b=>b.onclick=()=>{SFX.click();TCR.tool=b.dataset.tool;re()});
+ const mb=root.querySelector('[data-mir]');if(mb)mb.onclick=()=>{SFX.click();TCR.mir=!TCR.mir;re()};
+ const ub=root.querySelector('[data-undo]');if(ub)ub.onclick=()=>{SFX.click();if(TCR.undo.length){TCR.px=TCR.undo.pop();crestRedraw(root)}};
+ const wb=root.querySelector('[data-wipe]');if(wb)wb.onclick=()=>{SFX.click();crestPush();TCR.px=new Uint8Array(CR_N*CR_N);crestRedraw(root)};
+ const fi=root.querySelector('#crFile');if(fi)fi.onchange=e=>crestImport(e.target.files&&e.target.files[0],root);
+ const cv=root.querySelector('.crCanvas');if(cv){crestRedraw(root);let down=false;
+  const cell=e=>{const r=cv.getBoundingClientRect();let ax=e.clientX,ay=e.clientY,L=r.left,T=r.top,W=r.width,H=r.height;
+   if(typeof ROT!=='undefined'&&ROT){[ax,ay]=toApp(e.clientX,e.clientY);if(FLIP){L=innerHeight-r.bottom;T=r.left}else{L=r.top;T=innerWidth-r.right}W=r.height;H=r.width}
+   return[clamp(Math.floor((ax-L)/W*CR_N),0,CR_N-1),clamp(Math.floor((ay-T)/H*CR_N),0,CR_N-1)]};
+  const paint=(e,first)=>{const [x,y]=cell(e),px=TCR.px;
+   if(TCR.tool==='pick'){TCR.col=px[y*CR_N+x];TCR.tool='pen';re();return}
+   if(first)crestPush();if(TCR.tool==='fill'){if(first){crestFill(x,y,TCR.col);if(TCR.mir)crestFill(CR_N-1-x,y,TCR.col)}}else{px[y*CR_N+x]=TCR.col;if(TCR.mir)px[y*CR_N+CR_N-1-x]=TCR.col}crestRedraw(root)};
+  cv.addEventListener('pointerdown',e=>{e.preventDefault();e.stopPropagation();down=true;try{cv.setPointerCapture(e.pointerId)}catch(_){}paint(e,true)});
+  cv.addEventListener('pointermove',e=>{if(down&&TCR.tool==='pen')paint(e,false)});
+  const up=()=>{down=false};cv.addEventListener('pointerup',up);cv.addEventListener('pointercancel',up)}}
 function renderTeam(){const el=$('#teamBody');if(!el)return;
  if(ON.state!=='on'){el.innerHTML='<p class="bmsg">I team funzionano quando sei online.</p>';return}
  if(TEAM.err&&!TEAM.mine&&!TEAM.list){el.innerHTML=`<p class="bmsg">${tEsc(TEAM.err)}</p>`;return}
  const T=TEAM.mine;
  if(T&&!TEDIT){const cap=T.owner===ON.user.id;
-  el.innerHTML=`<div class="tmine"><div class="thead">${crestSVG(T.crest,72)}<div><b>${tEsc(T.name)}</b><span class="ttag">[${tEsc(T.tag)}]</span><small>Rating team <b>${T.rating}</b> · ${T.wins}/${T.matches} vittorie · ${T.members}/10 giocatori</small>
+  el.innerHTML=`<div class="tmine"><div class="thead">${crestSVG(T.crest,72)}<div><b>${tEsc(T.name)}</b><span class="ttag">[${tEsc(T.tag)}]</span><small>${rankImg(T.rating,24,'sm')} Rating team <b>${T.rating}</b> · ${rankInfo(T.rating).label} · ${T.wins}/${T.matches} vittorie · ${T.members}/10 giocatori</small>
    <div class="onRow tl">${cap?'<button class="btn sm" id="tEdit">Modifica stemma</button>':''}<button class="btn sm dark" id="tBoard">Classifica team</button><button class="btn sm red" id="tLeave">Esci dal team</button></div></div></div>
    <p class="tnote">Ogni partita online o Ranked di un membro fa salire o scendere il rating del team. In 2v2 con un compagno dello stesso team vale il doppio.</p>
-   <div class="tmem">${TEAM.members.map(m=>`<div class="frow"><span class="fn"><b>${tEsc(m.nickname)}${m.id===T.owner?' <em class="cap">Capitano</em>':''}</b><small>${m.rating} · ${league(m.rating)[1]} · ${m.wins}/${m.matches} V</small></span>${cap&&m.id!==ON.user.id?`<button class="xbtn" data-kick="${m.id}" aria-label="Caccia">×</button>`:''}</div>`).join('')}</div></div>`;
-  const ed=$('#tEdit');if(ed)ed.onclick=()=>{SFX.click();TCR=crestOk(T.crest);TEDIT=true;renderTeam()};
+   <div class="tmem">${TEAM.members.map(m=>`<div class="frow"><span class="fn"><b>${tEsc(m.nickname)}${m.id===T.owner?' <em class="cap">Capitano</em>':''}</b><small>${rankImg(m.rating,16,'xs')} ${m.rating} · ${rankInfo(m.rating).label} · ${m.wins}/${m.matches} V</small></span>${cap&&m.id!==ON.user.id?`<button class="xbtn" data-kick="${m.id}" aria-label="Caccia">×</button>`:''}</div>`).join('')}</div></div>`;
+  const ed=$('#tEdit');if(ed)ed.onclick=()=>{SFX.click();TCR=crestState(T.crest);TEDIT=true;renderTeam()};
   $('#tBoard').onclick=()=>{SFX.click();openBoard('team')};
   $('#tLeave').onclick=async e=>{SFX.click();const b=e.currentTarget;if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent=T.members<=1?'Il team verrà sciolto: sicuro?':'Sicuro?';setTimeout(()=>{b.dataset.sure='';b.textContent='Esci dal team'},3000);return}if(await teamRpc('team_leave',{})){toast('Sei uscito dal team');TEAM.list=null;teamList().then(()=>renderTeam())}};
   el.querySelectorAll('[data-kick]').forEach(b=>b.onclick=async()=>{SFX.click();if(b.dataset.sure!=='1'){b.dataset.sure='1';b.textContent='Sicuro?';setTimeout(()=>{b.dataset.sure='';b.textContent='×'},2500);return}if(await teamRpc('team_kick',{p_user:b.dataset.kick}))toast('Giocatore tolto dal team')});return}
  if(T&&TEDIT){el.innerHTML=`<div class="tform"><h3>Stemma di ${tEsc(T.name)}</h3>${crestEditor()}<div class="onRow"><button class="btn" id="tSaveCr">Salva stemma</button><button class="btn dark" id="tCancel">Annulla</button></div></div>`;bindCrest(el);
-  $('#tSaveCr').onclick=async()=>{SFX.click();if(await teamRpc('team_crest',{p_crest:TCR})){TEDIT=false;toast('Stemma aggiornato');renderTeam()}};$('#tCancel').onclick=()=>{SFX.click();TEDIT=false;renderTeam()};return}
+  $('#tSaveCr').onclick=async()=>{SFX.click();if(await teamRpc('team_crest',{p_crest:crestPack(TCR.px)})){TEDIT=false;toast('Stemma aggiornato');renderTeam()}};$('#tCancel').onclick=()=>{SFX.click();TEDIT=false;renderTeam()};return}
  // nessun team: crea o entra
- if(!TCR)TCR=Object.assign({},CREST_DEF,{c1:CREST_COLS[Math.floor(Math.random()*8)],i:Math.floor(Math.random()*6)});
+ if(!TCR)TCR=crestState(null,true);
  const q=TSEARCH.trim().toLowerCase(),rows=(TEAM.list||[]).filter(t=>!q||t.name.toLowerCase().includes(q)||t.tag.toLowerCase().includes(q));
  el.innerHTML=`<div class="tgrid"><div class="tform"><h3>Crea il tuo team</h3>
    <div class="trow"><input id="tName" maxlength="20" placeholder="Nome del team" autocomplete="off"><input id="tTag" maxlength="4" placeholder="SIGLA" autocomplete="off" autocapitalize="characters"></div>
@@ -3460,7 +3713,7 @@ function renderTeam(){const el=$('#teamBody');if(!el)return;
  $('#tSearch').oninput=e=>{TSEARCH=e.target.value;const pos=e.target.selectionStart;renderTeam();const s=$('#tSearch');s.focus();s.setSelectionRange(pos,pos)};
  $('#tCreate').onclick=async()=>{SFX.click();const name=$('#tName').value.trim(),tag=$('#tTag').value.trim().toUpperCase();
   if(!/^[A-Za-z0-9 _]{3,20}$/.test(name)){toast('Nome da 3 a 20 caratteri: lettere, numeri e spazi');return}if(!/^[A-Z0-9]{2,4}$/.test(tag)){toast('Sigla da 2 a 4 lettere o numeri');return}
-  if(await teamRpc('team_create',{p_name:name,p_tag:tag,p_crest:TCR})){SFX.coin();toast('Team '+name+' creato!');TCR=null}};
+  if(await teamRpc('team_create',{p_name:name,p_tag:tag,p_crest:crestPack(TCR.px)})){SFX.coin();toast('Team '+name+' creato!');TCR=null}};
  el.querySelectorAll('[data-join]').forEach(b=>b.onclick=async()=>{SFX.click();if(await teamRpc('team_join',{p_team:+b.dataset.join})){SFX.coin();toast('Benvenuto nel team!')}})}
 dragScroll($('#teamBody'),'y');
 
@@ -3935,7 +4188,7 @@ const rarK=s=>s&&s.r==='s'?'s':s&&s.r==='b'?'b':'g';
 function cardHTML(ch,skn,o={}){if(!ch)return'';skn=skn||ch.skins[0];const cl=CLS[ch.cls]||CLS.versatile,esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
  const rk=o.team!=null?'t'+o.team:ch.me||o.me?'me':rarK(skn),name=o.name||ch.n.split(' ')[0];
  return`<div class="pc2 rr-${rk}${o.cls?' '+o.cls:''}" style="--cc:${cl.c}"><i class="pc2-glow"></i><i class="pc2-shine"></i>
- <span class="pc2-cls" style="background:${cl.c}">${cl.k}</span>${o.rating!=null?`<span class="pc2-rt"><b>${o.rating}</b><small>${esc(league(o.rating)[1])}</small></span>`:''}${o.tag?`<span class="pc2-tag">${esc(o.tag)}</span>`:''}
+ <span class="pc2-cls" style="background:${cl.c}">${cl.k}</span>${o.rating!=null?`<span class="pc2-rt"><b>${o.rating}</b><small>${rankImg(o.rating,16,'xs')} ${esc(rankInfo(o.rating).label)}</small></span>`:''}${o.tag?`<span class="pc2-tag">${esc(o.tag)}</span>`:''}
  <div class="pc2-art"><img class="pc2-px" src="${spriteURL(ch,skn,...(o.pose?[o.pose,0]:sigOf(ch)))}" alt=""></div><div class="pc2-name"><b>${esc(name)}</b>${o.sub!=null?`<small>${esc(o.sub)}</small>`:''}</div></div>`}
 /* icona del ping: 4 tacche, colore in base ai millisecondi */
 function pingIcon(ms){const lv=ms==null?0:ms<90?4:ms<160?3:ms<260?2:1,col=['#5b6478','#ff3d5a','#ff8a1f','#c6e83a','#3ddc84'][lv];
@@ -3956,7 +4209,8 @@ function scorePoint(w,why){const b=GM.ball;if(GM.mode!=='play'||b.lastTeam!==w||
  const k=why==='ACE!'?'ace':why==='SUPER!'?'super':why==='SCHIACCIATA!'?'spike':why==='MURO!'?'block':'punto';scoreEv(b.lastP,k);
  if(b.prevP&&b.prevP!==b.lastP&&b.prevP.t===w)scoreEv(b.prevP,'assist')}
 /* striscia dei punti in alto a destra (solo i tuoi) */
-function feedPush(v,lbl,big){const el=$('#feed');if(!el)return;const d=document.createElement('div');d.className='fd'+(big?' big':'');d.innerHTML=`<b>+${v}</b><span>${lbl}</span>`;el.prepend(d);while(el.children.length>4)el.lastChild.remove();setTimeout(()=>d.classList.add('out'),1700);setTimeout(()=>d.remove(),2200)}
+/* v2.4: niente più elenco dei punti durante la partita (i punti contano ancora per lo Star Player) */
+function feedPush(v,lbl,big){if(GM.mode==='play'&&!GM.train)return;const el=$('#feed');if(!el)return;const d=document.createElement('div');d.className='fd'+(big?' big':'');d.innerHTML=`<b>+${v}</b><span>${lbl}</span>`;el.prepend(d);while(el.children.length>4)el.lastChild.remove();setTimeout(()=>d.classList.add('out'),1700);setTimeout(()=>d.remove(),2200)}
 /* nomi: online il nickname, offline "Tu" per te e il nome del personaggio per la CPU */
 const slotOfP=p=>p.t*2+p.i;
 function pName(p){const N=GM.net;if(N&&N.cards&&GM.n===2){const c=N.cards[slotOfP(p)];if(c)return c.nick}if(p===GM.ctrl&&!(N&&N.spec))return(typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname)||'Tu';return p.ch.n.split(' ')[0]}
@@ -4140,7 +4394,7 @@ if(window.__smash&&window.__smash.net)Object.assign(window.__smash.net,{p2p:()=>
    Una piccola scena in pixel art, vista di lato, che si ripete: un giocatore della classe scelta salta e tira la sua
    super, l'avversario legge l'indizio e la para. Serve a far capire cosa fa ogni tipo di personaggio prima di sceglierlo.
    Da v1.6 si gioca solo con il proprio giocatore: chi apre il gioco per la prima volta vede il messaggio di benvenuto. */
-const SVHINT={forza:'Indizio: il mirino rosso è su chi deve pararla',abilita:'Indizio: esce dal campo, il cerchio viola è dove torna',velocita:"Indizio: il punto d'impatto azzurro",versatile:'Indizio: due cerchi, cade su uno dei due',tattica:'Indizio: radici per 1 secondo, poi scatta verso il pallonetto'};
+const SVHINT={forza:'Dritta e velocissima. Indizio: il riquadro rosso mostra in quale quarto di campo arriva',abilita:'Esce dal campo e torna. Indizio: il riquadro rosso mostra il quarto di campo',velocita:'Scarti a destra e sinistra. Indizio: il riquadro rosso mostra il quarto di campo',versatile:'Può cambiare punto. Indizio: uno o due riquadri rossi, cade in uno dei due',tattica:'Radici per mezzo secondo, poi una schiacciata potente. Indizio: il riquadro rosso'};
 const SVL={};
 function superVid(cv,cls){if(!cv)return;cv.dataset.cls=cls;if(SVL[cv.id])return;const BW=176,BH=99;cv.width=BW;cv.height=BH;const c=cv.getContext('2d');c.imageSmoothingEnabled=false;const t0=performance.now();
  const run=now=>{if(!cv.isConnected||!cv.offsetParent){delete SVL[cv.id];return}SVL[cv.id]=requestAnimationFrame(run);svDraw(c,BW,BH,cv.dataset.cls,((now-t0)/1000)%3.4)};SVL[cv.id]=requestAnimationFrame(run)}
@@ -4149,7 +4403,7 @@ function svDraw(c,W,H,cls,t){const G=78,NX=88,col=CLS[cls].c,[ach,ask]=svCh(cls)
  const sk=c.createLinearGradient(0,0,0,G);sk.addColorStop(0,'#2f8fe0');sk.addColorStop(1,'#bfe6fb');c.fillStyle=sk;c.fillRect(0,0,W,G);c.fillStyle='#1f8ed8';c.fillRect(0,G-14,W,6);c.fillStyle='#e9cd90';c.fillRect(0,G,W,H-G);c.fillStyle='#d9b878';for(let x=0;x<W;x+=9)c.fillRect(x,G+6+(x%18?4:0),4,1);
  c.fillStyle='#1a1d26';c.fillRect(NX,G-36,2,36);c.fillStyle='rgba(30,32,40,.55)';for(let y=G-34;y<G-20;y+=3)c.fillRect(NX-1,y,4,1);c.fillStyle='#fff';c.fillRect(NX-2,G-36,6,2);
  /* tempi: 0-.7 salto con aura, .7 colpo, poi volo; la parata a tL; poi la palla torna su */
- const tH=.7,tL={forza:.98,abilita:1.8,velocita:1.3,versatile:1.7,tattica:2.1}[cls],tgt={forza:150,abilita:132,velocita:146,versatile:150,tattica:126}[cls],alt=cls==='versatile'?122:cls==='tattica'?120:0;
+ const tH=.7,tL={forza:.98,abilita:1.8,velocita:1.3,versatile:1.7,tattica:1.15}[cls],tgt={forza:150,abilita:132,velocita:146,versatile:150,tattica:150}[cls],alt=cls==='versatile'?122:cls==='tattica'?120:0;
  const ell=(x,y,rw,rh,cc,f)=>{c.save();c.beginPath();c.ellipse(x,y,rw,rh,0,0,TAU);if(f){c.fillStyle=cc;c.fill()}else{c.strokeStyle=cc;c.lineWidth=1;c.stroke()}c.restore()};
  const cross=(x,cc)=>{const p=1+Math.sin(t*14)*.15;ell(x,G+3,8*p,2.4*p,cc);ell(x,G+3,4*p,1.2*p,cc);c.fillStyle=cc;c.fillRect(x-12,G+3,4,1);c.fillRect(x+8,G+3,4,1)};
  const rainbow=x=>['#ff3d3d','#ff8a1f','#ffd400','#3ddc84','#2f7bff','#b25cff'].forEach((cc,i)=>ell(x,G+3,9-i*1.1,2.8-i*.3,cc));
@@ -4161,17 +4415,19 @@ function svDraw(c,W,H,cls,t){const G=78,NX=88,col=CLS[cls].c,[ach,ask]=svCh(cls)
  let bx=ax+6,by=G-SH-jy-2,vis=true,shadow=true,dec=null;const k=t<tH?0:clamp((t-tH)/(tL-tH),0,1);
  const arc=(x0,y0,x1,h)=>[lerp(x0,x1,k),lerp(y0,G-3,k)-Math.sin(k*Math.PI)*h];
  if(t>=tH&&t<tL){const y0=G-SH-20-2;
-  if(cls==='forza'){bx=lerp(ax+6,tgt,k);by=lerp(y0,G-16,k)+Math.sin(k*6*Math.PI)*7*Math.sin(Math.PI*k)}
+  if(cls==='forza'){bx=lerp(ax+6,tgt,k);by=lerp(y0,G-16,k)}
   else if(cls==='abilita'){const q=k<.62?k/.62:1-(k-.62)/.38*.55;bx=lerp(ax+6,172,q)-(k>.62?0:0);if(k>.62)bx=lerp(172,tgt,(k-.62)/.38);by=lerp(y0,G-3,k)-Math.sin(k*Math.PI)*14}
   else if(cls==='velocita'){bx=lerp(ax+6,tgt,k);const zz=k*5,fr=zz-Math.floor(zz),tri=(Math.floor(zz)%2?1-fr:fr)*2-1;by=lerp(y0,G-3,k)+(k<.8?tri*11:tri*11*(1-(k-.8)/.2))}
   else if(cls==='versatile'){const q=k;bx=q<.5?lerp(ax+6,(ax+6+alt)/2,q*2):lerp((ax+6+alt)/2,tgt,(q-.5)*2);by=lerp(y0,G-3,q)-Math.sin(q*Math.PI)*16}
-  else{bx=lerp(ax+6,tgt,k);by=lerp(y0,G-3,k*k)-Math.sin(k*Math.PI)*34}}
+  else{bx=lerp(ax+6,tgt,k);by=lerp(y0,G-3,k)}}
  else if(t>=tL){const q=Math.min(1,(t-tL)/.9);bx=lerp(tgt,tgt-30,q);by=G-12-Math.sin(q*Math.PI)*40}
  /* indizi a terra */
- if(t<tL){if(cls==='forza'&&t>.15)cross(tgt+4,'#ff3d3d');if(cls==='velocita'&&k>.5)cross(tgt,'#7fe7ff');if(cls==='abilita'&&k>.45)['#b25cff','#e2b8ff'].forEach((cc,i)=>ell(tgt,G+3,9-i*4,2.6-i,cc));if(cls==='tattica'&&t>=tH&&t<tH+1){for(let i=0;i<5;i++){c.fillStyle=i%2?'#1f8a4c':'#3ddc84';c.fillRect(156+i*3-6,G-4-((i*7+Math.floor(t*20))%5),2,6)}}if(cls==='versatile'&&t>=tH){rainbow(alt);rainbow(tgt)}}
+ /* v2.4: indizio = riquadro rosso sul quarto di campo (qui, di lato: metà avanti o metà dietro) */
+ const seg=x=>{const mid=NX+(W-NX)/2,a=x<mid?NX+2:mid,b=x<mid?mid:W;c.save();c.globalAlpha=.25+.15*Math.sin(t*9);c.fillStyle='#ff2a2a';c.fillRect(a,G,b-a,6);c.globalAlpha=.9;c.fillStyle='#ff3d3d';c.fillRect(a,G,b-a,1);c.restore()};
+ if(t<tL){if(t>.15)seg(tgt);if(cls==='versatile'&&t>=tH)seg(alt);if(cls==='tattica'&&t>=tH&&t<tH+.5){for(let i=0;i<5;i++){c.fillStyle=i%2?'#1f8a4c':'#3ddc84';c.fillRect(156+i*3-6,G-4-((i*7+Math.floor(t*20))%5),2,6)}}}
  if(t>=tH&&t<tL){if(shadow)ell(bx,G+3,3+by/G*1.5,1.2,'rgba(10,12,20,.4)',true)}
  /* difensore: legge l'indizio e va sul punto */
- const dStart=cls==='forza'?tgt+5:cls==='tattica'?156:150,dGo=cls==='forza'?9:cls==='velocita'?tH+(tL-tH)*.5:cls==='abilita'?tH+(tL-tH)*.45:cls==='tattica'?tH+1:tH+(tL-tH)*.5,d0=cls==='versatile'?(alt+tgt)/2+6:dStart,dx=t<dGo?d0:lerp(d0,tgt+5,clamp((t-dGo)/.3,0,1));
+ const dStart=cls==='forza'?tgt+5:cls==='tattica'?156:150,dGo=cls==='forza'?9:cls==='velocita'?tH+(tL-tH)*.5:cls==='abilita'?tH+(tL-tH)*.45:cls==='tattica'?tH+.5:tH+(tL-tH)*.5,d0=cls==='versatile'?(alt+tgt)/2+6:dStart,dx=t<dGo?d0:lerp(d0,tgt+5,clamp((t-dGo)/.3,0,1));
  const dpose=t>=tL-.08&&t<tL+.35?'bump':t>dGo&&t<tL?'run':'idle';c.drawImage(sprite(dch,dsk,dpose,Math.floor(t*8)%2,true),Math.round(dx-SW/2),G-SH+1);
  /* palla e finta */
  const ball=(x,y,a)=>{c.globalAlpha=a;c.fillStyle='#14141c';c.fillRect(Math.round(x)-3,Math.round(y)-2,6,4);c.fillRect(Math.round(x)-2,Math.round(y)-3,4,6);c.fillStyle='#fff';c.fillRect(Math.round(x)-2,Math.round(y)-2,4,4);c.fillStyle=col;c.fillRect(Math.round(x)-1,Math.round(y)-1,2,1);c.globalAlpha=1};

@@ -33,7 +33,7 @@ def check(c, m):
 async def main():
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path='/usr/bin/google-chrome', args=['--no-sandbox'])
-        pg = await b.new_page(viewport={'width': 844, 'height': 390}); errs = []
+        pg = await b.new_page(locale='it-IT', viewport={'width': 844, 'height': 390}); errs = []
         pg.on('pageerror', lambda e: errs.append(str(e)))
         await pg.route('**/supabase-js@*/**', lambda r: r.fulfill(status=200, content_type='application/javascript', body=FAKE))
         await pg.goto(URL + '#autoplay'); await pg.wait_for_timeout(1200)
@@ -51,7 +51,7 @@ async def main():
         await pg.click('#onBoard', force=True); await pg.wait_for_timeout(400)
         h = await pg.inner_html('#boardBody'); check('&lt;b&gt;x' in h and 'brow' in h and '[LOME]' in h, 'classifica giocatori con sigla del team, nomi altrui come testo (no HTML)')
         await pg.click('#boardTabs [data-t=team]', force=True); await pg.wait_for_timeout(300)
-        h = await pg.inner_html('#boardBody'); check('Lomé Beach' in h and '<svg' in h, 'classifica team con stemmi')
+        h = await pg.inner_html('#boardBody'); check('Lomé Beach' in h and 'class="crest"' in h, 'classifica team con stemmi')
         await pg.screenshot(path=f'{SHOTS}/board_team.png')
 
         print('[team]')
@@ -59,13 +59,15 @@ async def main():
         h = await pg.inner_html('#teamBody'); check('Crea il tuo team' in h and 'Lomé Beach' in h, 'senza team: crea o scegli dalla lista')
         check('disabled' in h, 'il team pieno (10/10) non si può scegliere')
         await pg.screenshot(path=f'{SHOTS}/team_create.png')
-        await pg.click('[data-ck=s][data-cv="3"]', force=True); await pg.click('[data-ck=c1][data-cc="#ff8a1f"]', force=True); await pg.click('[data-ck=i][data-cv="4"]', force=True)
+        await pg.click('[data-pk=s][data-pv="3"]', force=True); await pg.click('[data-pk=c1][data-pc="4"]', force=True); await pg.click('[data-pk=i][data-pv="4"]', force=True)
         await pg.fill('#tName', 'Certaldo Smash'); await pg.fill('#tTag', 'crt'); await pg.click('#tCreate', force=True); await pg.wait_for_timeout(500)
         a = await pg.evaluate("()=>{const c=__calls.find(c=>c[1]==='team_create');return c?1:0}")
+        cr = await pg.evaluate("()=>{const t=__smash.ev('TEAM').mine;return t&&t.crest&&t.crest.v===2&&JSON.stringify(t.crest).length<600}")
+        check(cr, 'v2.4: stemma salvato nel formato nuovo (pixel 24x24, meno di 600 byte)')
         h = await pg.inner_html('#teamBody')
         check(a and 'Certaldo Smash' in h and '[CRT]' in h and 'Capitano' in h, 'team creato: sei il capitano, sigla in maiuscolo')
         await pg.screenshot(path=f'{SHOTS}/team_mine.png')
-        await pg.click('#tEdit', force=True); await pg.wait_for_timeout(200); await pg.click('[data-ck=p][data-cv="3"]', force=True); await pg.click('#tSaveCr', force=True); await pg.wait_for_timeout(400)
+        await pg.click('#tEdit', force=True); await pg.wait_for_timeout(200); await pg.click('[data-pk=p][data-pv="3"]', force=True); await pg.click('#tSaveCr', force=True); await pg.wait_for_timeout(400)
         check(await pg.evaluate("()=>__smash.S&&document.querySelector('#teamBody').innerHTML.includes('Modifica stemma')"), 'stemma modificato dal capitano')
         await pg.click('#tLeave', force=True); await pg.click('#tLeave', force=True); await pg.wait_for_timeout(600)
         h = await pg.inner_html('#teamBody'); check('Crea il tuo team' in h, 'uscito dal team (sciolto perché eri da solo)')

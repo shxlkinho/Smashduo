@@ -1,10 +1,10 @@
 /* ============ SUPER RIFATTE (v2.2) ============
    Prima le super erano tiri quasi dritti con una curva di pochi centimetri. Ora la palla segue una traiettoria
    disegnata (punti di controllo + tempo), ben visibile, e resta parabile: chi la tocca la "spegne" e riparte la fisica.
-   - Cannonata (Forza): spirale a trivella attorno alla linea di tiro, dritta addosso a un difensore.
+   - Cannonata (Forza): v2.4 dritta, alla velocità della schiacciata massima, addosso a un difensore.
    - Boomerang (Abilità): esce davvero dal campo, larga oltre la riga, poi torna indietro e cade sulla riga.
    - Zig-Zag (Velocità): quattro scarti secchi a destra e sinistra, angoli netti, scintilla a ogni cambio.
-   - Radici (Tattica): radici più lunghe (1 secondo) e un pallonetto alto che cade nel punto più scoperto.
+   - Radici (Tattica): v2.4 radici per mezzo secondo e una schiacciata di potenza "Buona" nel punto più scoperto.
    - Arcobaleno (Versatile): invariato.
    Tutto usa solo R() seminato al momento del colpo: online resta identico su tutti i telefoni. */
 const bez = (a, b, c, d, u) => {
@@ -76,16 +76,20 @@ function superPath(p, b, fx, tg) {
     s = -GM.teams[p.t].side,
     A = { x: b.x, y: b.y, z: b.z },
     T0 = { x: tg.x, y: 0, z: tg.z };
+  /* v2.4: Cannonata dritta come un fuso, alla velocità della schiacciata massima (tutti i passaggi Perfetti).
+    Se la linea dritta toccherebbe la rete, il bersaglio si allunga verso il fondo finché passa. */
   if (ty === "forza") {
-    fx.T = 0.78;
-    fx.path = {
-      kind: "spiral",
-      a: A,
-      b: T0,
-      r: 1.05,
-      turns: 3,
-      ph: R() * 6.28,
-    };
+    const sp = p.pow * 1.25 * (isHuman(p) ? 1 : dOf(p).pow);
+    for (let i = 0; i < 12; i++) {
+      const k = Math.abs(A.x) / Math.max(0.01, Math.abs(A.x) + Math.abs(T0.x)),
+        yNet = A.y * (1 - k);
+      if (yNet >= NET_H + BR + 0.12 || Math.abs(T0.x) >= 7.8) break;
+      T0.x = s * Math.min(7.8, Math.abs(T0.x) + 0.6);
+    }
+    tg.x = T0.x;
+    fx.tg = { x: T0.x, z: T0.z };
+    fx.T = Math.max(0.3, hyp(T0.x - A.x, A.y, T0.z - A.z) / sp);
+    fx.path = { kind: "spiral", a: A, b: T0, r: 0, turns: 0, ph: 0 };
     fx.rev = 0;
     fx.fake = T0;
   } else if (ty === "abilita") {
@@ -126,20 +130,8 @@ function superPath(p, b, fx, tg) {
       x: tg.x,
       z: Math.abs(tg.z) > 1.2 ? -tg.z : tg.z + (tg.z >= 0 ? -3 : 3),
     };
-  } else if (ty === "tattica") {
-    fx.path = {
-      kind: "bez",
-      pts: [
-        A,
-        { x: A.x + s * 1.5, y: 7.2, z: A.z },
-        { x: tg.x - s * 0.8, y: 6.4, z: tg.z },
-        T0,
-      ],
-    };
-    fx.T = 1.9;
-    fx.rev = 0;
-    fx.fake = T0;
   }
+  /* v2.4: Radici non è più un pallonetto: è una schiacciata normale di potenza "Buona" (vedi doSpike), nessuna traiettoria disegnata */
   if (fx.path) {
     fx.t = 0;
     b.az = 0;

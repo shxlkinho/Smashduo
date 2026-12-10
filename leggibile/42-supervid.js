@@ -3,11 +3,16 @@
    super, l'avversario legge l'indizio e la para. Serve a far capire cosa fa ogni tipo di personaggio prima di sceglierlo.
    Da v1.6 si gioca solo con il proprio giocatore: chi apre il gioco per la prima volta vede il messaggio di benvenuto. */
 const SVHINT = {
-  forza: "Indizio: il mirino rosso è su chi deve pararla",
-  abilita: "Indizio: esce dal campo, il cerchio viola è dove torna",
-  velocita: "Indizio: il punto d'impatto azzurro",
-  versatile: "Indizio: due cerchi, cade su uno dei due",
-  tattica: "Indizio: radici per 1 secondo, poi scatta verso il pallonetto",
+  forza:
+    "Dritta e velocissima. Indizio: il riquadro rosso mostra in quale quarto di campo arriva",
+  abilita:
+    "Esce dal campo e torna. Indizio: il riquadro rosso mostra il quarto di campo",
+  velocita:
+    "Scarti a destra e sinistra. Indizio: il riquadro rosso mostra il quarto di campo",
+  versatile:
+    "Può cambiare punto. Indizio: uno o due riquadri rossi, cade in uno dei due",
+  tattica:
+    "Radici per mezzo secondo, poi una schiacciata potente. Indizio: il riquadro rosso",
 };
 const SVL = {};
 function superVid(cv, cls) {
@@ -70,14 +75,14 @@ function svDraw(c, W, H, cls, t) {
       abilita: 1.8,
       velocita: 1.3,
       versatile: 1.7,
-      tattica: 2.1,
+      tattica: 1.15,
     }[cls],
     tgt = {
       forza: 150,
       abilita: 132,
       velocita: 146,
       versatile: 150,
-      tattica: 126,
+      tattica: 150,
     }[cls],
     alt = cls === "versatile" ? 122 : cls === "tattica" ? 120 : 0;
   const ell = (x, y, rw, rh, cc, f) => {
@@ -136,9 +141,7 @@ function svDraw(c, W, H, cls, t) {
     const y0 = G - SH - 20 - 2;
     if (cls === "forza") {
       bx = lerp(ax + 6, tgt, k);
-      by =
-        lerp(y0, G - 16, k) +
-        Math.sin(k * 6 * Math.PI) * 7 * Math.sin(Math.PI * k);
+      by = lerp(y0, G - 16, k);
     } else if (cls === "abilita") {
       const q = k < 0.62 ? k / 0.62 : 1 - ((k - 0.62) / 0.38) * 0.55;
       bx = lerp(ax + 6, 172, q) - (k > 0.62 ? 0 : 0);
@@ -161,7 +164,7 @@ function svDraw(c, W, H, cls, t) {
       by = lerp(y0, G - 3, q) - Math.sin(q * Math.PI) * 16;
     } else {
       bx = lerp(ax + 6, tgt, k);
-      by = lerp(y0, G - 3, k * k) - Math.sin(k * Math.PI) * 34;
+      by = lerp(y0, G - 3, k);
     }
   } else if (t >= tL) {
     const q = Math.min(1, (t - tL) / 0.9);
@@ -169,14 +172,24 @@ function svDraw(c, W, H, cls, t) {
     by = G - 12 - Math.sin(q * Math.PI) * 40;
   }
   /* indizi a terra */
+  /* v2.4: indizio = riquadro rosso sul quarto di campo (qui, di lato: metà avanti o metà dietro) */
+  const seg = (x) => {
+    const mid = NX + (W - NX) / 2,
+      a = x < mid ? NX + 2 : mid,
+      b = x < mid ? mid : W;
+    c.save();
+    c.globalAlpha = 0.25 + 0.15 * Math.sin(t * 9);
+    c.fillStyle = "#ff2a2a";
+    c.fillRect(a, G, b - a, 6);
+    c.globalAlpha = 0.9;
+    c.fillStyle = "#ff3d3d";
+    c.fillRect(a, G, b - a, 1);
+    c.restore();
+  };
   if (t < tL) {
-    if (cls === "forza" && t > 0.15) cross(tgt + 4, "#ff3d3d");
-    if (cls === "velocita" && k > 0.5) cross(tgt, "#7fe7ff");
-    if (cls === "abilita" && k > 0.45)
-      ["#b25cff", "#e2b8ff"].forEach((cc, i) =>
-        ell(tgt, G + 3, 9 - i * 4, 2.6 - i, cc),
-      );
-    if (cls === "tattica" && t >= tH && t < tH + 1) {
+    if (t > 0.15) seg(tgt);
+    if (cls === "versatile" && t >= tH) seg(alt);
+    if (cls === "tattica" && t >= tH && t < tH + 0.5) {
       for (let i = 0; i < 5; i++) {
         c.fillStyle = i % 2 ? "#1f8a4c" : "#3ddc84";
         c.fillRect(
@@ -186,10 +199,6 @@ function svDraw(c, W, H, cls, t) {
           6,
         );
       }
-    }
-    if (cls === "versatile" && t >= tH) {
-      rainbow(alt);
-      rainbow(tgt);
     }
   }
   if (t >= tH && t < tL) {
@@ -206,7 +215,7 @@ function svDraw(c, W, H, cls, t) {
           : cls === "abilita"
             ? tH + (tL - tH) * 0.45
             : cls === "tattica"
-              ? tH + 1
+              ? tH + 0.5
               : tH + (tL - tH) * 0.5,
     d0 = cls === "versatile" ? (alt + tgt) / 2 + 6 : dStart,
     dx = t < dGo ? d0 : lerp(d0, tgt + 5, clamp((t - dGo) / 0.3, 0, 1));

@@ -297,13 +297,18 @@ function updBall(dt, dead) {
     for (const tm of GM.teams)
       if (tm.plan === "receive" && GM.predT <= 0 && b.vx * tm.side > 0) {
         const pr =
-          b.fx && b.fx.fool && GM.decoy && tm !== GM.teams[b.lastTeam]
-            ? GM.decoy.tg
-            : b.fx && b.fx.type === "velocita" && b.fx.t > b.fx.T * 0.5
-              ? b.fx.tg
-              : b.fx && b.fx.type === "abilita" && b.fx.t < b.fx.T * 0.55
-                ? simulate(Object.assign({}, b, { az: 0 }), 1)
-                : simulate(b, 1);
+          b.fx && b.fx.type === "versatile" && !b.fx.done && b.fx.alt
+            ? {
+                x: (b.fx.tg.x + b.fx.alt.x) / 2,
+                z: (b.fx.tg.z + b.fx.alt.z) / 2,
+              }
+            : b.fx && b.fx.fool && GM.decoy && tm !== GM.teams[b.lastTeam]
+              ? GM.decoy.tg
+              : b.fx && b.fx.type === "velocita" && b.fx.t > b.fx.T * 0.5
+                ? b.fx.tg
+                : b.fx && b.fx.type === "abilita" && b.fx.t < b.fx.T * 0.55
+                  ? simulate(Object.assign({}, b, { az: 0 }), 1)
+                  : simulate(b, 1);
         tm.dp = { x: pr.x, z: pr.z };
       }
     if (GM.predT <= 0) GM.predT = 0.1;
@@ -475,7 +480,12 @@ function bigTxt(t, col, d = 1.4, delay = 0) {
   if (!delay) GM.texts = GM.texts.filter((x) => !x.big);
   GM.texts.push({ txt: t, col, t: -delay, d, big: 1 });
 }
+/* v2.4: in partita restano solo le scritte principali (Perfetto, Buono, Muro). Tutorial e allenamento non cambiano */
+const TXT_OK = new Set(["Perfetto!", "Buono", "MURO!", "Muro", "CPU"]),
+  TXT_NO = new Set(["Rete!", "Finta!"]);
 function floatTxt(t, p, col) {
+  if (GM.mode === "play" && !GM.train && (p ? !TXT_OK.has(t) : TXT_NO.has(t)))
+    return;
   GM.texts.push({ txt: t, col, t: 0, d: 1, p, x: p ? p.x : 0, z: p ? p.z : 0 });
 }
 

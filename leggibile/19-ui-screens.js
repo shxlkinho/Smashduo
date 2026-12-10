@@ -20,10 +20,12 @@ function menuInfo() {
     me = myChar();
   $("#pname").textContent = me && me.n ? me.n : "Giocatore";
   $("#rec").textContent = `${P.rating} · ${P.w} V / ${P.m - P.w} S`;
-  const b = $("#lgBadge");
-  b.textContent = lg[1];
-  b.style.background = lg[2];
-  $("#rkTag").textContent = lg[1] + " · " + P.rating;
+  const b = $("#lgBadge"),
+    ri = rankInfo(P.rating);
+  b.innerHTML = rankImg(P.rating, 32, "sm") + "<span>" + ri.label + "</span>";
+  b.style.background = "";
+  b.style.setProperty("--rc", lg[2]);
+  $("#rkTag").textContent = ri.label + " · " + P.rating;
   $("#rkSub").textContent = S.me
     ? "Contro giocatori veri"
     : "Crea prima il tuo giocatore";
