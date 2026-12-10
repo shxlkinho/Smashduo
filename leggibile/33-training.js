@@ -25,8 +25,8 @@ const TSTEPS = [
   },
   {
     k: "set",
-    t: "Ora la battuta va al compagno: quando ti passa la palla premi per l'alzata.",
-    pc: "Ora la battuta va al compagno: quando ti passa la palla premi SPAZIO per l'alzata.",
+    t: "Ora la battuta va al compagno: quando ti passa la palla premi per l'alzata. Trascina il tasto su o giù per scegliere il lato.",
+    pc: "Ora la battuta va al compagno: quando ti passa la palla premi SPAZIO per l'alzata. Con SPAZIO + W o S scegli il lato.",
   },
   {
     k: "block",

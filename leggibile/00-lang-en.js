@@ -179,8 +179,8 @@ LANGS.en = {
     "After the bump your teammate sets for you: press SPACE to jump, the spike goes off by itself when you reach the ball.",
   "Mira: tieni premuto SPAZIO e intanto premi una direzione (W A S D) verso un angolo del campo, poi lascia SPAZIO quando sei in aria. La croce rossa è dove va la palla.":
     "Aim: hold SPACE and press a direction (W A S D) towards a corner of the court, then release SPACE while you are in the air. The red cross shows where the ball goes.",
-  "Ora la battuta va al compagno: quando ti passa la palla premi SPAZIO per l'alzata.":
-    "Now the serve goes to your teammate: when they pass you the ball, press SPACE to set.",
+  "Ora la battuta va al compagno: quando ti passa la palla premi SPAZIO per l'alzata. Con SPAZIO + W o S scegli il lato.":
+    "Now the serve goes to your teammate: when they pass you the ball, press SPACE to set. SPACE + W or S picks the side.",
   "Muro: quando l'avversario salta per schiacciare, corri sotto rete e premi SPAZIO.":
     "Block: when an opponent jumps to spike, run to the net and press SPACE.",
   "Tuffo: la palla arriva lontana. Non correre: premi SPAZIO quando scende e ti tuffi.":
@@ -424,8 +424,8 @@ LANGS.en = {
     "After the bump your teammate sets for you: press to jump, the spike happens by itself when you reach the ball.",
   "Mira: tieni premuto il tasto e trascina verso un angolo del campo, poi lascia quando sei in aria. La croce rossa è dove va la palla.":
     "Aim: hold the button and drag toward a corner of the court, then release in the air. The red cross shows where the ball goes.",
-  "Ora la battuta va al compagno: quando ti passa la palla premi per l'alzata.":
-    "Now the serve goes to your teammate: when they pass to you, press to set.",
+  "Ora la battuta va al compagno: quando ti passa la palla premi per l'alzata. Trascina il tasto su o giù per scegliere il lato.":
+    "Now the serve goes to your teammate: when they pass to you, press to set. Drag the button up or down to pick the side.",
   "Muro: quando l'avversario salta per schiacciare, corri sotto rete e premi.":
     "Block: when the opponent jumps to spike, run to the net and press.",
   "Tuffo: la palla arriva lontana. Non correre: premi quando scende e ti tuffi.":

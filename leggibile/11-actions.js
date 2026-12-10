@@ -154,7 +154,10 @@ function doPass(p, q = 1) {
   afterHit(p, "pass", tg, setter);
   if (p === GM.ctrl) trEv("pass", q);
 }
-function doSet(p, q = 1) {
+/* v2.4: alzata con direzione. Chi alza può scegliere dove mandarla trascinando il tasto (flick) o con Spazio + W/S:
+   su = verso il lato lontano, giù = verso il lato vicino; destra/sinistra = più lontano o più vicino alla rete.
+   Senza flick l'alzata va dove si trova l'attaccante, come prima. */
+function doSet(p, q = 1, dir = null) {
   const tm = GM.teams[p.t],
     b = GM.ball,
     d = dOf(p),
@@ -164,9 +167,15 @@ function doSet(p, q = 1) {
   const att = cand.length ? cand.filter((q) => q !== passer)[0] || cand[0] : p;
   /* chi alza non può schiacciare: att è sempre un altro giocatore se c'è */ const e =
     [1, 0.35, 0.08][q];
+  let bx = 1.05,
+    bz = clamp(att.z, -2.8, 2.8);
+  if (dir && dir.L > 0.25) {
+    bz = clamp(dir.ay * 3.2, -3, 3);
+    bx = clamp(1.05 + dir.ax * tm.side * 0.8, 0.6, 2.2);
+  }
   const tg = {
-    x: tm.side * clamp(1.05 + rr(-e, e), 0.4, 8),
-    z: clamp(att.z, -2.8, 2.8) + rr(-e, e),
+    x: tm.side * clamp(bx + rr(-e, e), 0.4, 8),
+    z: bz + rr(-e, e),
     y: 2.95,
   };
   launch(b, tg, 1.05);
@@ -227,8 +236,6 @@ function doSpike(p, aim, q = 1) {
   const chain = b.chain == null ? 1 : b.chain;
   let speed = p.pow * [0.6, 0.9, 1.25][q] * (isHuman(p) ? 1 : d.pow) * chain,
     fx = null;
-  if (q === 2 && chain >= 1 && isHuman(p) && !sup)
-    floatTxt("FORZA MAX!", p, "#ffd400");
   if (q === 0) {
     tg.x += rr(-1, 1);
     tg.z += rr(-1, 1);
@@ -239,19 +246,19 @@ function doSpike(p, aim, q = 1) {
     const ty = p.ch.cls;
     fx = { type: ty, t: 0, tg: { x: tg.x, z: tg.z } };
     if (p === GM.ctrl && GM.ms) GM.ms.sup++;
-    if (ty === "forza") speed *= 1.5;
     if (ty === "velocita") speed *= 1.33;
     if (ty === "abilita") speed *= 1.2;
     if (ty === "versatile") {
-      speed *= 1.12;
-      fx.sw = 0.55;
-      fx.go = R() < 0.65;
+      speed *= 1.18;
+      fx.sw = 0.6;
+      fx.go = R() < 0.6;
     }
     if (ty === "tattica") {
-      rootOpp(p.t, 1);
+      /* v2.4: schiacciata di potenza Buona, radici di mezzo secondo */ speed =
+        p.pow * 0.9 * (isHuman(p) ? 1 : d.pow);
+      rootOpp(p.t, 0.5);
     }
     GM.shake = 0.4;
-    bigTxt(CLS[ty].sp.toUpperCase() + "!", CLS[ty].c);
   }
   const dist = hyp(tg.x - b.x, tg.y - b.y, tg.z - b.z);
   let T = clearNet(b, tg, dist / speed, 0.32);
@@ -368,7 +375,7 @@ function rainbowAlt(tg) {
   const s = sgn(tg.x);
   return {
     x: s * clamp(Math.abs(tg.x) + rr(-1.2, 1.2), 1.6, 7.6),
-    z: clamp(tg.z + (tg.z > 0 ? -1 : 1) * rr(2.6, 3.4), -3.9, 3.9),
+    z: clamp(tg.z + (tg.z > 0 ? -1 : 1) * rr(3.8, 4.6), -3.9, 3.9),
   };
 }
 function deflect(p, txt = "Respinta!") {
@@ -487,7 +494,7 @@ function blockHit(p, q) {
     b.lastTeam = p.t;
     b.lastP = p;
     b.kind = "blocktouch";
-    floatTxt("Muro: 1 tocco", p, "#4a9bff");
+    floatTxt("Muro", p, "#4a9bff");
     scoreEv(p, "tocco");
     SFX.set();
     const pr = simulate(b, 1);

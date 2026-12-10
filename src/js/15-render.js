@@ -12,14 +12,16 @@ function ballHidden(){return false;const f=GM.ball&&GM.ball.fx;if(!f||f.type!=='
 /* indizi delle super (v2.0): mirino rosso sul bersaglio della Cannonata, cerchio viola del Boomerang, punto azzurro dello Zig-Zag, i due cerchi dell'Arcobaleno, radici verdi */
 function crossMark(c,cm,x,z,col,k){const K=HDK,pu=1+Math.sin(GM.t*14)*.12;pring(c,cm,x,z,.55*pu,col,32,K);pring(c,cm,x,z,.25*pu,col,16,K);c.globalAlpha=clamp(k,0,1);wline(c,cm,[x-.9,0,z],[x-.35,0,z],col,K);wline(c,cm,[x+.35,0,z],[x+.9,0,z],col,K);wline(c,cm,[x,0,z-.75],[x,0,z-.3],col,K);wline(c,cm,[x,0,z+.3],[x,0,z+.75],col,K);c.globalAlpha=1}
 function rainbowMark(c,cm,x,z,r){const K=HDK;['#ff3d3d','#ff8a1f','#ffd400','#3ddc84','#2f7bff','#b25cff'].forEach((col,i)=>pring(c,cm,x,z,r-i*.06,col,28,K))}
-function drawSuperTells(c,cm){const b=GM.ball,cn=GM.cine;
- if(cn&&cn.p.ch.cls==='forza'&&cn.tg&&cn.dur-cn.t<1)crossMark(c,cm,cn.tg.x,cn.tg.z,'#ff3d3d',1-(cn.dur-cn.t));
+/* v2.4: niente più cerchi e mirini sul punto esatto. Un riquadro rosso indica solo in quale dei 4 quarti
+   del campo di chi difende cadrà la super (avanti/dietro, destra/sinistra): chi para deve leggere la palla */
+function quadOf(x,z){const sx=sgn(x)||1,bk=Math.abs(x)>4,zs=z>=0?1:-1;return{x0:sx*(bk?4:.2),x1:sx*(bk?8:4),z0:zs>0?0:-4,z1:zs>0?4:0}}
+function quadPts(x,z){const q=quadOf(x,z);return[[q.x0,0,q.z0],[q.x1,0,q.z0],[q.x1,0,q.z1],[q.x0,0,q.z1]]}
+function quadMark(c,cm,x,z){const pts=quadPts(x,z),pu=.5+.5*Math.sin(GM.t*9);c.save();c.globalAlpha=.18+.16*pu;c.fillStyle='#ff2a2a';poly(c,cm,pts);c.fill();c.globalAlpha=.55+.3*pu;c.strokeStyle='#ff3d3d';c.lineWidth=HDK;poly(c,cm,pts);c.stroke();c.restore()}
+function drawSuperTells(c,cm){const b=GM.ball;
  for(const tm of GM.teams)for(const p of tm.p)if(p.root>0){const pu=.5+Math.sin(GM.t*18)*.06;pring(c,cm,p.x,p.z,pu,'#3ddc84',20,HDK);pring(c,cm,p.x,p.z,pu*.6,'#1f8a4c',16,HDK)}
  const f=b.fx;if(!f||!f.tg||GM.state!=='rally'||b.dead)return;
- if(f.type==='forza')crossMark(c,cm,f.tg.x,f.tg.z,'#ff3d3d',1);
- else if(f.type==='velocita'&&f.t>f.T*(f.rev||.5))crossMark(c,cm,f.tg.x,f.tg.z,'#7fe7ff',(f.t/f.T-(f.rev||.5))*4);
- else if(f.type==='versatile'){const pu=.5+Math.sin(GM.t*10)*.05;if(!f.done){rainbowMark(c,cm,f.tg.x,f.tg.z,pu);rainbowMark(c,cm,f.alt.x,f.alt.z,pu)}else rainbowMark(c,cm,f.tg.x,f.tg.z,pu)}
- else if(f.type==='abilita'&&f.t>f.T*.5){const pu=.55+Math.sin(GM.t*14)*.06;pring(c,cm,f.tg.x,f.tg.z,pu,'#b25cff',28,HDK);pring(c,cm,f.tg.x,f.tg.z,pu*.5,'#e2b8ff',16,HDK)}}
+ const done=f.type==='versatile'&&f.done;quadMark(c,cm,f.tg.x,f.tg.z);
+ if(f.type==='versatile'&&!done&&f.alt){const a=quadOf(f.alt.x,f.alt.z),t=quadOf(f.tg.x,f.tg.z);if(a.x0!==t.x0||a.z0!==t.z0)quadMark(c,cm,f.alt.x,f.alt.z)}}
 function drawBallPx(c,cm,b){const q=P(cm,b.x,b.y,b.z);if(q.d<1.5)return;const fx=b.fx,K=HDK;
  const qc=b.q===2?'#ff3d3d':b.q===1?'#3f8cff':null;for(let i=0;i<b.trail.length;i++){const t=b.trail[i],p=P(cm,t.x,t.y,t.z),k=i/b.trail.length;let col=qc?qc:'#ffffff';if(fx)col=fx.type==='forza'?(i%2?'#ffd400':'#ff5a1f'):fx.type==='velocita'?'#7fe7ff':fx.type==='abilita'?'#b25cff':fx.type==='tattica'?(i%2?'#3ddc84':'#ffffff'):`hsl(${(i*40+GM.t*500)%360},95%,60%)`;c.globalAlpha=(qc||fx)?k:k*.7;c.fillStyle=col;const s=Math.max(1,Math.round(k*4))*(K>1?1:1);c.fillRect(Math.round(p.x-s/2),Math.round(p.y-s/2),s,s)}c.globalAlpha=1;
  if(ballHidden())return;
@@ -63,12 +65,13 @@ function cutSprite(p,col){const key=p.ch.id+'|'+p.sk.id+'|'+col;if(CUTC[key])ret
  const o=document.createElement('canvas');o.width=s.width+4;o.height=ch+2;const c=o.getContext('2d');c.imageSmoothingEnabled=false;
  for(const [dx,dy] of [[-2,0],[2,0],[0,-2],[0,2]])c.drawImage(t,2+dx,2+dy);c.drawImage(s,2,2);return CUTC[key]=o}
 function screenRing(m,x,z,r,col,w){m.beginPath();for(let i=0;i<=28;i++){const a=i/28*TAU,q=P(GM.cam,x+Math.cos(a)*r,0,z+Math.sin(a)*r);const X=scrX(q.x),Y=scrY(q.y);i?m.lineTo(X,Y):m.moveTo(X,Y)}m.strokeStyle=col;m.lineWidth=w;m.stroke()}
+function screenQuad(m,x,z){const pts=quadPts(x,z),pu=.5+.5*Math.sin(GM.t*9);m.save();m.beginPath();pts.forEach((p,i)=>{const q=P(GM.cam,p[0],p[1],p[2]);const X=scrX(q.x),Y=scrY(q.y);i?m.lineTo(X,Y):m.moveTo(X,Y)});m.closePath();m.globalAlpha=.22+.16*pu;m.fillStyle='#ff2a2a';m.fill();m.globalAlpha=.85;m.strokeStyle='#000';m.lineWidth=5;m.stroke();m.strokeStyle='#ff3d3d';m.lineWidth=2.5;m.stroke();m.restore()}
 function drawCine(m){const c=GM.cine,p=c.p,col=pcol(p),t=c.t,D=c.dur;const q=P(GM.cam,p.x,p.y+1.1,p.z),sx=scrX(q.x),sy=scrY(q.y);
  m.save();
  // schermo che si scurisce, luce solo sul personaggio
  const dk=Math.min(1,t/.12);const g=m.createRadialGradient(sx,sy,H*.09,sx,sy,H*.7);g.addColorStop(0,'rgba(5,6,12,0)');g.addColorStop(.3,`rgba(5,6,12,${.42*dk})`);g.addColorStop(1,`rgba(5,6,12,${.78*dk})`);m.fillStyle=g;m.fillRect(0,0,W,H);
  // dove cadrà la palla
- const zn=c.zone||c.tg;if(zn){const pu=2.4+Math.sin(GM.t*8)*.12;m.save();m.setLineDash([10,8]);screenRing(m,zn.x,zn.z,pu,'#000',5);screenRing(m,zn.x,zn.z,pu,col,2.5);m.restore()}
+ if(c.tg)screenQuad(m,c.tg.x,c.tg.z);
  // primo piano stile manga: entra da sinistra, resta, esce
  const CI=D*.5;if(t<CI+.22){const ein=1-Math.pow(1-Math.min(1,t/.15),3),kout=t>CI?(t-CI)/.22:0;const ox=-W*.7*(1-ein)-W*.8*kout*kout;
   const top=H*.1,bot=H*.97,tipX=W*.62,tipY=H*.58;if(p.t!==(GM.meT||0)){m.translate(W,0);m.scale(-1,1)}m.translate(Math.round(ox),0);

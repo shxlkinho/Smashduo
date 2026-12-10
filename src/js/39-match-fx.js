@@ -12,7 +12,8 @@ function scorePoint(w,why){const b=GM.ball;if(GM.mode!=='play'||b.lastTeam!==w||
  const k=why==='ACE!'?'ace':why==='SUPER!'?'super':why==='SCHIACCIATA!'?'spike':why==='MURO!'?'block':'punto';scoreEv(b.lastP,k);
  if(b.prevP&&b.prevP!==b.lastP&&b.prevP.t===w)scoreEv(b.prevP,'assist')}
 /* striscia dei punti in alto a destra (solo i tuoi) */
-function feedPush(v,lbl,big){const el=$('#feed');if(!el)return;const d=document.createElement('div');d.className='fd'+(big?' big':'');d.innerHTML=`<b>+${v}</b><span>${lbl}</span>`;el.prepend(d);while(el.children.length>4)el.lastChild.remove();setTimeout(()=>d.classList.add('out'),1700);setTimeout(()=>d.remove(),2200)}
+/* v2.4: niente più elenco dei punti durante la partita (i punti contano ancora per lo Star Player) */
+function feedPush(v,lbl,big){if(GM.mode==='play'&&!GM.train)return;const el=$('#feed');if(!el)return;const d=document.createElement('div');d.className='fd'+(big?' big':'');d.innerHTML=`<b>+${v}</b><span>${lbl}</span>`;el.prepend(d);while(el.children.length>4)el.lastChild.remove();setTimeout(()=>d.classList.add('out'),1700);setTimeout(()=>d.remove(),2200)}
 /* nomi: online il nickname, offline "Tu" per te e il nome del personaggio per la CPU */
 const slotOfP=p=>p.t*2+p.i;
 function pName(p){const N=GM.net;if(N&&N.cards&&GM.n===2){const c=N.cards[slotOfP(p)];if(c)return c.nick}if(p===GM.ctrl&&!(N&&N.spec))return(typeof ON!=='undefined'&&ON.prof&&ON.prof.nickname)||'Tu';return p.ch.n.split(' ')[0]}

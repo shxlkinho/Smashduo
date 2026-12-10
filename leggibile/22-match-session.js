@@ -74,7 +74,8 @@ function endMatch() {
   const lvBefore = passLv();
   const xp = (win ? 150 : 70) + ms.pts * 5;
   S.pass.xp += xp;
-  let rk = "";
+  let rk = "",
+    rkHTML = "";
   const oppR = GM.net && GM.net.oppR,
     mate = GM.net && GM.net.mate;
   if (GM.ranked) {
@@ -83,8 +84,27 @@ function endMatch() {
       : win
         ? 25 + Math.max(0, A.score - B.score - 2) * 2
         : -18;
+    const k0 = rankKey(P.rating),
+      r0 = rankInfo(P.rating);
     P.rating = Math.max(0, P.rating + d);
-    rk = ` · Ranked ${d > 0 ? "+" : ""}${d} (${P.rating} ${league(P.rating)[1]})`;
+    const k1 = rankKey(P.rating),
+      r1 = rankInfo(P.rating);
+    /* v2.4: scheda del rank con l'ELO guadagnato o perso, e promozione/retrocessione */
+    const ch =
+      k1 > k0
+        ? `<div class="rkchg up">${r1.i > r0.i ? "NUOVO RANK" : "PROMOSSO"}: ${r1.label}</div>`
+        : k1 < k0
+          ? `<div class="rkchg dn">Retrocesso: ${r1.label}</div>`
+          : "";
+    rkHTML =
+      ch +
+      rankCard(P.rating, {
+        size: 48,
+        delta: d,
+        title: "Ranked",
+        cls: "end" + (k1 > k0 ? " promo" : ""),
+      });
+    if (k1 > k0) setTimeout(() => SFX.coin(), 700);
   }
   const ev = {
     win,
@@ -118,7 +138,7 @@ function endMatch() {
   $("#endTitle").style.color = win ? "#ffd400" : "#ff3d5a";
   $("#endScore").textContent = A.score + " - " + B.score;
   $("#endReward").innerHTML =
-    `${COIN}+${coins} · +${xp} XP pass${rk}${chestTxt}${passLv() > lvBefore ? " · Pass livello " + passLv() + "!" : ""}${mdone.length ? "<br>Missione completata: " + mdone.join(", ") : ""}`;
+    `${rkHTML}<span class="rwdl">${COIN}+${coins} · +${xp} XP pass${rk}${chestTxt}${passLv() > lvBefore ? " · Pass livello " + passLv() + "!" : ""}${mdone.length ? "<br>Missione completata: " + mdone.join(", ") : ""}</span>`;
   $("#againBtn").textContent = GM.net
     ? "Altra online"
     : GM.ranked

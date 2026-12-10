@@ -6,7 +6,7 @@
    si aspetta. Ogni 2 secondi si confronta un hash dello stato per scoprire subito eventuali desync.
    Chi esce durante la partita viene sostituito dalla CPU in un passo concordato da tutti.
    Prima della partita c'è la lobby, gestita dall'host. Trasporto: Supabase Realtime (broadcast). */
-const NETV = 9,
+const NETV = 10,
   NETD = 10,
   NETB = 4,
   NET_TIMEOUT = 7000,
@@ -1352,7 +1352,7 @@ function renderLobby() {
     const c = NET.slots[s];
     if (!c)
       return `<button class="lslot empty" data-mv="${s}"><b>CPU</b><small>${(me >= 0 && slotTeam(me) !== slotTeam(s)) || me >= 0 ? "Tocca per spostarti qui" : "Posto libero"}</small></button>`;
-    return `<div class="lslot${c.id === myNetId ? " me" : ""}">${c.crest ? crestSVG(c.crest, 22) : ""}<span><b>${esc(c.nick)}</b><small>${c.tag ? "[" + esc(c.tag) + "] " : ""}${c.rating} · ${league(c.rating)[1]}</small></span></div>`;
+    return `<div class="lslot${c.id === myNetId ? " me" : ""}">${c.crest ? crestSVG(c.crest, 22) : ""}<span><b>${esc(c.nick)}</b><small>${c.tag ? "[" + esc(c.tag) + "] " : ""}${rankImg(c.rating, 16, "xs")} ${c.rating} · ${rankInfo(c.rating).label}</small></span></div>`;
   };
   const n = humansIn(NET.slots);
   el.innerHTML = `<div class="lteams"><div class="lteam t0"><h3>Squadra blu</h3>${cell(0)}${cell(1)}</div><span class="vs">VS</span><div class="lteam t1"><h3>Squadra rossa</h3>${cell(2)}${cell(3)}</div></div>

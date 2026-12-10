@@ -26,5 +26,7 @@ function humanThink(p,dt){const tm=GM.teams[p.t],b=GM.ball,I=p.in,me=p.t,op=1-p.
  if(b.vy<0&&reachOK(p,b,.05,top,rm)){if(b.y>ideal+.15)return;const late=ideal-b.y,early=GM.t-I.pbuf.t;let q=late>.5?0:late>.25?1:early<.2?2:early<.38?1:0;if(hd>p.reach*rm*.7)q=Math.max(0,q-1);I.pbuf=null;tm.des=p;
   if(ttype==='receive'&&forzaIn(p)){if(GM.t-I.pressT<.5&&q===2){doPass(p,1);floatTxt('CANNONATA PARATA!',p,'#3ddc84');scoreEv(p,'parata')}else if(GM.t-I.pressT<.5&&q===1)popUp(p);else knockBack(p);return}
   if(ttype==='receive'&&superIn(p)){superRecv(p,q);return}
-  ttype==='receive'?doPass(p,q):doSet(p,q)}
+  if(ttype==='receive'){doPass(p,q);return}
+  /* v2.4: direzione dell'alzata: trascinamento in corso, oppure un flick appena rilasciato */
+  const fl=I.hold&&I.hold.L>.25?I.hold:(I.pending&&I.pending.type==='aim'&&GM.t-I.pending.t<.7?I.pending:null);if(fl&&I.pending===fl)I.pending=null;doSet(p,q,fl)}
  else if(ttype==='receive'&&b.vy<0&&b.y<1.1&&hd>p.reach*rm&&hd<p.reach*2.2&&!(p.diveCD>0)){const early=GM.t-I.pbuf.t;I.pbuf=null;tm.des=p;if(superIn(p)){const ok=(GM.ball.fx.type==='velocita'||GM.ball.fx.type==='abilita')&&early<.3;doDive(p,0,ok);if(ok){floatTxt('PARATA!',p,'#3ddc84');scoreEv(p,'parata')}return}doDive(p,hd>p.reach*1.8?0:1,early<.32)}}

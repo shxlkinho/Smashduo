@@ -1,21 +1,21 @@
 /* ============ DATI ============ */
 /* super di ogni classe: cosa fa (how) e come si para (para). Tutte si possono parare, nessuna è facile */
 const CLS={
- forza:{n:'Forza',k:'FOR',c:'#ff5a4e',sp:'Cannonata',sd:'trivella a spirale addosso a un avversario',
-  how:'La palla gira a spirale come una trivella e punta dritta addosso a un difensore, avvolta dal fuoco.',
-  para:'Il mirino rosso compare sotto chi deve riceverla. Bagher perfetto = parata; bagher buono = la palla schizza in alto e un compagno può salvarla; tardi o niente = KO.'},
+ forza:{n:'Forza',k:'FOR',c:'#ff5a4e',sp:'Cannonata',sd:'dritta e velocissima addosso a un avversario',
+  how:'Una schiacciata dritta come un fuso, alla velocità della schiacciata più forte, avvolta dal fuoco e addosso a un difensore.',
+  para:'Il riquadro rosso mostra il quarto di campo dove arriva. Bagher perfetto = parata; bagher buono = la palla schizza in alto e un compagno può salvarla; tardi o niente = KO.'},
  abilita:{n:'Abilità',k:'ABI',c:'#b25cff',sp:'Boomerang',sd:'esce dal campo e torna indietro sulla riga',
   how:'La palla esce davvero dal campo, larga oltre la riga laterale, poi torna indietro come un boomerang e cade sulla riga.',
-  para:'Quando sta tornando compare un cerchio viola dove cadrà: non inseguire la palla fuori, aspettala sul cerchio e fai un bagher buono o perfetto (vale anche un tuffo puntuale).'},
+  para:'Il riquadro rosso mostra il quarto di campo dove torna: non inseguire la palla fuori, aspettala nel riquadro e fai un bagher buono o perfetto (vale anche un tuffo puntuale).'},
  velocita:{n:'Velocità',k:'VEL',c:'#19c3ff',sp:'Zig-Zag',sd:'quattro scarti secchi a destra e sinistra',
   how:'Un tiro rapidissimo che in volo scarta quattro volte, a destra e a sinistra, con angoli netti prima di cadere.',
-  para:"Dopo il terzo scarto compare il punto d'impatto azzurro: corri lì e fai un bagher buono, oppure tuffati con buon tempismo."},
+  para:'Il riquadro rosso mostra il quarto di campo dove cade: segui gli scarti, corri lì e fai un bagher buono, oppure tuffati con buon tempismo.'},
  versatile:{n:'Versatile',k:'VER',c:'#ffd400',sp:'Arcobaleno',sd:'a metà volo può cambiare direzione',
   how:'A metà volo la palla può cambiare direzione all\'improvviso (non sempre!).',
-  para:'Appena parte compaiono due cerchi arcobaleno: la palla cadrà su uno dei due. Mettiti in mezzo, guarda se curva e para con un bagher buono o perfetto.'},
+  para:'Appena parte compaiono uno o due riquadri rossi: la palla cadrà in uno dei due. Mettiti in mezzo, guarda se curva e para con un bagher buono o perfetto.'},
  tattica:{n:'Tattica',k:'TAT',c:'#3ddc84',sp:'Radici',sd:'blocca gli avversari sul posto',
-  how:'Al momento del colpo spuntano radici sotto gli avversari: restano fermi un secondo intero mentre un pallonetto altissimo cade nel punto più scoperto.',
-  para:'Le radici durano un secondo e la palla cade poco dopo: stai vicino al centro del campo e appena sei libero scatta o tuffati verso la palla.'}};
+  how:'Al momento del colpo spuntano radici sotto gli avversari: restano fermi mezzo secondo mentre una schiacciata potente va nel punto più scoperto.',
+  para:'Le radici durano mezzo secondo: guarda il riquadro rosso, stai vicino al centro di quel quarto e appena sei libero tuffati verso la palla.'}};
 const sk=(id,n,shirt,shorts,trim,acc,accC,price,cur,r)=>({id,n,shirt,shorts,trim,acc,accC,price,cur,r});
 const CH=[
  {id:'rocco',n:'Rocco Mazza',nick:'Il Martello',cls:'forza',ovr:84,st:{pot:5,vel:2,sal:3,tec:2},skin:'#e2a877',hair:'#2a1b12',hs:'buzz',beard:1,b:'big',h:1.95,
@@ -86,7 +86,8 @@ const CTABS=[['Classe',['cls','b']],['Aspetto',['skin','beard']],['Capelli',['hs
 const DEFME={name:'',cls:'versatile',b:'normal',skin:'#c98d5e',beard:0,hs:'fade',hair:'#151515',shirt:'#2a7bff',trim:'#ffffff',shorts:'#1b2440',acc:'band',accC:'#ffffff',chest:'none',fit:'none',pose:'cheer'};
 const PASS=[[{c:100},{g:20}],[{c:100},{own:'shirt:#ff2d55',n:'Maglia Rosso S1'}],[{c:150},{c:300}],[{own:'hs:spiky',n:'Capelli a punte'},{g:30}],[{c:150},{own:'hair:#ffd400',n:'Capelli Oro S1'}],[{c:200},{c:400}],[{own:'pose:flex',n:'Posa Muscoli'},{g:40}],[{c:200},{own:'shirt:#d4a62a',n:'Maglia Oro'}],[{c:250},{g:50}],[{g:20},{own:'acc:crown',n:'Corona S1'}],[{c:300},{c:600}],[{own:'acc:shades',n:'Occhiali'},{own:'acc:halo',n:'Aureola'}]];
 const PASSXP=400,PASSPRICE=600;
-const LEAGUES=[[0,'Sabbia','#c9a46a'],[1100,'Bronzo','#cd7f32'],[1250,'Argento','#c0c8d4'],[1400,'Oro','#ffd400'],[1600,'Diamante','#4fd8ff'],[1800,'Leggenda','#ff3d5a']];
+/* v2.4: 9 rank, dal Bronzo al Campione divisi in III, II, I (vedi 02d-ranks.js per stemmi e divisioni) */
+const LEAGUES=[[0,'Sabbia','#d9b878'],[1000,'Bronzo','#cd7f32'],[1150,'Argento','#c9d2e0'],[1300,'Oro','#ffd400'],[1450,'Platino','#8fe6df'],[1600,'Smeraldo','#2fe08a'],[1750,'Diamante','#5ad8ff'],[1900,'Campione','#ff4d6a'],[2100,'Leggenda','#ffb21f']];
 const league=r=>{let l=LEAGUES[0];for(const x of LEAGUES)if(r>=x[0])l=x;return l};
 const hashS=s=>{let h=0;for(const c of s)h=(h*31+c.charCodeAt(0))|0;return(h>>>0).toString(36)};
 function buildMe(m){return{id:'me'+hashS(JSON.stringify(m)),n:m.name||'Tu',nick:'Il tuo giocatore',cls:m.cls,st:BASEST[m.cls],skin:m.skin,hair:m.hair,hs:m.hs,b:m.b,h:1.85,beard:m.beard,bio:'Il giocatore che hai creato tu: valido in Open Match e Ranked.',pose:m.pose,me:1,skins:[{id:'me',n:'Mia',shirt:m.shirt,shorts:m.shorts,trim:m.trim,acc:m.acc,accC:m.accC,chest:m.chest||'none',fit:m.fit||'none',price:0,cur:'c',r:'g'}]}}

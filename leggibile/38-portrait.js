@@ -125,7 +125,7 @@ function cardHTML(ch, skn, o = {}) {
   const rk = o.team != null ? "t" + o.team : ch.me || o.me ? "me" : rarK(skn),
     name = o.name || ch.n.split(" ")[0];
   return `<div class="pc2 rr-${rk}${o.cls ? " " + o.cls : ""}" style="--cc:${cl.c}"><i class="pc2-glow"></i><i class="pc2-shine"></i>
- <span class="pc2-cls" style="background:${cl.c}">${cl.k}</span>${o.rating != null ? `<span class="pc2-rt"><b>${o.rating}</b><small>${esc(league(o.rating)[1])}</small></span>` : ""}${o.tag ? `<span class="pc2-tag">${esc(o.tag)}</span>` : ""}
+ <span class="pc2-cls" style="background:${cl.c}">${cl.k}</span>${o.rating != null ? `<span class="pc2-rt"><b>${o.rating}</b><small>${rankImg(o.rating, 16, "xs")} ${esc(rankInfo(o.rating).label)}</small></span>` : ""}${o.tag ? `<span class="pc2-tag">${esc(o.tag)}</span>` : ""}
  <div class="pc2-art"><img class="pc2-px" src="${spriteURL(ch, skn, ...(o.pose ? [o.pose, 0] : sigOf(ch)))}" alt=""></div><div class="pc2-name"><b>${esc(name)}</b>${o.sub != null ? `<small>${esc(o.sub)}</small>` : ""}</div></div>`;
 }
 /* icona del ping: 4 tacche, colore in base ai millisecondi */
