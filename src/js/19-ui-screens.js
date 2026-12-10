@@ -1,7 +1,9 @@
 /* ============ SCHERMATE ============ */
 let screen='title';function show(id){$$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));screen=id;const inGame=id==='game';hud.hidden=!inGame;ctr.hidden=!inGame;if(id==='menu'){menuInfo();misBadge();if(typeof FR!=='undefined'&&FR)frSetStatus('menu')}refreshWallets();requestAnimationFrame(refreshCanvases)}
-function menuInfo(){const P=S.prof,lg=league(P.rating),me=myChar();$('#pname').textContent=me&&me.n?me.n:'Giocatore';$('#rec').textContent=`${P.rating} · ${P.w} V / ${P.m-P.w} S`;
- const b=$('#lgBadge'),ri=rankInfo(P.rating);b.innerHTML=rankImg(P.rating,32,'sm')+'<span>'+ri.label+'</span>';b.style.background='';b.style.setProperty('--rc',lg[2]);$('#rkTag').textContent=ri.label+' · '+P.rating;$('#rkSub').textContent=S.me?'Contro giocatori veri':'Crea prima il tuo giocatore';
+function menuInfo(){const P=S.prof,lg=league(P.rating),me=myChar();$('#pname').textContent=me&&me.n?me.n:'Giocatore';$('#rec').textContent=`${P.w} V / ${P.m-P.w} S`;
+ /* v2.5: il rank non sta più a sinistra: compare a destra solo quando è scelta la Ranked (lobbyRefresh) e nella scheda Ranked */
+ const ri=rankInfo(P.rating),rp=$('#lRank');if(rp){rp.style.setProperty('--rc',lg[2]);rp.innerHTML=`${rankImg(P.rating,48,'big')}<span class="lrk-i"><small>Il tuo rank</small><b>${ri.label}</b><span class="lrk-e">${P.rating} ELO${ri.next?' · prossimo a '+ri.nextAt:''}</span><i class="rkbar"><u style="width:${Math.round(clamp(ri.pct,0,1)*100)}%"></u></i></span>`}
+ const rt=$('#rkTag');if(rt){rt.style.setProperty('--rc',lg[2]);rt.innerHTML=rankImg(P.rating,32,'sm')+'<span>'+ri.label+' · '+P.rating+'</span>'}$('#rkSub').textContent=S.me?'Contro giocatori veri':'Crea prima il tuo giocatore';
  $('#psTag').textContent=S.pass.prem?'':('Lv '+passLv());$('#meBtn').textContent=S.me?'Personalizza':'Crea';acctChip();if(typeof lobbyRefresh==='function')lobbyRefresh()}
 /* account: ospite o collegato con Google/Apple */
 function acctChip(){const c=$('#acctChip');if(!c)return;const u=typeof ON!=='undefined'&&ON.user,real=u&&!u.is_anonymous;c.classList.toggle('on',!!real);

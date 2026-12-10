@@ -110,6 +110,7 @@ function drawSpkFx(c,cm){const f=GM.spkFx;if(!f||GM.t<f.t)return;const t=GM.t-f.
    - impronte sulla sabbia: i giocatori lasciano orme che svaniscono in pochi secondi.
    Solo grafica: non tocca la logica della partita (online resta identico). */
 const LIGHT={neon:['rgba(255,63,164,.16)','rgba(60,242,255,.10)'],luna:['rgba(127,231,255,.12)','rgba(80,60,200,.12)'],inferno:['rgba(255,106,26,.20)','rgba(120,0,0,.16)'],
+ nave:['rgba(150,180,255,.14)','rgba(255,200,90,.10)'],tetto:['rgba(120,150,255,.14)','rgba(255,210,110,.08)'],dolci:['rgba(255,220,240,.22)','rgba(255,150,200,.08)'],aula:['rgba(255,245,210,.22)','rgba(255,200,120,.06)'],
  cielo:['rgba(255,243,180,.22)','rgba(255,255,255,.06)'],neve:['rgba(255,214,150,.14)','rgba(120,160,255,.10)'],giungla:['rgba(255,240,170,.16)','rgba(0,60,20,.12)']};
 const LCACHE={k:'',g:null};
 function lightPass(m){if(!GM.court)return;const id=GM.court.id,key=id+'|'+W+'x'+H;if(LCACHE.k!==key){const cv2=document.createElement('canvas');cv2.width=Math.max(1,Math.round(W/2));cv2.height=Math.max(1,Math.round(H/2));const g=cv2.getContext('2d'),w=cv2.width,h=cv2.height;

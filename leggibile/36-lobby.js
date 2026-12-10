@@ -273,6 +273,10 @@ function lobbyRefresh() {
   if (!$("#lobbyCv")) return;
   const L = lobbyMode(),
     M = LMODES[L.m];
+  {
+    const rp = $("#lRank");
+    if (rp) rp.hidden = L.m !== "ranked";
+  }
   $("#lModeName").textContent = M.n;
   $("#lModeSub").textContent = FMTN[L.f];
   {

@@ -642,6 +642,7 @@ function courtAnim(c, K) {
   const id = GM.court.id,
     t = GM.t,
     b = GM.back;
+  if (typeof courtAnim25 === "function" && courtAnim25(c, K, id, t, b)) return;
   if (id === "neve") {
     neveAnim(c, K, t, b);
     return;

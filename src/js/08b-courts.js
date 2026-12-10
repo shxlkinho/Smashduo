@@ -83,6 +83,7 @@ const GROUND={
 };
 /* parti animate, disegnate sopra lo sfondo a ogni frame (K = scala HD) */
 function courtAnim(c,K){const id=GM.court.id,t=GM.t,b=GM.back;
+ if(typeof courtAnim25==='function'&&courtAnim25(c,K,id,t,b))return;
  if(id==='neve'){neveAnim(c,K,t,b);return}
  if(id==='lido'){const sy=Math.round(b*.5);c.fillStyle='rgba(255,255,255,.7)';for(let i=0;i<9;i++){const x=((i*97+t*(6+i%3*4))%(LW+20))-10;c.fillRect(Math.round(x)*K,(sy+3+((i*11)%Math.max(1,b-sy-20)))*K,4*K,K)}}
  else if(id==='cielo'){c.fillStyle='rgba(255,255,255,.85)';for(let i=0;i<4;i++){const x=((i*131+t*(4+i))%(LW+60))-30,y=b*(.15+i*.07);for(const [dx,rx] of [[0,8],[-7,5],[7,6]])c.fillRect(Math.round(x+dx-rx)*K,Math.round(y)*K,rx*2*K,3*K)}c.fillStyle='#fff6a8';for(let i=0;i<10;i++){if(((t*2+i*.37)%1)<.5)continue;c.fillRect(((i*71)%LW)*K,((i*29)%Math.max(1,b-16))*K,K,K)}}

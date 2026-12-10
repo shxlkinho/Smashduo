@@ -156,12 +156,15 @@ addEventListener("blur", () => {
   for (const k in KEYS) KEYS[k] = 0;
   keyVec();
 });
+/* v2.5: con Spazio tenuto premuto i tasti di direzione servono solo a mirare (alzata, schiacciata, battuta): il giocatore non si sposta */
 function keyVec() {
   INP.kx =
     (KEYS.ArrowRight || KEYS.KeyD ? 1 : 0) -
     (KEYS.ArrowLeft || KEYS.KeyA ? 1 : 0);
   INP.ky =
     (KEYS.ArrowDown || KEYS.KeyS ? 1 : 0) - (KEYS.ArrowUp || KEYS.KeyW ? 1 : 0);
+  INP.mkx = KEYS.Space ? 0 : INP.kx;
+  INP.mky = KEYS.Space ? 0 : INP.ky;
   if (KEYS.Space && RAW.hold) RAW.hold = keyAim();
 }
 /* tasto SUPER: tocchi la barra quando è carica per attivarla (e di nuovo per annullare) */
@@ -204,8 +207,8 @@ function inputStep() {
     }
   } else {
     e = {
-      jx: q2(clamp(INP.jx + INP.kx, -1, 1)),
-      jy: q2(clamp(INP.jy + INP.ky, -1, 1)),
+      jx: q2(clamp(INP.jx + (INP.mkx || 0), -1, 1)),
+      jy: q2(clamp(INP.jy + (INP.mky || 0), -1, 1)),
       p: RAW.press ? 1 : 0,
       r: RAW.rel,
       h: RAW.hold ? [q2(RAW.hold.ax), q2(RAW.hold.ay), q2(RAW.hold.L)] : null,
@@ -258,8 +261,8 @@ function applyIn(p, e) {
 /* legge l'input grezzo del telefono (una volta per passo logico) */
 function sampleLocal() {
   const e = {
-    jx: q2(clamp(INP.jx + INP.kx, -1, 1)),
-    jy: q2(clamp(INP.jy + INP.ky, -1, 1)),
+    jx: q2(clamp(INP.jx + (INP.mkx || 0), -1, 1)),
+    jy: q2(clamp(INP.jy + (INP.mky || 0), -1, 1)),
     p: RAW.press ? 1 : 0,
     r: RAW.rel,
     h: RAW.hold ? [q2(RAW.hold.ax), q2(RAW.hold.ay), q2(RAW.hold.L)] : null,

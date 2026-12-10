@@ -244,6 +244,9 @@ function drawBG(c, cm, ct, w, h) {
     wline(c, cm, [-3, 0, -4], [-3, 0, 4], L);
     wline(c, cm, [3, 0, -4], [3, 0, 4], L);
   }
+  /* v2.5: oggetti attorno al campo e segni extra dei campi nuovi */
+  if (typeof COURTX !== "undefined" && COURTX[ct.id])
+    COURTX[ct.id](c, cm, mulberry(ct.seed + 11));
   return back;
 }
 function buildBG() {

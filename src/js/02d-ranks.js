@@ -40,7 +40,12 @@ const RKDRAW={
  shell(H){const cx=16,cy=26;H.fill((x,y)=>{const d=Math.hypot(x-cx,y-cy),a=Math.atan2(y-cy,x-cx);return d<=13&&y<=cy&&a<-.25&&a>-2.9},RKPAL.shell,14,16,9,(x,y,v)=>{const a=Math.atan2(y-cy,x-cx);return Math.abs(Math.sin(a*8))<.3?v-.4:v+.08});
   H.fill(H.rect(12,24,20,28),RKPAL.shell,14,24,4);H.fill(H.circ(16,18,3.6),RKPAL.pearl,15,17,3);H.spark=[[15,16],[24,10]]},
  medalB(H){rkMedal(H,RKPAL.bronze,RKPAL.red,RKPAL.red,false)},
- medalS(H){rkMedal(H,RKPAL.silver,RKPAL.blue,RKPAL.white,true)},
+ /* Argento (v2.5): scudo d'argento con zaffiro e rami d'alloro, per non somigliare alla medaglia di bronzo */
+ medalS(H){for(const s of [-1,1])for(let k=0;k<6;k++){const t=.45+k*.42,cx=16+s*10.6*Math.sin(t),cy=16.5+10.6*Math.cos(t),ang=s*(Math.PI/2-t);H.fill((x,y)=>{const dx=(x-cx)*Math.cos(ang)+(y-cy)*Math.sin(ang),dy=-(x-cx)*Math.sin(ang)+(y-cy)*Math.cos(ang);return(dx/1.2)**2+(dy/2.5)**2<=1},RKPAL.emer,cx-1,cy-1,2.4)}
+  const sh=(x,y)=>x>=8&&x<=24&&y>=4&&y<=27&&(y<=15||Math.abs(x-16)<=8*(1-Math.pow((y-15)/12.5,1.6)));
+  H.fill(sh,RKPAL.silver,12,9,10,(x,y,v)=>{const inner=x>=10&&x<=22&&y>=6&&y<=25&&(y<=15||Math.abs(x-16)<=6*(1-Math.pow((y-15)/10.5,1.6)));return inner?v+.12:v-.3});
+  H.fill(H.poly([[16,9],[20.5,15],[16,21],[11.5,15]]),RKPAL.dia,15,13,4,(x,y)=>x<16?(y<15?.95:.6):(y<15?.7:.3));
+  H.fill(H.rect(10,4,22,5),RKPAL.silver,13,4,6,()=>.9);H.spark=[[12,8,1],[21,22]]},
  trophy(H){rkTrophy(H,RKPAL.gold);H.spark=[[11,8],[22,4,1]]},
  /* Platino: coppa di platino con le ali */
  trophyP(H){rkWings(H,RKPAL.wing);rkTrophy(H,RKPAL.plat,1);H.spark=[[11,8],[23,4,1]]},

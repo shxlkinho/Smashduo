@@ -36,7 +36,7 @@ function slotPos(n,i){if(n===4)return[{x:W*.5,foot:H*.87,sc:1,face:1},{x:W*.35,f
  return i===0?{x:W*.5,foot:H*.87,sc:1,face:1}:i===1?{x:W*.36,foot:H*.83,sc:.88,face:1}:{x:W*.64,foot:H*.83,sc:.88,face:-1}}
 const figScale=sc=>Math.max(1.5,Math.round(H*.43/56*2)/2)*sc;
 /* ---------- interfaccia ---------- */
-function lobbyRefresh(){if(!$('#lobbyCv'))return;const L=lobbyMode(),M=LMODES[L.m];$('#lModeName').textContent=M.n;$('#lModeSub').textContent=FMTN[L.f];{const n=$('#lNet'),on=L.m==='online'||L.m==='ranked';const bot=L.m==='libera'||L.m==='torneo';n.className='lnet '+(on?'on':bot?'bot':'off');n.textContent=on?'● Online':bot?'Offline · contro bot':'Offline'}
+function lobbyRefresh(){if(!$('#lobbyCv'))return;const L=lobbyMode(),M=LMODES[L.m];{const rp=$('#lRank');if(rp)rp.hidden=L.m!=='ranked'}$('#lModeName').textContent=M.n;$('#lModeSub').textContent=FMTN[L.f];{const n=$('#lNet'),on=L.m==='online'||L.m==='ranked';const bot=L.m==='libera'||L.m==='torneo';n.className='lnet '+(on?'on':bot?'bot':'off');n.textContent=on?'● Online':bot?'Offline · contro bot':'Offline'}
  const art=$('#lModeArt');art.dataset.art=M.art;requestAnimationFrame(()=>modeArt(art));
  if(typeof mpMark==='function')mpMark();$$('#modes .fchips button').forEach(b=>b.classList.toggle('on',b.dataset.mode===L.m&&b.dataset.f===L.f));
  const P=S.prof,lv=passLv(),xpIn=S.pass.xp-(lv-1)*PASSXP;$('#lsLv').textContent='Livello '+lv;$('#lsXp').style.width=(lv>=PASS.length?100:clamp(xpIn/PASSXP*100,0,100))+'%';
