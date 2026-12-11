@@ -955,3 +955,34 @@ img.crest{image-rendering:pixelated;image-rendering:crisp-edges;vertical-align:m
 .rkcard.end .rkbar,.rkcard.end .rkpips{display:none}.rkcard.end .rkimg.big{width:40px;height:40px}.endFoot .rkchg{font-size:12px}
 .reward:has(.rkcard){padding:4px 8px;gap:2px}
 .rwdl{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center}.reward:has(.rkcard){min-width:min(420px,46vw)}
+/* ===== v2.5 menu principale più pulito ===== */
+.lleft{position:absolute;left:calc(var(--vw)*1.6);top:calc(var(--vh)*15.5);width:min(236px,27%);display:flex;flex-direction:column;gap:7px;z-index:3}
+.lleft .lseason{position:static;width:auto;top:auto;left:auto;border-radius:12px;padding:9px 11px;gap:6px;background:rgba(12,14,22,.8);border:2px solid rgba(255,255,255,.12);box-shadow:0 3px 0 #000}
+.lsst{font:700 12px/1 var(--fp)!important;color:var(--mut);letter-spacing:.06em}
+.lslv{font-size:16px !important}
+.lsme{display:flex;flex-direction:column;gap:3px;min-width:0}.lsme b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lsme small{font-size:10px;color:var(--mut)}
+.lleft .lseason .btn.sm{border-radius:8px}
+.lleft .lsoc{position:static;flex-direction:row;gap:5px}
+.lleft .lsb{flex:1 1 0;min-width:0;justify-content:center;flex-direction:column;gap:3px;padding:6px 2px;border-radius:10px;font-size:10px;box-shadow:0 3px 0 #000;background:rgba(12,14,22,.8);border-color:rgba(255,255,255,.12)}
+.lleft .lsb svg{width:16px;height:16px}
+.lleft .lsb em{position:absolute;top:-6px;right:-4px;margin:0}
+.lleft .lsb.lchest{border-color:#ffcf3a;box-shadow:0 3px 0 #000,0 0 10px rgba(255,207,58,.3)}
+.lhint{display:none !important}
+.lmode{border-radius:12px;overflow:hidden;box-shadow:0 3px 0 #000,0 0 0 2px #000}
+.lmode canvas{border-right:2px solid rgba(255,255,255,.1)}
+.lfmt{border-radius:10px;box-shadow:0 3px 0 #000}
+.lready{border-radius:12px}
+.lemote{border-radius:10px;box-shadow:0 3px 0 #000}
+.lrank{display:flex;align-items:center;gap:10px;padding:6px 10px;border-radius:12px;background:linear-gradient(90deg,color-mix(in srgb,var(--rc) 22%,rgba(12,14,22,.88)),rgba(12,14,22,.88) 75%);border:2px solid var(--rc);box-shadow:0 3px 0 #000}
+.lrank[hidden]{display:none}
+.lrank .rkimg.big{width:48px;height:48px}
+.lrk-i{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.lrk-i small{font:700 9px/1 var(--fp);color:var(--mut);text-transform:uppercase}
+.lrk-i b{font:700 16px/1 var(--fpx,var(--fp));color:var(--rc);text-transform:uppercase;text-shadow:2px 2px 0 #000;white-space:nowrap}
+.lrk-e{font-size:10px;color:#dfe5ef;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lrank .rkbar{height:5px}
+/* scheda Ranked nel pannello modalità: il rank sta in basso sul disegno, non copre più "Solo online" */
+.mp-rank{position:static;width:max-content;max-width:100%;margin-bottom:5px;display:inline-flex;align-items:center;gap:5px;padding:2px 8px 2px 3px;background:rgba(10,12,20,.82);border:2px solid var(--rc,#ffd400);border-radius:8px;font:700 11px/1 var(--fp);color:var(--rc,#ffd400);text-transform:uppercase;white-space:nowrap}
+.mp-card{position:relative}
+.mp-fmts button b{white-space:nowrap}
+@media (max-height:340px){.lleft .lseason{display:none}}

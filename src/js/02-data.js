@@ -57,7 +57,12 @@ const COURTS=[
  {id:'luna',n:'Spazio',sub:'Stazione spaziale tra i pianeti',price:600,seed:71,sand:0,g1:'#4a5068',g2:'#454b62',c1:'#2a3050',c2:'#262c4a',line:'#7fe7ff'},
  {id:'cielo',n:'Paradiso',sub:'Nuvole, porte d\'oro e tifo angelico',price:800,seed:23,sand:0,g1:'#dfe6ff',g2:'#d4ddfb',c1:'#ffe7a6',c2:'#fbdd92',line:'#b98512'},
  {id:'neve',n:'Neve',sub:'Stadio innevato, nevicata e luci della sera',price:0,seed:88,sand:0,g1:'#eef4fb',g2:'#e5eef8',c1:'#dce9f6',c2:'#d3e3f3',line:'#d62a46'},
- {id:'inferno',n:'Inferno',sub:'Lava, fuoco e tifo demoniaco',price:800,seed:66,sand:0,g1:'#24090a',g2:'#2c0b0c',c1:'#3d1515',c2:'#361212',line:'#ff6a1a'}];
+ {id:'inferno',n:'Inferno',sub:'Lava, fuoco e tifo demoniaco',price:800,seed:66,sand:0,g1:'#24090a',g2:'#2c0b0c',c1:'#3d1515',c2:'#361212',line:'#ff6a1a'},
+ /* v2.5: stadi nuovi */
+ {id:'dolci',n:'Dolci',sub:'Lecca-lecca, caramelle e arcobaleno',price:500,seed:31,sand:0,g1:'#f7c6d6',g2:'#f3bccd',c1:'#f6cfdc',c2:'#f2c7d5',line:'#ffffff'},
+ {id:'aula',n:'Aula',sub:'Banchi, lavagna e parquet della scuola',price:300,seed:52,sand:0,g1:'#c98d52',g2:'#c2864c',c1:'#d39a5c',c2:'#cc9356',line:'#ffffff'},
+ {id:'nave',n:'Nave pirata',sub:'Il ponte di un galeone, di notte',price:700,seed:77,sand:0,g1:'#d3ae7a',g2:'#cba571',c1:'#dfbd8a',c2:'#d9b682',line:'#4a2c16'},
+ {id:'tetto',n:'Tetto',sub:'Campo sul tetto, grattacieli di notte',price:400,seed:94,sand:0,g1:'#7d8597',g2:'#77808f',c1:'#8a93a6',c2:'#858ea0',line:'#ffffff'}];
 /* campi tolti in v1.7: chi li aveva comprati riceve indietro le monete */
 const OLDCOURTS={laguna:600,sakura:400,oasi:400,ghiaccio:500,lome:600,vulcano:700,pirati:700,retro:800,stadio:1000,piazza:0,palazzetto:0};
 const CTM={};COURTS.forEach(c=>CTM[c.id]=c);

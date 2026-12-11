@@ -31,8 +31,11 @@ async def main():
         check(r[0] and r[1] == 9 and r[2] == 'Oro III', 'profilo: scheda del rank e scala dei 9 rank ' + str(r))
         await pg.screenshot(path=os.path.join(SH, 'v24_profile.png'))
         await E(pg, "()=>{show('menu')}"); await pg.wait_for_timeout(200)
-        r = await E(pg, "()=>!!document.querySelector('#lgBadge img.rkimg')")
-        check(r, 'menu: stemma del rank nel badge')
+        r = await E(pg, "()=>{lobbySelect('online','1v1');const a=$('#lRank').hidden;lobbySelect('ranked','1v1');menuInfo&&menuInfo();return [a,$('#lRank').hidden,!!document.querySelector('#lRank img.rkimg'),!!document.querySelector('#rkTag img.rkimg')]}")
+        check(r == [True, False, True, True], 'menu (v2.5): rank a destra solo in Ranked, stemma nella card ' + str(r))
+        r = await E(pg, "()=>['dolci','aula','nave','tetto'].map(id=>!!CTM[id]&&!!COURTX[id])")
+        check(all(r), 'v2.5: 4 stadi nuovi presenti ' + str(r))
+        await E(pg, "()=>{lobbySelect('online','1v1')}")
         # fine partita Ranked con promozione
         await E(pg, "()=>{S.prof.rating=1290;__smash.beginMatch([S.me?myChar().id:CH[0].id,'kossi','zuri','rocco'],CTM.lido,15,1,2,true);GM.teams[GM.meT||0].score=15;GM.teams[1-(GM.meT||0)].score=3;endMatch()}")
         await pg.wait_for_timeout(900)

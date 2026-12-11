@@ -29,6 +29,8 @@ function drawBG(c,cm,ct,w,h){const R=mulberry(ct.seed);c.imageSmoothingEnabled=f
  const L=ct.line;wline(c,cm,[-8,0,-4],[8,0,-4],L);wline(c,cm,[8,0,-4],[8,0,4],L);wline(c,cm,[8,0,4],[-8,0,4],L);wline(c,cm,[-8,0,4],[-8,0,-4],L);
  const q1=P(cm,-8,0,4),q2=P(cm,8,0,4);pline(c,q1.x,q1.y+1,q2.x,q2.y+1,L);
  if(!ct.sand){wline(c,cm,[0,0,-4],[0,0,4],L);wline(c,cm,[-3,0,-4],[-3,0,4],L);wline(c,cm,[3,0,-4],[3,0,4],L)}
+ /* v2.5: oggetti attorno al campo e segni extra dei campi nuovi */
+ if(typeof COURTX!=='undefined'&&COURTX[ct.id])COURTX[ct.id](c,cm,mulberry(ct.seed+11));
  return back}
 function buildBG(){if(!GM.court||!GM.cam)return;const b=document.createElement('canvas');b.width=LW;b.height=LH;const c=b.getContext('2d');GM.back=drawBG(c,GM.cam,GM.court,LW,LH);GM.bg=b}
 /* ---------- v1.4: 10 campi nuovi ---------- */

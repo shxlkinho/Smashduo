@@ -25,3 +25,11 @@ Object.assign(LANGS.en,{
 'Può cambiare punto. Indizio: uno o due riquadri rossi, cade in uno dei due':'It can switch spot. Hint: one or two red boxes, it lands in one of them',
 'Radici per mezzo secondo, poi una schiacciata potente. Indizio: il riquadro rosso':'Roots for half a second, then a powerful spike. Hint: the red box',
 'Muro':'Block','Torna indietro':'Undo'});
+/* ============ ENGLISH v2.5 ============ */
+Object.assign(LANGS.en,{
+'Dolci':'Candy Land','Lecca-lecca, caramelle e arcobaleno':'Lollipops, sweets and a rainbow',
+'Aula':'Classroom','Banchi, lavagna e parquet della scuola':'School desks, blackboard and parquet',
+'Nave pirata':'Pirate Ship','Il ponte di un galeone, di notte':'The deck of a galleon, at night',
+'Tetto':'Rooftop','Campo sul tetto, grattacieli di notte':'Rooftop court, skyscrapers at night',
+'{} ELO · prossimo a {}':'{} ELO · next at {}','{} ELO':'{} ELO','Stagione 2':'Season 2'
+});

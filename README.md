@@ -247,6 +247,15 @@ Codice: `11b-superpaths.js` (`superPath`, `pathStep`). Test: `python3 tests/v22_
 
 Test: `python3 tests/v23_test.py`
 
+## Novità v2.5 · interfaccia e stadi nuovi
+
+- **Menu principale più pulito**: stagione, livello, nome e record in un pannello a sinistra; tolto il suggerimento "Scorri in su" che copriva la chat; la scheda Ranked non copre più la scritta "Solo online".
+- **Rank a destra solo in Ranked**: il pannello con stemma, divisione, ELO e barra compare solo quando è selezionata la modalità Ranked.
+- **Nuovo stemma Argento**: scudo d'argento con zaffiro e corona d'alloro, ben distinto dalla medaglia di Bronzo.
+- **4 stadi nuovi**: Dolci, Aula, Nave pirata, Tetto (prezzi 500 / 300 / 700 / 400 monete) con oggetti di scena e cerchio centrale (`src/js/08c-courts25.js`).
+- **PC**: tenendo premuto Spazio, WASD/frecce scelgono solo la direzione dell'alzata e non muovono più il giocatore.
+- Protocollo di rete NETV 11 (chi ha la 2.4 deve aggiornare per giocare online).
+
 ## Novità v2.4 · ranked, stemmi e gameplay
 
 | Novità | Dove |
