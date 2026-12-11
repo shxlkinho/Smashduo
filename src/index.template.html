@@ -27,7 +27,7 @@
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v2.5</span>
+  <span class="ver">v2.6</span>
   <img class="tBall" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAyCAYAAAAjrenXAAADgklEQVR4XtWYv2sUQRTHZ6NiBBGLbHcnBNKIQS1FTExhJ9oogpW9f0AaS7HJf2ApCIJlxD6eoqZT8bA5NJi12itEFCMiK29yb33z5s3szO6t2XzguNyPZD/zve+83Vyi/jNzc73Cd8jxOEtClILe1BRJNt/IjD+brvSsw/gW0bo4leaySLJoetDfccm3Ju4VXpjTzsnsuDz+z53fVoX6vflycXwBrYiL0hPZMuWJtCRMccnPNO2vj7IaKH04V3ALlQa2s0/iIaaWON+AhjQIA79SpUbjstNVaUvJY2VaSdxKmkgjMdI0eQzoYGtVofUY2h/skdlDSaw8ZeqJWyNPkC7eK+9JyAXte3uJj8ZOAQDkk5qpQ12mnngMdZMHpiKOG8Z1ZvQBXY9ZLNalUVVAOD85r9RgoNK0r8dcbIoxG3Rz83W5xuaJDwZKLS/HhKaBRZ59JO9R+BT4J0GlgUaJ5/l2bekzdwptfe7ursLbe4lVGZTfePbcWmFt8aIoCqiHrsoEqE6ymFXWBaUp0nPSYq5fu9lscyaJnRDCL1MpvtcoP7JXauHWS+e8r93xcmNOyFcP6J8wOUkwRBqE4UZZubhk1AiuV6KrwoU1Vz6Xx/lyv6/l4WMOEeUp+8CaQE2jxUOhncWuSj0GeMIc3Jx4ZQgtrV0VifzFaf00pE4B4brSCKaNTFUccMlzpC674NJAc3HSbw5PHqmqBjJ6cD5xfZ0RLU7ntks633pYHpzKx6TMpT9ujdS37zt6PMJ98AVOsbRkz1RM++opM+ze6u7jbE2lF96Vrx2//NhZB8rXpzeMx7ApQfbY0VntGyxeNQINcSKNUHmEL4LLUqTvVtoZh9nav+OuD8uTE5Cu/dH3LlFJUqKeuGtDQtpMmqPPsE9OWM+nH+SvIVzEi3Np2m8qzQmQDU0bCBI3JkkI60PzXQ7pGFGOcxwWb27rKeKaoxo+TUA4QBpoIu1NPL20Lk8TCS4LCCkjsX1uvjlpvzHtAGku2jTtyo5XniUDpachygnanBaQNpX21KINacB5yjdO8Z4LqaoutyUuJu6dJBSWdBtddiGKV3a7hbkcizXHK9PugHTlVPHVAsBqtNVjH1ZVxJp0JGWKIS7WRNiAe5EwxxiH4n85BKhGF6SNOe6SpiOuK9LezdlVYUR3nHd7L6dFKFocJ8l+EEZmMO39JK2pPFN2lL/sANvwJ7ekbwAAAABJRU5ErkJggg==">
   <div class="tLang" id="tLang"><button data-l="it">Italiano</button><button data-l="en">English</button></div>
 </section>
@@ -64,7 +64,7 @@
   <div class="lsheet mpanel" id="lSheet" role="dialog" aria-label="Scegli la modalità">
     <div class="mp-back" id="mpBack"></div>
     <div class="mp-box">
-      <div class="mp-head"><h3>Scegli come giocare</h3><button class="mp-x" id="mpClose" aria-label="Chiudi">✕</button></div>
+      <div class="mp-head"><h3><span>Scegli come giocare</span><svg class="mp-hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5v6.2c0 5.2 3.6 9.3 8.5 10.8 4.9-1.5 8.5-5.6 8.5-10.8V5z" fill="#f5b730" stroke="#000" stroke-width="1.6"/><path d="M12 4.3 5.7 6.5v4.8c0 4 2.7 7.3 6.3 8.6 3.6-1.3 6.3-4.6 6.3-8.6V6.5z" fill="#2a3361"/><circle cx="12" cy="11.6" r="4.6" fill="#fff" stroke="#000" stroke-width="1.1"/><path d="M12 7c-.6 2.1.2 4.3 2.3 5.6M7.6 12.6c2-.9 4.4-.6 6.1 1M14.3 12.6c.6 1.3.6 2.6.1 3.6" fill="none" stroke="#1d6fd8" stroke-width="1.1"/></svg></h3><button class="mp-x" id="mpClose" aria-label="Chiudi">✕</button></div>
       <div class="mp-grid" id="modes">
         <div class="mp-card free" data-card="free"><span class="mp-badge" id="mpFreeBadge">● Online</span><canvas class="px" data-art="play"></canvas>
           <div class="mp-body"><b class="mp-t">Free Match</b><small class="mp-s" id="mpFreeSub">Partite da 3 minuti, senza classifica</small>
@@ -75,10 +75,10 @@
             <div class="mp-fmts"><button data-mode="ranked" data-f="1v1"><b>1 VS 1</b><small>Tu e un compagno CPU</small></button><button data-mode="ranked" data-f="2v2"><b>2 VS 2</b><small>Solo giocatori veri</small></button></div></div></div>
         <div class="mp-card cup" data-card="torneo"><span class="mp-badge bot">Bot</span><span class="tagl">Nuovo</span><canvas class="px" data-art="cup"></canvas>
           <div class="mp-body"><b class="mp-t">Torneo</b><small class="mp-s">8 squadre, 3 turni: arriva in finale e vinci la Coppa</small>
-            <div class="mp-fmts"><button data-mode="torneo" data-f="2v2"><b>2 VS 2</b><small>Tu e un bot, CPU sempre più forte</small></button></div></div></div>
+            <div class="mp-fmts"><button data-mode="torneo" data-f="2v2"><b><svg class="mp-bic" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h8v1h1.5v2.5L9.6 6H9L8 7.3V8h1v1.5H3V8h1v-.7L3 6h-.6L.5 4.5V2H2z" fill="#ffd400" stroke="#6a4600" stroke-width=".7"/><path d="M3 2.5h1v2.5H3z" fill="#fff6b0"/></svg>2 VS 2</b><small>Tu e un bot, CPU sempre più forte</small></button></div></div></div>
         <div class="mp-card train" data-card="train"><span class="mp-badge off">Offline</span><canvas class="px" data-art="train"></canvas>
           <div class="mp-body"><b class="mp-t">Allenamento</b><small class="mp-s">Tutorial e prove libere</small>
-            <div class="mp-fmts"><button data-mode="train" data-f="solo"><b>Inizia</b><small>Da solo, senza fretta</small></button></div></div></div>
+            <div class="mp-fmts"><button data-mode="train" data-f="solo" class="mp-go"><b><svg class="mp-bic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4.5h5.5V2l4.5 4-4.5 4V7.5H1z" fill="#0d3b4a"/></svg>Gioca ora</b><small>Da solo, senza fretta</small></button></div></div></div>
       </div>
     </div>
   </div>

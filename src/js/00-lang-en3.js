@@ -31,5 +31,6 @@ Object.assign(LANGS.en,{
 'Aula':'Classroom','Banchi, lavagna e parquet della scuola':'School desks, blackboard and parquet',
 'Nave pirata':'Pirate Ship','Il ponte di un galeone, di notte':'The deck of a galleon, at night',
 'Tetto':'Rooftop','Campo sul tetto, grattacieli di notte':'Rooftop court, skyscrapers at night',
-'{} ELO · prossimo a {}':'{} ELO · next at {}','{} ELO':'{} ELO','Stagione 2':'Season 2'
+'{} ELO · prossimo a {}':'{} ELO · next at {}','{} ELO':'{} ELO','Stagione 2':'Season 2',
+'Gioca ora':'Play now'
 });

@@ -1,4 +1,4 @@
-# Smash Duo · v2.4
+# Smash Duo · v2.6
 
 Beach volley arcade 2v2 / 3v3 in pixel art, HTML5 + Canvas, nessuna dipendenza esterna (font Nunito da Google Fonts; il font pixel Jersey 10 è incluso nel file).
 
@@ -246,6 +246,14 @@ Codice: `11b-superpaths.js` (`superPath`, `pathStep`). Test: `python3 tests/v22_
 | **Grafica in partita**: ombre dei giocatori più grandi che si stringono nel salto, ombra della palla che cambia con l'altezza, pali della rete imbottiti e ombra della rete, luce del campo (sole caldo o luci colorate per Neon/Spazio/Inferno) con vignettatura, impronte sulla sabbia | `15-render.js` (`lightPass`, `drawPrints`) |
 
 Test: `python3 tests/v23_test.py`
+
+## Novità v2.6 · menu modalità nuovo e fix del menu bloccato
+
+- **Menu "Scegli come giocare" rifatto** come il riferimento: cornice con angoli d'oro, tasto chiudi rosso, card arrotondate con bollini (Online, Solo online, Nuovo, Bot, Offline), pulsanti grandi solo "1 VS 1 / 2 VS 2", "🏆 2 VS 2" nel Torneo e "→ GIOCA ORA" nell'Allenamento, interruttore Online / Offline con pallino. Disegni nuovi in pixel art: spiaggia con palme (al tramonto quando è Offline), coppa S2 con coriandoli, torneo con tifosi e bandiere, campo d'allenamento con fari e coni (`50-modeart.js`, fondo di `style.css`).
+- **Fix: a fine partita il menu a volte non rispondeva.** Il tocco su "Menu" faceva comparire il menu sotto il dito e il click che il telefono manda subito dopo finiva sul menu: apriva il pannello modalità o lasciava a metà il trascinamento. Ora per mezzo secondo dopo il ritorno al menu i tocchi sul menu vengono ignorati, il pannello parte sempre chiuso, pausa e fine partita vengono chiuse e il timer della schermata finale non può riaprirsi nel menu (`22-match-session.js` `toMenu`, `36-lobby.js` `lobbySheet`).
+- Protocollo di rete invariato (NETV 11): si gioca online anche con chi ha la 2.5.
+
+Test: `python3 tests/v26_test.py`
 
 ## Novità v2.5 · interfaccia e stadi nuovi
 
