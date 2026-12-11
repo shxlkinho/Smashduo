@@ -48,7 +48,8 @@ function lobbyNames(){const el=$('#lNames');if(!el)return;const n=LB.slots.lengt
   return`<div class="lname" data-li="${i}" style="left:${p.x/W*100}%;top:${top/H*100}%"><b>${esc(nm)}</b>${tag}</div>`}).join('');
  el.querySelectorAll('[data-li]').forEach(b=>b.onclick=e=>{e.stopPropagation();const s=LB.slots[+b.dataset.li];SFX.click();if(s.kind==='add')openInvite();else if(s.kind==='mate')openChat('party');else if(s.kind==='cpu'){}else if(s.kind==='me')openCreate()})}
 function lobbySelect(m,f){if(PT.id&&!PT.lead){toast('La modalità la sceglie il capogruppo');lobbySheet(false);return}if(inParty()&&m!=='online'){toast('In gruppo si gioca online: esci dal gruppo per le altre modalità');return}const L=lobbyMode();L.m=m;L.f=LMODES[m].f.includes(f)?f:LMODES[m].f[0];save();lobbySheet(false);lobbyRefresh();if(PT.lead)ptState()}
-function lobbySheet(on){LB.sheet=on;if(on&&typeof mpOpen==='function')mpOpen();$('#lSheet').classList.toggle('on',on);$('#lHint').style.opacity=on?0:1;if(on)requestAnimationFrame(()=>$$('#modes canvas').forEach(modeArt))}
+/* v2.6: lo stato del pannello e la classe .on non possono più restare disallineati (prima, se mpOpen dava errore, LB.sheet restava true a pannello chiuso) */
+function lobbySheet(on){on=!!on;LB.sheet=on;$('#lSheet').classList.toggle('on',on);if(on&&typeof mpOpen==='function')try{mpOpen()}catch(e){console.error(e)}$('#lHint').style.opacity=on?0:1;if(on)requestAnimationFrame(()=>$$('#modes canvas').forEach(modeArt))}
 function lobbyEmote(id){if(!emOwned(id))return;LB.emote={id,t0:LB.t};LB.act=performance.now()}
 /* PRONTO: parte la modalità scelta */
 function lobbyReady(){if(needMe())return;const L=lobbyMode();SFX.coin();vib(20);
@@ -65,7 +66,9 @@ $('#emoteShop').onclick=e=>{e.stopPropagation();SFX.click();$('#emoteOv').classL
 $$('#modes .mode').forEach(m=>m.onclick=e=>{SFX.click();const b=e.target.closest('[data-f]');lobbySelect(m.dataset.mode,b?b.dataset.f:(lobbyMode().m===m.dataset.mode?lobbyMode().f:LMODES[m.dataset.mode].f[0]))});
 /* trascina dal basso verso l'alto: apre il menu modalità. Verso il basso lo chiude. Ogni tocco ferma il ciclo del cielo */
 (()=>{const menu=$('#menu');let sy=null,sx=0,moved=false;const pt=e=>toApp(e.clientX,e.clientY);
- menu.addEventListener('pointerdown',e=>{LB.act=performance.now();const [x,y]=pt(e);sy=y;sx=x;moved=false},{capture:true});
+ LB.touchReset=()=>{sy=null;moved=false};/* v2.6: un dito appoggiato prima di una partita non deve restare "in trascinamento" al ritorno nel menu */
+ menu.addEventListener('pointercancel',()=>{sy=null},{capture:true});
+ menu.addEventListener('pointerdown',e=>{if(menuGuard())return;LB.act=performance.now();const [x,y]=pt(e);sy=y;sx=x;moved=false},{capture:true});
  menu.addEventListener('pointermove',e=>{if(sy===null)return;const [,y]=pt(e),dy=y-sy;if(!LB.sheet&&sy>H*.45&&dy<-45){moved=true;sy=null;SFX.click();lobbySheet(true)}else if(LB.sheet&&dy>60){moved=true;sy=null;lobbySheet(false)}},{capture:true});
  menu.addEventListener('pointerup',e=>{const was=sy;sy=null;if(moved||was===null)return;if(e.target.id!=='lobbyCv')return;if(LB.sheet){lobbySheet(false);return}const [x,y]=pt(e);
   const n=LB.slots.length;LB.slots.forEach((s,i)=>{if(!s.ch)return;const p=slotPos(n,i),f=figScale(p.sc);if(Math.abs(x-p.x)<20*f&&y<p.foot&&y>p.foot-56*f){if(s.kind==='me'){SFX.click();lobbyEmote(S.emote||'palleggio')}else LB.fid[i]={k:2,t0:LB.t}}})});

@@ -1003,6 +1003,66 @@ img.crest{image-rendering:pixelated;image-rendering:crisp-edges;vertical-align:m
 .mp-card{position:relative}
 .mp-fmts button b{white-space:nowrap}
 @media (max-height:340px){.lleft .lseason{display:none}}
+/* ===== v2.6 menu modalità in stile "Choose how to play": cornice con angoli d'oro, card arrotondate, pulsanti grandi ===== */
+.mp-box{background:linear-gradient(180deg,#252c4d,#171c35 60%,#141830);border:2px solid #070912;border-radius:14px;box-shadow:0 0 0 3px #3a4570,inset 0 0 0 2px rgba(255,255,255,.04),0 16px 0 rgba(0,0,0,.45);padding:calc(var(--vh)*2.6) calc(var(--vw)*1.5) calc(var(--vh)*2.8)}
+.mp-box::before{content:'';position:absolute;inset:-8px;pointer-events:none;z-index:3;--c:#f5b730;--t:5px;--l:clamp(22px,4vw,40px);
+ background:linear-gradient(var(--c),var(--c)) top left/var(--l) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) top left/var(--t) var(--l) no-repeat,
+ linear-gradient(var(--c),var(--c)) top right/var(--l) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) top right/var(--t) var(--l) no-repeat,
+ linear-gradient(var(--c),var(--c)) bottom left/var(--l) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--l) no-repeat,
+ linear-gradient(var(--c),var(--c)) bottom right/var(--l) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--l) no-repeat;
+ filter:drop-shadow(0 2px 0 #000)}
+.mp-head{margin-bottom:calc(var(--vh)*2.2)}
+.mp-head h3{display:flex;align-items:center;gap:10px;font-size:calc(var(--vh)*6.8);color:#ffc93a;text-shadow:0 3px 0 #000,0 0 14px rgba(255,180,40,.25)}
+.mp-head h3 span{color:#ffc93a;text-shadow:0 3px 0 #000,2px 0 0 #8a5200,-2px 0 0 #8a5200,0 -2px 0 #8a5200}
+.mp-hic{width:calc(var(--vh)*6.6);height:calc(var(--vh)*6.6);flex:none;filter:drop-shadow(0 2px 0 #000)}
+.mp-x{width:calc(var(--vh)*10);height:calc(var(--vh)*10);max-width:48px;max-height:48px;min-width:38px;min-height:38px;display:grid;place-items:center;background:linear-gradient(180deg,#ff6352,#d8281d);border:2px solid #000;border-radius:9px;box-shadow:0 0 0 2px #8a1a12,inset 0 -4px 0 rgba(0,0,0,.25),inset 0 2px 0 rgba(255,255,255,.3);color:#fff;font:900 22px/1 var(--fp);text-shadow:0 2px 0 #7a1008}
+.mp-x:active{transform:translateY(2px)}
+.mp-grid{grid-template-columns:1.32fr 1.05fr .98fr .84fr;gap:calc(var(--vw)*1.1)}
+.mp-card,.mp-card.free,.mp-card.free.offline,.mp-card.ranked,.mp-card.cup,.mp-card.train{background:linear-gradient(180deg,#1f2749,#182040);border:2px solid #070912;border-radius:11px;box-shadow:0 0 0 2px #3a4570,0 5px 0 rgba(0,0,0,.4)}
+.mp-card.sel{box-shadow:0 0 0 3px #f5b730,0 0 20px rgba(245,183,48,.35),0 5px 0 rgba(0,0,0,.4)}
+.mp-card.sel::after{content:'';position:absolute;inset:3px;border-radius:8px;pointer-events:none;z-index:3;--c:#ffd84a;--t:3px;--l:16px;
+ background:linear-gradient(var(--c),var(--c)) top left/var(--l) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) top left/var(--t) var(--l) no-repeat,
+ linear-gradient(var(--c),var(--c)) top right/var(--l) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) top right/var(--t) var(--l) no-repeat,
+ linear-gradient(var(--c),var(--c)) bottom left/var(--l) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) bottom left/var(--t) var(--l) no-repeat,
+ linear-gradient(var(--c),var(--c)) bottom right/var(--l) var(--t) no-repeat,linear-gradient(var(--c),var(--c)) bottom right/var(--t) var(--l) no-repeat}
+.mp-card canvas{flex:0 0 40%;height:40%;border-bottom:2px solid #070912;image-rendering:pixelated}
+.mp-body{flex:1;min-height:0;border-top:0;padding:calc(var(--vh)*2) calc(var(--vw)*.9) calc(var(--vh)*2.2);gap:calc(var(--vh)*1.3);background:linear-gradient(180deg,rgba(255,255,255,.03),transparent 40%)}
+.mp-t{font-size:calc(var(--vh)*6.4)!important;letter-spacing:.03em}
+.mp-card.ranked .mp-t{color:#ec8bff;text-shadow:0 3px 0 #000,0 0 10px rgba(236,139,255,.35)}
+.mp-card.cup .mp-t{color:#ffc83d}
+.mp-card.train .mp-t{color:#7fe9ff}
+.mp-s{font-size:calc(var(--vh)*3.3);color:#c3cbe3;min-height:0}
+.mp-fmts{margin-top:auto;gap:calc(var(--vw)*.7)}
+#modes .mp-fmts button{align-items:center;justify-content:center;padding:0 6px;height:calc(var(--vh)*9);min-height:34px;background:linear-gradient(180deg,#2e3a6c,#232c56);border:2px solid #070912;border-radius:8px;box-shadow:inset 0 0 0 2px #4b5a96,inset 0 -3px 0 rgba(0,0,0,.3),0 3px 0 #000;text-align:center}
+#modes .mp-fmts button b{display:flex;align-items:center;gap:6px;font:400 calc(var(--vh)*5.4)/1 var(--fpx);text-transform:uppercase;letter-spacing:.05em}
+#modes .mp-fmts button small{display:none}
+#modes .mp-fmts button:active{transform:translateY(2px);box-shadow:inset 0 0 0 2px #4b5a96,0 1px 0 #000}
+#modes .mp-fmts button.on{background:linear-gradient(180deg,#ffe25a,#f5b51e);color:#3a2400;box-shadow:inset 0 0 0 2px #fff4ad,inset 0 -3px 0 #c98a00,0 3px 0 #000}
+#modes .mp-fmts button.mp-go,#modes .mp-fmts button.mp-go.on{background:linear-gradient(180deg,#e9fdff,#a5ecf8);color:#0d3b4a;box-shadow:inset 0 0 0 2px #fff,inset 0 -3px 0 #5cc4d8,0 3px 0 #000}
+.mp-bic{width:calc(var(--vh)*4.4);height:calc(var(--vh)*4.4);min-width:14px;min-height:14px;flex:none}
+.mp-badge{right:9px;top:9px;border-radius:7px;padding:5px 9px;font:400 calc(var(--vh)*3.8)/1 var(--fpx);letter-spacing:.05em;border:2px solid #000;box-shadow:0 2px 0 rgba(0,0,0,.45)}
+.mp-badge.on{background:#0f3a26;color:#86ffb6;box-shadow:inset 0 0 0 2px #3ddc84,0 2px 0 rgba(0,0,0,.45)}
+.mp-badge.bot{background:linear-gradient(180deg,#ffa043,#ff7a14);color:#2a1000;box-shadow:inset 0 0 0 2px #ffd29a,0 2px 0 rgba(0,0,0,.45)}
+.mp-badge.off{background:linear-gradient(180deg,#58617a,#434b62);color:#eef1f8;box-shadow:inset 0 0 0 2px #9aa4bf,0 2px 0 rgba(0,0,0,.45)}
+.mp-card.cup .tagl{left:9px;top:9px;border-radius:7px;background:linear-gradient(180deg,#ffe25a,#f5b51e);color:#3a2400;font:400 calc(var(--vh)*3.8)/1 var(--fpx);padding:5px 9px;letter-spacing:.05em;box-shadow:inset 0 0 0 2px #fff4ad,0 2px 0 rgba(0,0,0,.45)}
+.mp-toggle{background:#0d1226;border:2px solid #000;border-radius:9px;box-shadow:0 0 0 2px #2f3860;padding:4px;gap:4px}
+.mp-toggle button{border-radius:7px;padding:0 6px;min-height:calc(var(--vh)*8.4);font:400 calc(var(--vh)*4)/1 var(--fpx);color:#a3acc9;border:2px solid transparent}
+.mp-toggle button.on[data-net=on]{background:linear-gradient(180deg,#14492f,#0e3422);border-color:#3ddc84;color:#c6ffdc}
+.mp-toggle button.on[data-net=off]{background:linear-gradient(180deg,#5a3110,#3d200a);border-color:#ff8a1f;color:#ffd7b0}
+.mp-toggle .dot,.mp-toggle .dot.on,.mp-toggle .dot.off,.mp-toggle button.on .dot{width:13px;height:13px;flex:none;border-radius:50%;border:2px solid #6e7898;background:transparent}
+.mp-toggle button.on[data-net=on] .dot{border-color:#3ddc84;background:radial-gradient(circle,#3ddc84 0 45%,transparent 50%)}
+.mp-toggle button.on[data-net=off] .dot{border-color:#ff8a1f;background:radial-gradient(circle,#ff8a1f 0 45%,transparent 50%)}
+.mp-rank,#rkTag{border-radius:8px;padding:3px 10px 3px 4px;width:100%;justify-content:center;background:linear-gradient(180deg,#4b5474,#2f3550);border:2px solid #000;box-shadow:inset 0 0 0 2px var(--rc,#b8c2dd),0 2px 0 rgba(0,0,0,.4);color:#eef2ff;font:400 calc(var(--vh)*3.8)/1 var(--fpx);letter-spacing:.05em}
+@media (max-height:420px){.mp-s{font-size:calc(var(--vh)*3.5)}.mp-card canvas{flex-basis:38%;height:38%}}
+/* v2.6: testi che si adattano anche ai telefoni stretti */
+.mp-t{font-size:min(calc(var(--vh)*6.4),calc(var(--vw)*2.7))!important;white-space:nowrap}
+.mp-card.train .mp-t{font-size:min(calc(var(--vh)*6.4),calc(var(--vw)*2.35))!important}
+#modes .mp-fmts button b{font-size:min(calc(var(--vh)*5.4),calc(var(--vw)*2.2));white-space:nowrap}
+.mp-rank,#rkTag{font-size:min(calc(var(--vh)*3.8),calc(var(--vw)*1.6));white-space:nowrap;overflow:hidden;padding-right:6px}
+#rkTag span{overflow:hidden;text-overflow:ellipsis}
+.mp-s{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
+.mp-toggle button{font-size:min(calc(var(--vh)*4),calc(var(--vw)*1.75))}
+.mp-badge,.mp-card.cup .tagl{font-size:min(calc(var(--vh)*3.8),calc(var(--vw)*1.7))}
 
 </style>
 </head>
@@ -1014,7 +1074,7 @@ img.crest{image-rendering:pixelated;image-rendering:crisp-edges;vertical-align:m
   <div class="logo"><span>Smash</span><span class="l2">Duo</span></div>
   <p class="tag">Beach volley arcade · 2 contro 2</p>
   <button class="press blink" id="startBtn">Tocca per iniziare</button>
-  <span class="ver">v2.5</span>
+  <span class="ver">v2.6</span>
   <img class="tBall" alt="" src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAC4AAAAyCAYAAAAjrenXAAADgklEQVR4XtWYv2sUQRTHZ6NiBBGLbHcnBNKIQS1FTExhJ9oogpW9f0AaS7HJf2ApCIJlxD6eoqZT8bA5NJi12itEFCMiK29yb33z5s3szO6t2XzguNyPZD/zve+83Vyi/jNzc73Cd8jxOEtClILe1BRJNt/IjD+brvSsw/gW0bo4leaySLJoetDfccm3Ju4VXpjTzsnsuDz+z53fVoX6vflycXwBrYiL0hPZMuWJtCRMccnPNO2vj7IaKH04V3ALlQa2s0/iIaaWON+AhjQIA79SpUbjstNVaUvJY2VaSdxKmkgjMdI0eQzoYGtVofUY2h/skdlDSaw8ZeqJWyNPkC7eK+9JyAXte3uJj8ZOAQDkk5qpQ12mnngMdZMHpiKOG8Z1ZvQBXY9ZLNalUVVAOD85r9RgoNK0r8dcbIoxG3Rz83W5xuaJDwZKLS/HhKaBRZ59JO9R+BT4J0GlgUaJ5/l2bekzdwptfe7ursLbe4lVGZTfePbcWmFt8aIoCqiHrsoEqE6ymFXWBaUp0nPSYq5fu9lscyaJnRDCL1MpvtcoP7JXauHWS+e8r93xcmNOyFcP6J8wOUkwRBqE4UZZubhk1AiuV6KrwoU1Vz6Xx/lyv6/l4WMOEeUp+8CaQE2jxUOhncWuSj0GeMIc3Jx4ZQgtrV0VifzFaf00pE4B4brSCKaNTFUccMlzpC674NJAc3HSbw5PHqmqBjJ6cD5xfZ0RLU7ntks633pYHpzKx6TMpT9ujdS37zt6PMJ98AVOsbRkz1RM++opM+ze6u7jbE2lF96Vrx2//NhZB8rXpzeMx7ApQfbY0VntGyxeNQINcSKNUHmEL4LLUqTvVtoZh9nav+OuD8uTE5Cu/dH3LlFJUqKeuGtDQtpMmqPPsE9OWM+nH+SvIVzEi3Np2m8qzQmQDU0bCBI3JkkI60PzXQ7pGFGOcxwWb27rKeKaoxo+TUA4QBpoIu1NPL20Lk8TCS4LCCkjsX1uvjlpvzHtAGku2jTtyo5XniUDpachygnanBaQNpX21KINacB5yjdO8Z4LqaoutyUuJu6dJBSWdBtddiGKV3a7hbkcizXHK9PugHTlVPHVAsBqtNVjH1ZVxJp0JGWKIS7WRNiAe5EwxxiH4n85BKhGF6SNOe6SpiOuK9LezdlVYUR3nHd7L6dFKFocJ8l+EEZmMO39JK2pPFN2lL/sANvwJ7ekbwAAAABJRU5ErkJggg==">
   <div class="tLang" id="tLang"><button data-l="it">Italiano</button><button data-l="en">English</button></div>
 </section>
@@ -1051,7 +1111,7 @@ img.crest{image-rendering:pixelated;image-rendering:crisp-edges;vertical-align:m
   <div class="lsheet mpanel" id="lSheet" role="dialog" aria-label="Scegli la modalità">
     <div class="mp-back" id="mpBack"></div>
     <div class="mp-box">
-      <div class="mp-head"><h3>Scegli come giocare</h3><button class="mp-x" id="mpClose" aria-label="Chiudi">✕</button></div>
+      <div class="mp-head"><h3><span>Scegli come giocare</span><svg class="mp-hic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 3.5 5v6.2c0 5.2 3.6 9.3 8.5 10.8 4.9-1.5 8.5-5.6 8.5-10.8V5z" fill="#f5b730" stroke="#000" stroke-width="1.6"/><path d="M12 4.3 5.7 6.5v4.8c0 4 2.7 7.3 6.3 8.6 3.6-1.3 6.3-4.6 6.3-8.6V6.5z" fill="#2a3361"/><circle cx="12" cy="11.6" r="4.6" fill="#fff" stroke="#000" stroke-width="1.1"/><path d="M12 7c-.6 2.1.2 4.3 2.3 5.6M7.6 12.6c2-.9 4.4-.6 6.1 1M14.3 12.6c.6 1.3.6 2.6.1 3.6" fill="none" stroke="#1d6fd8" stroke-width="1.1"/></svg></h3><button class="mp-x" id="mpClose" aria-label="Chiudi">✕</button></div>
       <div class="mp-grid" id="modes">
         <div class="mp-card free" data-card="free"><span class="mp-badge" id="mpFreeBadge">● Online</span><canvas class="px" data-art="play"></canvas>
           <div class="mp-body"><b class="mp-t">Free Match</b><small class="mp-s" id="mpFreeSub">Partite da 3 minuti, senza classifica</small>
@@ -1062,10 +1122,10 @@ img.crest{image-rendering:pixelated;image-rendering:crisp-edges;vertical-align:m
             <div class="mp-fmts"><button data-mode="ranked" data-f="1v1"><b>1 VS 1</b><small>Tu e un compagno CPU</small></button><button data-mode="ranked" data-f="2v2"><b>2 VS 2</b><small>Solo giocatori veri</small></button></div></div></div>
         <div class="mp-card cup" data-card="torneo"><span class="mp-badge bot">Bot</span><span class="tagl">Nuovo</span><canvas class="px" data-art="cup"></canvas>
           <div class="mp-body"><b class="mp-t">Torneo</b><small class="mp-s">8 squadre, 3 turni: arriva in finale e vinci la Coppa</small>
-            <div class="mp-fmts"><button data-mode="torneo" data-f="2v2"><b>2 VS 2</b><small>Tu e un bot, CPU sempre più forte</small></button></div></div></div>
+            <div class="mp-fmts"><button data-mode="torneo" data-f="2v2"><b><svg class="mp-bic" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1h8v1h1.5v2.5L9.6 6H9L8 7.3V8h1v1.5H3V8h1v-.7L3 6h-.6L.5 4.5V2H2z" fill="#ffd400" stroke="#6a4600" stroke-width=".7"/><path d="M3 2.5h1v2.5H3z" fill="#fff6b0"/></svg>2 VS 2</b><small>Tu e un bot, CPU sempre più forte</small></button></div></div></div>
         <div class="mp-card train" data-card="train"><span class="mp-badge off">Offline</span><canvas class="px" data-art="train"></canvas>
           <div class="mp-body"><b class="mp-t">Allenamento</b><small class="mp-s">Tutorial e prove libere</small>
-            <div class="mp-fmts"><button data-mode="train" data-f="solo"><b>Inizia</b><small>Da solo, senza fretta</small></button></div></div></div>
+            <div class="mp-fmts"><button data-mode="train" data-f="solo" class="mp-go"><b><svg class="mp-bic" viewBox="0 0 12 12" aria-hidden="true"><path d="M1 4.5h5.5V2l4.5 4-4.5 4V7.5H1z" fill="#0d3b4a"/></svg>Gioca ora</b><small>Da solo, senza fretta</small></button></div></div></div>
       </div>
     </div>
   </div>
@@ -1548,7 +1608,8 @@ Object.assign(LANGS.en,{
 'Aula':'Classroom','Banchi, lavagna e parquet della scuola':'School desks, blackboard and parquet',
 'Nave pirata':'Pirate Ship','Il ponte di un galeone, di notte':'The deck of a galleon, at night',
 'Tetto':'Rooftop','Campo sul tetto, grattacieli di notte':'Rooftop court, skyscrapers at night',
-'{} ELO · prossimo a {}':'{} ELO · next at {}','{} ELO':'{} ELO','Stagione 2':'Season 2'
+'{} ELO · prossimo a {}':'{} ELO · next at {}','{} ELO':'{} ELO','Stagione 2':'Season 2',
+'Gioca ora':'Play now'
 });
 
 /* ===== 00zz-i18n-go.js ===== */
@@ -3086,7 +3147,15 @@ function showTut(cb){const o=$('#tutOv');o.classList.add('on');const close=()=>{
 function togglePause(on){if(GM.mode==='play')cgGame(!on);GM.paused=on&&!GM.net;$('#restartBtn').hidden=!!GM.net||!!GM.train;$('#pauseOv').classList.toggle('on',on)}
 $('#pauseBtn').onclick=()=>{SFX.click();togglePause(true)};$('#resumeBtn').onclick=()=>{SFX.click();togglePause(false)};$('#restartBtn').onclick=()=>{SFX.click();togglePause(false);if(lastStart)beginMatch(...lastStart)};
 $('#quitBtn').onclick=()=>{SFX.click();togglePause(false);toMenu()};$('#howBtn2').onclick=()=>{$('#pauseOv').classList.remove('on');showTut(()=>$('#pauseOv').classList.add('on'))};
-function toMenu(){netQuit();hideVS();$('#trBar').hidden=true;GM.paused=false;cgGame(false);$('#endOv').classList.remove('on');showPop(null);startDemo();show('menu');playMusic('menu')}
+/* v2.6 FIX "menu che non risponde dopo la partita": il tocco su "Menu" fa comparire il menu sotto il dito e lo stesso tocco
+   (il click che il telefono manda subito dopo) finiva sul menu: apriva il pannello modalità o lasciava a metà il trascinamento.
+   Ora, per mezzo secondo dopo il ritorno al menu, i tocchi sul menu vengono ignorati; il pannello parte sempre chiuso,
+   gli overlay della partita (pausa, fine) vengono chiusi e nessun timer della partita può riaprirli. */
+let MENU_GUARD=0;function menuGuard(){return performance.now()<MENU_GUARD}
+['click','pointerup','pointerdown','touchend'].forEach(ev=>document.addEventListener(ev,e=>{if(!menuGuard()||screen!=='menu')return;const t=e.target;if(t&&t.closest&&t.closest('#menu,#lSheet')){e.stopPropagation();if(ev==='click')e.preventDefault()}},{capture:true,passive:false}));
+function toMenu(){clearTimeout(endMatch.h);try{netQuit()}catch(e){console.error(e)}try{hideVS()}catch(e){}$('#trBar').hidden=true;GM.paused=false;cgGame(false);
+ $('#endOv').classList.remove('on');$('#pauseOv').classList.remove('on');showPop(null);
+ MENU_GUARD=performance.now()+500;if(LB.touchReset)LB.touchReset();try{startDemo()}catch(e){console.error(e)}show('menu');lobbySheet(false);playMusic('menu')}
 function passLv(){return Math.min(PASS.length,1+Math.floor(S.pass.xp/PASSXP))}
 function endMatch(){if(GM.net&&GM.net.spec){const [A,B]=GM.teams;toast('Finita '+A.score+' - '+B.score);setTimeout(()=>specEnd('Partita finita: '+A.score+' - '+B.score),2500);return}GM.lastRec=GM.rec;const A=GM.teams[GM.meT||0],B=GM.teams[1-(GM.meT||0)],win=A.score>B.score;cgGame(false);if(win)cgHappy();const _w=win,ms=GM.ms;const mult=[.8,1,1.4][GM.diff];const coins=Math.round(((win?100:30)+A.score*5)*mult);S.coins+=coins;win?S.st.w++:S.st.l++;
  const P=S.prof;P.m++;if(win)P.w++;P.pts+=ms.pts;P.aces+=ms.aces;P.spk+=ms.spk;P.sup+=ms.sup;const lvBefore=passLv();const xp=(win?150:70)+ms.pts*5;S.pass.xp+=xp;
@@ -3095,7 +3164,7 @@ function endMatch(){if(GM.net&&GM.net.spec){const [A,B]=GM.teams;toast('Finita '
   const ch=k1>k0?`<div class="rkchg up">${r1.i>r0.i?'NUOVO RANK':'PROMOSSO'}: ${r1.label}</div>`:k1<k0?`<div class="rkchg dn">Retrocesso: ${r1.label}</div>`:'';rkHTML=ch+rankCard(P.rating,{size:48,delta:d,title:'Ranked',cls:'end'+(k1>k0?' promo':'')});if(k1>k0)setTimeout(()=>SFX.coin(),700)}
  const ev={win,online:!!GM.net,duo:!!(GM.net&&GM.net.human&&GM.net.human.filter(Boolean).length>2),oppR,mate,ranked:GM.ranked,n:GM.n,cls:GM.ctrl.ch.cls,me:A.score,oppPts:B.score,pts:ms.pts,aces:ms.aces,spk:ms.spk,sup:ms.sup,perf:ms.perf,blk:ms.blk,dive:ms.dive,seed:GM.seed};const chestTxt=typeof chestAfterMatch==='function'?chestAfterMatch(win,!!GM.net||GM.ranked):'';const mdone=misProgress(ev);save();submitMatch(ev);
  renderEndStage();$('#endTitle').textContent=win?'Vittoria':'Sconfitta';$('#endTitle').style.color=win?'#ffd400':'#ff3d5a';$('#endScore').textContent=A.score+' - '+B.score;
- $('#endReward').innerHTML=`${rkHTML}<span class="rwdl">${COIN}+${coins} · +${xp} XP pass${rk}${chestTxt}${passLv()>lvBefore?' · Pass livello '+passLv()+'!':''}${mdone.length?'<br>Missione completata: '+mdone.join(', '):''}</span>`;$('#againBtn').textContent=GM.net?'Altra online':GM.ranked?'Altra Ranked':'Rivincita';$('#teamBtn').hidden=true;GM.endNet=!!GM.net;setTimeout(()=>{$('#endOv').classList.add('on');SFX.coin()},300)}
+ $('#endReward').innerHTML=`${rkHTML}<span class="rwdl">${COIN}+${coins} · +${xp} XP pass${rk}${chestTxt}${passLv()>lvBefore?' · Pass livello '+passLv()+'!':''}${mdone.length?'<br>Missione completata: '+mdone.join(', '):''}</span>`;$('#againBtn').textContent=GM.net?'Altra online':GM.ranked?'Altra Ranked':'Rivincita';$('#teamBtn').hidden=true;GM.endNet=!!GM.net;clearTimeout(endMatch.h);endMatch.h=setTimeout(()=>{if(screen!=='game')return;$('#endOv').classList.add('on');SFX.coin()},300)}
 const endAgain=()=>{cgMidgame(()=>{SFX.click();if(GM.endNet){GM.endNet=false;$('#endOv').classList.remove('on');openOnline();return}if(lastStart&&lastStart[5])startRanked();else if(lastStart)beginMatch(...lastStart)})};const endMenu=()=>{cgMidgame(()=>{SFX.click();toMenu()})};
 /* tocco affidabile: parte al rilascio del dito anche se il telefono non manda il click (bordo basso iPhone), mai due volte */
 function tapBtn(el,fn){const go=()=>{const n=performance.now();if(n-(el._tt||0)<700)return;el._tt=n;try{fn()}catch(e){console.error(e);el._tt=0}};
@@ -3988,7 +4057,8 @@ function lobbyNames(){const el=$('#lNames');if(!el)return;const n=LB.slots.lengt
   return`<div class="lname" data-li="${i}" style="left:${p.x/W*100}%;top:${top/H*100}%"><b>${esc(nm)}</b>${tag}</div>`}).join('');
  el.querySelectorAll('[data-li]').forEach(b=>b.onclick=e=>{e.stopPropagation();const s=LB.slots[+b.dataset.li];SFX.click();if(s.kind==='add')openInvite();else if(s.kind==='mate')openChat('party');else if(s.kind==='cpu'){}else if(s.kind==='me')openCreate()})}
 function lobbySelect(m,f){if(PT.id&&!PT.lead){toast('La modalità la sceglie il capogruppo');lobbySheet(false);return}if(inParty()&&m!=='online'){toast('In gruppo si gioca online: esci dal gruppo per le altre modalità');return}const L=lobbyMode();L.m=m;L.f=LMODES[m].f.includes(f)?f:LMODES[m].f[0];save();lobbySheet(false);lobbyRefresh();if(PT.lead)ptState()}
-function lobbySheet(on){LB.sheet=on;if(on&&typeof mpOpen==='function')mpOpen();$('#lSheet').classList.toggle('on',on);$('#lHint').style.opacity=on?0:1;if(on)requestAnimationFrame(()=>$$('#modes canvas').forEach(modeArt))}
+/* v2.6: lo stato del pannello e la classe .on non possono più restare disallineati (prima, se mpOpen dava errore, LB.sheet restava true a pannello chiuso) */
+function lobbySheet(on){on=!!on;LB.sheet=on;$('#lSheet').classList.toggle('on',on);if(on&&typeof mpOpen==='function')try{mpOpen()}catch(e){console.error(e)}$('#lHint').style.opacity=on?0:1;if(on)requestAnimationFrame(()=>$$('#modes canvas').forEach(modeArt))}
 function lobbyEmote(id){if(!emOwned(id))return;LB.emote={id,t0:LB.t};LB.act=performance.now()}
 /* PRONTO: parte la modalità scelta */
 function lobbyReady(){if(needMe())return;const L=lobbyMode();SFX.coin();vib(20);
@@ -4005,7 +4075,9 @@ $('#emoteShop').onclick=e=>{e.stopPropagation();SFX.click();$('#emoteOv').classL
 $$('#modes .mode').forEach(m=>m.onclick=e=>{SFX.click();const b=e.target.closest('[data-f]');lobbySelect(m.dataset.mode,b?b.dataset.f:(lobbyMode().m===m.dataset.mode?lobbyMode().f:LMODES[m.dataset.mode].f[0]))});
 /* trascina dal basso verso l'alto: apre il menu modalità. Verso il basso lo chiude. Ogni tocco ferma il ciclo del cielo */
 (()=>{const menu=$('#menu');let sy=null,sx=0,moved=false;const pt=e=>toApp(e.clientX,e.clientY);
- menu.addEventListener('pointerdown',e=>{LB.act=performance.now();const [x,y]=pt(e);sy=y;sx=x;moved=false},{capture:true});
+ LB.touchReset=()=>{sy=null;moved=false};/* v2.6: un dito appoggiato prima di una partita non deve restare "in trascinamento" al ritorno nel menu */
+ menu.addEventListener('pointercancel',()=>{sy=null},{capture:true});
+ menu.addEventListener('pointerdown',e=>{if(menuGuard())return;LB.act=performance.now();const [x,y]=pt(e);sy=y;sx=x;moved=false},{capture:true});
  menu.addEventListener('pointermove',e=>{if(sy===null)return;const [,y]=pt(e),dy=y-sy;if(!LB.sheet&&sy>H*.45&&dy<-45){moved=true;sy=null;SFX.click();lobbySheet(true)}else if(LB.sheet&&dy>60){moved=true;sy=null;lobbySheet(false)}},{capture:true});
  menu.addEventListener('pointerup',e=>{const was=sy;sy=null;if(moved||was===null)return;if(e.target.id!=='lobbyCv')return;if(LB.sheet){lobbySheet(false);return}const [x,y]=pt(e);
   const n=LB.slots.length;LB.slots.forEach((s,i)=>{if(!s.ch)return;const p=slotPos(n,i),f=figScale(p.sc);if(Math.abs(x-p.x)<20*f&&y<p.foot&&y>p.foot-56*f){if(s.kind==='me'){SFX.click();lobbyEmote(S.emote||'palleggio')}else LB.fid[i]={k:2,t0:LB.t}}})});
@@ -4946,6 +5018,71 @@ const _cupRender0=cupRender;cupRender=function(){_cupRender0();$('#cupWins').tex
 (()=>{if((S.pass.s|0)>=SEASON)return;const lv=Math.min(PASS_S1.length,1+Math.floor((S.pass.xp||0)/PASSXP));let n=0;
  for(let i=0;i<lv;i++){[['f',0],['p',1]].forEach(([tr,k])=>{if(tr==='p'&&!S.pass.prem)return;if(S.pass.cl[(i+1)+tr])return;const r=PASS_S1[i][k];if(r.c)S.coins+=r.c;if(r.g)S.gems+=r.g;if(r.own)S.own[r.own]=1;n++})}
  const had=(S.pass.xp|0)>0;S.pass={xp:0,prem:0,cl:{},s:SEASON};save();if(had)setTimeout(()=>toast(n?`Stagione 2 iniziata! ${n} premi della Stagione 1 aggiunti in automatico`:'Stagione 2 · Onda Tropicale iniziata!'),2500)})();
+
+/* ===== 50-modeart.js ===== */
+/* ============ v2.6 DISEGNI DEL MENU MODALITÀ ============
+   Scene in pixel art più ricche per le card "Scegli come giocare":
+   - online:  spiaggia di giorno con palme, mare, rete e una schiacciata
+   - play:    la stessa spiaggia al tramonto (Free Match offline contro i bot)
+   - ranked:  coppa d'oro con targhetta S2, coriandoli e raggi su fondo viola
+   - cup:     torneo al tramonto: coppa sul podio, tifosi e bandiere
+   - train:   campo d'allenamento di notte con fari, coni e ostacolo
+   Tutto è disegnato in un buffer basso (96 px di altezza) e ingrandito "a pixel" dal CSS. */
+(function(){
+const MA_H=96;
+const chOf=(id,i)=>CHM[id]||CH[i%CH.length];
+function px(c,x,y,w,h,col){c.fillStyle=col;c.fillRect(Math.round(x),Math.round(y),Math.round(w),Math.round(h))}
+function spr(c,id,i,pose,f,flip,x,y){const ch=chOf(id,i);if(!ch)return;try{c.drawImage(sprite(ch,ch.skins[0],pose,f,flip),Math.round(x),Math.round(y))}catch(e){}}
+function ball(c,x,y){px(c,x-2,y-3,5,7,'#14141c');px(c,x-3,y-2,7,5,'#14141c');px(c,x-2,y-2,5,5,'#fff');px(c,x-1,y-2,1,5,'#ffd23a');px(c,x+1,y-1,1,3,'#3a8de0')}
+function palm(c,x,base,hgt,flip){const d=flip?-1:1;for(let i=0;i<hgt;i++){const xx=x+Math.round(Math.sin(i/hgt*1.6)*5)*d;px(c,xx-1,base-i,4,1,i%3?'#8a5a2b':'#6e4520');px(c,xx-1,base-i,1,1,'#4a2e14')}
+ const tx=x+Math.round(Math.sin(1.6)*5)*d,ty=base-hgt;const leaf=(dx,dy,len,droop)=>{for(let k=0;k<len;k++){const lx=tx+dx*k,ly=ty+dy*k+Math.round(k*k*droop);px(c,lx,ly,2,2,k%2?'#2f9e44':'#3fc35a');px(c,lx,ly+2,2,1,'#1e6e2e')}};
+ leaf(1,-.2,11,.06);leaf(-1,-.2,11,.06);leaf(1,.3,8,.08);leaf(-1,.3,8,.08);leaf(.4,-.9,6,.15);leaf(-.4,-.9,6,.15);px(c,tx-1,ty,4,3,'#6e4520')}
+function cloud(c,x,y,s){px(c,x,y+2,14*s,3,'#fff');px(c,x+3*s,y,7*s,3,'#fff');px(c,x+1,y+5,14*s-2,1,'#d6eefb')}
+function net(c,cx,top,bot){px(c,cx-1,top-2,3,bot-top+2,'#20232e');for(let y=top+3;y<top+16;y+=3)for(let x=-10;x<=10;x+=3)px(c,cx+x,y,1,1,'rgba(255,255,255,.75)');px(c,cx-11,top,23,2,'#fff');px(c,cx-11,top+16,23,1,'rgba(255,255,255,.6)');px(c,cx-12,top-2,2,bot-top+2,'#20232e');px(c,cx+11,top-2,2,bot-top+2,'#20232e')}
+function beach(c,w,h,sunset){const R=mulberry(11);
+ const g=c.createLinearGradient(0,0,0,h*.5);if(sunset){g.addColorStop(0,'#3b1e6e');g.addColorStop(.55,'#d8476e');g.addColorStop(1,'#ffb35c')}else{g.addColorStop(0,'#59b8f5');g.addColorStop(1,'#bfe9ff')}c.fillStyle=g;c.fillRect(0,0,w,Math.round(h*.5));
+ if(sunset){px(c,w*.72-9,h*.5-9,18,9,'#ffe08a');px(c,w*.72-7,h*.5-11,14,2,'#ffe08a');for(let i=0;i<10;i++)px(c,R()*w,R()*h*.25,1,1,'rgba(255,240,210,.8)')}
+ else{cloud(c,w*.12,8,1);cloud(c,w*.62,4,1);cloud(c,w*.86,14,.7)}
+ const sy=Math.round(h*.5);px(c,0,sy,w,9,sunset?'#7a4fa8':'#2e9ad6');for(let i=0;i<w/6;i++)px(c,R()*w,sy+1+R()*7,3,1,sunset?'rgba(255,190,140,.6)':'rgba(255,255,255,.55)');px(c,0,sy+9,w,2,'#f4f1e6');
+ c.fillStyle=sunset?'#e2b277':'#f2d391';c.fillRect(0,sy+11,w,h-sy-11);for(let i=0;i<w*.6;i++)px(c,R()*w,sy+12+R()*(h-sy-12),1,1,sunset?'#c99a62':'#dcbb76');
+ px(c,w*.08,h-14,w*.84,1,'rgba(255,255,255,.7)')}
+function trophy(c,x,y,s,plate){const P=(a,b,ww,hh,col)=>px(c,x+a*s,y+b*s,ww*s,hh*s,col);
+ P(-1,-1,22,2,'#14141c');P(-4,1,4,8,'#14141c');P(20,1,4,8,'#14141c');P(-3,2,3,5,'#e0a800');P(20,2,3,5,'#e0a800');P(-2,3,2,3,'#14141c');P(21,3,1,3,'#14141c');
+ P(0,0,20,1,'#fff3a0');P(0,1,20,10,'#ffcf3a');P(1,11,18,2,'#f5b51e');P(3,13,14,2,'#e0a800');P(7,15,6,4,'#c98a00');P(4,19,12,2,'#ffcf3a');P(2,21,16,6,'#6b3d14');P(3,22,14,4,'#8a5222');
+ P(2,1,3,8,'#fff6c4');P(6,2,1,6,'#ffe27a');P(16,1,2,10,'#e0a800');if(plate){P(6,22,8,4,'#ffd400');pixText(c,plate,Math.round(x+7.2*s),Math.round(y+22.6*s),'#5a3a00')}}
+function confetti(c,w,h,n,seed){const R=mulberry(seed),cols=['#ffd400','#ff4fa0','#4fd8ff','#3ddc84','#ff8a1f','#fff'];for(let i=0;i<n;i++)px(c,R()*w,R()*h,1+Math.round(R()),1+Math.round(R()*2),cols[i%cols.length])}
+function rays(c,cx,cy,r,n,col){c.save();c.fillStyle=col;for(let i=0;i<n;i++){const a=i/n*Math.PI*2;c.beginPath();c.moveTo(cx,cy);c.lineTo(cx+Math.cos(a-.08)*r,cy+Math.sin(a-.08)*r);c.lineTo(cx+Math.cos(a+.08)*r,cy+Math.sin(a+.08)*r);c.fill()}c.restore()}
+function crowd(c,w,y,seed,dark){const R=mulberry(seed),skins=['#6b3f22','#8d5a34','#c58b5a','#3e2414'],shirts=['#e63b2e','#2f7de1','#ffd400','#3ddc84','#c27bff','#ff8a1f'];
+ for(let row=0;row<2;row++)for(let x=-2+row*3;x<w;x+=6){const yy=y+row*7+Math.round(R()*2);px(c,x,yy+5,6,10,dark?'#2a1630':shirts[Math.floor(R()*shirts.length)]);px(c,x+1,yy,4,5,skins[Math.floor(R()*skins.length)]);if(R()<.3)px(c,x+(R()<.5?-1:5),yy-3,1,6,skins[0])}}
+function flag(c,x,y,col,flip){px(c,x,y,1,24,'#d8d8d8');const d=flip?-1:1;for(let i=0;i<10;i++)px(c,flip?x-i-1:x+1+i,y+1+Math.round(Math.sin(i*.7)*1.2),1,7,i%4<2?col:shade(col))}
+function shade(col){return col==='#2f7de1'?'#1f5cb0':col==='#ff8a1f'?'#d66a0a':'#a11'}
+function draw(cvs){const kind=cvs.dataset.art,W=cvs.offsetWidth,Hh=cvs.offsetHeight;const h=MA_H,w=Math.max(80,Math.round(h*(W/Math.max(1,Hh))));cvs.width=w;cvs.height=h;const c=cvs.getContext('2d');c.imageSmoothingEnabled=false;const cx=Math.round(w/2);
+ if(kind==='online'||kind==='play'){const ss=kind==='play';beach(c,w,h,ss);palm(c,Math.round(w*.07),h-8,38,false);palm(c,Math.round(w*.93),h-6,34,true);
+  net(c,cx,h-46,h-12);
+  spr(c,'zuri',1,'run',0,false,cx-62,h-SH-10);spr(c,'kossi',0,'spike',1,false,cx-32,h-SH-26);spr(c,'rocco',2,'jump',0,true,cx+14,h-SH-22);spr(c,'ama',3,'idle',0,true,cx+42,h-SH-9);
+  ball(c,cx-14,h-SH-30);if(ss){pixText(c,'BOT',cx+16,h-SH-30,'#ff8a1f');pixText(c,'BOT',cx+44,h-SH-17,'#ff8a1f')}}
+ else if(kind==='ranked'){const g=c.createRadialGradient(cx,h*.45,4,cx,h*.45,w*.7);g.addColorStop(0,'#6a3cc8');g.addColorStop(.5,'#3a1f7a');g.addColorStop(1,'#170c34');c.fillStyle=g;c.fillRect(0,0,w,h);
+  rays(c,cx,h*.6,w,14,'rgba(255,220,120,.10)');confetti(c,w,h,70,5);const s=2;trophy(c,cx-10*s,h-27*s-8,s,'S2');
+  for(let i=0;i<6;i++){const a=i*1.05;px(c,cx+Math.cos(a)*30-1,h*.6+Math.sin(a)*22,3,1,'#fff6b0');px(c,cx+Math.cos(a)*30,h*.6+Math.sin(a)*22-1,1,3,'#fff6b0')}}
+ else if(kind==='cup'){const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#3a1e6e');g.addColorStop(.45,'#e04f6a');g.addColorStop(.7,'#ffae4a');g.addColorStop(1,'#ffcf6a');c.fillStyle=g;c.fillRect(0,0,w,h);
+  px(c,cx-16,h*.62-12,32,12,'#ffe7a0');px(c,cx-12,h*.62-15,24,3,'#ffe7a0');rays(c,cx,h*.5,w,12,'rgba(255,240,190,.12)');
+  crowd(c,w,h-30,9,false);flag(c,Math.round(w*.18),h-50,'#2f7de1',false);flag(c,Math.round(w*.82),h-50,'#ff8a1f',true);
+  px(c,cx-17,h-14,34,14,'#4a2a12');px(c,cx-15,h-12,30,2,'#7a4a1a');const s=2;trophy(c,cx-10*s,h-14-27*s,s,'');
+  spr(c,'kossi',0,'cheer',0,false,Math.round(w*.05),h-SH-2);spr(c,'zuri',1,'cheer',1,true,Math.round(w*.95)-SW,h-SH-2)}
+ else if(kind==='train'){c.fillStyle='#0d1a2e';c.fillRect(0,0,w,h);px(c,0,22,w,8,'#18243c');for(let x=2;x<w;x+=5)px(c,x,24,3,4,'#24324f');
+  for(const fx of [Math.round(w*.15),Math.round(w*.85)]){px(c,fx,4,2,22,'#5a6478');px(c,fx-6,2,14,6,'#2a3142');for(let i=0;i<3;i++)px(c,fx-5+i*4,3,3,4,'#fffbe0');c.fillStyle='rgba(255,250,220,.07)';c.beginPath();c.moveTo(fx-6,8);c.lineTo(fx+8,8);c.lineTo(fx+30*(fx<w/2?1:-1)+(fx<w/2?20:-20),h);c.lineTo(fx-(fx<w/2?10:-10),h);c.fill()}
+  for(let y=30;y<h;y+=1){const band=Math.floor((y-30)/9)%2;px(c,0,y,w,1,band?'#2f8f3e':'#38a548')}
+  px(c,0,h-14,w,1,'#e8ffe8');px(c,w*.1,34,1,h-48,'rgba(255,255,255,.7)');px(c,w*.9,34,1,h-48,'rgba(255,255,255,.7)');px(c,w*.1,34,w*.8,1,'rgba(255,255,255,.7)');
+  for(let i=0;i<5;i++){const x=Math.round(w*.12+i*w*.18),y=h-16-(i%2)*14;px(c,x-3,y+5,7,2,'#b85a10');px(c,x-2,y,5,5,'#ff8a1f');px(c,x-1,y-2,3,2,'#ff8a1f');px(c,x-2,y+2,5,1,'#fff')}
+  const hx=Math.round(w*.3);px(c,hx,h-38,2,16,'#e6e6e6');px(c,hx+16,h-38,2,16,'#e6e6e6');px(c,hx,h-40,18,3,'#ff4d4d');px(c,hx+5,h-40,4,3,'#fff');
+  spr(c,'ama',3,'bump',0,false,cx+2,h-SH-16);ball(c,cx+12,h-SH-24)}
+ else return false;return true}
+const _prev=modeArt;
+modeArt=function(cvs){try{if(draw(cvs))return}catch(e){console.warn('modeArt',e)}return _prev(cvs)};
+/* la card Free Match mostra la spiaggia di giorno quando è Online e al tramonto quando è Offline */
+const _mpRender=mpRender;
+mpRender=function(){_mpRender.apply(this,arguments);const cv=$('#lSheet .mp-card.free canvas');if(cv){const k=MPNET==='on'?'online':'play';if(cv.dataset.art!==k){cv.dataset.art=k;if(LB.sheet)modeArt(cv)}}};
+})();
 
 /* ===== 99-main.js ===== */
 /* ============ CICLO ============ */
